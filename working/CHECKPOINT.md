@@ -1,10 +1,55 @@
-# Checkpoint, 26 Nov 2026, 09:10 UTC (read this first after a context clear)
+# Checkpoint, 26 Nov 2026, 10:50 UTC (read this first after a context clear)
 
 You are the Fable session that owns the gws-agn project (owner handover of 16 Nov 2026: full
 technical and creative freedom; Fable agents write and review, Opus agents code and submit jobs,
 you orchestrate and check). The memory files `gw-agn-paper-prd.md`,
 `gw-agn-ownership-handover.md`, `writer-briefs-must-follow-style-skill.md` hold the owner's words;
 this file holds the working state.
+
+## STATE 26 Nov 10:50 UTC: THE REVIEW_3 REVISION IS IN PROGRESS (read this block before the 09:10 block below)
+The context was cleared at 09:10 UTC and resumed at 10:07 UTC. Since then:
+- OWNER, 26 Nov 10:30 UTC (multiple choice; also in the memory `gw-agn-paper-prd`): (1) "Push now": PUSHED
+  10:35 UTC, `a10b467..12867c2`; GitHub has 12867c2; ask again at the next PDF. (2) The eight-parameter model
+  on the OBSERVED-LIKE spectrum also on realizations 106 to 110: "Queue now, last in line" (177 GPU-h, both
+  GPUs to about 9 Dec). (3) Data and code availability: "No statement for now"; raise it once more with the
+  funding sentence when the paper is ready to send.
+- INDEPENDENT FABLE REVIEW done: `paper_prd/REVIEW_3.md` (verdict: physics sound, not referee-ready; four
+  places where the paper's numbers contradict a claim). MY DECISIONS, with numbers I recomputed:
+  `paper_prd/REVISION_DECISIONS.md` item 14 (read it; it is the brief of the two agents below). In short:
+  M1 the finer pixels put the input at 93% over twenty and the text must say so (a quarter-size pixel exists
+  on five: +0.23, no further rise); M2 the gain of the host-dependent analysis (1.3 times the mergers) holds
+  on single realizations (1.64 against 1.90) and NOT in the combined posterior of the same five (0.86
+  against 0.89; populations known 0.78), because the five scatter by more than their widths: precision is
+  quoted per realization only, Fig. 7 on common realizations, Table III gets a half-width column; M3 HDNone
+  combined is 59 +- 8, input at 91%; M4 with the observed-like spectrum the assumed population returns
+  f_AGN 0.306, not the detected fraction 0.336 (fifteen): the "detected share" rule holds for the
+  peak-dominated spectrum only; with the populations known the peak family gives 0.317 +- 0.016, input at
+  92%; M5 no coverage counts (owner's rule), no 68%; abstract rewritten; closing claim per parameter;
+  Table IV cut; Sec. IV C and IV G shortened; one name per object ("the reference realization").
+- AGENTS AT WORK (26 Nov 10:45 UTC):
+  * Opus `a26b5feabd997dbaa`: run-list entries for the five observed-like eight-parameter runs
+    `host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_1{06..10}_unif_then_rslice`
+    (stage 5, rank 10.5, mixture option on), key ObsHost HELD at five, edits for ten into
+    `notes/MACRO_REQUESTS.md` Sec. J. WHEN IT REPORTS: check the YAML diff against HEAD (five added, none
+    removed, no existing argument changed), then queue with its launcher command (dry run first), check both
+    lane files end with the new runs. THEN queue the coarser pixel test (referee question 1; mine,
+    10.9 GPU-h): `launch.py --lanes 2 stage X --match 'equal_populations/realization_10[0-5]_nside16_s32000_inj6'
+    --dry-run`; look where the five land in the lane files; they must NOT go ahead of stage 3's first five
+    or of stage 5's six-parameter runs (reorder the lane files by hand, atomically, to put them after
+    stage 3's second five and before the eight-parameter runs of 106 to 110, if the launcher puts them
+    first). No text reads them until they exist.
+  * Fable `a05985c5494cb2883`: the writer, applies item 14 to `main.tex` (does not build; may append
+    Sec. L to `notes/MACRO_REQUESTS.md`).
+  * NEXT, AFTER THE RUN-LIST AGENT (same scripts, so sequential): one Opus agent for item 14k (new macros,
+    Fig. 7 on common realizations, one colour per analysis, Fig. 1(b) labels, Fig. 10 labels, Fig. 5(a)
+    fills, `figures/v1/` out of `figures/`, the writer's Sec. L requests). It runs the values build, the
+    audit and the figures, not the full refresh while the writer is editing.
+  * THEN (me): `bash working/refresh_papers.sh` in the background (13 min; exit 0), read the rendered
+    abstract, Sec. IV E, Sec. IV F, the Validation's pixel paragraph, the Conclusions and Table III against
+    item 14; commit (run lists, scripts, text, review, decisions); PDF to the owner as
+    `dark_sirens_galaxies_and_AGN_draft_2026-11-26b.pdf`; ask for a push.
+- LANES at 10:44 UTC: 37 and 35 tasks to do, none failed; stage 3: 8 of 20 runs complete. Watcher
+  `b333sm0y9` alive (process 2372507).
 
 ## STATE 26 Nov 09:10 UTC (READ THIS BLOCK FIRST; it supersedes steps 3 and 4 of Sec. 0)
 Local commits up to the one that carries this file; GitHub has a10b467 (ask before any push).
@@ -323,7 +368,7 @@ Local commits up to the one that carries this file; GitHub has e6d5313 (ask befo
 
 ### The session is back; there was no gap
 - The new MIKO holder 1494715 started 16:57 UTC 23 Nov, a day before Slurm's estimate; its limit
-  is 11:56 UTC 30 Nov. This session runs inside it: never cancel it. The owner said "continue
+  is 16:56 UTC 30 Nov (11:56 EST; squeue prints local time). This session runs inside it: never cancel it. The owner said "continue
   from the latest checkpoint" at 18:55 UTC. The session link for commit messages changed again:
   use the one in the latest system reminder.
 - The two lane chains on RITA-GPU ran through untouched. Lane 1: job 1494378 (limit 09:32 UTC
@@ -632,7 +677,7 @@ Local commits up to the one that carries this file; GitHub has e6d5313 (ask befo
    must say so with the fifteen beside them.
 
 ### Facts worth knowing
-- THIS SESSION'S SLURM JOB is 1494715 on MIKO (limit 11:56 UTC 30 Nov). Background tasks and
+- THIS SESSION'S SLURM JOB is 1494715 on MIKO (limit 16:56 UTC 30 Nov = 11:56 EST; squeue prints local time). Background tasks and
   agents die with it.
 - In the session shell `grep` is a function: in watcher tests use `command grep` and test for
   `"outcome": "error"` positively (attempt outcomes: finished, deadline, running, error).

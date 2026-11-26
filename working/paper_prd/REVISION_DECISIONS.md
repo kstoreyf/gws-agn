@@ -134,3 +134,105 @@ Keep the previous version as main_v1.tex and main_v1.pdf before overwriting.
        no Limitations paragraph (each caveat closes the claim it limits, with a size); Validation is its own
        top-level section; the Conclusions do not restate the body. "Realization" stays the unit of the
        simulation, because "catalog" here means the galaxy catalog and the AGN catalog.
+
+14. REVIEW_3 (independent review of 26 Nov 2026, `REVIEW_3.md`): DECISIONS (session owner, 26 Nov).
+    The review is accepted almost whole. Its item numbers (M1..M7, S1..S20, "Consider", mismatches 1..20,
+    referee questions 1..18) are used below. Where this item gives a number, it was recomputed by me from the
+    stored runs on 26 Nov; where it differs from the review, this item wins.
+    a. FACTS THE REVIEWER DID NOT HAVE.
+       - A third pixel size exists (M1). On the five realizations analysed with the Monte Carlo variance
+         reduced (32000 posterior samples, six injection sets), population known, both catalogs: the H0 median
+         rises by 0.39 on average at half the pixel size (0.18 to 0.67 over the five) and by 0.23 at a quarter
+         of it (standard error 0.26; Monte Carlo variance three to four times larger there). It does not go on
+         rising. The one-catalog analyses do not move with the pixel (AGN catalog alone on AGN-hosted mergers:
+         -0.21 at twice the pixel size, +0.08 at half). Twenty realizations at the production settings:
+         67.9 +- 0.4 (47%) and, at half the pixel size, 68.3 +- 0.5 (93%).
+       - The host-dependent analysis goes from five realizations to ten in early December (peak-dominated
+         spectrum) and on about 9 Dec (observed-like spectrum). No sentence may hard-code "five" for it: the
+         count macros carry it. The comparisons of Sec. IV E are made on the realizations that carry all the
+         analyses compared ("the common realizations": five now, ten later).
+    b. M2, CHECKED. The combined posterior is the product of the single-realization marginals. On the five
+       common realizations (100, 101, 102, 103, 105):
+         single-realization 90% half-width of H0, mean [smallest, largest]:
+           host-dependent populations inferred 1.64 [1.45, 1.83]; single population inferred 1.90 [1.75, 1.99];
+           populations known 1.64 [1.44, 1.86];
+         combined over the same five: host-dependent 67.9 +0.9 -0.8 (half-width 0.86); single population
+           68.2 +- 0.9 (0.89 to 0.91); populations known 67.7 +- 0.8 (0.78). Gaussian products of the single
+           widths would give 0.73, 0.86 and 0.72.
+       So the gain of 1.3 [1.0, 1.8] in mergers is a statement about ONE realization of 1000 mergers and holds
+       there in four of five; the combined posterior of five does not show it (0.86 against 0.89), because the
+       five medians scatter by more than their widths (66.8 to 70.6) and the product is then set by the tails
+       of the marginals, which are heavier for the host-dependent analysis. The kernel width of the combination
+       is not the cause (0.86 for kernel widths from 0.05 to 0.3 of the posterior sd).
+       DECISION: precision is quoted per realization (mean and range) and nowhere read off a combined
+       posterior; "narrows H0" goes from the lead of Sec. IV E and from the abstract unless it carries the
+       range; one sentence in Sec. IV E gives the combined half-widths on the common realizations and why
+       they differ less; "no measured cost" becomes a statement about single realizations (1.6 against 1.6)
+       with the combined pair beside it (0.86 against 0.78). Fig. 7 draws every curve on the common
+       realizations. Table III gets the column of S5 (mean single-realization 90% half-width of H0).
+    c. M3, ACCEPTED. HDNone combined over five: 59 +8 -8, 90% upper limit 66, input at the 91% level. By the
+       paper's rule that is outside the 90% interval. State the combined result after the realization-A
+       sentence; "three cases" in Sec. IV G; the Fig. 9 caption names the row instead of stepping around it.
+       Word the strength as measured (91% over five), not as "does not recover".
+    d. M4, CHECKED AND ACCEPTED. Observed-like spectrum, fifteen realizations: AGN fraction of the detected
+       mergers 0.336 on average (0.323 to 0.360); f_AGN with the population assumed 0.306 +- 0.017; with the
+       populations known 0.301 +- 0.013; assumed minus detected, per realization, -0.029 in the mean (standard
+       error 0.012). Peak-dominated spectrum, ten realizations: detected 0.364; assumed 0.355 +- 0.029; single
+       population inferred 0.358 +0.028 -0.029; populations known 0.317 +- 0.016 WITH THE INPUT AT THE 92%
+       LEVEL (outside the 90% interval: every sentence about that number says so). The rule "one population
+       returns the AGN fraction of the detected mergers" is stated for the peak-dominated spectrum only, as a
+       reading; for the observed-like spectrum the text says what is found (the assumed population returns
+       0.306, below the detected fraction 0.336) and offers no mechanism it has not tested. The red sentence
+       on the single population with the observed-like spectrum is reworded so that it does not presuppose
+       the rule.
+    e. M1, ACCEPTED with a.: the Validation says that at half the pixel size the input is at the 93% level and
+       outside the 90% interval; gives the shift in km/s/Mpc against the half-width of one realization AND of
+       twenty combined; says that it does not grow at a quarter of the pixel size; and states the consequence
+       the reviewer words: credible levels of H0 in combined posteriors carry this term, differences between
+       two analyses of the same mergers do not. The abstract's validation clause carries the term. "Accurate
+       at the level of the intervals of one realization" (line 1393).
+    f. M5, ACCEPTED. No coverage counts anywhere (the owner's rule, `notes/OWNER_STYLE_DETAILS.md`): the
+       sentences with "seven of ten", "twenty of twenty", "seventeen of twenty", "four of five", "five of
+       five" go; Sec. IV E keeps the lowest and the highest realization and the fact that the same
+       realizations lie low and high with the populations known; the redraw numbers move to the Validation
+       and are compared with 90% half-widths. No 68% anywhere.
+    g. M6, M7, S1, ACCEPTED. The abstract is rewritten on the reviewer's lines (first sentence says what is
+       studied and that it is simulated within the first two sentences; under 300 words rendered; each bias
+       beside the half-width of 1000 mergers; the offsets given; the closing claim says which inference each
+       parameter needs). The Conclusions' first sentences follow M7. The title stays.
+    h. S2 to S20, ACCEPTED as written, with these rulings:
+       - S3: Table IV is cut; Sec. IV C is shortened as proposed.
+       - S4: one name per object. "with the populations known" everywhere; "the AGN fraction of the detected
+         mergers" (never "share") for that quantity; "the reference realization" for realization A; "merger"
+         for "event"; the selection term and "injections" glossed once.
+       - S5: Table III takes numerals in its realization column and the half-width column; the caption says
+         that rows combine different numbers of realizations.
+       - S8: the split of Fig. 3 is DEFERRED to the layout pass when all runs are in; its caption loses the
+         routing sentence now. Cutting Table IV and the words is the layout step of this pass.
+       - S9: density against bias is said once, in Sec. IV B. No new run.
+       - S12, S13, S14, S16 to S19: as proposed. S19's two facts are checked against Sec. III's own numbers
+         before rewording.
+       - S20: Sec. IV D keeps its `% EXPECTED` wording but must not contradict b.
+    i. "CONSIDER" LIST: the writer's judgement under the skill; levels above 99.9% print as ">99.9%" if the
+       macro allows it, otherwise leave. Mismatch 19: say how the observed-like peak fraction is defined
+       (`working/data/obslike/README.md`), or drop the comparison with the catalog's value.
+    j. REFEREE QUESTIONS answered in the text by one sentence each, no new section: 7 (what the inferred
+       population still holds fixed, where the claim is made), 12 (who assumes the population; only from
+       `notes/PRIOR_WORK_VERIFIED.md`), 13 (prior range beside each Bayes factor), 14 (flux limits and
+       host-dependent populations were not combined), 18 (the unit of the density, in the Method). Questions
+       5, 6, 8, 11, 16 stay as stated limits in the Conclusions where they already are; no new runs for them.
+       Question 1: the coarser pixel size (twice the production pixel) is queued on five realizations.
+    k. NEW MACROS AND FIGURE CHANGES (for the numbers chain; the writer uses these names):
+       `\NrealHDCommon` (count of the common realizations, word) and `\NrealHDCommonNum` (numeral);
+       `\HDHostCommonHzeroComb`, `\HDSingleCommonHzeroComb`, `\HDPopsCommonHzeroComb`,
+       `\HDAssumedCommonHzeroComb` (combined over the common realizations) with `...CombHalfWid` (two
+       significant figures) and `...CL`; `\HWHostMin`, `\HWHostMax`-style ranges already exist;
+       `\<Key>HzeroHalfWidMean` for every row of Table III with an interior maximum (mean over the row's
+       realizations of the single-realization 90% half-width, two significant figures) and `\Nreal<...>Num`
+       numerals for the table; `\ObsAssumedfDetMean`, `\ObsAssumedfDetMin`, `\ObsAssumedfDetMax` (AGN
+       fraction of the detected mergers over the fifteen realizations of key ObsAssumed);
+       `\SkyResQuarterShiftHzeroMean` (0.23) and `\SkyResHalfShiftHzeroMean/Min/Max` (0.39, 0.18, 0.67) for
+       the five reduced-variance realizations if no existing macro prints them; `\HDPopsfAGNCL` exists.
+       Figures: Fig. 7 on the common realizations; one colour and one line style per analysis across Figs. 2,
+       6, 7, 8, 10; Fig. 1(b) curves labelled by flux limit; Fig. 10 labels; Fig. 5(a) light fills;
+       `figures/v1/` moved out of `figures/`.
