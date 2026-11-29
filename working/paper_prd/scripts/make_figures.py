@@ -1716,6 +1716,34 @@ def panel_rate_ratio(axb, name, label="(b)"):
 
 
 # ---------------------------------------------------------------- Fig. 5: an unknown population
+def clear_label(fig, ax, text, color, ha, xy0, curves, placed, vlines, name, key, nx=101, ny=56):
+    """29 Nov: a direct label at the position nearest to xy0 (data units; distance in axes fractions) where its box crosses none of the
+    curves [(x, p)], none of the vertical lines and no box in `placed` (display units), inside the axes; appended to `placed`."""
+    r = fig.canvas.get_renderer()
+    (x0, x1), (y0, y1) = ax.get_xlim(), ax.get_ylim()
+    X, Y = np.meshgrid(np.linspace(x0, x1, nx), np.linspace(y0, y1, ny))
+    d = ((X - xy0[0]) / (x1 - x0)) ** 2 + ((Y - xy0[1]) / (y1 - y0)) ** 2
+    inv = ax.transData.inverted()
+    axbox = ax.get_window_extent(renderer=r)
+    for j in np.argsort(d, axis=None):
+        x, y = float(X.flat[j]), float(Y.flat[j])
+        t = fs.label(ax, x, y, text, color, ha=ha)
+        bb = t.get_window_extent(renderer=r).expanded(1.06, 1.12)
+        (bx0, by0), (bx1, by1) = inv.transform([[bb.x0, bb.y0], [bb.x1, bb.y1]])
+        ok = axbox.contains(bb.x0, bb.y0) and axbox.contains(bb.x1, bb.y1) and not any(bb.overlaps(o) for o in placed)
+        ok = ok and not any(bx0 <= v <= bx1 for v in vlines)
+        if ok:
+            xs = np.linspace(bx0, bx1, 60)
+            ok = not any(np.any((np.interp(xs, cx, cp, left=np.nan, right=np.nan) >= by0) & (np.interp(xs, cx, cp, left=np.nan, right=np.nan) <= by1))
+                         for cx, cp in curves)
+        if ok:
+            placed.append(bb)
+            note(name, f"(a) label of {key} at ({x:.1f}, {y:.3f}), {ha}-aligned: crosses no curve")
+            return t
+        t.remove()
+    raise AssertionError(f"{name}: no clear place for the label of {key}")
+
+
 def fig5_population():
     name = "fig5_population"
     fig, (axa, axb) = plt.subplots(1, 2, figsize=(fs.PAGE, 2.9), layout="constrained", gridspec_kw=dict(width_ratios=[1.2, 1.0]))
@@ -1732,15 +1760,22 @@ def fig5_population():
         cur[key] = (x, p, c, lab)
         top = max(top, float(p.max()))
     fs.input_vline(axa, IN_H0)
-    axa.set_xlim(50, 90)
+    # 29 Nov: the whole prior range (the single population with no catalog, corrected for the catalogs' redshift law, runs past 90), and
+    # every label placed where it crosses no curve and no other label (clear_label: the nearest clear position to a preferred one)
+    axa.set_xlim(50, 100)
     axa.set_ylim(0, 1.15 * top)
-    for key, xy, ha in (("KnownBoth", (70.3, 0.33), "left"), ("SingleBoth", (66.2, 0.235), "right"), ("KnownNone", (71.6, 0.16), "left"),
-                        ("SingleNone", (79.0, 0.07), "left")):
-        x, p, c, lab = cur[key]
-        fs.label(axa, *xy, lab, c, ha=ha)
     axa.set_xlabel(fs.H0_LABEL)
     axa.set_ylabel(fs.H0_DENS)
     fs.panel_label(axa, "(a)")
+    fig.canvas.draw()
+    curves = [(x_, p_) for x_, p_, _c, _l in cur.values()]
+    placed = [axa.texts[-1].get_window_extent(renderer=fig.canvas.get_renderer())]          # the panel label
+    pref = {"KnownBoth": (2.5, 0.95, "left"), "SingleBoth": (-2.5, 0.75, "right"), "KnownNone": (4.0, 1.1, "left"), "SingleNone": (6.0, 1.8, "left")}
+    for key in ("KnownBoth", "SingleBoth", "KnownNone", "SingleNone"):
+        x, p, c, lab = cur[key]
+        dx, fy, ha = pref[key]
+        xm, pm = float(x[np.argmax(p)]), float(p.max())
+        clear_label(fig, axa, lab, c, ha, (xm + dx, min(fy * pm, 1.05 * top)), curves, placed, [IN_H0], name, key)
     if not all(fin(k) for k, *_ in specs):
         ph_word(axa)
     box = []
@@ -2008,8 +2043,10 @@ SUMMARY_ROWS = [(h, {
 assert all(lab.lower() != head.lower() for head, items in SUMMARY_ROWS for _, lab in items)
 # rows whose combined H0 is drawn as a 90% upper limit (a cap at the limit with an arrow to the left; no median, no interval), the
 # limit read from the macro named here (values.json, unrounded). HDNone (single population, no catalog, host-dependent mergers): its
-# combined posterior reaches the lower prior edge of H0 (50) with 0.45 of its peak density, so the table quotes the limit only
-SUMMARY_UL = {"HDNone": "HDNoneHzeroCombUL"}
+# combined posterior reached the lower prior edge of H0 (50) with 0.45 of its peak density, so the table quoted the limit only. 29 Nov: with
+# the redshift-law correction of the no-catalog analyses it is an ordinary interval (density at the edge 0.000 of the peak): no row is drawn
+# as a limit; the mechanism is kept for a posterior that reaches a prior edge
+SUMMARY_UL = {}
 UL_ARROW = 2.5          # length of the arrow to the left of the cap, km/s/Mpc
 
 

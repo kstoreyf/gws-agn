@@ -423,6 +423,10 @@ def _phr():
 
 
 def jread(p):
+    """A JSON file; a run's summary.json through run_posteriors.summary (29 Nov: a no-catalog run's posterior with the catalogs' redshift
+    law, values/nocat_redshift_law.json)."""
+    if Path(p).name == "summary.json":
+        return rp().summary(Path(p).parent)
     return json.loads(Path(p).read_text())
 
 
@@ -869,6 +873,11 @@ def signature(spec):
     h = hashlib.sha1(json.dumps(spec, sort_keys=True).encode())
     for f in (Path(__file__), HERE / "run_posteriors.py", HERE / "placeholder_results.py", HERE / "build_values.py"):
         h.update(Path(f).read_bytes())
+    # 29 Nov: a key with a no-catalog run also hashes the redshift-law tables and the law in force (run_posteriors.law_mode)
+    if any("no_catalog" in str(d) for d in needed(spec)):
+        nt = rp().NOCAT_TABLE
+        h.update(nt.read_bytes() if nt.exists() else b"no table")
+        h.update(rp().law_mode().encode())
     for d in sorted(needed(spec), key=str):
         s = (d / "summary.json").stat()
         h.update(f"{d}|{s.st_mtime_ns}|{s.st_size}".encode())

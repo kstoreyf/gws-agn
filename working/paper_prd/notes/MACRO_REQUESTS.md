@@ -428,3 +428,32 @@ for half-widths, words for counts below 13 unless the name ends in `Num`.
   of item 14k (0.18, 0.67); `\SkyResHalfShiftHzeroMean` is not used. Note the near-collision of names with the existing
   `\SkyResHalfMeanShiftHzero`, where "Half" means half of the mergers hosted by AGN; the text uses both.
   `\SkyResQuarterShiftHzeroMean` as named.
+
+## M. The redshift law of the no-catalog analyses (29 Nov 2026)
+
+Owner-approved 29 Nov: every analysis WITHOUT a catalog gets the redshift law of the simulated hosts by reweighting its stored results.
+The mock catalogs' dN/dz is n dV_c/dz W(z), W = z/z1 below z1 = 0.0457 and 1 above (`data/generate_dataset.py` near line 1240; META.json
+`stages.catalogs.shell_edges[1]`); the mergers inherit it; the stored likelihood of the no-catalog runs assumed W = 1. Per no-catalog run
+the paper reads, `values/nocat_redshift_law.json` holds c = ln L(with W) - ln L(production) on H0 = 50, 52, ..., 100 (each run's own
+production likelihood; analysis_16 `tests/nocat_pull/correction`, README there): a table in H0 for the grid runs (population fixed), a
+two-dimensional table in (H0, mu_G) for the nested runs (29 Nov, second request: c depends on mu_G at fixed H0). The chain (`scripts/run_posteriors.redshift_law_c`, one
+function) adds its cubic spline to a grid's corrected ln L and multiplies a nested run's sample weights by exp(c(H0, mu_G of the sample)) before
+every marginal, combination, summary, joint region and correlation; a run with `no_catalog` in its name and no table is an error. The
+audit (J15 and its readers `_grid_spl`, `_corrected`, `_nested_w`, `_jr`) does the same by its own code.
+
+Every existing macro of the no-catalog keys (`KnownNone`, `SingleNone`, `HDNone`, `ObsNone`, Table III's `...HzeroHalfWid...` of them,
+`MassScaleShareKnown`, `MassScaleShareSingle`, `CorrHzeroMuGNone`, `HDNoneHzeroCombUL`) and of the experiment (`\HWNone`, `\HWObsNone`
+and their `Min`, `Max`) keeps its name and prints the corrected value.
+
+| macro | exact definition |
+|---|---|
+| `\MockzInner` | z1, the redshift below which the catalogs' density falls linearly to zero (the second GLASS shell edge), two significant figures (0.046) |
+| `\MockInnerDeficit` | objects of the galaxy catalog of the reference realization (true redshift) inside z1 over the number a constant comoving density calibrated on z1 <= z < 0.20 predicts there, two decimals (25,021 against 33,548: 0.75) |
+| `\MockInnerMergerPct` | detected mergers with true redshift below z1, percent of all, over the ten equal-population event sets of key SingleNone, two significant figures (233 of 10,000: 2.3) |
+| `\SingleNoneUniformHzeroComb`, `\SingleNoneUniformHzeroCL` | the combined H0 of key SingleNone and the level of the input WITHOUT the correction (hosts uniform in comoving volume, the stored likelihood), printed as every `Comb` and `CL` (57 +6 -6, 99.7) |
+| `\KnownNoneUniformHzeroComb` | the same for key KnownNone (68.3 +2.7 -2.7) |
+| `\KnownNoneUniformShiftHzero` | the combined H0 median of KnownNone with the correction minus without it, at the decimals of `\KnownNoneHzeroComb` |
+
+Second request (29 Nov): `\HDNoneHzeroComb` is an ordinary interval with the correction; Table III gets `\HDNoneHzeroHalfWidMean`,
+`\HDNoneHzeroHalfWidMin`, `\HDNoneHzeroHalfWidMax` like the other rows; `\HDNoneHzeroCombUL` stays defined (no longer used); the summary
+figure draws the HDNone row as a median with its 90% interval.

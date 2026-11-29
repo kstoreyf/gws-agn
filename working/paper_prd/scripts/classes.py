@@ -373,6 +373,11 @@ def _need(rec, which=None):
 
 
 def _jr(p):
+    """A JSON file; a run's summary.json through run_posteriors.summary (29 Nov: a no-catalog run's posterior with the catalogs' redshift
+    law, values/nocat_redshift_law.json)."""
+    if Path(p).name == "summary.json":
+        import run_posteriors as RP
+        return RP.summary(Path(p).parent)
     return json.loads(Path(p).read_text())
 
 
@@ -493,7 +498,8 @@ def evaluate(name):
                 per[r] = 0.5 * (s["ci90"][1] - s["ci90"][0])
                 info[r] = {"median": s["median"], "ci90": s["ci90"], **inf}
         v = float(np.mean(list(per.values())))
-        how = (f"mean over {len(per)} realizations of half the 90% width of H0 (summary.json posterior.H0)" if kind == "mean_hw" else
+        how = (f"mean over {len(per)} realizations of half the 90% width of H0 (summary.json posterior.H0" +
+               ("; no catalog: with the catalogs' redshift law, run_posteriors.summary)" if "no_catalog" in rec["run"] else ")") if kind == "mean_hw" else
                f"mean over {len(per)} realizations of half the 90% width of H0 of the {rec['factor']} factor (lnL_{rec['factor']} of the fine pass, "
                "Akima onto a 16x lattice, run_posteriors.factor_summary)")
         return Res(name, True, v, min(per.values()), max(per.values()), [str(p) for p in paths], [], how,

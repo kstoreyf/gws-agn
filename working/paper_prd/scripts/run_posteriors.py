@@ -19,10 +19,24 @@ it), fine pass first, coarse pass outside it. Combinations sum the corrected ln 
 mesh (cubic splines of each fine pass, linear in the coarse pass; since 26 Nov a fine pass with non-finite cells is
 splined too, filled at the floor, when its mass near them is below SPLINE_GUARD = 1e-12, _spline_ready). Nested runs: the finished parts' weighted
 samples, resampled systematically to equal weight; combinations multiply kernel densities of the marginals.
+
+29 Nov 2026 (owner-approved): the redshift law of the no-catalog analyses. The mock catalogs' dN/dz is n dV_c/dz W(z), W = z/z1 below
+z1 = 0.0457 (the second GLASS shell edge) and 1 above; the mergers sit in catalog objects and inherit it, while the likelihood of every
+run WITHOUT a catalog assumed W = 1. Every posterior of such a run (a run name containing "no_catalog") is formed here with the
+catalogs' law, by the tables c(H0) = ln L(with W) - ln L(production) of values/nocat_redshift_law.json (computed with each run's own
+production likelihood on H0 = 50, 52, ..., 100, nuisance parameters of nested runs at their posterior mean along H0; analysis_16
+tests/nocat_pull/correction): redshift_law_c (one function, cubic spline of the table in H0) is added to a grid's ln L in _grid_parts and
+multiplies a nested run's sample weights by exp(c(H0 of the sample)) in nested_weights / chain_samples; summary() is the run's summary.json
+with its posterior block recomputed from the corrected likelihood by the summaries' own method (the stored block kept as
+"posterior_production"). Every reader of a run's posterior goes through these. A no-catalog run without a table raises
+(NoCatalogTableMissing). uniform_law() (a context manager) gives the stored, uncorrected posteriors for the macros that quote them.
 """
 from __future__ import annotations
 
+import contextlib
+import copy
 import json
+import os
 import sys
 from functools import lru_cache
 from pathlib import Path
@@ -47,6 +61,111 @@ REFINE = 16          # lattice points per stored grid step (prod_summary.REFINE)
 @lru_cache(None)
 def read_json(p):
     return json.loads(Path(p).read_text())
+
+
+# ---------------------------------------------------------------- the redshift law of the no-catalog runs (29 Nov 2026)
+NOCAT_TABLE = HERE.parent / "values" / "nocat_redshift_law.json"
+# "catalogs": every no-catalog posterior with the catalogs' redshift law (the paper's results); "uniform": the stored likelihood
+# (W = 1), used only inside uniform_law() for the macros that quote the uncorrected analysis, or for a diagnostic build
+# (PAPER_NOCAT_LAW=uniform, never the paper's build).
+_LAW = {"mode": os.environ.get("PAPER_NOCAT_LAW", "catalogs")}
+assert _LAW["mode"] in ("catalogs", "uniform"), _LAW
+if _LAW["mode"] != "catalogs":
+    print(f"[run_posteriors] WARNING: PAPER_NOCAT_LAW={_LAW['mode']}: the no-catalog posteriors are the stored (uncorrected) ones", flush=True)
+
+
+class NoCatalogTableMissing(KeyError):
+    pass
+
+
+def law_mode():
+    return _LAW["mode"]
+
+
+@contextlib.contextmanager
+def uniform_law():
+    """Within the block every no-catalog posterior is the stored one (hosts uniform in comoving volume, W = 1)."""
+    old = _LAW["mode"]
+    _LAW["mode"] = "uniform"
+    try:
+        yield
+    finally:
+        _LAW["mode"] = old
+
+
+def run_name_of(run_dir):
+    """The run name (path under analysis_16's runs/) of a run directory (the full path for a directory elsewhere)."""
+    p = Path(run_dir).resolve()
+    try:
+        return p.relative_to(RUNS.resolve()).as_posix()
+    except ValueError:
+        return p.as_posix()
+
+
+def is_no_catalog(run_dir):
+    return "no_catalog" in run_name_of(run_dir)
+
+
+@lru_cache(None)
+def _nocat_doc(mtime_ns):
+    return json.loads(NOCAT_TABLE.read_text())
+
+
+def nocat_doc():
+    """values/nocat_redshift_law.json (re-read when the file changes)."""
+    if not NOCAT_TABLE.exists():
+        raise NoCatalogTableMissing(f"{bv.rel(NOCAT_TABLE)} does not exist")
+    return _nocat_doc(NOCAT_TABLE.stat().st_mtime_ns)
+
+
+@lru_cache(None)
+def _c_table(name, mtime_ns):
+    """The interpolant of a run's table: ("H0", spline of c) for a grid run (population fixed); ("H0,mu_G", spline of the centre m(H0),
+    [splines of the coefficients a_k(H0)]) for a nested run, c(H0, mu_G) = sum_k a_k(H0) (mu_G - m(H0))^k (the table's polynomial fit in
+    mu_G at each H0 node, its coefficients and centre cubic splines in H0; mu_G - m(H0) held to the table's span, linear in H0, beyond it)."""
+    from scipy.interpolate import CubicSpline
+    t = _nocat_doc(mtime_ns)["runs"][name]
+    H = np.asarray(t["H0"], float)
+    if t.get("table") == "H0,mu_G":
+        f = t["mu_G_fit"]
+        A = np.asarray(f["coef"], float)
+        span = np.asarray(f["span"], float)
+        return "H0,mu_G", CubicSpline(H, np.asarray(f["center"], float)), ([CubicSpline(H, A[:, k]) for k in range(A.shape[1])], H, span)
+    assert t.get("table", "H0") == "H0", (name, t.get("table"))
+    return "H0", CubicSpline(H, np.asarray(t["c"], float)), None
+
+
+def redshift_law_c(run_dir):
+    """THE correction of a run's posterior for the catalogs' redshift law: a function c(H0, mu_G=None) = ln L(with W) - ln L(production)
+    from the run's table in values/nocat_redshift_law.json (grid runs: a cubic spline in H0; nested runs: two-dimensional in (H0, mu_G),
+    _c_table; inside the table's H0 nodes only), or None for a run with a catalog (or inside uniform_law()). A run whose name contains
+    "no_catalog" and has no table raises NoCatalogTableMissing; a nested run whose table is not two-dimensional raises as well."""
+    if not is_no_catalog(run_dir) or _LAW["mode"] == "uniform":
+        return None
+    name = run_name_of(run_dir)
+    doc = nocat_doc()
+    if name not in doc["runs"]:
+        raise NoCatalogTableMissing(f"no-catalog run {name} has no redshift-law table in {bv.rel(NOCAT_TABLE)}")
+    kind, sp, coef = _c_table(name, NOCAT_TABLE.stat().st_mtime_ns)
+    if not is_grid(run_dir) and kind != "H0,mu_G":
+        raise NoCatalogTableMissing(f"nested no-catalog run {name}: its table is not two-dimensional (H0, mu_G)")
+    lo, hi = float(sp.x[0]), float(sp.x[-1])
+
+    def c(h, mu_G=None):
+        h = np.asarray(h, float)
+        if np.any((h < lo - 1e-9) | (h > hi + 1e-9)):
+            raise ValueError(f"{name}: H0 outside the redshift-law table [{lo}, {hi}]")
+        h = np.clip(h, lo, hi)
+        if kind == "H0":
+            return sp(h)
+        if mu_G is None:
+            raise ValueError(f"{name}: a two-dimensional table needs mu_G")
+        A, Hn, span = coef
+        d = np.interp(h, Hn, span)
+        x = np.clip(np.asarray(mu_G, float) - sp(h), -d, d)     # constant beyond the span of the table (samples there carry no weight)
+        return sum(a(h) * x ** k for k, a in enumerate(A))
+    c.kind = kind
+    return c
 
 
 def input_of(summary, param):
@@ -88,8 +207,15 @@ def _grid_parts(run_dir, factor=None):
             n = int((res.get("model_info") or {})["n_events_by_class"][factor])
         else:
             lnL, pv, ne = d["lnL"], d["pe_var"], d["n_eff"]
-        lnc = P.half_variance_corrected(lnL, pv, ne, n) if cfg.get("half_variance_correction") else lnL
-        out.append((names, axes, np.asarray(lnc, float)))
+        lnc = np.asarray(P.half_variance_corrected(lnL, pv, ne, n) if cfg.get("half_variance_correction") else lnL, float)
+        cz = redshift_law_c(run_dir)
+        if cz is not None:
+            # 29 Nov: the catalogs' redshift law (no-catalog runs): + c(H0) along the H0 axis (-inf cells stay -inf)
+            i = names.index("H0")
+            shape = [1] * lnc.ndim
+            shape[i] = -1
+            lnc = lnc + np.reshape(cz(axes[i]), shape)
+        out.append((names, axes, lnc))
     if not out:
         raise FileNotFoundError(f"{run_dir}/grid: no fine or coarse pass on disk")
     return out
@@ -289,23 +415,35 @@ def kde1(x, lo, hi, n=2001, bw=None):
     return g, p, h
 
 
-def chain_samples(run_dir, params, n_equal=20000, seed=0):
-    """Equal-weight samples of `params` from a nested run: each finished part's weights normalised, the
-    parts averaged (as prod_summary's merged posterior), resampled systematically (deterministic)."""
+def nested_weights(run_dir, params):
+    """Weighted samples of `params` from a nested run: (S, W), each finished part's weights normalised, the parts averaged (as
+    prod_summary's merged posterior); for a no-catalog run each part's weights times exp(c(H0 of the sample)) (redshift_law_c) before
+    its normalisation."""
     S, W = [], []
+    cz = redshift_law_c(run_dir)
     for part in sorted(Path(run_dir).glob("nested_[0-9]")):
         rj = part / "result.json"
         if not (rj.exists() and read_json(rj).get("finished")):
             continue
         z = np.load(part / "samples.npz", allow_pickle=False)
         names = [str(x) for x in z["names"]]
-        S.append(np.asarray(z["samples"], float)[:, [names.index(p) for p in params]])
+        X = np.asarray(z["samples"], float)
+        S.append(X[:, [names.index(p) for p in params]])
         w = np.asarray(z["weights"], float)
+        if cz is not None:
+            c = cz(X[:, names.index("H0")], X[:, names.index("mu_G")] if "mu_G" in names else None)
+            w = w * np.exp(c - np.max(c[w > 0]))
         W.append(w / w.sum())
     if not S:
         raise FileNotFoundError(f"{run_dir}: no finished nested part")
-    S = np.concatenate(S)
-    W = np.concatenate(W) / len(W)
+    return np.concatenate(S), np.concatenate(W) / len(W)
+
+
+def chain_samples(run_dir, params, n_equal=20000, seed=0):
+    """Equal-weight samples of `params` from a nested run: each finished part's weights normalised, the
+    parts averaged (as prod_summary's merged posterior), resampled systematically (deterministic); the weights of
+    nested_weights (with the redshift law of a no-catalog run)."""
+    S, W = nested_weights(run_dir, params)
     u = (np.arange(n_equal) + np.random.default_rng(seed).random()) / n_equal
     idx = np.minimum(np.searchsorted(np.cumsum(W), u), len(W) - 1)
     return S[idx]
@@ -322,6 +460,74 @@ def chain_marginal_product(run_dirs, param):
         logp = lp if logp is None else logp + lp
     p = np.exp(logp - logp.max())
     return x, p / np.trapz(p, x)
+
+
+# ---------------------------------------------------------------- a run's summary as the paper reads it (29 Nov)
+def _grid_posterior(run_dir):
+    """The posterior block of a 1-D grid run by the run summaries' method (prod_summary.refined_grid_summary): the corrected ln L of the
+    final fine pass (with the redshift law where it applies: _grid_parts), non-finite cells 300 nats below the lowest finite one, Akima
+    onto a lattice REFINE times denser than the nodes (linear below five nodes), prod_common.summarize_1d."""
+    from scipy.interpolate import Akima1DInterpolator, interp1d
+    names, axes, lnc = _grid_parts(run_dir)[0]
+    if len(names) != 1:
+        raise NotImplementedError(f"{run_dir}: a {len(names)}-D grid; the no-catalog grids are 1-D")
+    a = axes[0]
+    ok = np.isfinite(lnc)
+    lf = np.where(ok, lnc, np.min(lnc[ok]) - 300.0)
+    lat = np.linspace(a[0], a[-1], (len(a) - 1) * REFINE + 1)
+    lv = Akima1DInterpolator(a, lf)(lat) if len(a) >= 5 else interp1d(a, lf, kind="linear", assume_sorted=True)(lat)
+    s = P.summarize_1d(lat, lv)
+    return {names[0]: {"median": s["median"], "ci90": s["ci90"]}}
+
+
+def _nested_posterior(run_dir, names):
+    """The posterior block of a nested run from the weighted samples of nested_weights (each part normalised, the parts averaged; with
+    the redshift law where it applies), prod_common.summarize_samples (the run summaries' weighted quantiles)."""
+    S, W = nested_weights(run_dir, names)
+    s = P.summarize_samples(S, names, weights=W)
+    return {p: {"median": s[p]["median"], "ci90": s[p]["ci90"]} for p in names}
+
+
+@lru_cache(None)
+def _summary_corrected(run_dir, mode, mtime_sum, mtime_tab):
+    run_dir = Path(run_dir)
+    s = read_json(run_dir / "summary.json")
+    names = list(s["free"])
+    grid = is_grid(run_dir)
+    post = _grid_posterior(run_dir) if grid else _nested_posterior(run_dir, names)
+    with uniform_law():
+        post_u = _grid_posterior(run_dir) if grid else _nested_posterior(run_dir, names)
+    dev = max(abs(post_u[p][k] - s["posterior"][p][k]) if k == "median" else max(abs(a - b) for a, b in zip(post_u[p][k], s["posterior"][p][k]))
+              for p in names for k in ("median", "ci90"))
+    if grid and dev > 1e-9:
+        raise RuntimeError(f"{run_dir}: the summaries' method recomputed without the redshift law differs from summary.json by {dev:.3g}")
+    t = nocat_doc()["runs"][run_name_of(run_dir)]
+    out = copy.deepcopy(s)
+    out["posterior_production"] = s["posterior"]
+    out["posterior"] = post
+    out["redshift_law"] = {
+        "law": "catalogs: W(z) = z/z1 below z1, 1 above", "z1": nocat_doc()["z1"], "table": bv.rel(NOCAT_TABLE),
+        "method": ("grid: corrected ln L of the final fine pass + c(H0) (cubic spline of the table), Akima onto the 16-fold lattice, "
+                   "prod_common.summarize_1d" if grid else
+                   "nested: each part's weights times exp(c(H0, mu_G)) (the two-dimensional table), normalised, parts averaged; "
+                   "prod_common.summarize_samples"),
+        "uniform_recomputed": post_u, "uniform_recomputed_minus_stored_max_abs": float(dev),
+        "table": t.get("table", "H0"), "table_git_commit": t.get("git_commit")}
+    return out
+
+
+def summary(run_dir):
+    """The run's summary.json as the paper reads it: unchanged for a run with a catalog (and inside uniform_law()); for a no-catalog run
+    its "posterior" block recomputed with the catalogs' redshift law (_grid_posterior / _nested_posterior), the stored block kept as
+    "posterior_production" and a "redshift_law" record. Every reader of a run's posterior summary goes through this function."""
+    run_dir = Path(run_dir)
+    if run_dir.name == "summary.json":
+        run_dir = run_dir.parent
+    p = run_dir / "summary.json"
+    if not is_no_catalog(run_dir) or _LAW["mode"] == "uniform":
+        return json.loads(p.read_text())
+    redshift_law_c(run_dir)                       # raises for a no-catalog run without a table
+    return copy.deepcopy(_summary_corrected(str(run_dir), _LAW["mode"], p.stat().st_mtime_ns, NOCAT_TABLE.stat().st_mtime_ns))
 
 
 # ---------------------------------------------------------------- one run or several

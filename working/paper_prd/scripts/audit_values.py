@@ -734,6 +734,7 @@ def audit_keys(mac):
     audit_skyres_sets(mac)
     audit_classes_comb(mac)
     audit_revision(mac, doc)          # 26 Nov: J11-J13, S14
+    audit_redshift_law(mac, doc)      # 29 Nov: J15
 
 
 # the further macros of PAPER_SKELETON.md Sec. 6 and the keys they are built from
@@ -957,8 +958,130 @@ QPAR = {"Hzero": "H0", "fAGN": "f_agn", "MuG": "mu_G", "SigmaG": "sigma_G", "MuC
         "DmuChi": "dmu_chi", "LognGal": "log10n_gal", "LognAGN": "log10n_agn"}
 
 
-def _jr(p):
+def _jr_raw(p):
     return json.loads(Path(p).read_text())
+
+
+# ---- 29 Nov 2026: the redshift law of the no-catalog runs, by own code. values/nocat_redshift_law.json holds per no-catalog run the table
+# c(H0) = ln L(with W) - ln L(production) (W = z/z1 below z1, 1 above: the catalogs' dN/dz over the constant-density law). Own reading of
+# the file; own interpolant (scipy make_interp_spline, k = 3, not-a-knot: the chain's cubic spline by other code); added to each grid's
+# corrected ln L along H0 (_grid_spl, _corrected), multiplied as exp(c(H0)) into each nested part's weights (_nested_w); a no-catalog
+# run's summary.json read through _jr carries the own corrected posterior (own PCHIP of the corrected grid, own weighted quantiles of the
+# reweighted samples) in place of the stored block ("posterior_stored" keeps it). A no-catalog run without a table is an AssertionError.
+_NOCAT_JSON = OUT / "values" / "nocat_redshift_law.json"
+_NOCAT_OWN = {}
+
+
+def _own_run_name(run):
+    p = Path(run).resolve()
+    try:
+        return p.relative_to(RUNS16.resolve()).as_posix()
+    except ValueError:
+        return p.as_posix()
+
+
+def _own_nocat_doc():
+    k = ("doc", _NOCAT_JSON.stat().st_mtime_ns)
+    if k not in _NOCAT_OWN:
+        _NOCAT_OWN[k] = json.loads(_NOCAT_JSON.read_text())
+    return _NOCAT_OWN[k]
+
+
+def _own_nocat_c(run):
+    """Own c(H0) of a no-catalog run (callable), None for a run with a catalog."""
+    name = _own_run_name(run)
+    if "no_catalog" not in name or _NOCAT_OWN.get("off"):
+        return None
+    doc = _own_nocat_doc()
+    assert name in doc["runs"], f"no-catalog run {name} has no redshift-law table in {_NOCAT_JSON.name}"
+    k = ("c", name, _NOCAT_JSON.stat().st_mtime_ns)
+    if k not in _NOCAT_OWN:
+        from scipy.interpolate import make_interp_spline
+        t = doc["runs"][name]
+        H = np.asarray(t["H0"], float)
+        if t.get("table") == "H0,mu_G":
+            # 29 Nov: nested runs, two-dimensional: own splines of the centre and of each polynomial coefficient in H0, own polynomial
+            m_ = make_interp_spline(H, np.asarray(t["mu_G_fit"]["center"], float), k=3)
+            A_ = [make_interp_spline(H, col, k=3) for col in np.asarray(t["mu_G_fit"]["coef"], float).T]
+            sp_d = np.asarray(t["mu_G_fit"]["span"], float)
+
+            def f(h, mu=None, m_=m_, A_=A_, H=H, sp_d=sp_d):
+                assert mu is not None, "a two-dimensional table needs mu_G"
+                d_ = np.interp(h, H, sp_d)
+                x = np.minimum(np.maximum(np.asarray(mu, float) - m_(h), -d_), d_)
+                out = np.zeros_like(x)
+                for a in A_[::-1]:                       # Horner
+                    out = out * x + a(h)
+                return out
+        else:
+            sp_ = make_interp_spline(H, np.asarray(t["c"], float), k=3)
+
+            def f(h, mu=None, sp_=sp_):
+                return sp_(h)
+        f.table = t.get("table", "H0")
+        _NOCAT_OWN[k] = f
+    return _NOCAT_OWN[k]
+
+
+def _own_add_c(run, names, ax, l):
+    """l + c(H0) along the H0 axis for a no-catalog run (unchanged otherwise)."""
+    cz = _own_nocat_c(run)
+    if cz is None:
+        return l
+    assert cz.table == "H0", f"{run}: a grid run's table is in H0 alone"
+    i = names.index("H0")
+    sh = [1] * np.ndim(l)
+    sh[i] = -1
+    return l + np.reshape(cz(np.asarray(ax[i], float)), sh)
+
+
+def _own_nocat_off():
+    """Context: the own correction switched off (the stored, uncorrected posteriors)."""
+    import contextlib
+
+    @contextlib.contextmanager
+    def cm():
+        _NOCAT_OWN["off"] = True
+        try:
+            yield
+        finally:
+            _NOCAT_OWN.pop("off", None)
+    return cm()
+
+
+def _own_nocat_summary(run, d):
+    """d (a no-catalog run's stored summary) with its posterior block recomputed by own code with the redshift law."""
+    if _NOCAT_OWN.get("off"):
+        return d
+    k = ("sum", str(run), (Path(run) / "summary.json").stat().st_mtime_ns, _NOCAT_JSON.stat().st_mtime_ns)
+    if k not in _NOCAT_OWN:
+        cfg = _jr_raw(Path(run) / "config.json")
+        names = list(d["free"])
+        post = {}
+        if cfg["mode"] == "grid":
+            fine = ((d.get("grid") or {}).get("posterior_lattice") or {}).get("file") or "fine.h5"
+            nm_, ax_, l_ = _corrected(Path(run), fine)
+            for par in names:
+                q_ = _quant(*_pchip_par(nm_, ax_, l_, par))
+                post[par] = {"median": q_["median"], "ci90": q_["ci90"]}
+        else:
+            s_, w_ = _nested_w(Path(run), names)
+            for j, par in enumerate(names):
+                q_ = _wq(s_[:, j], w_, [0.05, 0.5, 0.95])
+                post[par] = {"median": float(q_[1]), "ci90": [float(q_[0]), float(q_[2])]}
+        _NOCAT_OWN[k] = post
+    out = dict(d)
+    out["posterior_stored"], out["posterior"] = d["posterior"], _NOCAT_OWN[k]
+    return out
+
+
+def _jr(p):
+    """A JSON file; a no-catalog run's summary.json with the own corrected posterior block (29 Nov)."""
+    p = Path(p)
+    d = json.loads(p.read_text())
+    if p.name == "summary.json" and "no_catalog" in _own_run_name(p.parent) and "posterior" in d:
+        d = _own_nocat_summary(p.parent, d)
+    return d
 
 
 # The one deliberate exception to "stages V and X never feed a key" (build_values.STAGE_X_KEY_RUNS), read here by own code: key
@@ -1057,6 +1180,7 @@ def _grid_spl(run):
             l = np.asarray(h["lnL"][()], float)
             if cfg["half_variance_correction"]:
                 l = l + 0.5 * np.asarray(h["pe_var"][()], float) - 0.5 * n / np.asarray(h["n_eff"][()], float)
+        l = _own_add_c(run, names, ax, l)                 # 29 Nov: the redshift law of a no-catalog run
         l = np.where(np.isfinite(l), l, np.nanmin(l[np.isfinite(l)]) - 300.0)
         sp = CubicSpline(ax[0], l) if len(names) == 1 else RectBivariateSpline(ax[0], ax[1], l, kx=3, ky=3, s=0)
         out.append((names, ax, sp, [(a[0], a[-1]) for a in ax]))
@@ -1127,8 +1251,14 @@ def _nested_w(run, params):
             continue
         z = np.load(part / "samples.npz", allow_pickle=False)
         nm = [str(x) for x in z["names"]]
-        S.append(np.asarray(z["samples"], float)[:, [nm.index(p) for p in params]])
+        X = np.asarray(z["samples"], float)
+        S.append(X[:, [nm.index(p) for p in params]])
         w = np.asarray(z["weights"], float)
+        cz = _own_nocat_c(run)                            # 29 Nov: the redshift law of a no-catalog run
+        if cz is not None:
+            assert cz.table == "H0,mu_G", f"{run}: a nested no-catalog run needs the two-dimensional table"
+            cv = cz(X[:, nm.index("H0")], X[:, nm.index("mu_G")])
+            w = w * np.exp(cv - cv[w > 0].max())
         W.append(w / w.sum())
     return np.concatenate(S), np.concatenate(W) / len(W)
 
@@ -2054,9 +2184,13 @@ def audit_production(mac, doc, owner):
             # realization A: the macro is the summary's median and 90% interval
             if not conv:
                 ps = sA["posterior"][par]
+                # 29 Nov: a no-catalog run's summary read here carries the OWN corrected posterior (redshift law; _jr): the chain's corrected
+                # summary agrees with it to the tolerance of the own spline / weighted samples, not to rounding
+                nc_ = "posterior_stored" in sA
+                tex, wex = (max(0.015 * hwA, 5e-4), "A {} = own corrected summary (redshift law, own code)") if nc_ else (1e-12, "A {} = summary.json")
                 for nm, a, b in (("median", vA["median"], ps["median"]), ("lo", vA["ci90"][0], ps["ci90"][0]), ("hi", vA["ci90"][1], ps["ci90"][1])):
-                    cmp(f"{k}{q}", a, b, 1e-12, f"A {nm} = summary.json")
-                cmp(f"{k}{q}Wid", val(f"{k}{q}Wid"), ps["ci90"][1] - ps["ci90"][0], 1e-12, "A width = summary.json")
+                    cmp(f"{k}{q}", a, b, tex, wex.format(nm))
+                cmp(f"{k}{q}Wid", val(f"{k}{q}Wid"), ps["ci90"][1] - ps["ci90"][0], 2 * tex if nc_ else 1e-12, wex.format("width"))
             # realization A and the combination from the grids / samples
             if grid:
                 ownA = _quant(*_marg(nA, aA, tA, par))
@@ -2222,7 +2356,8 @@ def audit_production(mac, doc, owner):
         cmp("WidthRatioAGNGal", val("WidthRatioAGNGal"), widA("Galhosted") / widA("AGNhosted"), 1e-12, "ratio of the summaries' 90% widths")
     for nm, kn, kb in (("MassScaleShareKnown", "KnownNone", "KnownBoth"), ("MassScaleShareSingle", "SingleNone", "SingleBoth")):
         if {kn, kb} <= fin:
-            cmp(nm, val(nm), widA(kn) / widA(kb), 1e-12, "ratio of the summaries' 90% widths")
+            # 29 Nov: the no-catalog width is the own corrected one (redshift law), so the tolerance of the own code (3% of the ratio)
+            cmp(nm, val(nm), widA(kn) / widA(kb), 0.03 * widA(kn) / widA(kb), "ratio of the 90% widths (no catalog: own corrected summary)")
     for pre in ("HD", "Obs"):
         if f"{pre}Single" in fin and (f"{pre}Single", "Hzero") in comb_cache:
             o = _quant(*comb_cache[(f"{pre}Single", "Hzero")])
@@ -2239,8 +2374,8 @@ def audit_production(mac, doc, owner):
     audit_hdhost_mixed(mac, doc, specs)
     audit_three_steps(mac, doc, specs, comb_cache)
     audit_obslike_subsets(mac, specs)
-    # ---- J3 (21 Nov): HDNoneHzeroCombUL, the 90% upper limit of the combined H0 posterior with no catalog on host-dependent mergers (it
-    # leans on the lower prior edge): own Scott-KDE product of the weighted samples (J1's), its 90th percentile, mode and density at the edge
+    # ---- J3 (21 Nov): HDNoneHzeroCombUL, the 90% upper limit of the combined H0 posterior with no catalog on host-dependent mergers (kept
+    # defined; until 29 Nov it leaned on the lower prior edge): own Scott-KDE product of the weighted samples (J1's), its 90th percentile, mode and density at the edge
     if "HDNone" in fin and ("HDNone", "Hzero") in comb_cache and "HDNoneHzeroCombUL" in mac:
         xh, ph_ = comb_cache[("HDNone", "Hzero")]
         oh = _quant(xh, ph_)
@@ -2267,7 +2402,7 @@ def audit_production(mac, doc, owner):
 # ============================================================================================= #
 def _pass_file(run):
     """The fine pass the run's summary.json was computed from (its own record), and the coarse pass."""
-    sm = _jr(run / "summary.json")
+    sm = _jr_raw(run / "summary.json")
     fine = ((sm.get("grid") or {}).get("posterior_lattice") or {}).get("file") or "fine.h5"
     return fine, "coarse.h5"
 
@@ -2280,10 +2415,10 @@ def _corrected(run, nm, cls=None):
         names = json.loads(h.attrs["axes"])
         ax = [np.asarray(h[f"axis_{n}"][()], float) for n in names]
         l = np.asarray(h["lnL" + suf][()], float)
-        n = int(h.attrs["n_events"]) if not cls else int(_jr(run / "summary.json")["n_events_by_class"][cls])
+        n = int(h.attrs["n_events"]) if not cls else int(_jr_raw(run / "summary.json")["n_events_by_class"][cls])
         if cfg["half_variance_correction"]:
             l = l + 0.5 * np.asarray(h["pe_var" + suf][()], float) - 0.5 * n / np.asarray(h["n_eff" + suf][()], float)
-    return names, ax, l
+    return names, ax, _own_add_c(run, names, ax, l)        # 29 Nov: the redshift law of a no-catalog run
 
 
 def _pchip_H0(names, ax, l, refine=8):
@@ -2296,6 +2431,21 @@ def _pchip_H0(names, ax, l, refine=8):
         l = PchipInterpolator(a, l, axis=i)(an)
     pp = np.exp(l - l.max())
     i = names.index("H0")
+    for j in sorted((j for j in range(len(names)) if j != i), reverse=True):
+        pp = _simpson(pp, lat[j], axis=j)
+    return lat[i], pp
+
+
+def _pchip_par(names, ax, l, par, refine=8):
+    """As _pchip_H0, the marginal of any parameter `par` of the grid."""
+    from scipy.interpolate import PchipInterpolator
+    ok = np.isfinite(l)
+    l = np.where(ok, l, np.min(l[ok]) - 300.0)
+    lat = [np.linspace(a[0], a[-1], (len(a) - 1) * refine + 1) for a in ax]
+    for i, (a, an) in enumerate(zip(ax, lat)):
+        l = PchipInterpolator(a, l, axis=i)(an)
+    pp = np.exp(l - l.max())
+    i = names.index(par)
     for j in sorted((j for j in range(len(names)) if j != i), reverse=True):
         pp = _simpson(pp, lat[j], axis=j)
     return lat[i], pp
@@ -2440,9 +2590,11 @@ def audit_classes(mac, doc):
                 hw_o, _ = _own_hw(run, rec["factor"])
                 per_o.append(hw_o)
         if rec["how"] == "mean_hw":
-            cmp(name, val(name), float(np.mean(per_s)), 1e-12, "mean of the summaries' half-widths")
-            cmp(name + "Min", val(name + "Min"), min(per_s), 1e-12, "smallest of the summaries' half-widths")
-            cmp(name + "Max", val(name + "Max"), max(per_s), 1e-12, "largest of the summaries' half-widths")
+            # 29 Nov: a no-catalog run's summary read here carries the own corrected posterior (redshift law): own-code tolerance
+            rt = 0.02 if "no_catalog" in rec["run"] else 1e-12
+            cmp(name, val(name), float(np.mean(per_s)), rt * float(np.mean(per_s)) if rt > 1e-12 else 1e-12, "mean of the summaries' half-widths")
+            cmp(name + "Min", val(name + "Min"), min(per_s), rt * min(per_s) if rt > 1e-12 else 1e-12, "smallest of the summaries' half-widths")
+            cmp(name + "Max", val(name + "Max"), max(per_s), rt * max(per_s) if rt > 1e-12 else 1e-12, "largest of the summaries' half-widths")
         cmp(name, val(name), float(np.mean(per_o)), 0.02 * float(np.mean(per_o)), "mean half-width vs own PCHIP grids")
         cmp(name + "Min", val(name + "Min"), min(per_o), 0.02 * min(per_o), "smallest half-width vs own")
         cmp(name + "Max", val(name + "Max"), max(per_o), 0.02 * max(per_o), "largest half-width vs own")
@@ -3677,7 +3829,8 @@ _REV_TABLE3 = (("KnownBoth", "NrealKnown"), ("KnownGal", "NrealKnownAlone"), ("K
                ("FreeEighteen", "NrealFree"), ("SingleBoth", "NrealSingle"), ("SingleNone", "NrealSingle"), ("HDAssumed", "NrealHDAssumed"),
                ("HDSingle", "NrealHDSingle"), ("HDHost", "NrealHD"), ("HDNone", "NrealHDNone"), ("ObsAssumed", "NrealObsAssumed"),
                ("ObsSingle", "NrealObsSingle"), ("ObsHost", "NrealObs"), ("ObsNone", "NrealObsNone"))
-_REV_LIMIT_ROWS = ("HDNone",)              # its combined H0 is printed as a 90% upper limit: no half-width macro
+_REV_LIMIT_ROWS = ()                     # 29 Nov: none (HDNone is an ordinary interval with the redshift-law correction; until then it had
+                                          # no half-width macro, its combined H0 printed as a 90% upper limit)
 _REV_ALIAS = {"HDHost": "HWHost", "ObsHost": "HWObsHost"}
 
 
@@ -3687,6 +3840,144 @@ def _own_sig2_any(x):
     r = round(x, 1 - e)
     e2 = math.floor(math.log10(abs(r)))
     return f"{r:.{max(0, 1 - e2)}f}"
+
+
+def audit_redshift_law(mac, doc):
+    """J15 (29 Nov): the redshift law of the no-catalog runs, by own code. (a) every run with no_catalog in its name that the map names
+    (keys, experiment macros) has a table in values/nocat_redshift_law.json, on H0 = 50, 52, ..., 100, finite; (b) z1 = META's second
+    shell edge in every seed of those runs, = MockzInner; (c) MockInnerDeficit from the raw catalog of seed 100 (own chunked count, own
+    astropy comoving volumes); MockInnerMergerPct from the raw events files; (d) the uncorrected combinations (SingleNoneUniform...,
+    KnownNoneUniform...) by own code with the own correction switched off (own Scott-KDE product of the stored weights; own summed splines
+    of the stored grids) and KnownNoneUniformShiftHzero = own corrected minus own uncorrected median; (e) the corrected realization-A
+    medians differ from the stored summaries by the own shift (J1 holds the full comparison)."""
+    from astropy.cosmology import FlatLambdaCDM
+    bad, out = [], []
+    val = lambda n: mac[n]["value"]
+    pmap = _jr_raw(OUT / "values" / "production_map.json")
+    specs, cls_ = pmap.get("keys", {}), (pmap.get("classes") or {}).get("macros") or {}
+    want = set()
+    for k, sp in specs.items():
+        want |= {_key_run(sp, r) for r in sp["realizations"] if "no_catalog" in _key_run(sp, r)}
+    for nm, rec in cls_.items():
+        if rec.get("run") and "no_catalog" in rec["run"]:
+            want |= {rec["run"].format(R=f"{r:03d}") for r in rec["realizations"]}
+    if not _NOCAT_JSON.exists():
+        check(False, f"J15 {_NOCAT_JSON.name} exists")
+        return
+    tab = _own_nocat_doc()
+    have = set(tab["runs"])
+    miss = sorted(want - have)
+    if miss:
+        bad.append(f"{len(miss)} no-catalog runs of the map without a table: {', '.join(miss[:4])}")
+    nodes = [50.0 + 2.0 * i for i in range(26)]
+    n2, fitdev, fitres = 0, 0.0, 0.0
+    for n_, t in tab["runs"].items():
+        nested_ = _jr_raw(RUNS16 / n_ / "config.json")["mode"] == "nested"
+        if [float(x) for x in t["H0"]] != nodes:
+            bad.append(f"{n_}: nodes of the table")
+        if nested_ != (t.get("table") == "H0,mu_G"):
+            bad.append(f"{n_}: a {'nested' if nested_ else 'grid'} run with a table in {t.get('table', 'H0')}")
+        if t.get("table") == "H0,mu_G":
+            # own least squares of each row's polynomial in mu_G about its centre, against the stored coefficients
+            n2 += 1
+            D = int(t["mu_G_fit"]["degree"])
+            for i_, (mrow, crow) in enumerate(zip(t["mu_G_nodes"], t["c_mu_G_nodes"])):
+                xx = np.asarray(mrow, float) - t["mu_G_fit"]["center"][i_]
+                V = np.vander(xx, D + 1, increasing=True)
+                a_ = np.linalg.lstsq(V, np.asarray(crow, float), rcond=None)[0]
+                fitdev = max(fitdev, float(np.max(np.abs(a_ - np.asarray(t["mu_G_fit"]["coef"][i_], float)))))
+                fitres = max(fitres, float(np.max(np.abs(V @ a_ - np.asarray(crow, float)))))
+            if not np.all(np.isfinite(t["c_mu_G_nodes"])):
+                bad.append(f"{n_}: values of the table")
+        elif not np.all(np.isfinite(t["c"])):
+            bad.append(f"{n_}: values of the table")
+    if fitdev > 1e-8:
+        bad.append(f"coefficients of the mu_G fits differ from the own least squares by {fitdev:.2g}")
+    out.append(f"{n2} nested tables in (H0, mu_G) (own fit of every row: coefficients to {fitdev:.1g}, largest residual at a node {fitres:.3f} nat)")
+    seeds = sorted({int(_jr_raw(RUNS16 / n_ / "config.json")["realization"]) for n_ in want if (RUNS16 / n_ / "config.json").exists()})
+    z1s = {s_: float(_jr_raw(B.DATA / f"seed{s_}" / "META.json")["stages"]["catalogs"]["shell_edges"][1]) for s_ in seeds}
+    z1 = z1s[seeds[0]]
+    if len(set(z1s.values())) != 1 or abs(tab["z1"] - z1) > 0 or abs(val("MockzInner") - z1) > 0 or mac["MockzInner"]["render"] != _own_sig2_any(z1):
+        bad.append(f"z1: table {tab['z1']}, META {sorted(set(z1s.values()))}, MockzInner {mac['MockzInner']['render']}")
+    # (c) the mock numbers from the raw files
+    with h5py.File(B.DATA / "seed100" / "catalogs" / "catalog_gal_complete.h5", "r") as h:
+        d_ = h["z"]
+        n_in = n_cal = 0
+        for i in range(0, d_.shape[0], 20_000_000):
+            zz = d_[i:i + 20_000_000]
+            n_in += int((zz < z1).sum())
+            n_cal += int(((zz >= z1) & (zz < 0.2)).sum())
+    cos = FlatLambdaCDM(H0=B.IN["H0"], Om0=B.OM0, Tcmb0=0.0)
+    v1, v2 = cos.comoving_volume(z1).value, cos.comoving_volume(0.2).value
+    defi = n_in / (n_cal * v1 / (v2 - v1))
+    if abs(val("MockInnerDeficit") - defi) > 1e-4 or mac["MockInnerDeficit"]["render"] != f"{defi:.2f}":
+        bad.append(f"MockInnerDeficit {mac['MockInnerDeficit']['render']} ({val('MockInnerDeficit'):.5f}) vs own {defi:.5f}")
+    out.append(f"catalog of seed 100: {n_in} inside z1 against {n_cal * v1 / (v2 - v1):.1f} for a constant density (own astropy volumes): {defi:.4f}")
+    sp1 = specs["SingleNone"]
+    ni = nt = 0
+    for r in sp1["realizations"]:
+        with h5py.File(_jr_raw(RUNS16 / _key_run(sp1, r) / "config.json")["events_file"], "r") as h:
+            zt = np.asarray(h["truth/z"][()], float)
+        ni, nt = ni + int((zt < z1).sum()), nt + zt.size
+    pct = 100.0 * ni / nt
+    if abs(val("MockInnerMergerPct") - pct) > 1e-9 or mac["MockInnerMergerPct"]["render"] != _own_sig2_any(pct):
+        bad.append(f"MockInnerMergerPct {mac['MockInnerMergerPct']['render']} vs own {pct:.4f}")
+    out.append(f"detected mergers inside z1: {ni} of {nt} ({pct:.3f}%)")
+    # (d) the uncorrected combinations, own code with the own correction off
+    fin = {k for k, E in doc.items() if E.get("final")}
+    for key, nmC, nmL in (("SingleNone", "SingleNoneUniformHzeroComb", "SingleNoneUniformHzeroCL"), ("KnownNone", "KnownNoneUniformHzeroComb", None)):
+        sp = specs[key]
+        runs = [RUNS16 / _key_run(sp, r) for r in sp["realizations"]]
+        if key not in fin:
+            if mac[nmC]["class"] == "plain":
+                bad.append(f"{nmC} black while {key} is not final")
+            continue
+        if mac[nmC]["class"] != "plain":
+            bad.append(f"{nmC} red while {key} is final")
+        x0 = float(_jr_raw(runs[0] / "summary.json")["truth"]["H0"])
+        with _own_nocat_off():
+            if sp["mode"] == "grid":
+                nm_, ax_, tot_ = _grid_comb(runs)
+                xo, po = _marg(nm_, ax_, tot_, "H0")
+                tolf = 0.01
+            else:
+                xo, po = _kde_prod([(lambda sw: (sw[0][:, 0], sw[1]))(_nested_w(r_, ["H0"])) for r_ in runs], 50.0, 100.0)
+                tolf = 0.08
+        o = _quant(xo, po, x0)
+        v = val(nmC)
+        hw = 0.5 * (v["ci90"][1] - v["ci90"][0])
+        for w_, a_, b_ in (("median", v["median"], o["median"]), ("lo", v["ci90"][0], o["ci90"][0]), ("hi", v["ci90"][1], o["ci90"][1])):
+            if abs(a_ - b_) > max(tolf * hw, 0.005):
+                bad.append(f"{nmC} {w_} {a_:.3f} vs own uncorrected {b_:.3f}")
+        if mac[nmC]["render"] != _own_interval(v):
+            bad.append(f"{nmC} render {mac[nmC]['render']} vs {_own_interval(v)}")
+        if nmL:
+            if abs(val(nmL) - o["level"]) > (0.04 if sp["mode"] != "grid" else 0.01):
+                bad.append(f"{nmL} {val(nmL):.4f} vs own {o['level']:.4f}")
+        out.append(f"{nmC} {mac[nmC]['render']} (own uncorrected {o['median']:.2f} [{o['ci90'][0]:.2f}, {o['ci90'][1]:.2f}], level {100 * o['level']:.1f}%)")
+        if key == "KnownNone":
+            nm_, ax_, tot_ = _grid_comb(runs)                  # own, corrected
+            oc = _quant(*_marg(nm_, ax_, tot_, "H0"), x0)
+            sh = oc["median"] - o["median"]
+            if abs(val("KnownNoneUniformShiftHzero") - sh) > max(0.01 * hw, 0.005):
+                bad.append(f"KnownNoneUniformShiftHzero {val('KnownNoneUniformShiftHzero'):.4f} vs own {sh:.4f}")
+            dd = len(mac["KnownNoneHzeroComb"]["render"].split("^")[0].split(".")[1]) if "." in mac["KnownNoneHzeroComb"]["render"].split("^")[0] else 0
+            if mac["KnownNoneUniformShiftHzero"]["render"] != f"{val('KnownNoneUniformShiftHzero'):.{dd}f}".replace("-0.0", "0.0"):
+                bad.append(f"KnownNoneUniformShiftHzero render {mac['KnownNoneUniformShiftHzero']['render']}")
+            out.append(f"KnownNoneUniformShiftHzero {mac['KnownNoneUniformShiftHzero']['render']} (own {sh:+.3f})")
+    # (e) realization A of every no-catalog key: the shift of the H0 median by the correction, own
+    for key in ("KnownNone", "SingleNone", "HDNone", "ObsNone"):
+        if key not in fin:
+            continue
+        sp = specs[key]
+        rA = RUNS16 / _key_run(sp, sp["realization_A"])
+        own_c, raw = _jr(rA / "summary.json")["posterior"]["H0"], _jr_raw(rA / "summary.json")["posterior"]["H0"]
+        hw = 0.5 * (own_c["ci90"][1] - own_c["ci90"][0])
+        if abs((val(f"{key}Hzero")["median"] - raw["median"]) - (own_c["median"] - raw["median"])) > max(0.015 * hw, 5e-4):
+            bad.append(f"{key}Hzero: shift by the correction {val(key + 'Hzero')['median'] - raw['median']:+.3f} vs own {own_c['median'] - raw['median']:+.3f}")
+        out.append(f"{key} A: {raw['median']:.2f} -> {val(key + 'Hzero')['median']:.2f}")
+    check(not bad, f"J15 the redshift law of the no-catalog runs (own code): {len(want)} no-catalog runs named by the map, {len(have)} tables "
+                   f"({len(miss)} missing), z1 = {z1} in seeds {seeds[0]}-{seeds[-1]}; " + "; ".join(out) + (f"; FAIL: {'; '.join(bad[:6])}" if bad else ""))
 
 
 def audit_revision(mac, doc):
@@ -3787,8 +4078,11 @@ def audit_revision(mac, doc):
             if len(hw) != len(sp["realizations"]):
                 bad.append(f"{k}: {len(hw)} summaries of {len(sp['realizations'])}")
                 continue
+            # 29 Nov: the no-catalog rows read the own corrected summaries (redshift law): own-code tolerance (2%), the printed digits
+            # checked as the own rounding of the macro's own value
+            nc_ = "no_catalog" in sp["run"]
             for n, want in zip(names, (float(np.mean(list(hw.values()))), min(hw.values()), max(hw.values()))):
-                if abs(val(n) - want) > 1e-12 or mac[n]["render"] != _own_sig2_any(want):
+                if abs(val(n) - want) > (0.02 * want if nc_ else 1e-12) or mac[n]["render"] != _own_sig2_any(val(n) if nc_ else want):
                     bad.append(f"{n} {mac[n]['render']} ({val(n):.6g}) vs own {_own_sig2_any(want)} ({want:.6g})")
             out.append(f"{k} {mac[names[0]]['render']} [{mac[names[1]]['render']}, {mac[names[2]]['render']}] ({len(hw)})")
         else:
@@ -3799,7 +4093,7 @@ def audit_revision(mac, doc):
         if m is None or m["value"] != val(nr) or m["render"] != str(int(val(nr))) or m["class"] != mac[nr]["class"]:
             bad.append(f"{nr}Num {None if m is None else m['render']} vs {val(nr)}")
     check(not bad, f"J12 Table III: {n_} half-width macros (mean, smallest, largest over each row's realizations of half the summaries' 90% width of H0, "
-                   f"own reading and own two-significant-figure rounding; none for {', '.join(_REV_LIMIT_ROWS)}; HDHost and ObsHost equal to HWHost, "
+                   f"own reading and own two-significant-figure rounding; none for {', '.join(_REV_LIMIT_ROWS) or 'no row'}; HDHost and ObsHost equal to HWHost, "
                    f"HWObsHost) and the numerals of its {len(dict.fromkeys(n for _k, n in _REV_TABLE3))} count macros: {'; '.join(out)}"
                    + (f"; FAIL: {'; '.join(bad[:6])}" if bad else ""))
     # ---- J13: the AGN-hosted fraction of the detected mergers over key ObsAssumed's realizations: own from the events files' truth/host_type

@@ -90,7 +90,17 @@ def rel(p) -> str:
 
 
 def jload(p):
+    """A JSON file; a production run's summary.json through run_posteriors.summary (29 Nov: a no-catalog run's posterior with the
+    catalogs' redshift law, values/nocat_redshift_law.json)."""
+    if Path(p).name == "summary.json" and "analysis_16_production_runs" in str(p):
+        return run_summary(Path(p).parent)
     return json.loads(Path(p).read_text())
+
+
+def run_summary(run_dir):
+    """A production run's summary as the paper reads it (run_posteriors.summary)."""
+    import run_posteriors as RP
+    return RP.summary(run_dir)
 
 
 # --------------------------------------------------------------------------------------------- #
@@ -1678,7 +1688,8 @@ KEY_DEFINITIONS = """## The key scheme (notes/PAPER_SKELETON.md Sec. 6; values/p
   `UL`: 90% upper limit (90th percentile), for `CtrlZerofAGN` and the number densities; `PriorUL`: the limit the priors
   allow once the rate per host is measured (prior-induced density), beside `UL`, realization A, number densities inferred.
   `\\HDNoneHzeroCombUL` (21 Nov): the 90th percentile of the combined H0 posterior with no catalog on host-dependent mergers
-  (single population; it leans on the lower prior edge of H0), printed at the decimals of `\\HDNoneHzeroComb`.
+  (single population; until 29 Nov it leaned on the lower prior edge of H0; kept defined, no longer quoted), printed at the decimals of
+  `\\HDNoneHzeroComb`.
 - Realizations of `KnownBoth` (21 Nov): stage 1's realizations of RUNLIST.yaml plus 111-120, which exist only in stage X as
   `known_population/both_catalogs/complete/equal_populations/realization_NNN_nside32`. This is the one deliberate exception
   to "stages V and X never feed a key" (`build_values.STAGE_X_KEY_RUNS`, `stage_x_key_runs`): those ten runs are the same
@@ -2937,7 +2948,7 @@ def build_keys_three_steps(K, q, addf, srcf, fin):
     word = lambda n: NUM_WORD.get(n, "zero" if n == 0 else str(n))
 
     def summ(key, r):
-        return json.loads((PRD_.key_dir(specs[key], r) / "summary.json").read_text())
+        return run_summary(PRD_.key_dir(specs[key], r))
 
     def addk(name, keys, render, value, units, meaning, files=None, computation=None, extra=None, ph_source=None):
         f_ = fin(keys)
@@ -3073,7 +3084,7 @@ def build_coverage(K, fin, srcf):
             p = PRD_.key_dir(sp, r) / "summary.json"
             if not p.exists():
                 continue
-            s = json.loads(p.read_text())
+            s = run_summary(p.parent)
             t, po = float(s["truth"][par]), s["posterior"][par]
             lo, hi = float(po["ci90"][0]), float(po["ci90"][1])
             ins = lo <= t <= hi
@@ -3174,12 +3185,14 @@ def build_keys():
                 if (q == "fAGN" and key == "CtrlZero") or (q in ("LognGal", "LognAGN")):
                     add(base + "UL", cls, wrap(fnum(sm["ul90"], max(d, 2))), sm["ul90"], Q["units"], f"90% upper limit (90th percentile) of {mean}", srcq, "skeleton,keys",
                         extra={"bounds": sm["bounds"]} if "bounds" in sm else None)
-                # 21 Nov: H0 with no catalog on host-dependent mergers, combined: the posterior leans on the lower prior edge of H0, so its 90%
+                # 21 Nov (29 Nov: kept defined, no longer quoted; with the redshift-law correction the combined posterior is an ordinary
+                # interval): H0 with no catalog on host-dependent mergers, combined: until 29 Nov the posterior leaned on the lower prior edge, so its 90%
                 # upper limit (the 90th percentile, as CtrlZerofAGNCombUL) beside the interval; printed at the interval's own decimals (an H0
                 # in km/s/Mpc; the two-decimal floor of the f_AGN and density limits is for numbers below one)
                 if q == "Hzero" and key == "HDNone" and part == "Comb":
                     add(base + "UL", cls, wrap(fnum(sm["ul90"], d)), sm["ul90"], Q["units"], f"90% upper limit (90th percentile) of {mean}; the "
-                        f"combined posterior leans on the lower prior edge of H0", srcq, "skeleton,keys", extra={"decimals": d})
+                        f"macro kept defined (29 Nov: the combined posterior with the redshift-law correction is an ordinary interval; until then it leaned on the lower "
+                        f"prior edge of H0)", srcq, "skeleton,keys", extra={"decimals": d})
                 if part == "A" and q in ("LognGal", "LognAGN") and "prior_ul90" in sm:
                     add(base + "PriorUL", cls, wrap(fnum(sm["prior_ul90"], max(d, 2))), sm["prior_ul90"], Q["units"],
                         f"the 90% upper limit the priors allow once the rate per host is measured (prior-induced density), beside {base}UL; {desc}", srcq, "skeleton,keys")
@@ -3721,7 +3734,7 @@ REV_DEFINITIONS = """## Definitions of the macros added on 26 Nov (revision afte
   exists; red otherwise, the input with a 90% half-width of 0.8 km/s/Mpc (H0) or 0.03 (f_AGN) for five realizations, scaled by
   sqrt(5/N), level 0. Fig. 7 (`figures/fig6_host_dependent`) draws these posteriors.
 - **Table III's half-width column, `\\<Key>HzeroHalfWidMean`, `...Min`, `...Max`**, for every row of Table III (`main.tex` of git HEAD
-  9ba4124, label `tab:results`) with an interior maximum (not `HDNone`: its combined H0 prints a 90% upper limit, `\\HDNoneHzeroCombUL`):
+  9ba4124, label `tab:results`) with an interior maximum (29 Nov: `HDNone` too, an ordinary interval with the redshift-law correction):
   the mean, smallest and largest over the key's realizations (`values/production_map.json`) of the 90% half-width of H0 of one
   realization, half the width of the run's `summary.json` `posterior.H0.ci90` (the interval the key's per-realization macros print),
   two significant figures (`classes.f2sig`, as the `\\HW...` macros). Black when the key is a production result; red otherwise, over
@@ -3763,6 +3776,101 @@ TABLE3_ROWS = (("KnownBoth", "NrealKnown"), ("KnownGal", "NrealKnownAlone"), ("K
 # width of summary.json posterior.H0.ci90): the new names are defined as those macros
 TABLE3_HW_ALIAS = {"HDHost": "HWHost", "ObsHost": "HWObsHost"}
 OBS_DET_STEM = "marked_dmu0p10_dmuG5_obslike"       # the observed-like host-dependent events (as ObsHDfDetMean)
+
+
+NOCAT_DEFINITIONS = """## Definitions of the macros added on 29 Nov (the redshift law of the no-catalog analyses; notes/MACRO_REQUESTS.md M)
+
+Every posterior of a run WITHOUT a catalog (run names containing `no_catalog`: keys `KnownNone`, `SingleNone`, `HDNone`, `ObsNone` and
+the experiment's `\\HWNone`, `\\HWObsNone`) is formed with the catalogs' redshift law: the mock catalogs' dN/dz is n dV_c/dz W(z), W = z/z1
+below z1 and 1 above (z1 = `\\MockzInner`, the second GLASS shell edge), the mergers inherit it, and the stored likelihood of these runs
+assumed W = 1. `values/nocat_redshift_law.json` holds per run c = ln L(with W) - ln L(production) on H0 = 50, 52, ..., 100 (each run's
+own production likelihood; analysis_16 `tests/nocat_pull/correction`): for a grid run (population fixed) a table in H0; for a NESTED run a
+two-dimensional table in (H0, mu_G) (five mu_G values per H0 node spanning the weighted samples, a quadratic in mu_G per node, its
+coefficients cubic splines in H0), since c depends on the mass-peak location at fixed H0. `run_posteriors.redshift_law_c` (one function)
+adds the grid's table to its corrected ln L and multiplies a nested run's sample weights by exp(c(H0, mu_G of the sample)) before every
+marginal, combination,
+summary, joint region and correlation; `run_posteriors.summary` recomputes a no-catalog run's posterior block from them by the summaries'
+own method (grids: Akima onto the 16-fold lattice; nested: weighted quantiles of the parts' averaged weights). Every existing macro of
+these keys keeps its name and prints the corrected value.
+
+- **`\\MockzInner`**: z1 (the redshift below which the catalogs' density falls linearly to zero), two significant figures.
+- **`\\MockInnerDeficit`**: objects of the galaxy catalog of the reference realization (seed 100, true redshift) inside z1 divided by
+  the number a constant comoving density calibrated on z1 <= z < 0.20 predicts there (ratio of comoving volumes, flat LCDM), two decimals
+  (counts in `values/nocat_redshift_law.json` mock).
+- **`\\MockInnerMergerPct`**: detected mergers with true redshift below z1, in percent of all, over the equal-population event sets of
+  key `SingleNone` (ten sets of 1000), two significant figures.
+- **`\\SingleNoneUniformHzeroComb`**, **`\\SingleNoneUniformHzeroCL`**, **`\\KnownNoneUniformHzeroComb`**: the combined H0 of keys `SingleNone`
+  and `KnownNone` WITHOUT the correction (the stored likelihood, hosts uniform in comoving volume; `run_posteriors.uniform_law`), printed
+  as every `Comb` and `CL`; for the one sentence of the text that quotes the uncorrected analysis.
+- **`\\KnownNoneUniformShiftHzero`**: the combined H0 median of `KnownNone` with the correction minus without it, at the decimals of
+  `\\KnownNoneHzeroComb`."""
+
+
+def build_redshift_law():
+    """29 Nov (NOCAT_DEFINITIONS, notes/MACRO_REQUESTS.md M): the macros of the redshift law of the no-catalog analyses."""
+    import production as PRD_
+    import run_posteriors as RP
+    doc = RP.nocat_doc()
+    tab = rel(RP.NOCAT_TABLE)
+    specs = PRD_.load_map().get("keys", {})
+    K = json.loads((OUT / "values" / "placeholder_results.json").read_text())["keys"]
+    v = {r["name"]: r for r in REG}
+    z1 = float(doc["z1"])
+    seeds = sorted({int(json.loads((PRD_.key_dir(specs[k], r) / "config.json").read_text())["realization"])
+                    for k in ("KnownNone", "SingleNone", "HDNone", "ObsNone") for r in specs[k]["realizations"]})
+    z1s = {s_: float(jload(DATA / f"seed{s_}" / "META.json")["stages"]["catalogs"]["shell_edges"][1]) for s_ in seeds}
+    assert all(abs(x - z1) < 1e-15 for x in z1s.values()), (z1, z1s)
+    add("MockzInner", "plain", fsig(z1, 2), z1, "", "redshift z1 below which the mock catalogs' dN/dz falls linearly to zero (W = z/z1; "
+        "the second GLASS shell edge), two significant figures", {"files": [rel(DATA / "seed100" / "META.json"), tab],
+                                                                   "key": "stages.catalogs.shell_edges[1]",
+                                                                   "computation": f"the same in every seed of the no-catalog runs ({', '.join(map(str, seeds))})"},
+        "mock,redshift_law", extra={"seeds": seeds})
+    cat = doc["mock"]["catalog_reference_realization"]
+    add("MockInnerDeficit", "plain", fnum(cat["deficit"], 2), cat["deficit"], "", f"objects of the galaxy catalog of the reference realization "
+        f"inside z1 ({cat['n_inside_z1']}) over the number a constant comoving density calibrated on z1 <= z < 0.20 predicts there "
+        f"({cat['expected_inside_constant_density']:.1f}), two decimals", {"files": [cat["file"], tab], "key": "mock.catalog_reference_realization",
+                                                                         "computation": cat["how"]},
+        "mock,redshift_law", extra={k: cat[k] for k in ("n_inside_z1", "n_calibration", "expected_inside_constant_density", "volume_ratio_inside_over_calibration")})
+    mg = doc["mock"]["detected_mergers_equal_populations"]
+    want = sorted(PRD_.key_run(specs["SingleNone"], r) for r in specs["SingleNone"]["realizations"])
+    assert sorted(mg["per_run"]) == want, (sorted(mg["per_run"]), want)
+    pct = 100.0 * mg["n_inside_z1"] / mg["n_mergers"]
+    add("MockInnerMergerPct", "plain", fsig(pct, 2), pct, "%", f"detected mergers with true redshift below z1, percent of all, over the "
+        f"{mg['n_sets']} equal-population event sets of key SingleNone ({mg['n_inside_z1']} of {mg['n_mergers']}), two significant figures",
+        {"files": [x["events_file"] for x in mg["per_run"].values()] + [tab], "key": "truth/z", "computation": "count of truth/z < z1 over the sets"},
+        "mock,redshift_law", extra={"per_run": {k: x["n_inside_z1"] for k, x in mg["per_run"].items()}})
+    # the uncorrected analysis (hosts uniform in comoving volume): the key's own Comb with the stored likelihood
+    for key, q, names in (("SingleNone", "Hzero", ("SingleNoneUniformHzeroComb", "SingleNoneUniformHzeroCL")),
+                          ("KnownNone", "Hzero", ("KnownNoneUniformHzeroComb", None))):
+        sp, E = specs[key], K[key]
+        dirs = [PRD_.key_dir(sp, r) for r in sp["realizations"]]
+        final = bool(E.get("final")) and all((d / "summary.json").exists() for d in dirs)
+        cls, wrap = ("plain", (lambda t: t)) if final else ("ph", (lambda t: f"\\ph{{{t}}}"))
+        src = ({"files": [rel(d / "summary.json") for d in dirs], "computation": "run_posteriors.combined inside run_posteriors.uniform_law() (the stored "
+                "likelihood, W = 1: no redshift-law correction); placeholder_results.summarize_xp"} if final else
+               {"missing": E.get("stage", "?"), "key": key, "placeholder_source": "the key's own placeholder combination", "json": rel(OUT / "values" / "placeholder_results.json")})
+        if final:
+            with RP.uniform_law():
+                sm, _x, _p, x0 = RP.combined(dirs, "H0")
+        else:
+            sm, x0 = E["quantities"][q]["Comb"], E["quantities"][q]["input"]
+        r_, d = fci(sm["median"], sm["ci90"][0], sm["ci90"][1])
+        what = f"H0, key {key} ({E['events']}; {E['analysis']}; {E['catalogs']}), combined over {len(dirs)} realizations WITHOUT the redshift-law correction (hosts uniform in comoving volume, the stored likelihood)"
+        add(names[0], cls, wrap(r_), {k_: sm[k_] for k_ in ("median", "ci68", "ci90", "ul90", "level_of_input") if k_ in sm}, "km/s/Mpc",
+            what + " (median and 90% equal-tailed interval)", src, "skeleton,redshift_law", extra={"decimals": d, "input": x0, "realizations": list(sp["realizations"])})
+        if names[1]:
+            lev = float(sm["level_of_input"])
+            add(names[1], cls, wrap(fpct(min(lev, 1.0 - 1e-9))), lev, "%", f"two-sided credible level at which the input {x0:g} lies in {names[0]} ({what})",
+                src, "skeleton,redshift_law", extra={"input": x0})
+        if key == "KnownNone":
+            cur = v["KnownNoneHzeroComb"]
+            dd = int(cur["extra"]["decimals"])
+            sh = float(cur["value"]["median"]) - float(sm["median"])
+            add("KnownNoneUniformShiftHzero", cur["class"] if cls == "plain" else "ph",
+                (lambda t: t)(fnum(sh, dd)) if cls == "plain" and cur["class"] == "plain" else f"\\ph{{{fnum(sh, dd)}}}", sh, "km/s/Mpc",
+                f"combined H0 median of key KnownNone with the redshift-law correction (KnownNoneHzeroComb) minus without it (KnownNoneUniformHzeroComb), "
+                f"at the decimals of KnownNoneHzeroComb ({dd})", src, "skeleton,redshift_law",
+                extra={"corrected_median": float(cur["value"]["median"]), "uniform_median": float(sm["median"]), "decimals": dd})
 
 
 def build_revision():
@@ -3826,8 +3934,10 @@ def build_revision():
                 f"{base}Comb ({what})", src, "revision,common", extra={"input": x0, "realizations": common})
     # ---- (b) Table III: the single-realization 90% half-width of H0 over each row's realizations; numerals of the count macros
     for k, _n in TABLE3_ROWS:
-        if f"{k}HzeroCombUL" in v or k in KEY_MACROS_ONLY:
-            continue            # its combined H0 prints a 90% upper limit (or lies at a prior edge): no half-width
+        if k in KEY_MACROS_ONLY:
+            continue            # a key that prints only a few macros (its posterior lies at a prior edge): no half-width
+        # 29 Nov: HDNone is an ordinary interval since the redshift-law correction (its combined H0 no longer reaches the prior edge): it gets
+        # its half-width row like every other key; HDNoneHzeroCombUL stays defined (the text no longer uses it)
         sp, E = specs[k], K[k]
         reals = list(sp["realizations"])
         desc = f"[key {k}] {E['events']}; {E['analysis']}; {E['catalogs']}"
@@ -3837,7 +3947,7 @@ def build_revision():
             if v[a]["class"] == "plain":
                 per = v[a]["extra"]["per_realization"]
                 assert sorted(int(r) for r in per) == sorted(reals), (k, a, sorted(per), reals)
-                own = [0.5 * (lambda b: b["ci90"][1] - b["ci90"][0])(json.loads((PRD_.key_dir(sp, r) / "summary.json").read_text())["posterior"]["H0"])
+                own = [0.5 * (lambda b: b["ci90"][1] - b["ci90"][0])(run_summary(PRD_.key_dir(sp, r))["posterior"]["H0"])
                        for r in reals]
                 assert abs(float(np.mean(own)) - v[a]["value"]) < 1e-12 and abs(min(own) - v[a + "Min"]["value"]) < 1e-12, (k, a)
             for suf, w_ in names.items():
@@ -3852,7 +3962,7 @@ def build_revision():
         for r in reals:
             p = PRD_.key_dir(sp, r) / "summary.json"
             if p.exists():
-                b = json.loads(p.read_text())["posterior"]["H0"]
+                b = run_summary(p.parent)["posterior"]["H0"]
                 per[r] = 0.5 * (b["ci90"][1] - b["ci90"][0])
                 files.append(rel(p))
         final = bool(E.get("final"))
@@ -3909,7 +4019,7 @@ def build_revision_l1(specs, K, v, CLS, PRD_):
         for r in reals:
             p = PRD_.key_dir(sp, r) / "summary.json"
             if r in sp["realizations"] and p.exists():
-                b = json.loads(p.read_text())["posterior"]["H0"]
+                b = run_summary(p.parent)["posterior"]["H0"]
                 per[r] = 0.5 * (b["ci90"][1] - b["ci90"][0])
                 files.append(rel(p))
         black = bool(reals) and v[host]["class"] == "plain" and bool(E.get("final")) and len(per) == len(reals)
@@ -3967,7 +4077,7 @@ def build_revision_l1(specs, K, v, CLS, PRD_):
     # the reference realization's production injection set (KnownBoth's realization A): its detected injections, the most distant at the input
     # H0 (MockzInjMax, two decimals), their number, and how many lie beyond the end of the redshift grid (ZMAX_PROD) at H0 = 100, the upper edge
     # of the prior (luminosity distances converted by z_of_dl, flat LCDM with the mocks' Om0)
-    sA = json.loads((PRD_.key_dir(specs["KnownBoth"], specs["KnownBoth"]["realization_A"]) / "summary.json").read_text())
+    sA = run_summary(PRD_.key_dir(specs["KnownBoth"], specs["KnownBoth"]["realization_A"]))
     pinj = Path(sA["injections_file"])
     with h5py.File(pinj, "r") as h:
         dl = np.asarray(h["dL"][()], float)
@@ -4141,6 +4251,7 @@ def compute():
     build_density()
     build_requests()
     build_revision()            # 26 Nov: after build_requests (it reads the registry)
+    build_redshift_law()        # 29 Nov: after build_revision (it reads KnownNoneHzeroComb from the registry)
     DIAG["grid_log"] = list(GRIDLOG)
     return REG, DIAG, TABLES, BAYES
 
@@ -4161,7 +4272,7 @@ def write_all():
          "Class: plain = design choice or mock input; teal = exploratory result (production replaces it); red = not yet computable (see placeholders.txt).",
          "Intervals are medians with 90% equal-tailed intervals unless stated. Full numbers, sources and containment records: values.json.", "",
          KEY_DEFINITIONS, "", CLASS_DEFINITIONS, "", density_definitions(), "", skyres_definitions(), "", REQ_DEFINITIONS, "", R2_DEFINITIONS, "",
-         REV_DEFINITIONS, "",
+         REV_DEFINITIONS, "", NOCAT_DEFINITIONS, "",
          "| macro | meaning | rendered | class | claim |", "|---|---|---|---|---|"]
     for r in reg:
         rr = r["render"].replace("|", "\\|")

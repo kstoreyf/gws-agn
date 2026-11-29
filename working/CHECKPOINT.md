@@ -10,12 +10,27 @@ this file holds the working state.
 The session was stopped by a usage limit from about 12:00 UTC 26 Nov to 01:40 UTC 29 Nov. The lanes ran on.
 THIS SESSION'S SLURM JOB (1494715, MIKO) ENDS 16:56 UTC 30 Nov: after that the owner restarts the session and
 says "resume from the latest checkpoint"; watchers die with it; the lanes do not.
-- GIT (02:50 UTC 29 Nov): PUSHED `12867c2..2f3c587` on the owner's word ("Push now"): GitHub has the REVIEW_3
-  revision and the state of draft `dark_sirens_galaxies_and_AGN_draft_2026-11-29a.pdf` (sent 02:35 UTC:
-  refresh exit 0; audit 102 of 102; figures 515 with 0 mismatches; 20 pp; 215 of 234 result macros of the
-  text real; 0 errors, 0 undefined, 0 overfull boxes; abstract 297 words). Each later push is asked for.
+- GIT AND DRAFT (12:10 UTC 29 Nov): the commit that carries this file = the redshift-law correction of every
+  no-catalog analysis, the text for it, Sec. IV D final (stage 3 complete). GitHub has 2f3c587 (pushed
+  02:50 UTC 29 Nov on the owner's word); everything after it is local until the owner answers the push
+  question sent with draft `dark_sirens_galaxies_and_AGN_draft_2026-11-29b.pdf` (refresh 11:47 UTC exit 0;
+  audit 103 of 103; figures 515 with 0 mismatches; 20 pp; 230 of 237 result macros of the text real, the
+  seven left are ObsHost's; 0 overfull boxes; abstract 297 words; then one wording edit and four macros
+  swapped in Sec. IV D, rebuilt with tectonic: 0 errors, 0 undefined, 0 overfull). 14 `% EXPECTED` tags left.
   NOTE: `refresh_papers.sh` deletes its log directory on success, so `ls -t /tmp/refresh_papers.*/prd-tex.log`
   shows a STALE log: count overfull boxes with `~/bin/tectonic --outdir <scratch> main.tex 2>&1 | grep -ci overfull`.
+- THE CORRECTION IS DONE (agent `ad530a20ce0eb5b26`, two reports, checked): 40 no-catalog runs (grids:
+  KnownNone 5, HWNone 5, HWObsNone 5, tables in H0; nested: SingleNone 10, HDNone 5, ObsNone 10, tables in
+  (H0, mu_G), quadratic in mu_G) in the tracked `paper_prd/values/nocat_redshift_law.json`; the chain
+  (`run_posteriors.redshift_law_c`, one function; a no-catalog run without a table raises), the audit's own
+  code (J15) and the figures read it. FINAL NUMBERS: KnownNone 68.8 +- 2.6 (50%); SingleNone 65.64 [61.52,
+  69.81] (60%), mu_G 35.09 (43%); HDNone 67.89 [61.46, 75.04] (2.5%), now an ordinary interval, half-width
+  13 [10, 14]; ObsNone 68.2 +3.2 -3.0 (21%); HWNone 5.5; HWObsNone 7.5; uncorrected for the text's one
+  sentence: `\SingleNoneUniformHzeroComb` 57 +- 6 (99.7%), `\KnownNoneUniformShiftHzero` 0.5. Left in the
+  tables: a dependence on sigma_G in the observed-like runs up to 0.3 nat (H0 by +0.03). Single
+  realizations still reach a prior edge of H0 (SingleNone: six at 50, one at 100; HDNone: three and two);
+  no combined posterior does. Fig. 6(a) runs over the whole prior; (b)'s no-catalog region ends at the
+  UPPER edge (caption says so).
 - THE NO-CATALOG PULL IS EXPLAINED (workflow `wf_3a0fdbd7-807` done 05:20 UTC 29 Nov, five Opus agents,
   1.6 M tokens; verdict NOT refuted; checked by me). CAUSE: the mock catalogs hold a quarter fewer objects
   inside z = 0.0457 (about 200 Mpc) than a constant comoving density (`glass.linear_windows` is a partition

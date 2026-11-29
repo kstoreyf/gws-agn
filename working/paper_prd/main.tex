@@ -292,10 +292,12 @@ with the population assumed holds them at zero: it takes the population of
 the galaxy-hosted mergers for both classes.
 Setting $\fagn=0$ recovers the galaxy-catalog dark siren analysis
 \cite{Gray:2019ksv,Gair:2022zsa}, and $\fagn=1$ the same analysis with the AGN
-catalog. With no catalog, $N_k=0$ and $C_k=0$, the hosts are uniform in
-comoving volume and Eq.~(\ref{eq:like}) is the spectral siren analysis
+catalog. With no catalog, $N_k=0$ and $C_k=0$, the hosts follow a redshift
+distribution that the analysis assumes, uniform in comoving volume in the
+usual case, and Eq.~(\ref{eq:like}) is the spectral siren analysis
 \cite{Farr:2019twy,Ezquiaga:2022zkx}, in which $H_0$ comes from the mass
-distribution alone. With $\ngal$ and $\nagn$ added to the parameters, the
+distribution alone. We give it the redshift distribution of the simulated
+hosts (Sec.~\ref{sec:cats}). With $\ngal$ and $\nagn$ added to the parameters, the
 number of hosts that the catalogs miss is inferred from the mergers.
 
 \subsection{What the mergers measure}
@@ -420,7 +422,10 @@ The matter density is a lognormal field out to $z=\MockzCat$, generated with
 \textsc{glass} \cite{Tessore:2023zyk} from nonlinear matter power spectra
 computed with \textsc{camb} \cite{Lewis:1999bs}. Galaxies and AGN are Poisson
 samples of this one field, each with a linear bias and a constant comoving
-number density. The galaxies have a bias of \MockbGal{} and a number density
+number density, except inside $z=\MockzInner$: there the innermost shell of
+the simulated light cone holds \MockInnerDeficit{} of the objects that the
+constant density gives. The mergers follow the catalogs, and
+\MockInnerMergerPct\% of the detected ones lie inside that redshift. The galaxies have a bias of \MockbGal{} and a number density
 $\ngal=\MocknGal\,{\rm Mpc^{-3}}$, that of galaxies brighter than
 $\MockLcut\,L_\ast$ in the $B$-band Schechter function of
 Ref.~\cite{Gehrels:2015uga}. The AGN have a bias of \MockbAGN{} and a number
@@ -644,11 +649,9 @@ $[\PriorDmuChiLo,\PriorDmuChiHi]$ in $\dmuchi$. The inputs are
 $H_0=\MockHzero\,\kms$ and $\fagn=\MockfAGN$, and for host-dependent
 populations $\dmuG=\MockDmuG\msun$ and $\dmuchi=\MockDmuChi$. For those
 mergers ``population assumed'' is the analysis that takes the population of
-the galaxy-hosted mergers for both host classes. With a single population
-and no catalog the posterior of $H_0$ lies against the lower edge of the
-prior (Sec.~\ref{sec:single}); on mergers with host-dependent populations
-and the peak-dominated spectrum it is given as a 90\% upper limit, with a
-dash in place of a half-width. The half-width of the population assumed on
+the galaxy-hosted mergers for both host classes. The analyses with
+no catalog take the redshift distribution of the hosts as known
+(Sec.~\ref{sec:single}). The half-width of the population assumed on
 those mergers includes one realization whose posterior reaches the upper
 edge of the prior; the \NrealHDAssumed{} realizations range from
 \HDAssumedHzeroHalfWidMin{} to \HDAssumedHzeroHalfWidMax. With the number densities
@@ -671,7 +674,7 @@ Single population, no catalog & \NrealSingleNum & $\SingleNoneHzeroComb$ & \Sing
 Population assumed, both catalogs & \NrealHDAssumedNum & $\HDAssumedHzeroComb$ & \HDAssumedHzeroHalfWidMean & $\HDAssumedfAGNComb$ & & & \\
 Single population, both catalogs & \NrealHDSingleNum & $\HDSingleHzeroComb$ & \HDSingleHzeroHalfWidMean & $\HDSinglefAGNComb$ & & & \\
 Host-dependent populations, both catalogs & \NrealHDNum & $\HDHostHzeroComb$ & \HDHostHzeroHalfWidMean & $\HDHostfAGNComb$ & $\HDHostDmuGComb$ & $\HDHostDmuChiComb$ & $\HDHostLBComb$\\
-Single population, no catalog & \NrealHDNoneNum & $<\HDNoneHzeroCombUL$ & -- & & & & \\
+Single population, no catalog & \NrealHDNoneNum & $\HDNoneHzeroComb$ & \HDNoneHzeroHalfWidMean & & & & \\
 \hline
 \multicolumn{8}{l}{Host-dependent populations, observed-like spectrum}\\
 Population assumed, both catalogs & \NrealObsAssumedNum & $\ObsAssumedHzeroComb$ & \ObsAssumedHzeroHalfWidMean & $\ObsAssumedfAGNComb$ & & & \\
@@ -973,18 +976,21 @@ of constant rate, $\fagn$ and the AGN number density follow their priors.}
 
 When the mass and spin distribution is inferred with $H_0$, the mass scale
 returns part of the information it gave, and the catalogs supply what
-remains (Fig.~\ref{fig:population}). % EXPECTED
+remains (Fig.~\ref{fig:population}).
 The catalogs are complete here and in the subsections that follow: flux
 limits and an inferred population are not combined in this paper.
 The single-population analysis with both catalogs gives
 $H_0=\SingleBothHzero\,\kms$ on the reference realization, a 90\% half-width
 of $\SingleBothHzeroHalfWid\,\kms$ against $\KnownBothHzeroHalfWid\,\kms$
 with the population known, and $\fagn=\SingleBothfAGN$ against
-$\KnownBothfAGN$, since the positions set it. % EXPECTED
-The population is inferred with them: $\mu_{\rm
-G}=\SingleBothMuG\msun$, $\sigma_{\rm G}=\SingleBothSigmaG\msun$,
-$\mu_\chi=\SingleBothMuChi$ and $\sigma_\chi=\SingleBothSigmaChi$, for
-inputs of \MockMuG, \MockSigmaG, \MockMuChi{} and \MockSigmaChi.
+$\KnownBothfAGN$, since the positions set it.
+The population is inferred with them: combined over the \NrealSingle{}
+realizations, $\mu_{\rm G}=\SingleBothMuGComb\msun$,
+$\sigma_{\rm G}=\SingleBothSigmaGComb\msun$,
+$\mu_\chi=\SingleBothMuChiComb$ and $\sigma_\chi=\SingleBothSigmaChiComb$,
+for inputs of \MockMuG, \MockSigmaG, \MockMuChi{} and \MockSigmaChi, each
+inside its 90\% interval.
+% levels of the inputs over ten realizations: 41, 31, 32, 79 (\SingleBoth<MuG|SigmaG|MuChi|SigmaChi>CL)
 
 How much of $H_0$ the mass scale carried shows without the catalogs
 [Fig.~\ref{fig:population}(a)]. With the population known, the mass peak
@@ -992,47 +998,49 @@ alone gives $H_0=\KnownNoneHzero\,\kms$, and both catalogs narrow the 90\%
 half-width by a factor of \MassScaleShareKnown. With the population
 inferred, the mass distribution alone gives $\SingleNoneHzero\,\kms$, and
 the catalogs narrow it by a factor of \MassScaleShareSingle. The catalogs
-break a degeneracy [Fig.~\ref{fig:population}(b)]. % EXPECTED
+break a degeneracy [Fig.~\ref{fig:population}(b)].
 The detectors measure redshifted
 masses, so a lower peak with larger redshifts fits the same data as a higher
 peak with smaller ones, and larger redshifts at the measured distances mean
 a larger $H_0$. With no catalog the correlation coefficient of $H_0$ and
 $\mu_{\rm G}$ is $r=\CorrHzeroMuGNone$ and the peak is located to
 $\SingleNoneMuG\msun$; the catalogs tie the redshifts to the structure that
-the mergers trace, the correlation falls to $\CorrHzeroMuGBoth$, and the
-peak is located to $\SingleBothMuG\msun$. % EXPECTED
-Without a catalog $H_0$ is then barely measured. The 90\% region of
-Fig.~\ref{fig:population}(b) ends at the lower edge of the prior, and the
-posterior combined over the \NrealSingle{} realizations lies against that
-edge: $H_0=\SingleNoneHzeroComb\,\kms$, with the input at the
-\SingleNoneHzeroCL\% credible level and outside the 90\% interval, and
+the mergers trace, the correlation weakens to $\CorrHzeroMuGBoth$, and the
+peak is located to $\SingleBothMuG\msun$.
+Without a catalog $H_0$ is then barely measured: the 90\% region of
+Fig.~\ref{fig:population}(b) follows the degeneracy to the edge of the
+prior, and the \NrealSingle{} realizations combined give
+$H_0=\SingleNoneHzeroComb\,\kms$, with the input at the
+\SingleNoneHzeroCL\% credible level, and
 $\mu_{\rm G}=\SingleNoneMuGComb\msun$, with its input at the
 \SingleNoneMuGCL\% level.
-% "outside the 90% interval": \SingleNoneHzeroCL is 99.7 and \SingleNoneMuGCL 98 over ten realizations
-The same mergers hold the input of $H_0$ with the population known and no
-catalog, $\KnownNoneHzeroComb\,\kms$ over \NrealKnownAlone{} realizations,
-and with a single population and both catalogs,
-$\SingleBothHzeroComb\,\kms$. % EXPECTED
-The pull acts along the degeneracy, where neither a catalog nor a known
-population holds $H_0$, and we have not identified its origin.
+What the mass spectrum gives then rests on the redshift distribution
+assumed for the mergers. The analysis with no catalog takes that of the
+hosts as known, with their deficit inside $z=\MockzInner$
+(Sec.~\ref{sec:cats}). A constant comoving density down to $z=0$ assumed
+in its place gives $H_0=\SingleNoneUniformHzeroComb\,\kms$ over the same
+realizations, with the input at the \SingleNoneUniformHzeroCL\% credible
+level and outside the 90\% interval: with the mass peak free, a lower $H_0$
+accounts for the nearby mergers that are missing. With the population known
+the same assumption lowers the combined $H_0$ by
+$\KnownNoneUniformShiftHzero\,\kms$.
 We read what remains of $H_0$ without a catalog as owed to the parts of the
 spectrum that stay fixed, the power law and its mass limits; the same
 correlation grows as a catalog becomes incomplete
-\cite{Borghi:2025pav}. % EXPECTED
+\cite{Borghi:2025pav}.
 
 \begin{figure*}[t]
 \figslot{fig5_population}{2.9in}
 \caption{An unknown population (the reference realization, equal
 populations). (a) Posterior density of $H_0$ with the population known and
 with a single population inferred, each with both catalogs and with no
-catalog, as labeled; the black dashed line is the input, and the axis ends
-at 90$\,\kms$ where the prior runs to \PriorHzeroHi.
+catalog, as labeled; the black dashed line is the input.
 (b) Joint posterior of $H_0$ and the mass-peak location $\mu_{\rm G}$ in the
 single-population analysis: 90\% highest-density regions with no catalog
 (outline) and with both catalogs (filled); the black plus sign is the
-input. The region with no catalog ends at the lower edge of the prior,
-$H_0=\PriorHzeroLo\,\kms$.
-The catalogs break the degeneracy between $H_0$ and the mass scale. % EXPECTED
+input. The region with no catalog ends at the upper edge of the prior,
+$H_0=\PriorHzeroHi\,\kms$.
+The catalogs break the degeneracy between $H_0$ and the mass scale.
 }
 \label{fig:population}
 \end{figure*}
@@ -1120,15 +1128,11 @@ level and outside the 90\% interval.
 The catalogs carry the measurement of $H_0$. With no catalog and the mass
 and spin distributions inferred, the posterior of $H_0$ on the reference
 realization extends from \HDNoneHzeroLo{} to $\HDNoneHzeroHi\,\kms$ at 90\%
-credibility, most of the prior range of \PriorHzeroLo{} to \PriorHzeroHi,
+credibility, for a prior range of \PriorHzeroLo{} to \PriorHzeroHi,
 against a 90\% half-width of $\HDSingleHzeroHalfWid\,\kms$ with both
-catalogs. Combined over \NrealHDNone{} realizations the posterior extends to
-the lower edge of the prior, as it does for mergers with equal populations
-(Sec.~\ref{sec:single}): $H_0<\HDNoneHzeroCombUL\,\kms$ at 90\%
-credibility for an input of \MockHzero, which lies at the \HDNoneHzeroCL\%
-credible level and outside the 90\% interval. The second population is
-therefore not what moves it.
-% "outside the 90% interval": \HDNoneHzeroCL is 91 over five realizations; re-read if realizations are added
+catalogs. Combined over \NrealHDNone{} realizations it gives
+$H_0=\HDNoneHzeroComb\,\kms$, with the input at the \HDNoneHzeroCL\%
+credible level.
 
 \begin{figure*}[t]
 \figslot{fig6_host_dependent}{2.6in}
@@ -1315,14 +1319,13 @@ share. % EXPECTED
 \subsection{Results under each set of assumptions}
 \label{sec:summary}
 
-$H_0$ leaves the input in three cases (Fig.~\ref{fig:summary},
-Table~\ref{tab:results}). In two the analysis lacks something that the
-mergers have: the AGN catalog alone lacks the galaxies that host seven
-mergers in ten, and an assumed population lacks the heavier, faster-spinning
-mergers that AGN host. In the third, a single population with no catalog,
-nothing holds $H_0$ against the location of the mass peak, and the combined
-posterior lies against the lower edge of the prior whether or not the
-populations depend on the host (Secs.~\ref{sec:single} and \ref{sec:hd}).
+$H_0$ leaves the input in two cases, and in each the analysis lacks
+something that the mergers have (Fig.~\ref{fig:summary},
+Table~\ref{tab:results}): the AGN catalog alone lacks the galaxies that host
+seven mergers in ten, and an assumed population lacks the heavier,
+faster-spinning mergers that AGN host. A single population with no catalog
+holds the input, with an interval several times wider
+(Secs.~\ref{sec:single} and \ref{sec:hd}).
 In every row that infers it, $\fagn$ holds its input inside its 90\%
 interval, except for an analysis with one population for both classes on
 mergers with host-dependent populations and the peak-dominated spectrum
@@ -1344,15 +1347,10 @@ like the observed one'' use mergers with host-dependent populations, the
 other rows mergers with equal populations. The label ``not inferred'' marks
 analyses without $\fagn$, and the arrow labeled ``at the prior edge,
 \PriorHzeroHi'' the AGN catalog alone, whose posterior has no interior
-maximum and lies at the upper edge of the prior on $H_0$. The cap with an
-arrow pointing left is a 90\% upper limit: with no catalog, the posterior of
-the single population on mergers with host-dependent populations extends to
-the lower edge of the prior. The rows labeled ``population assumed'' take
+maximum and lies at the upper edge of the prior on $H_0$. The rows labeled ``population assumed'' take
 the population of the galaxy-hosted mergers for both host classes. The input
-of $H_0$ lies outside the 90\% interval in the two rows with the population
-assumed and, on the peak-dominated spectrum, in the two rows of the single
-population with no catalog, whose posteriors lie against the lower edge of
-the prior.
+of $H_0$ lies outside the 90\% interval only in the two rows with the
+population assumed.
 }
 \label{fig:summary}
 \end{figure*}
@@ -1366,7 +1364,7 @@ combined posterior can be held against that input more tightly than any
 single realization (Fig.~\ref{fig:validation}). First, with both catalogs
 $H_0$ is recovered with the population known, with a single population
 inferred and with a population inferred for each host class
-[Fig.~\ref{fig:validation}(a)]. % EXPECTED
+[Fig.~\ref{fig:validation}(a)].
 With the population known and both catalogs,
 \NrealKnown{} realizations combined give $H_0=\KnownBothHzeroComb\,\kms$,
 with the input at the \KnownBothHzeroCL\% credible level. The
@@ -1381,10 +1379,10 @@ $\mu_\chi$ and $\sigma_\chi$ at the \HDHostMuGCL\%, \HDHostSigmaGCL\%,
 the spin mean of the galaxy class, above $\mu_\chi=\HDHostMuChiComb$, and
 that of the spin offset of the AGN class, below
 $\dmuchi=\HDHostDmuChiComb$ (Sec.~\ref{sec:hd}).
-With no catalog the single-population analysis does not recover $H_0$: for
-mergers with equal populations the combined posterior lies against the lower
-edge of the prior, with the input at the \SingleNoneHzeroCL\% credible level
-(Sec.~\ref{sec:single}).
+With no catalog the single-population analysis holds the input too, at the
+\SingleNoneHzeroCL\% credible level for mergers with equal populations,
+provided that the redshift distribution assumed for the mergers is that of
+the hosts (Sec.~\ref{sec:single}).
 % "Two inputs ... both in the spins": \HDHostMuChiCL 95 and \HDHostDmuChiCL 98; all other levels of key HDHost below 90; re-read if realizations are added
 
 Second, the analysis does not find AGN-hosted mergers where there are none,
