@@ -10,14 +10,25 @@ this file holds the working state.
 The session was stopped by a usage limit from about 12:00 UTC 26 Nov to 01:40 UTC 29 Nov. The lanes ran on.
 THIS SESSION'S SLURM JOB (1494715, MIKO) ENDS 16:56 UTC 30 Nov: after that the owner restarts the session and
 says "resume from the latest checkpoint"; watchers die with it; the lanes do not.
-- GIT (02:35 UTC 29 Nov): HEAD 4996f31 (local) = the whole REVIEW_3 revision, the results of 28 Nov, the run
-  lists, this file. GitHub has 12867c2: TWO commits are unpushed (9ba4124, 4996f31); the owner was asked for
-  a push with the PDF. PDF SENT 02:35 UTC: `dark_sirens_galaxies_and_AGN_draft_2026-11-29a.pdf` (refresh
-  exit 0; audit 102 of 102; figures 515 with 0 mismatches; 20 pp; 215 of 234 result macros of the text real;
-  0 errors, 0 undefined, 0 overfull boxes by a direct tectonic compile; abstract 297 words by pdftotext).
+- GIT (02:50 UTC 29 Nov): PUSHED `12867c2..2f3c587` on the owner's word ("Push now"): GitHub has the REVIEW_3
+  revision and the state of draft `dark_sirens_galaxies_and_AGN_draft_2026-11-29a.pdf` (sent 02:35 UTC:
+  refresh exit 0; audit 102 of 102; figures 515 with 0 mismatches; 20 pp; 215 of 234 result macros of the
+  text real; 0 errors, 0 undefined, 0 overfull boxes; abstract 297 words). Each later push is asked for.
   NOTE: `refresh_papers.sh` deletes its log directory on success, so `ls -t /tmp/refresh_papers.*/prd-tex.log`
-  shows a STALE log (it reported 14 overfull boxes that were gone): count boxes with
-  `~/bin/tectonic --outdir <scratch> main.tex 2>&1 | grep -ci overfull`.
+  shows a STALE log: count overfull boxes with `~/bin/tectonic --outdir <scratch> main.tex 2>&1 | grep -ci overfull`.
+- WORKFLOW RUNNING (owner, 29 Nov: "Run it now. Use an opus workflow. Only opus. You check."): the diagnosis
+  of the no-catalog pull (block further down). Run id `wf_3a0fdbd7-807`, task `wnsvflkud`, script
+  `~/.claude/projects/-hildafs-projects-phy230014p-magana-gws-agn/b9a6b882-e059-41e6-864f-54326436dcf7/workflows/scripts/nocat-h0-pull-diagnosis-wf_3a0fdbd7-807.js`
+  (resume with `Workflow({scriptPath, resumeFromRunId})`). Five Opus agents: a CPU evaluator with
+  per-merger terms (`tests/nocat_pull/tool/nocat_eval.py`, validated against stored logl), three tests in
+  parallel (`t1_score`: gradient at the true parameters over ten realizations and who carries it;
+  `t2_montecarlo`: the pull against samples per merger, redraw streams, injection sets; `t3_ingredients`:
+  generation against analysis along the degeneracy), then a skeptic (`verify/`). Outputs under
+  `analyses/analysis_16_production_runs/tests/nocat_pull/`. WHEN IT REPORTS: read the verdict; CHECK IT
+  MYSELF on a sample (recompute the number the explanation rests on from the stored `blob` or with the
+  tool on a realization the tests did not use); then word Sec. IV D (the sentence "we have not identified
+  its origin") and the Validation to what was found, refresh, commit, PDF, tell the owner. If the session
+  died meanwhile: the agents' READMEs in those directories hold their numbers.
 - RUNS (01:45 UTC 29 Nov; none failed): stage 5's twenty six-parameter runs DONE; stage 3: 18 of 20 done,
   the second parts of `single_population/both_catalogs/complete/equal_populations/realization_{109,110}`
   end about 06:00 UTC on lane 1 (SingleBoth is 8 of 10 until then, red); then on lane 1 the five nside-16
