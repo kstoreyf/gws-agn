@@ -42,7 +42,24 @@ says "resume from the latest checkpoint"; watchers die with it; the lanes do not
   times exp(c)), new macros (`notes/MACRO_REQUESTS.md` Sec. M: `\MockzInner`, `\MockInnerDeficit`,
   `\MockInnerMergerPct`, `\SingleNoneUniformHzeroComb/CL`, `\KnownNoneUniformHzeroComb`,
   `\KnownNoneUniformShiftHzero`), figures. It does not build the PDF or edit `main.tex`.
-  WHEN IT REPORTS (me): compare its corrected SingleNone combination with the skeptic's 65.7 [61.7, 69.7]
+  FIRST REPORT 08:00 UTC 29 Nov (checked: its SingleNone combination 65.71 [61.57, 69.85] equals the
+  skeptic's independent 65.7 [61.7, 69.7]; its c agrees with the skeptic's to 0.04 per realization): 40
+  runs corrected (grids KnownNone 5, HWNone 5, HWObsNone 5; nested SingleNone 10, HDNone 5, ObsNone 10);
+  audit 103 of 103; figures 515, 0 mismatches. H0 old -> new: KnownNone 68.3 -> 68.8 +- 2.6 (50%);
+  SingleNone 57 -> 66 +- 4 (59%), mu_G 35.41 -> 35.12 (54%); HDNone 59 -> 67.9 [61.6, 75.1] (3.3%), no
+  longer at the prior edge; ObsNone 64 -> 68.4 +3.3 -2.9 (27%); HWNone 5.6 -> 5.5; HWObsNone 8.6 -> 7.5.
+  ITS CAVEAT: c also depends on mu_G at fixed H0 (-0.3 to -1.3 nat per Msun; up to 2 nats on ObsNone
+  samples). FOLLOW-UP SENT 08:05 UTC (same agent, resumed): tables in (H0, mu_G) for the nested runs;
+  HDNone as an ordinary interval (`\HDNoneHzeroHalfWidMean`; no upper-limit cap in the summary figure);
+  Fig. 6(a) over the whole prior; the list of posteriors that still reach a prior edge.
+  TEXT WRITTEN BY ME 08:10 UTC (uncommitted, in `main.tex`): Sec. II A (the no-catalog analysis is given
+  the redshift distribution of the simulated hosts), Sec. III A (the innermost shell), Sec. IV D (the
+  corrected result, then one sentence on a constant density assumed instead: `\SingleNoneUniform...`),
+  Sec. IV E, Sec. IV G (two cases again), the Validation, Table III (HDNone row as an interval; caption),
+  captions of Figs. 6 and 9. AFTER THE AGENT'S SECOND REPORT: check Fig. 6(b)'s edge against the caption
+  ("upper edge"), re-read Sec. IV D whole with SingleBoth complete (68.1 +- 0.6; remove its `% EXPECTED`
+  tags), refresh, tectonic overfull check, commit, PDF, ask for a push.
+  (old plan:) WHEN IT REPORTS (me): compare its corrected SingleNone combination with the skeptic's 65.7 [61.7, 69.7]
   (80.6%) and its known-population shift with +0.5; read its table of changed macros; THEN WRITE THE TEXT:
   Sec. III (one sentence: the catalogs hold `\MockInnerDeficit` of the constant-density number inside
   z = `\MockzInner`, and the mergers with them), Sec. II or IV A (the no-catalog analysis takes the
