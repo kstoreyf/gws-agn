@@ -184,7 +184,8 @@ def _runlist_realizations():
         vexc = bv.stage_v_key_runs(idx, key)
         if vexc:
             out[key] = set(vexc)
-    return {k: sorted(v) for k, v in out.items()}
+    # 26 Nov (bv.KEY_REALIZATIONS_HELD): ObsHost keeps its five while stage 5's eight-parameter runs of 106-110 wait in the run list
+    return {k: bv.held_realizations(k, sorted(v)) for k, v in out.items()}
 
 
 RUNREAL = _runlist_realizations()

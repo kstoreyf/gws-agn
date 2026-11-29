@@ -792,6 +792,103 @@ def build_sets(add, reg=None):
             mean_sd("SkyResHalfMeanShiftHzero", "SkyResHalfSdShiftHzero", "H0")
 
 
+# 26 Nov (REVISION_DECISIONS.md 14a, 14k; REVIEW_3.md M1): the pixel-size sequence on the five realizations of mc_pair (Analysis 14's
+# settings: 32000 samples per merger, six pooled injection sets), population known, both catalogs complete. Per realization the H0
+# median at half the production pixel size (nside 64: mc_pair's own run) and at a quarter of it (nside 128: stage X's
+# realization_NNN_nside128_s32000_inj6, analysis_16 make_runlist build_checks (e)) minus that at the production pixel size (nside 32:
+# mc_pair's partner .../realization_NNN_s32000_inj6). Reference computation: analysis_16 tests/skyres_sequence.py (its block KnownBoth).
+# The runs are read from RUNLIST.yaml by name (not through the map, whose 'sky_resolution' block predates them), checked as mc_pair's.
+SEQ = {"Half": 64, "Quarter": 128}
+SEQ_WORD = {"Half": "half as wide (nside 64 against 32)", "Quarter": "a quarter as wide (nside 128 against 32)"}
+SEQ_RUN = PARTNER + "_nside{N}" + f"_s{MC_NSAMP}_inj{MC_SETS}"
+
+
+@lru_cache(None)
+def evaluate_sequence(tag):
+    """{"real", "missing", "per": {R: shift}, "files", "runs"} of the sequence's nside SEQ[tag] against nside 32 (module comment above)."""
+    import yaml
+    N = SEQ[tag]
+    out = {"real": False, "missing": [], "per": {}, "files": [], "runs": {}}
+    if not RUNLIST.exists():
+        out["missing"] = [f"no {RUNLIST.name}"]
+        return out
+    d = yaml.safe_load(RUNLIST.read_text())
+    idx = {r["name"]: (str(st["stage"]), r) for st in d["stages"] for r in st["runs"]}
+    for R in REALIZATIONS:
+        run, partner = SEQ_RUN.format(R=f"{R:03d}", N=N), MC_PARTNER.format(R=f"{R:03d}")
+        why = []
+        for n, ns in ((run, str(N)), (partner, None)):
+            if n not in idx:
+                why.append(f"no run {n} in {RUNLIST.name}")
+                continue
+            st, r = idx[n]
+            a = r["args"]
+            if not (st.startswith("X") and _args(a).get("nside") == ns and _args(a).get("nsamp") == str(MC_NSAMP)
+                    and a.count("--pool-injections") == MC_SETS - 1):
+                why.append(f"{n}: stage {st}, --nside {_args(a).get('nside')}, --nsamp {_args(a).get('nsamp')}, {a.count('--pool-injections')} pooled "
+                           f"sets (expected stage X, --nside {ns}, --nsamp {MC_NSAMP}, {MC_SETS - 1} pooled)")
+        p_run, p_par = RUNS / run / "summary.json", RUNS / partner / "summary.json"
+        why += [bv.rel(p) for p in (p_run, p_par) if not _post_ok(p, ("H0",))]
+        if why:
+            out["missing"] += why
+            continue
+        s_run, s_par = json.loads(p_run.read_text()), json.loads(p_par.read_text())
+        for k in ("events_file", "injections_file", "nsamp", "half_variance_correction", "max_var", "zmax", "core", "realization"):
+            assert s_run.get(k) == s_par.get(k), (run, k, s_run.get(k), s_par.get(k))
+        assert s_run["nsamp"] == MC_NSAMP, (run, s_run["nsamp"])
+        out["per"][R] = float(s_run["posterior"]["H0"]["median"] - s_par["posterior"]["H0"]["median"])
+        out["files"] += [bv.rel(p_run), bv.rel(p_par)]
+        out["runs"][R] = [run, partner]
+    out["real"] = not out["missing"]
+    return out
+
+
+def build_sequence(add, reg):
+    """26 Nov: SkyRes<Half|Quarter>ShiftHzero<Mean|Min|Max>, the mean, smallest and largest over REALIZATIONS of the change of the H0
+    median at half (a quarter of) the production pixel size, signed, two decimals (as SkyResMCMeanShiftHzero). SkyResHalfShiftHzeroMean
+    prints exactly SkyResMCMeanShiftHzero (mc_pair's mean: the same runs and differences) and is defined as that macro. Black when every
+    summary of the five pairs exists; red: Half, mc_pair's mean (red or not) for all three; Quarter, the Half values (no further change),
+    else 0."""
+    import numpy as np
+    look = {r["name"]: r for r in reg}
+    vals = {}
+    for tag, N in SEQ.items():
+        E = evaluate_sequence(tag)
+        over = f"over the {len(REALIZATIONS)} realizations ({', '.join(map(str, REALIZATIONS))})"
+        what = (f"the change of the H0 median (population known, both catalogs complete) when the sky pixels are {SEQ_WORD[tag]}, "
+                f"{SETTING_TEXT['mc_pair']}: median of the nside-{N} run minus that of the nside-32 run, signed")
+        names = {"Mean": "mean", "Min": "smallest", "Max": "largest"}
+        if E["real"]:
+            per = E["per"]
+            v = {"Mean": float(np.mean(list(per.values()))), "Min": float(min(per.values())), "Max": float(max(per.values()))}
+            src = {"files": E["files"], "computation": f"posterior.H0.median of the nside-{N} summary minus that of the nside-32 summary, per "
+                                                       f"realization; their mean, smallest, largest"}
+            cls, wrap = "plain", (lambda t: t)
+        else:
+            per = E["per"]
+            if tag == "Half":
+                m0 = float(look["SkyResMCMeanShiftHzero"]["value"])
+                v, how = {s: m0 for s in names}, "SkyResMCMeanShiftHzero's value for all three"
+            else:
+                v, how = (dict(vals["Half"]), "the values at half the pixel size (no further change)") if "Half" in vals else ({s: 0.0 for s in names}, "0")
+            src = {"missing": "; ".join(E["missing"][:3]) + (" ..." if len(E["missing"]) > 3 else ""), "placeholder_source": how}
+            cls, wrap = "ph", (lambda t: f"\\ph{{{t}}}")
+        vals[tag] = v
+        for suf, w_ in names.items():
+            name = f"SkyRes{tag}ShiftHzero{suf}"
+            meaning = f"{w_} {over} of {what}"
+            if tag == "Half" and suf == "Mean":
+                r0 = look["SkyResMCMeanShiftHzero"]
+                if E["real"] and r0["class"] == "plain":
+                    assert abs(r0["value"] - v["Mean"]) < 1e-12, (r0["value"], v["Mean"])
+                add(name, r0["class"], r0["render"], r0["value"], r0["units"], meaning + "; defined as SkyResMCMeanShiftHzero, which prints exactly "
+                    "this (the same runs and differences)", dict(r0["source"]), "validation",
+                    extra=dict(r0["extra"], alias_of="SkyResMCMeanShiftHzero", nside=N))
+                continue
+            add(name, cls, wrap(render(v[suf], 2)), v[suf], "km/s/Mpc", meaning, src, "validation",
+                extra={"decimals": 2, "per_realization": per, "realizations": list(REALIZATIONS), "nside": N, "runs": E["runs"]})
+
+
 DEFINITIONS = """## The sky resolution of the catalog term (Sec. V; scripts/skyres.py)
 
 Grids of realization A, population known, both catalogs complete, identical (events, redraw, injections, settings) but
@@ -859,6 +956,16 @@ is black when both its summaries exist.
   **`\\SkyResHalfMeanShiftHzero`**, **`\\SkyResHalfSdShiftHzero`**, the same paired shift of H0 over its realizations. The same
   shift with every merger hosted by AGN (AGN catalog alone) is `\\SkyResAGNMeanShiftHzero`, `\\SkyResAGNSdShiftHzero` above. Red
   rules as for the other sets; `ShiftPctHalfWid` red: realization A's own |shift| over `\\KnownBothHzeroHalfWid`.
+- **The pixel-size sequence** (26 Nov; REVISION_DECISIONS item 14a). On `mc_pair`'s five realizations (Analysis 14's settings, 32000
+  samples per merger, six pooled injection sets; population known, both catalogs complete), per realization the H0 median at half
+  the production pixel size (nside 64, `mc_pair`'s own run) and at a quarter of it (nside 128, stage X's
+  `.../realization_NNN_nside128_s32000_inj6`) minus that at the production pixel size (nside 32, `.../realization_NNN_s32000_inj6`),
+  read from RUNLIST.yaml by name and checked as `mc_pair`. **`\\SkyResHalfShiftHzeroMean`**, **`...Min`**, **`...Max`**: the mean,
+  smallest and largest over the five at half the pixel size, signed, two decimals; the mean is `\\SkyResMCMeanShiftHzero` (the same
+  runs and differences) and is defined as that macro. **`\\SkyResQuarterShiftHzeroMean`**, **`...Min`**, **`...Max`**: the same at a
+  quarter of the pixel size. Black when every summary of the five pairs exists. Red: Half, `\\SkyResMCMeanShiftHzero`'s value for all
+  three; Quarter, the Half values (no further change), else 0. Reference computation: analysis_16 `tests/skyres_sequence.py`
+  (`tests/results/skyres_sequence.json`, block KnownBoth, `paired_to_nside32`).
 """
 
 

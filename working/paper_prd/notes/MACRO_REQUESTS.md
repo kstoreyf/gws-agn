@@ -324,6 +324,30 @@ Done 25 Nov, later (group C's ten summaries exist): the edit above for `HDPops` 
 `HDHost` keeps its five (group A has not run). New: **`\NrealHDAssumedTwice`** (five). `\NrealHDAssumed` counts `HDAssumed` and `HDPops`
 (ten).
 
+26 Nov (approved by the owner): Analysis 16's `RUNLIST.yaml` also carries stage 5's eight-parameter runs on 106-110 (group D:
+`host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_1{06..10}_unif_then_rslice`,
+`make_runlist.STAGE5_EIGHT_LATER`, lane rank 10.5), which match `ObsHost`'s pattern. Held now, no macro changed: `scripts/build_values.py`
+`KEY_REALIZATIONS_HELD = {"ObsHost": (100, 101, 102, 103, 105)}`, read by `production.build_map` and (since 26 Nov) by
+`placeholder_results._runlist_realizations` and `classes.map_block`; `scripts/audit_values.py` `_OWN_KEY_REALIZATIONS_HELD` the same,
+applied by own code in I0 (`\NrealObs`), J4 (the map's `ObsHost` and `HWObsHost`), J6 (stage 5's realizations) and K0 (`HWObsHost`'s record).
+
+The edit that extends it to ten, once every summary of group D exists (with the five read now; the key stays real only if all ten exist):
+
+- `ObsHost` (group D). `scripts/build_values.py`: `KEY_REALIZATIONS_HELD = {"ObsHost": (100, 101, 102, 103, 105)}` ->
+  `KEY_REALIZATIONS_HELD = {}`. `scripts/audit_values.py`: `_OWN_KEY_REALIZATIONS_HELD = {"ObsHost": (100, 101, 102, 103, 105)}` ->
+  `_OWN_KEY_REALIZATIONS_HELD = {}` (I0, J4, J6 then count every stage-5 run of the pattern, and K0 takes its generic branch). Nothing
+  else in the code: `placeholder_results` and `classes` pass every key through `build_values.held_realizations`, which returns all
+  realizations of a key not listed. Then `production.py --write-map` and the refresh. Follow: `\NrealObs` (ten); every
+  `\ObsHost<Q>Comb`, `Comb<Med|Lo|Hi|Wid>`, `CL` (eight quantities); `\ObsHostLBComb`, `\ObsLBMin`, `\ObsLBMax` (realization A's `\ObsLB`
+  = `\ObsHostLB` unchanged); `\HWObsHost[Min|Max]`; `\HWObsSingle[Min|Max]` (classes `realizations_of` HWObsHost);
+  `\CostObsSingleHost[Min|Max]`; `\ObsHDfDetMean` (the realizations common to `ObsSingle` and `ObsHost`); the subsets, First = the
+  realizations of `ObsPops`/`ObsAssumed` carrying all three keys of stage 5: `\NrealObsFirst` (ten), `\NrealObsLater` (five),
+  `\ObsPops<First|Later>Hzero<Comb|CL>`, `\ObsAssumed<First|Later>Hzero<Comb|CL>`, `\ObsAssumedFirstShiftHzero`; Fig. 7 (`ObsHost`'s
+  curves and panel (b)), Fig. 8's row "host-dependent populations, both catalogs" of the observed-like block, the open square of
+  fig_classes (b). main.tex: line 702's comment ("five each"). If the edit is made before all ten summaries exist, the red placeholder
+  keeps the combination invented for five: add `"ObsHost": 5` to `placeholder_results.PLACEHOLDER_N` (audit H3), as for `ObsSingle` and
+  `ObsNone` on 25 Nov.
+
 ## K. The redraw scatter of a host-dependent realization (25 Nov 2026)
 
 Why. On CPU, realization 109 of `peak_f0p30_s1` with both populations at their inputs moves its H0 median by +1.06 and +0.75 (about one
@@ -346,3 +370,61 @@ posterior median (`summary.json`); `...SdRel` that spread over the mean 68% half
 One state per realization (prefix `MCHD` = 100, `MCHDLow` = 109): black when its seven runs are in the run lists with the right arguments
 and every summary exists; red otherwise. Built by `scripts/build_values.py` (`build_hd_redraw`), checked by audit J10 (own parser of both run
 lists, configs and summaries read directly, own PCHIP 68% half-width).
+
+## L. Requests of the REVIEW_3 text pass (26 Nov 2026)
+
+`main.tex` after the text pass on `REVIEW_3.md` (decisions: `REVISION_DECISIONS.md` item 14). The macros of item 14k are used by the
+names given there and are not repeated here, except where a choice had to be made (L3). Conventions as before: `<Key><Quantity>`,
+90% equal-tailed intervals, a mean over realizations printed as the mean with `...Min` and `...Max` beside it, two significant figures
+for half-widths, words for counts below 13 unless the name ends in `Num`.
+
+### L1. Requested: 11 macros that are not in `values/results_macros.tex` and not in item 14k
+
+| macro | exact definition | sentence that uses it |
+|---|---|---|
+| `\HWHDPops`, `\HWHDPopsMin`, `\HWHDPopsMax` | mean, smallest and largest over the realizations of `\HWHost` (key HDHost: five now, ten later) of the 90% half-width of H0 of one realization, populations known (key HDPops's grid, `two_tracers_two_populations/.../peak_f0p30_s1/realization_{R}`), peak-dominated spectrum. The counterpart of `\HWHDSingle`, which is already "on the realizations of HWHost". Item 14b gives 1.64 [1.44, 1.86] on the five. `\HWPopsThirty` is not used here because it stays on the experiment's five when HDHost goes to ten. | Sec. IV E, precision paragraph: "The 90% half-width of $H_0$ is \HWHost{} [\HWHostMin, \HWHostMax] ... against \HWHDPops{} [\HWHDPopsMin, \HWHDPopsMax] with the populations known and \HWHDSingle{} [...] for the single population, all on the same mergers." |
+| `\HWObsPops` | the same for the observed-like spectrum: mean over the realizations of `\HWObsHost` (key ObsHost) of the 90% half-width of H0 of one realization, populations known (key ObsPops's grid). Counterpart of `\HWObsSingle`. Red until ObsHost is real, like `\HWObsHost`. | Sec. IV F: "In one realization the 90% half-width of the host-dependent analysis is $\HWObsHost$ ... against \HWObsPops{} with the populations known [Fig. 3(b)] and \HWObsSingle{} for the single population, on the same realizations." |
+| `\KnownBothHzeroCombHalfWid` | half of the 90% width of `\KnownBothHzeroComb` (half of `\KnownBothHzeroCombWid`, unrounded), two significant figures; same form as the `...CombHalfWid` of item 14k. Item 14e gives 0.4. | Sec. V, pixel paragraph: "The first is \SkyResAllShiftPctHalfWid% of the 90% half-width of one realization; the half-width of the \NrealKnown{} combined is \KnownBothHzeroCombHalfWid." |
+| `\SkyResQuarterShiftHzeroMin`, `\SkyResQuarterShiftHzeroMax` | smallest and largest over the five reduced-variance realizations (those of `\SkyResMCMeanShiftHzero`) of the change of the H0 median at a quarter of the production pixel size (nside 128 minus nside 32), signed; the range of `\SkyResQuarterShiftHzeroMean` (item 14k). Item 14a quotes a standard error (0.26); the paper's convention is the range. | Sec. V: "at a quarter of the pixel size ... the same realizations give \SkyResQuarterShiftHzeroMean{} [\SkyResQuarterShiftHzeroMin, \SkyResQuarterShiftHzeroMax]." |
+| `\MCMixedfMedCorrTwoK`, `\MCMixedfMedCorrThirtyTwoK` | mean over redraws of the posterior median of f_AGN at 2000 and at 32000 posterior samples per merger with the term sigma_i^2/2 of Eq. (A2) included; same set, redraws and settings as `\MCMixedfMedTwoK` and `\MCMixedfMedThirtyTwoK`, which the text quotes as the medians WITHOUT the term (please confirm that reading of the two existing macros: their comments do not say which estimator they used). Review item S15. | Appendix A: "Without the term $\sigma_i^2/2$ the median of $f_{\rm AGN}$ is \MCMixedfMedTwoK{} at \MCNsampLo{} samples and \MCMixedfMedThirtyTwoK{} at \MCNsampHi, ...; with the term it is \MCMixedfMedCorrTwoK{} and \MCMixedfMedCorrThirtyTwoK." |
+| `\MockfAGNHalf` | input f_AGN of the sets with half of the mergers hosted by AGN, printed 0.50 (design value; counterpart of `\MockfAGNTenth`). | Table II, new bottom block (input f_AGN of the sets of each population and spectrum): "Equal populations & 0, \MockfAGNTenth, \MockfAGN, \MockfAGNHalf, 1 & 0, \MockfAGN, 1" and the two rows below it. |
+| `\MockzInjMax` | largest redshift, at the input H0 = 67.74, of a detected injection of the reference realization's production injection set (two decimals). `analyses/analysis_15_host_normalisation/README.md` gives 0.9975 for the set it used (0.9526 at H0 = 64, 1.0716 at H0 = 74). | Appendix A, catalog term (review S19): "The normalization of Eq. (4) runs to $z_{\rm max}=\NormZmaxProd$: the catalogs end at $z=\MockzCat$, and the most distant detected injection lies at $z=\MockzInjMax$ for the input $H_0$." |
+
+### L2. Existing macros whose definition or format should change (names kept; the text uses them now)
+
+- `\HDSingleHzeroOutsideLo`, `\HDSingleHzeroOutsideHi`: the text now says "the lowest gives ... and the highest ..." of the realizations of
+  key HDSingle (Sec. IV E; the coverage counts are gone). Their comments define them as the lowest and highest median among the realizations
+  whose own 90% interval excludes the input. The values are the same today (realizations 109 and 107 are the lowest and the highest of all
+  ten; I read the ten summaries). Please define them as the realization with the lowest and with the highest H0 median, without the condition.
+- `\KnownNoneHzeroHalfWid` prints 6 (one significant figure) beside `\MassScaleShareKnown` = 3.1, which is computed from unrounded values;
+  the printed 6 and 1.9 give 3.2 (REVIEW_3 mismatch 13). Printing the half-width to two significant figures (as `...HalfWidMean`) removes it.
+- Not used any more by `main.tex` (leave defined; list made by comparing the control words of the text before and after the pass):
+  the coverage counts `\KnownBothHzeroInside`, `\KnownBothfAGNInside`, `\HDPopsHzeroInside`, `\HDSingleHzeroInside`,
+  `\HDHostHzeroInside`, `\HDHostfAGNInside`; `\MCHDHzeroSdRelEightK` (a ratio to a 68% half-width); `\SkyResAllSdShiftHzero`,
+  `\SkyResAllSdShiftfAGN`, `\SkyResMCNsets`; the macros of the former Table IV that the text does not quote (`\FluxTwentyOneHzero`,
+  `\FluxTwentyOnefAGN`, `\FluxTwentyOneRateRatio`, `\FluxTwentyHzero`, `\FluxTwentyRateRatio`, `\FluxNineteenHzero`, `\FluxNineteenfAGN`,
+  `\FluxNineteenRateRatio`, `\FreeTwentyOneHzero`, `\FreeTwentyOneRateRatio`, `\FreeTwentyHzero`, `\FreeTwentyRateRatio`,
+  `\FreeTwentyLognGalULh`, `\FreeTwentyLognGalPriorULh`, `\FreeNineteenHzero`, `\FreeNineteenRateRatio`, `\FreeNineteenLognGalULh`,
+  `\FreeNineteenLognGalPriorULh`, `\FreeEighteenfAGN`); the halved density at m < 20 and m < 18 and realization A's own doubling shift
+  at m < 18 (`\FluxTwentyHalffAGN`, `\FluxTwentyHalfDeltafAGN`, `\FluxTwentyHalfDeltafAGNPred`, `\FluxTwentyHalfDeltafAGNMean/Min/Max`,
+  `\FluxEighteenHalfDeltafAGN`, `\FluxEighteenHalfDeltafAGNPred`, `\FluxEighteenHalfDeltaHzeroMean/Min/Max`,
+  `\FluxEighteenDoubleDeltafAGN`; Fig. 4(b) still draws the halved densities); `\HWKnownAGNTen`; the single-realization no-catalog
+  values `\HDNoneHzero` and `\ObsNoneHzero` (the text quotes `\HDNoneHzeroLo`, `\HDNoneHzeroHi` and the combined results); the word
+  `\NrealFlux` (Table III takes `\NrealFluxNum`).
+
+### L3. Item 14k macros: how the text uses them
+
+- `\NrealHDCommon` (word): caption of Fig. 7. `\NrealHDCommonNum` is not used.
+- Of the `Common` keys the text uses only `\HDHostCommonHzeroCombHalfWid`, `\HDSingleCommonHzeroCombHalfWid` and
+  `\HDPopsCommonHzeroCombHalfWid` (Sec. IV E, precision paragraph). `\HD<Host|Single|Pops|Assumed>CommonHzeroComb` and their `CL` are the
+  curves of Fig. 7 and are not quoted.
+- Table III: `\<Key>HzeroHalfWidMean` for the keys KnownBoth, KnownGal, KnownNone, FluxEighteen, FreeEighteen, SingleBoth, SingleNone,
+  HDAssumed, HDSingle, HDHost, ObsAssumed, ObsSingle, ObsHost, ObsNone (HDNone has a dash), and the numerals `\NrealKnownNum`,
+  `\NrealKnownAloneNum`, `\NrealFluxNum`, `\NrealFreeNum`, `\NrealSingleNum`, `\NrealHDAssumedNum`, `\NrealHDSingleNum`, `\NrealHDNum`,
+  `\NrealHDNoneNum`, `\NrealObsAssumedNum`, `\NrealObsSingleNum`, `\NrealObsNum`, `\NrealObsNoneNum`.
+- `\ObsAssumedfDetMean`, `\ObsAssumedfDetMin`, `\ObsAssumedfDetMax`: Sec. IV F (twice the mean).
+- Pixel sizes: the mean rise at half the pixel size on the five reduced-variance realizations is printed by the existing
+  `\SkyResMCMeanShiftHzero` (0.39), so the text uses that and, for its range, `\SkyResHalfShiftHzeroMin` and `\SkyResHalfShiftHzeroMax`
+  of item 14k (0.18, 0.67); `\SkyResHalfShiftHzeroMean` is not used. Note the near-collision of names with the existing
+  `\SkyResHalfMeanShiftHzero`, where "Half" means half of the mergers hosted by AGN; the text uses both.
+  `\SkyResQuarterShiftHzeroMean` as named.

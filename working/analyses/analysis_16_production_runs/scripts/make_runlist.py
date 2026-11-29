@@ -32,6 +32,15 @@ realizations 106-110 (V8_LATER, build_v8_later: the automatic V8 runs' arguments
 lane rank 9.5); (B) stage 5's two single-population classes on 106-110 (STAGE5_LATER, build_stage5_later: stage 5's arguments but the
 realization and --run-name, appended after the fifteen, lane rank 8); (C) EXPERIMENT_EXTRA's set peak_f0p30_s1 on 106-110 for
 two_tracers_two_populations and two_tracers_one_population (stage E1, rank 1.5; files checked against stage 4's; measured calls).
+26 Nov (approved by the owner; same section): (D) stage 5's eight-parameter analysis (host_dependent_populations, both catalogs, the mixed
+sampler, --redraw-mixture support) on realizations 106-110 (STAGE5_EIGHT_LATER, build_stage5_eight_later: stage 5's arguments but the
+realization and --run-name, run names .../host_dependent_obslike/realization_NNN_unif_then_rslice, appended after the twenty-five; cost as
+the five's, stage5_eight_parameter_cost; lane rank 10.5, after stage 5's eight-parameter runs of 100-105, last on the lanes).
+26 Nov: lane rank 9.2 for the five stage-X grids known_population/both_catalogs/complete/equal_populations/realization_NNN_nside16_s32000_inj6
+(NNN = 100, 101, 102, 103, 105; build_checks (e)): the coarser pixel size of the pixel-size sequence (KnownBoth at Analysis 14's settings,
+nside 16), queued for the review's question on a third resolution (paper_prd/REVIEW_3.md). Without their own row they took stage X's rank
+2.85, ahead of everything; now after stage 3's rank 9, before rank 9.5. The row matches on --variant (LANE_RANKS key "variant") and
+comes before stage X's general row; the other nside-16 grids of the sequence (one catalog) keep rank 2.85.
 
 Cost model (the brief's numbers until the tests measure them; --timing merges measured spc_* keys):
   seconds per call at 8,000 samples: 0.39 with the population fixed, 0.44 with it free (both catalogs,
@@ -118,7 +127,7 @@ import prod_common as P  # noqa: E402
 
 # ============================================================================ the order on the GPU lanes
 # Each run's `lane_rank` is the rank of the FIRST row that matches it: its stage, and where given its
-# mode, analysis, catalogs and realizations. The launcher sorts a lane by (lane_rank, priority, estimated GPU hours per part, name, part); a run that
+# mode, analysis, catalogs, variant (--variant, since 26 Nov) and realizations. The launcher sorts a lane by (lane_rank, priority, estimated GPU hours per part, name, part); a run that
 # matches no row has no rank and falls back to its stage order (launch.py STAGE_ORDER).
 R_FIRST = (100, 101, 102, 103, 105)
 R_LATER = (106, 107, 108, 109, 110)
@@ -134,12 +143,20 @@ LANE_RANKS = [
     (9.5, "V8", {"realizations": R_LATER}),                            # 25 Nov: unif then rslice on 106-110 (V8_LATER), after all of
                                                                        # stage 3 (7, 9), before stage 5's eight-parameter runs (10)
     (2.8, 2, {"mode": "nested"}),                                      # free densities (was 6 until 18 Nov)
-    (2.85, "X", {}),                                                   # checks of two settings, realization 100 (18 Nov); sky resolution on 101-105 (19 Nov)
+    (9.2, "X", {"analysis": "known_population", "catalogs": "both", "variant": "nside16_s32000_inj6", "realizations": R_FIRST}),
+                                                                       # 26 Nov: the pixel-size sequence's coarser pixel size (KnownBoth,
+                                                                       # nside 16, 32000 samples, six sets), for the review's question on a
+                                                                       # third resolution: after stage 3's rank 9, before rank 9.5 (this row
+                                                                       # before the next, which would match them too)
+    (2.85, "X", {}),                                                  # checks of two settings, realization 100 (18 Nov); sky resolution on 101-105 (19 Nov)
     (2.9, 4, {"analysis": "host_dependent_populations", "realizations": (100,)}),   # V8's rslice reference
     (3, 4, {"realizations": R_FIRST}),                                 # all three classes
     (4, "E3", {}),
     (5, 4, {"analysis": "single_population", "catalogs": "both", "realizations": R_LATER}),
     (7, 3, {"realizations": R_FIRST}),
+    (10.5, 5, {"analysis": "host_dependent_populations", "realizations": R_LATER}),   # 26 Nov: stage 5's eight-parameter runs on 106-110
+                                                                       # (STAGE5_EIGHT_LATER), after the rank-10 runs of 100-105: last on
+                                                                       # the lanes (this row before the next, which would match them too)
     (10, 5, {"analysis": "host_dependent_populations"}),              # 23 Nov: stage 5's eight-parameter runs (mixed sampler), after
                                                                        # every six-parameter run (the lanes reach them last)
     (8, 5, {}),
@@ -259,6 +276,8 @@ def lane_rank_of(stage, e):
         if "analysis" in m and e.get("analysis") != m["analysis"]:
             continue
         if "catalogs" in m and arg_of(e, "--catalogs") != m["catalogs"]:
+            continue
+        if "variant" in m and arg_of(e, "--variant") != m["variant"]:      # 26 Nov: the driver's --variant (run-name suffix)
             continue
         if "realizations" in m and (real is None or int(real) not in m["realizations"]):
             continue
@@ -627,6 +646,8 @@ def v8_measured_cost(realizations=R_FIRST):
 # notes/MACRO_REQUESTS.md J).
 V8_LATER = R_LATER
 STAGE5_LATER = {"classes": (("single_population", "both"), ("single_population", "none")), "realizations": R_LATER}
+# 26 Nov (approved by the owner): (D) stage 5's eight-parameter class on realizations 106-110 (build_stage5_eight_later, lane rank 10.5)
+STAGE5_EIGHT_LATER = {"class": ("host_dependent_populations", "both"), "realizations": R_LATER}
 
 
 def _with_realization(args, r):
@@ -772,6 +793,43 @@ def build_stage5_later(rec, stage5_runs):
                         "differs_by": "--realization and --run-name (the run name, realization replaced)",
                         "why": "stage 5's single-population analyses on five more realizations (approved 25 Nov); the paper's keys ObsSingle and "
                                "ObsNone take ten realizations, ObsHost keeps its five"}
+        out.append(_hold_if_surveys_missing(e, cat))
+    return out
+
+
+def build_stage5_eight_later(rec, stage5_runs):
+    """(D) 26 Nov: stage 5's eight-parameter analysis (host_dependent_populations, both catalogs complete: the mixed sampler V8_AUTO_ARGS,
+    one part, --redraw-mixture support with --run-name) on STAGE5_EIGHT_LATER's realizations: build_stage5's own entries of that class for
+    those realizations, appended after the twenty-five (stage 5's fifteen and STAGE5_LATER's ten). Checked against every partner (stage 5's
+    run of the class on 100-105): the arguments equal the partner's with the realization replaced and the --run-name value the partner's
+    name with the realization replaced, which is the run name; the events file and injection set are the partner's in the realization's own
+    directory; the mixture redraw, the sampler and the cost estimate are the partner's (stage5_eight_parameter_cost: V8's finished runs times
+    the observed-like lane factor, as the five take theirs). Lane rank 10.5 (LANE_RANKS)."""
+    an, cat = STAGE5_EIGHT_LATER["class"]
+    reals = STAGE5_EIGHT_LATER["realizations"]
+    new = [e for e in build_stage5(reals, rec) if (e["analysis"], arg_of(e, "--catalogs")) == (an, cat)]
+    ps = [p for p in stage5_runs if p["analysis"] == an and arg_of(p, "--catalogs") == cat and int(arg_of(p, "--realization")) not in reals]
+    if len(ps) != len(R_FIRST) or len(new) != len(reals):
+        sys.exit(f"[fatal] STAGE5_EIGHT_LATER: {len(ps)} partners of class ({an}, {cat}), not {len(R_FIRST)}; {len(new)} new entries, not {len(reals)}")
+    have = {p["name"] for p in stage5_runs}
+    out = []
+    for e in new:
+        r = arg_of(e, "--realization")
+        if e["name"] in have or arg_of(e, "--redraw-mixture") != MIX["mode"]:
+            sys.exit(f"[fatal] STAGE5_EIGHT_LATER {e['name']}: already in stage 5, or without --redraw-mixture {MIX['mode']}")
+        for p in ps:
+            R = arg_of(p, "--realization")
+            want = _with_realization(p["args"], r)
+            want[want.index("--run-name") + 1] = _renamed(p["name"], R, r)
+            if (e["args"] != want or e["name"] != _renamed(p["name"], R, r) or arg_of(e, "--run-name") != e["name"]
+                    or not _same_files_but_seed(e, p) or e.get("redraw_mixture") != p.get("redraw_mixture") or e.get("sampler") != p.get("sampler")):
+                sys.exit(f"[fatal] STAGE5_EIGHT_LATER {e['name']}: differs from {p['name']} by more than the realization and the run name")
+            if (e["est_gpu_hours"], e["est_calls"], e["est_seconds_per_call"]) != (p["est_gpu_hours"], p["est_calls"], p["est_seconds_per_call"]):
+                sys.exit(f"[fatal] STAGE5_EIGHT_LATER {e['name']}: the cost model gives another estimate than {p['name']}'s")
+        e["extends"] = {"stage": 5, "partners": [p["name"] for p in ps], "of_realizations": [int(arg_of(p, "--realization")) for p in ps],
+                        "differs_by": "--realization and --run-name (the run name, realization replaced)",
+                        "why": "stage 5's eight-parameter analysis on five more realizations (approved 26 Nov); the paper's key ObsHost keeps its five "
+                               "until these runs exist (paper_prd build_values.KEY_REALIZATIONS_HELD; notes/MACRO_REQUESTS.md J)"}
         out.append(_hold_if_surveys_missing(e, cat))
     return out
 
@@ -2032,6 +2090,7 @@ def main():
                 e["data_exists"] = False
     st[5] = build_stage5(r5, smap.get(STAGE5_SET))
     st[5] += build_stage5_later(smap.get(STAGE5_SET), st[5])        # (B) 25 Nov: appended after the fifteen
+    st[5] += build_stage5_eight_later(smap.get(STAGE5_SET), st[5])  # (D) 26 Nov: appended after the twenty-five
     vs = {"V8": build_v8(r5, hd_lane=hd.get("lane"))}
     vs["V8"] += build_v8_later(vs["V8"], hd_lane=hd.get("lane"))     # (A) 25 Nov: appended after the six
     if isinstance(hd.get("injections_exist"), dict) and not P.present_lane(hd.get("lane") or ""):

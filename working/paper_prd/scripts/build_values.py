@@ -652,7 +652,11 @@ SAMPLER_FLAGS = ("--sample", "--auto-switch-sample", "--auto-switch-cpi", "--ini
 # code); key HDHost's realizations are STAGE_V_KEY_RUNS' own list. notes/MACRO_REQUESTS.md J gives the edit that extends each to ten.
 # 25 Nov, later: the ten grids of group C (two_tracers_{two_populations,one_population}/.../peak_f0p30_s1/realization_1{06..10}) finished,
 # so HDPops and HDAssumed read all ten (MACRO_REQUESTS J); HDHost keeps STAGE_V_KEY_RUNS' five until group A has run.
-KEY_REALIZATIONS_HELD = {}
+# 26 Nov (approved by the owner): analysis_16's make_runlist.py added stage 5's eight-parameter runs on 106-110 (STAGE5_EIGHT_LATER, run
+# names .../host_dependent_obslike/realization_1{06..10}_unif_then_rslice, queued, not run), which match key ObsHost's pattern: ObsHost
+# reads its five until they exist, and so do its paired macros (NrealObs, ObsLB..., HWObsHost, HWObsSingle, CostObsSingleHost; the
+# production stage's readers placeholder_results._runlist_realizations and classes.map_block apply this hold too). MACRO_REQUESTS J.
+KEY_REALIZATIONS_HELD = {"ObsHost": (100, 101, 102, 103, 105)}
 
 
 def held_realizations(key, reals):
@@ -2811,6 +2815,8 @@ Q_DESC = {"Hzero": "H0", "fAGN": "f_AGN (fraction of mergers hosted by AGN)", "M
           "LognGal": "log10 n_gal", "LognAGN": "log10 n_AGN", "RateRatio": "merger rate per AGN over merger rate per galaxy"}
 
 
+# 26 Nov (notes/MACRO_REQUESTS.md L2): realization-A half-widths printed to two significant figures instead of their interval's decimals
+HALFWID_TWO_SIG = {("KnownNone", "Hzero")}
 # 23 Nov: keys whose posteriors lie at a prior edge print only these macros (no interval, no combined posterior): key -> {macro suffix:
 # (quantity, part, statistic)}. HDAssumedTwice (population assumed, twice the offsets): realization A's median of H0, to be quoted against
 # the upper prior edge, and its 90% upper limit on f_AGN (notes/MACRO_REQUESTS.md G1)
@@ -3094,19 +3100,21 @@ def build_coverage(K, fin, srcf):
         add(f"{k}{qn}Inside", cls, wrap(word(n)), n, "realizations", f"number of the {N} realizations of {what}, printed as a word{tail}", src,
             "skeleton,keys", extra=ex)
         if k in COVERAGE_OUTSIDE and qn == "Hzero":
-            out = {r: rows[r] for r in outside}
+            # 26 Nov (notes/MACRO_REQUESTS.md L2): the realization with the lowest (highest) H0 median among ALL the key's realizations, without
+            # the condition that its interval miss the input (until 26 Nov: among those outside only; the same realizations, 109 and 107, then)
+            out = dict(rows)
             if not out:
-                continue          # no realization outside: the two macros are not defined
+                continue
             for suf, r, w in (("Lo", min(out, key=lambda r_: out[r_]["median"]), "lowest"), ("Hi", max(out, key=lambda r_: out[r_]["median"]), "highest")):
                 v = out[r]
                 r_, d = fci(v["median"], v["ci90"][0], v["ci90"][1])
                 srco = ({"files": [rel(PRD_.key_dir(sp, r) / "summary.json")], "computation": f"posterior.{par} of the realization's summary.json"} if f_ else
                         dict(srcf([k]), placeholder_source=f"the summaries that exist ({', '.join(map(str, rows))}; the key waits for the others)"))
                 add(f"{k}{qn}Outside{suf}", cls, wrap(r_), {"median": v["median"], "ci90": list(v["ci90"])}, "km/s/Mpc",
-                    f"{w} H0 median among the realizations of key {k} ({E['events']}; {E['analysis']}; {E['catalogs']}) whose own 90% equal-tailed "
-                    f"interval of H0 (the run's summary.json posterior.{par}.ci90) does NOT contain the input H0 = {x0:g} km/s/Mpc (those {k}{qn}Inside "
-                    f"does not count): realization {r} ({v['side']} the input), its median and 90% equal-tailed interval printed as {k}{qn} prints "
-                    f"realization A", srco, "skeleton,keys",
+                    f"{w} H0 median among all the realizations of key {k} ({E['events']}; {E['analysis']}; {E['catalogs']}): realization {r} "
+                    f"({'its interval contains' if v['inside'] else v['side'] + ', its interval misses'} the input H0 = {x0:g} km/s/Mpc), its median and "
+                    f"90% equal-tailed interval (the run's summary.json posterior.{par}) printed as {k}{qn} prints realization A (26 Nov: among all "
+                    f"realizations; the name is kept)", srco, "skeleton,keys",
                     extra={"decimals": d, "realization": r, "side": v["side"], "input": x0, "outside": outside})
 
 
@@ -3156,8 +3164,13 @@ def build_keys():
                         add(base + pc, cls, wrap(fnum(v, d)), v, Q["units"], f"{w} of {mean}", srcq, "skeleton,keys")
                 if part == "A" and q in ("Hzero", "fAGN"):
                     hwv = 0.5 * (sm["ci90"][1] - sm["ci90"][0])
-                    add(base + "HalfWid", cls, wrap(fnum(hwv, d)), hwv, Q["units"],
-                        f"half of the full 90% width ({base}Wid) of {mean}: the precision of one catalog of 1000 mergers, to quote beside a bias", srcq, "skeleton,keys")
+                    # 26 Nov (notes/MACRO_REQUESTS.md L2, approved): KnownNoneHzeroHalfWid to two significant figures (it printed "6" beside
+                    # MassScaleShareKnown, computed from the unrounded widths); every other HalfWid at its interval's decimals
+                    two_sig = (key, q) in HALFWID_TWO_SIG
+                    add(base + "HalfWid", cls, wrap(fsig(hwv, 2) if two_sig else fnum(hwv, d)), hwv, Q["units"],
+                        f"half of the full 90% width ({base}Wid) of {mean}: the precision of one catalog of 1000 mergers, to quote beside a bias"
+                        + (", two significant figures" if two_sig else ""), srcq, "skeleton,keys",
+                        extra={"rounding": "two significant figures"} if two_sig else None)
                 if (q == "fAGN" and key == "CtrlZero") or (q in ("LognGal", "LognAGN")):
                     add(base + "UL", cls, wrap(fnum(sm["ul90"], max(d, 2))), sm["ul90"], Q["units"], f"90% upper limit (90th percentile) of {mean}", srcq, "skeleton,keys",
                         extra={"bounds": sm["bounds"]} if "bounds" in sm else None)
@@ -3688,6 +3701,295 @@ def build_hd_redraw():
 
 
 # ============================================================================================= #
+# 26 Nov: the revision after the third review (REVISION_DECISIONS.md item 14, b and k; REVIEW_3.md M2, S5): the common realizations of
+# Sec. IV E, Table III's column of single-realization half-widths and its numerals, the AGN fraction of the detected mergers over key
+# ObsAssumed's realizations, the pixel-size sequence (scripts/skyres.py build_sequence). Claims 'revision,...' (not 'skeleton': these
+# macros are not one key's; the audit's J11-J13 and S14 check their black/red state by own code).
+# ============================================================================================= #
+REV_DEFINITIONS = """## Definitions of the macros added on 26 Nov (revision after the third review; REVISION_DECISIONS.md item 14k)
+
+- **The common realizations of Sec. IV E, `\\NrealHDCommon` (a word), `\\NrealHDCommonNum` (a numeral).** The realizations present in
+  every one of keys `HDHost`, `HDSingle`, `HDPops`, `HDAssumed` as `values/production_map.json` names them (each key's own selection:
+  `KEY_REALIZATIONS_HELD`, `STAGE_V_KEY_RUNS`): the intersection of their four lists. It follows the keys (when `HDHost` is extended to
+  ten, notes/MACRO_REQUESTS.md J, it becomes ten by itself).
+- **`\\<Key>CommonHzeroComb`, `...CombWid`, `...CombHalfWid`, `...CL` and `\\<Key>CommonfAGNComb`, `...CL`** (Key = `HDHost`, `HDSingle`,
+  `HDPops`, `HDAssumed`): the posterior of H0 (f_AGN) combined over the common realizations by the code of the key's own `Comb`
+  (`run_posteriors.combined`: grids, the corrected ln L summed; nested runs, the product of kernel densities), printed as every `Comb`
+  (median and 90% equal-tailed interval, PDG decimals); `CombWid` the full 90% width at the Comb's decimals; `CombHalfWid` half of it
+  to two significant figures; `CL` the two-sided credible level of the input in percent (`>99.99` near 100%). With `HDHost` on its own
+  realizations these equal `\\HDHostHzeroComb`. Black when the key is a production result and every summary of the common realizations
+  exists; red otherwise, the input with a 90% half-width of 0.8 km/s/Mpc (H0) or 0.03 (f_AGN) for five realizations, scaled by
+  sqrt(5/N), level 0. Fig. 7 (`figures/fig6_host_dependent`) draws these posteriors.
+- **Table III's half-width column, `\\<Key>HzeroHalfWidMean`, `...Min`, `...Max`**, for every row of Table III (`main.tex` of git HEAD
+  9ba4124, label `tab:results`) with an interior maximum (not `HDNone`: its combined H0 prints a 90% upper limit, `\\HDNoneHzeroCombUL`):
+  the mean, smallest and largest over the key's realizations (`values/production_map.json`) of the 90% half-width of H0 of one
+  realization, half the width of the run's `summary.json` `posterior.H0.ci90` (the interval the key's per-realization macros print),
+  two significant figures (`classes.f2sig`, as the `\\HW...` macros). Black when the key is a production result; red otherwise, over
+  the summaries that exist, else realization A's placeholder half-width for all three. `HDHost` and `ObsHost` are the same numbers as
+  `\\HWHost[Min|Max]` and `\\HWObsHost[Min|Max]` (the same runs, realizations and computation) and are defined as those macros.
+- **Numerals for Table III, `\\Nreal<...>Num`**: each count macro Table III uses (`\\NrealKnown`, `\\NrealKnownAlone`, `\\NrealFlux`,
+  `\\NrealFree`, `\\NrealSingle`, `\\NrealHDAssumed`, `\\NrealHDSingle`, `\\NrealHD`, `\\NrealHDNone`, `\\NrealObsAssumed`,
+  `\\NrealObsSingle`, `\\NrealObs`, `\\NrealObsNone`) printed as a numeral; the same value and source.
+- **`\\ObsAssumedfDetMean`, `\\ObsAssumedfDetMin`, `\\ObsAssumedfDetMax`**: the AGN-hosted fraction of the detected mergers
+  (`realised.realised_f_agn` of each realization's events metadata, `events_meta_marked_dmu0p10_dmuG5_obslike.json`, as
+  `\\ObsHDfDetMean` reads it) over the realizations of key `ObsAssumed`: mean, smallest, largest, three decimals.
+- **The pixel-size sequence, `\\SkyResHalfShiftHzero<Mean|Min|Max>`, `\\SkyResQuarterShiftHzero<Mean|Min|Max>`**: see the sky-resolution
+  definitions above (scripts/skyres.py, "26 Nov").
+- **notes/MACRO_REQUESTS.md L1.** `\\HWHDPops`, `\\HWHDPopsMin`, `\\HWHDPopsMax`: mean, smallest, largest over the realizations of
+  `\\HWHost` (its record in classes.py; five now, ten when key HDHost is) of the 90% half-width of H0 of one realization of key `HDPops`
+  (populations known), two significant figures; black when `\\HWHost` is and every summary exists. `\\HWObsPops`: the same mean for key
+  `ObsPops` on the realizations of `\\HWObsHost`, red while `\\HWObsHost` is (its value then from the summaries that exist).
+  `\\KnownBothHzeroCombHalfWid`: half of `\\KnownBothHzeroCombWid` (unrounded), two significant figures. `\\MCMixedfMedCorrTwoK`,
+  `\\MCMixedfMedCorrThirtyTwoK`: Analysis 14's mixed set, the mean over the redraws of the median of f_AGN with the Monte Carlo correction
+  of Eq. (A2) (each scan's bias-corrected posterior: ln L + sigma_i^2/2 per merger - N/(2 N_eff), the correction of the production runs);
+  `\\MCMixedfMed<TwoK|ThirtyTwoK>` are the same redraws' medians without it (each scan's uncorrected summary). `\\MockfAGNHalf`: the
+  input f_AGN of the sets with half of the mergers hosted by AGN (`events_meta_fagn0p50_corepop.json`, planted_f_agn).
+  `\\MockzInjMax`: the largest redshift at the input H0 of a detected injection of the reference realization's production injection set
+  (KnownBoth's realization A, `injections_targeted.h5`), two decimals. `\\MockNInjDet`: the number of its detected injections (thin spaces
+  between groups of digits); `\\MockNInjBeyondZmaxHundred`: how many of them lie beyond z_max = `\\NormZmaxProd` when their luminosity
+  distances are converted at H0 = 100 (a word). The quarter-pixel range is `\\SkyResQuarterShiftHzero<Min|Max>` above.
+- **notes/MACRO_REQUESTS.md L2.** `\\HDSingleHzeroOutsideLo`, `...Hi` are now the realizations of key HDSingle with the lowest and the highest
+  H0 median among all of them (no condition on the interval; the same realizations as before on 26 Nov). `\\KnownNoneHzeroHalfWid` prints
+  two significant figures.
+"""
+HD_COMMON_KEYS = ("HDHost", "HDSingle", "HDPops", "HDAssumed")
+COMMON_PH_HW = {"Hzero": SUBSET_PH_HW, "fAGN": 0.03}     # red: 90% half-widths of five realizations' combination (scaled by sqrt(5/N))
+# Table III of main.tex at git HEAD 9ba4124 (label tab:results), its rows in order: (key, the count macro of its realization column)
+TABLE3_ROWS = (("KnownBoth", "NrealKnown"), ("KnownGal", "NrealKnownAlone"), ("KnownNone", "NrealKnownAlone"), ("FluxEighteen", "NrealFlux"),
+               ("FreeEighteen", "NrealFree"), ("SingleBoth", "NrealSingle"), ("SingleNone", "NrealSingle"), ("HDAssumed", "NrealHDAssumed"),
+               ("HDSingle", "NrealHDSingle"), ("HDHost", "NrealHD"), ("HDNone", "NrealHDNone"), ("ObsAssumed", "NrealObsAssumed"),
+               ("ObsSingle", "NrealObsSingle"), ("ObsHost", "NrealObs"), ("ObsNone", "NrealObsNone"))
+# keys whose existing classes.py half-width macro is exactly <Key>HzeroHalfWid<Mean|Min|Max> (the key's runs and realizations, half the
+# width of summary.json posterior.H0.ci90): the new names are defined as those macros
+TABLE3_HW_ALIAS = {"HDHost": "HWHost", "ObsHost": "HWObsHost"}
+OBS_DET_STEM = "marked_dmu0p10_dmuG5_obslike"       # the observed-like host-dependent events (as ObsHDfDetMean)
+
+
+def build_revision():
+    """26 Nov (REV_DEFINITIONS): the macros of the revision after the third review. Runs after build_requests (it reads the registry:
+    the Nreal... words, the HW... macros of classes.py, HDNoneHzeroCombUL, SkyResMCMeanShiftHzero)."""
+    import classes as CLS
+    import production as PRD_
+    import run_posteriors as RP
+    import skyres as SK
+    specs = PRD_.load_map().get("keys", {})
+    K = json.loads((OUT / "values" / "placeholder_results.json").read_text())["keys"]
+    v = {r["name"]: r for r in REG}
+    word = lambda n: NUM_WORD.get(n, "zero" if n == 0 else str(n))
+    # ---- (a) the common realizations of Sec. IV E and the four keys combined over them
+    common = sorted(set.intersection(*(set(specs[k]["realizations"]) for k in HD_COMMON_KEYS)))
+    N = len(common)
+    rc = ", ".join(map(str, common))
+    src_n = {"file": rel(PRD_.PMAP), "computation": "intersection of the realizations of keys " + ", ".join(HD_COMMON_KEYS) + " in values/production_map.json ("
+             + "; ".join(f"{k}: {specs[k]['realizations']}" for k in HD_COMMON_KEYS) + ")"}
+    for nm, r_, how in (("NrealHDCommon", word(N), "a word"), ("NrealHDCommonNum", str(N), "a numeral")):
+        add(nm, "plain", r_, N, "realizations", f"number of the common realizations of Sec. IV E, the realizations present in every one of keys HDHost, "
+            f"HDSingle, HDPops and HDAssumed ({rc}), printed as {how}", src_n, "revision,common",
+            extra={"realizations": common, "keys": {k: list(specs[k]["realizations"]) for k in HD_COMMON_KEYS}})
+    for k in HD_COMMON_KEYS:
+        sp, E = specs[k], K[k]
+        dirs = [PRD_.key_dir(sp, r) for r in common]
+        have = bool(E.get("final")) and bool(dirs) and all((d / "summary.json").exists() for d in dirs)
+        desc = f"[key {k}] {E['events']}; {E['analysis']}; {E['catalogs']}"
+        for q, par in (("Hzero", "H0"), ("fAGN", "f_agn")):
+            base = f"{k}Common{q}"
+            units = E["quantities"][q]["units"]
+            what = f"{Q_DESC[q]}, {desc}, combined over the {N} common realizations of Sec. IV E ({rc}; NrealHDCommon)"
+            if have:
+                s, _x, _p, x0 = RP.combined(dirs, par)
+                lev = float(s["level_of_input"])
+                src = {"files": [rel(d / "summary.json") for d in dirs],
+                       "computation": "run_posteriors.combined over the common realizations, the code of the key's own Comb ("
+                                      + ("grids: the corrected ln L summed" if sp["mode"] == "grid" else "nested runs: the product of kernel densities")
+                                      + "); placeholder_results.summarize_xp"}
+                cls, wrap = "plain", (lambda t: t)
+            else:
+                x0 = float(E["quantities"][q]["input"])
+                hw = COMMON_PH_HW[q] * math.sqrt(5.0 / max(N, 1))
+                s, lev = {"median": x0, "ci90": [x0 - hw, x0 + hw]}, 0.0
+                miss = [rel(d / "summary.json") for d in dirs if not (d / "summary.json").exists()] or [f"key {k} is not a production result"]
+                src = {"missing": "; ".join(miss[:4]) + (" ..." if len(miss) > 4 else ""), "key": k,
+                       "placeholder_source": f"invented: the input {x0:g} with a 90% half-width of {hw:.4g} ({COMMON_PH_HW[q]:g} for five "
+                                             "realizations, scaled by sqrt(5/N)), level 0"}
+                cls, wrap = "ph", (lambda t: f"\\ph{{{t}}}")
+            r_, d = fci(s["median"], s["ci90"][0], s["ci90"][1])
+            add(base + "Comb", cls, wrap(r_), {kk: s[kk] for kk in ("median", "ci68", "ci90", "level_of_input") if kk in s}, units,
+                f"{what} (median and 90% equal-tailed interval)", src, "revision,common", extra={"decimals": d, "input": x0, "realizations": common})
+            if q == "Hzero":
+                w = s["ci90"][1] - s["ci90"][0]
+                add(base + "CombWid", cls, wrap(fnum(w, d)), w, units, f"full width of the 90% interval of {what}", src, "revision,common",
+                    extra={"decimals": d})
+                t2, d2 = CLS.f2sig(0.5 * w)
+                add(base + "CombHalfWid", cls, wrap(t2), 0.5 * w, units, f"half of the full 90% width ({base}CombWid) of {what}, two significant "
+                    f"figures", src, "revision,common", extra={"decimals": d2, "rounding": "two significant figures"})
+            add(base + "CL", cls, wrap(fpct(min(lev, 1.0 - 1e-9))), lev, "%", f"two-sided credible level at which the input {x0:g} lies in "
+                f"{base}Comb ({what})", src, "revision,common", extra={"input": x0, "realizations": common})
+    # ---- (b) Table III: the single-realization 90% half-width of H0 over each row's realizations; numerals of the count macros
+    for k, _n in TABLE3_ROWS:
+        if f"{k}HzeroCombUL" in v or k in KEY_MACROS_ONLY:
+            continue            # its combined H0 prints a 90% upper limit (or lies at a prior edge): no half-width
+        sp, E = specs[k], K[k]
+        reals = list(sp["realizations"])
+        desc = f"[key {k}] {E['events']}; {E['analysis']}; {E['catalogs']}"
+        names = {"Mean": "mean", "Min": "smallest", "Max": "largest"}
+        if k in TABLE3_HW_ALIAS:
+            a = TABLE3_HW_ALIAS[k]
+            if v[a]["class"] == "plain":
+                per = v[a]["extra"]["per_realization"]
+                assert sorted(int(r) for r in per) == sorted(reals), (k, a, sorted(per), reals)
+                own = [0.5 * (lambda b: b["ci90"][1] - b["ci90"][0])(json.loads((PRD_.key_dir(sp, r) / "summary.json").read_text())["posterior"]["H0"])
+                       for r in reals]
+                assert abs(float(np.mean(own)) - v[a]["value"]) < 1e-12 and abs(min(own) - v[a + "Min"]["value"]) < 1e-12, (k, a)
+            for suf, w_ in names.items():
+                r0 = v[a + ("" if suf == "Mean" else suf)]
+                add(f"{k}HzeroHalfWid{suf}", r0["class"], r0["render"], r0["value"], r0["units"],
+                    f"{w_} over the {len(reals)} realizations of key {k} ({desc}) of the 90% half-width of H0 of one realization (half the width of "
+                    f"summary.json posterior.H0.ci90), two significant figures (Table III); defined as {a}{'' if suf == 'Mean' else suf}, which "
+                    f"prints exactly this (the same runs, realizations and computation)", dict(r0["source"]), "revision,table3",
+                    extra=dict(r0["extra"], alias_of=a + ("" if suf == "Mean" else suf), realizations=reals))
+            continue
+        per, files = {}, []
+        for r in reals:
+            p = PRD_.key_dir(sp, r) / "summary.json"
+            if p.exists():
+                b = json.loads(p.read_text())["posterior"]["H0"]
+                per[r] = 0.5 * (b["ci90"][1] - b["ci90"][0])
+                files.append(rel(p))
+        final = bool(E.get("final"))
+        if final:
+            assert len(per) == len(reals), (k, sorted(per), reals)
+            vals, cls, wrap = list(per.values()), "plain", (lambda t: t)
+            src = {"files": files, "computation": "half the width of posterior.H0.ci90 of each realization's summary.json; mean, smallest, largest"}
+        else:
+            if per:
+                vals, how = list(per.values()), f"the summaries that exist ({', '.join(map(str, per))}; the key waits for the others)"
+            else:
+                A = E["quantities"]["Hzero"]["A"]
+                vals, how = [0.5 * (A["ci90"][1] - A["ci90"][0])], "realization A's placeholder half-width (placeholder_results.json)"
+            cls, wrap = "ph", (lambda t: f"\\ph{{{t}}}")
+            src = {"missing": E["stage"], "key": k, "placeholder_source": how, "json": rel(OUT / "values" / "placeholder_results.json")}
+        for suf, w_ in names.items():
+            x = float({"Mean": np.mean, "Min": min, "Max": max}[suf](vals))
+            t2, d2 = CLS.f2sig(x)
+            add(f"{k}HzeroHalfWid{suf}", cls, wrap(t2), x, "km/s/Mpc",
+                f"{w_} over the {len(reals)} realizations of key {k} ({desc}) of the 90% half-width of H0 of one realization (half the width of "
+                f"summary.json posterior.H0.ci90), two significant figures (Table III)", src, "revision,table3",
+                extra={"decimals": d2, "rounding": "two significant figures", "realizations": reals, "per_realization": per})
+    for nm in dict.fromkeys(n for _k, n in TABLE3_ROWS):
+        r0 = v[nm]
+        add(nm + "Num", r0["class"], str(int(r0["value"])), r0["value"], r0["units"], f"{nm} printed as a numeral (Table III): {r0['meaning']}",
+            dict(r0["source"]), r0["claim"], extra=dict(r0["extra"], numeral_of=nm))
+    # ---- (c) the AGN fraction of the detected mergers over key ObsAssumed's realizations (as ObsHDfDetMean reads it)
+    reals = list(specs["ObsAssumed"]["realizations"])
+    files = {r: DATA / f"seed{r}" / "events" / f"events_meta_{OBS_DET_STEM}.json" for r in reals}
+    per = {r: float(jload(p)["realised"]["realised_f_agn"]) for r, p in files.items()}
+    for suf, fn, w_ in (("Mean", np.mean, "mean"), ("Min", min, "smallest"), ("Max", max, "largest")):
+        x = float(fn(list(per.values())))
+        add(f"ObsAssumedfDet{suf}", "plain", fnum(x, 3), x, "", f"AGN-hosted fraction of the detected mergers of the host-dependent sets "
+            f"(observed-like spectrum; input 0.30), the {w_} over the {len(reals)} realizations of key ObsAssumed ({', '.join(map(str, reals))}); "
+            f"read as ObsHDfDetMean reads it", {"files": [rel(p) for p in files.values()], "key": "realised.realised_f_agn",
+                                                "computation": f"{w_} over the realizations"}, "mock,obslike", extra={"per_realization": per, "decimals": 3})
+    # ---- (d) the pixel-size sequence (scripts/skyres.py)
+    SK.build_sequence(add, REG)
+    # ---- (e) notes/MACRO_REQUESTS.md L1 (26 Nov, the text pass on REVIEW_3) and the coordinator's two injection counts
+    build_revision_l1(specs, K, v, CLS, PRD_)
+
+
+def build_revision_l1(specs, K, v, CLS, PRD_):
+    """26 Nov, notes/MACRO_REQUESTS.md L1 (REV_DEFINITIONS, last items): HWHDPops[Min|Max], HWObsPops, KnownBothHzeroCombHalfWid,
+    MCMixedfMedCorr<TwoK|ThirtyTwoK>, MockfAGNHalf, MockzInjMax; and MockNInjDet, MockNInjBeyondZmaxHundred (the end of the redshift grid).
+    (SkyResQuarterShiftHzero<Min|Max> are skyres.build_sequence's.)"""
+    # HWHDPops, HWObsPops: the populations known (keys HDPops, ObsPops) on the realizations of HWHost / HWObsHost (the counterparts of
+    # HWHDSingle, HWObsSingle); black when the host macro is black and every summary exists, red otherwise (the summaries that exist)
+    cm = CLS.mapped()["macros"]
+    for nm, key, host, sufs in (("HWHDPops", "HDPops", "HWHost", ("", "Min", "Max")), ("HWObsPops", "ObsPops", "HWObsHost", ("",))):
+        sp, E = specs[key], K[key]
+        reals = list((cm.get(host) or {}).get("realizations") or [])
+        per, files = {}, []
+        for r in reals:
+            p = PRD_.key_dir(sp, r) / "summary.json"
+            if r in sp["realizations"] and p.exists():
+                b = json.loads(p.read_text())["posterior"]["H0"]
+                per[r] = 0.5 * (b["ci90"][1] - b["ci90"][0])
+                files.append(rel(p))
+        black = bool(reals) and v[host]["class"] == "plain" and bool(E.get("final")) and len(per) == len(reals)
+        if per:
+            vals = list(per.values())
+            how = f"the summaries of key {key} on the realizations of {host} ({', '.join(map(str, per))})"
+        else:
+            A = E["quantities"]["Hzero"]["A"]
+            vals, how = [0.5 * (A["ci90"][1] - A["ci90"][0])], f"realization A's placeholder half-width of key {key}"
+        src = ({"files": files, "computation": "half the width of posterior.H0.ci90 of each summary; mean, smallest, largest"} if black else
+               {"missing": f"{host} is red ({'; '.join(v[host]['source'].get('missing', '').split('; ')[:2])})" if v[host]["class"] != "plain" else
+                f"summaries of key {key}", "key": key, "placeholder_source": how})
+        what = (f"the 90% half-width of H0 of one realization (half the width of summary.json posterior.H0.ci90), populations known (key {key}: the two "
+                f"populations at their inputs, both catalogs, {'peak-dominated' if key == 'HDPops' else 'observed-like'} spectrum), on the realizations of "
+                f"{host} ({', '.join(map(str, reals))}; the counterpart of HW{'HD' if key == 'HDPops' else 'Obs'}Single)")
+        for suf in sufs:
+            x = float({"": np.mean, "Min": min, "Max": max}[suf](vals))
+            t2, d2 = CLS.f2sig(x)
+            w_ = {"": "mean", "Min": "smallest", "Max": "largest"}[suf]
+            add(nm + suf, "plain" if black else "ph", t2 if black else f"\\ph{{{t2}}}", x, "km/s/Mpc", f"{w_} over the realizations of {what}, two "
+                f"significant figures", src, "revision,hw", extra={"decimals": d2, "rounding": "two significant figures", "realizations": reals,
+                                                                   "per_realization": per, "host": host})
+    # KnownBothHzeroCombHalfWid: half of KnownBothHzeroCombWid (unrounded), two significant figures
+    r0 = v["KnownBothHzeroCombWid"]
+    hwk = 0.5 * float(r0["value"])
+    t2, d2 = CLS.f2sig(hwk)
+    add("KnownBothHzeroCombHalfWid", r0["class"], t2 if r0["class"] == "plain" else f"\\ph{{{t2}}}", hwk, r0["units"],
+        f"half of the full 90% width (KnownBothHzeroCombWid, unrounded) of KnownBothHzeroComb, two significant figures: {r0['meaning']}",
+        dict(r0["source"]), "revision,keys", extra={"decimals": d2, "rounding": "two significant figures"})
+    # MCMixedfMedCorr<TwoK|ThirtyTwoK>: Analysis 14's mixed set, the mean over the redraws of the posterior median of f_AGN of the posterior with
+    # the Monte Carlo correction of the production runs (each scan's summary_bias_corrected: ln L + sigma_i^2/2 summed - N/(2 N_eff), the
+    # --half-variance-correction of every production run); MCMixedfMed<...> are the same redraws' medians WITHOUT it (each scan's 'summary'):
+    # mean of the corrected medians = median_mean - first_order_bias_of_median (aggregate_mc_accuracy.stats_block)
+    S = jload(A14_SUMMARY) if A14_SUMMARY.exists() else None
+    B = _a14_cfg(S, "mixed")
+    for ns in (2000, 32000):
+        nw = NS_WORD[ns]
+        st = None if B is None else (B["by_nsamp"].get(str(ns)) or {}).get("f")
+        meaning = (f"mean over redraws of the posterior median of f_AGN at {ns} samples per event WITH the Monte Carlo correction of Eq. (A2) "
+                   f"(sigma_i^2/2 per merger; Analysis 14's bias-corrected posterior, which also carries -N/(2 N_eff) of the selection term, as "
+                   f"every production run), mixed set (input f_AGN 0.30, seed 100); MCMixedfMed{nw} is the same without it")
+        if st is not None:
+            x = float(st["median_mean"] - st["first_order_bias_of_median"])
+            add(f"MCMixedfMedCorr{nw}", "plain", fnum(x, 3), x, "", meaning,
+                {"file": rel(A14_SUMMARY), "computation": "configs.b.by_nsamp.<N>.f: median_mean - first_order_bias_of_median (the mean of the scans' "
+                 "summary_bias_corrected medians; aggregate_mc_accuracy.stats_block)"}, "appendixA,item4",
+                extra={"uncorrected": st["median_mean"], "first_order_bias_of_median": st["first_order_bias_of_median"], "decimals": 3})
+        else:
+            add_ph(f"MCMixedfMedCorr{nw}", r"\ph{XX}", "", meaning, A14_RUN, "appendixA,item4")
+    # MockfAGNHalf: the input f_AGN of the sets with half of the mergers hosted by AGN (as MockfAGNTenth)
+    ph_ = DATA / "seed100" / "events" / "events_meta_fagn0p50_corepop.json"
+    fh = float(jload(ph_)["planted_f_agn"])
+    add("MockfAGNHalf", "plain", fnum(fh, 2), fh, "", "input f_AGN of the sets with half of the mergers hosted by AGN (design value; as MockfAGNTenth)",
+        {"file": rel(ph_), "key": "planted_f_agn"}, "mock,validation")
+    # the reference realization's production injection set (KnownBoth's realization A): its detected injections, the most distant at the input
+    # H0 (MockzInjMax, two decimals), their number, and how many lie beyond the end of the redshift grid (ZMAX_PROD) at H0 = 100, the upper edge
+    # of the prior (luminosity distances converted by z_of_dl, flat LCDM with the mocks' Om0)
+    sA = json.loads((PRD_.key_dir(specs["KnownBoth"], specs["KnownBoth"]["realization_A"]) / "summary.json").read_text())
+    pinj = Path(sA["injections_file"])
+    with h5py.File(pinj, "r") as h:
+        dl = np.asarray(h["dL"][()], float)
+        n_att = int(h.attrs["n_detected"])
+        h0_att = float(h.attrs["cosmology_H0"])
+    assert n_att == len(dl) and abs(h0_att - IN["H0"]) < 1e-9, (n_att, len(dl), h0_att)
+    zin, z100 = z_of_dl(dl, IN["H0"]), z_of_dl(dl, 100.0)
+    srcI = {"file": rel(pinj), "computation": "the file holds the detected injections only (attrs n_detected = their number); dL converted to z by "
+                                              "build_values.z_of_dl (flat LCDM, Om0 of the mocks)"}
+    zmx = float(zin.max())
+    add("MockzInjMax", "plain", fnum(zmx, 2), zmx, "", f"largest redshift, at the input H0 = {IN['H0']:g}, of a detected injection of the reference "
+        f"realization's production injection set ({pinj.name}, the set of key KnownBoth's realization A), two decimals", srcI, "mock,appendixA")
+    add("MockNInjDet", "plain", f"{len(dl):,}".replace(",", "\\,"), len(dl), "injections", f"number of detected injections in the reference "
+        f"realization's production injection set ({pinj.name}), printed with thin spaces between groups of three digits", srcI, "mock,appendixA")
+    nb = int(np.sum(z100 > ZMAX_PROD))
+    add("MockNInjBeyondZmaxHundred", "plain", NUM_WORD.get(nb, "zero" if nb == 0 else str(nb)), nb, "injections",
+        f"number of the detected injections of that set that lie beyond the end of the redshift grid, z_max = {ZMAX_PROD:g} (NormZmaxProd), when "
+        f"their luminosity distances are converted at H0 = 100, the upper edge of the H0 prior (a word below 21)", dict(srcI, computation=srcI["computation"]
+        + f"; count of z_of_dl(dL, 100) > {ZMAX_PROD:g}"), "mock,appendixA", extra={"z_max_at_H0_100": float(z100.max())})
+
+
+# ============================================================================================= #
 # placeholders (red)
 # ============================================================================================= #
 
@@ -3838,6 +4140,7 @@ def compute():
     build_classes()
     build_density()
     build_requests()
+    build_revision()            # 26 Nov: after build_requests (it reads the registry)
     DIAG["grid_log"] = list(GRIDLOG)
     return REG, DIAG, TABLES, BAYES
 
@@ -3858,6 +4161,7 @@ def write_all():
          "Class: plain = design choice or mock input; teal = exploratory result (production replaces it); red = not yet computable (see placeholders.txt).",
          "Intervals are medians with 90% equal-tailed intervals unless stated. Full numbers, sources and containment records: values.json.", "",
          KEY_DEFINITIONS, "", CLASS_DEFINITIONS, "", density_definitions(), "", skyres_definitions(), "", REQ_DEFINITIONS, "", R2_DEFINITIONS, "",
+         REV_DEFINITIONS, "",
          "| macro | meaning | rendered | class | claim |", "|---|---|---|---|---|"]
     for r in reg:
         rr = r["render"].replace("|", "\\|")

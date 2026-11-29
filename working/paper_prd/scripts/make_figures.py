@@ -405,6 +405,7 @@ EQ_EVENTS_FILE = bv.EV_REF.name                              # fig1 (a, b): the 
 SLAB_DEC_DEG = 3.0       # half-thickness of the declination slab of panel (a)
 WEDGE_RA = (0.0, np.pi)  # right-ascension range of panel (a)
 WEDGE_ZMAX = 0.33
+FIG1_FLUX_LABELS = {}    # 26 Nov: the label of each completeness curve of (b), for the caption facts
 
 
 def fig1_mocks(outdir=None, stem=None):
@@ -506,26 +507,34 @@ def fig1_mocks(outdir=None, stem=None):
                f"{int(eg.sum())} galaxy-hosted and {int(ea.sum())} AGN-hosted detected mergers (of 1000) of the reference catalog ({EQ_EVENTS_FILE})")
 
     # ---- (b) completeness (top) and host redshifts (bottom) ----
+    # 26 Nov (REVIEW_3 S6): each curve labelled by its flux limit, the names of Table II (m < 21, 20, 19, 18; the MockMlim... macros), in
+    # the colour and line style of that limit (figstyle.FLUX), the label at the curve with a short leader line
     for i, (key, word, mlim) in enumerate(bv.RUNGS):
-        axb_c.plot(zmid, Cz[key], color=fs.COMP[i], lw=fs.LW, zorder=3 + i)
-    axb_c.set_ylim(0, 1.12)
+        cF, _mk, lsF = fs.FLUX[key]
+        axb_c.plot(zmid, Cz[key], color=cF, lw=fs.LW, ls=lsF, zorder=3 + i)
+    axb_c.set_ylim(0, 1.34)          # 26 Nov: room above the curves for the label of m < 21 (until 26 Nov 1.12)
     axb_c.set_yticks([0, 0.5, 1.0])
     axb_c.set_ylabel("completeness")
     axb_c.tick_params(axis="x", which="both", labelbottom=False)
     for i, (key, word, mlim) in enumerate(bv.RUNGS):
-        pct = VALUES["macros"][f"MockComp{word}"]["render"]
+        mtxt = unwrap_ph(VALUES["macros"][f"MockMlim{word}"]["render"])
+        chk_text(name, f"MockMlim{word}", str(mlim), "flux limit labelling a completeness curve")
+        cF = fs.FLUX[key][0]
         c = Cz[key]
-        ylev, side = {"m20": (0.62, "left"), "m19": (0.25, "right"), "m18": (0.55, "right")}.get(key, (None, None))
-        k = np.where(c < 0.5)[0]
-        if len(k):
-            j = int(np.where(c < ylev)[0][0])
-            zl = float(np.interp(ylev, c[j - 1:j + 1][::-1], zmid[j - 1:j + 1][::-1]))
-            right = side == "right"
-            axb_c.text(zl + (0.006 if right else -0.006), ylev, f"{pct}%", color=fs.COMP[i], ha="left" if right else "right",
-                       va="center", fontsize=fs.FS_TEXT, zorder=8, bbox=dict(fc="white", ec="none", pad=0.3, alpha=0.9))
+        lab = f"$m<{mtxt}$"
+        # the curve point the label points at: where it crosses ylev (m < 20, 19, 18), or its plateau at z = 0.30 (m < 21, complete inside
+        # the horizon); the label sits beside it, a leader line joins the two
+        ylev, dz, dy, ha = {"m21": (None, -0.012, 0.20, "right"), "m20": (0.62, -0.022, 0.17, "right"), "m19": (0.25, 0.030, 0.0, "left"),
+                            "m18": (0.55, 0.035, 0.0, "left")}[key]
+        if ylev is None:
+            zl, yl = 0.30, float(np.interp(0.30, zmid, c))
         else:
-            axb_c.text(0.335, 0.88, f"{pct}%", color=fs.COMP[i], ha="right", va="center", fontsize=fs.FS_TEXT)
-        chk(name, ("macros", f"MockComp{word}", "render"), pct, "completeness label")
+            j = int(np.where(c < ylev)[0][0])
+            zl, yl = float(np.interp(ylev, c[j - 1:j + 1][::-1], zmid[j - 1:j + 1][::-1])), ylev
+        axb_c.annotate(lab, xy=(zl, yl), xytext=(zl + dz, yl + dy), color=cF, ha=ha, va="center", fontsize=fs.FS_TEXT, zorder=8,
+                       bbox=dict(fc="white", ec="none", pad=0.3, alpha=0.9),
+                       arrowprops=dict(arrowstyle="-", color=cF, lw=0.7, shrinkA=0, shrinkB=1))
+        FIG1_FLUX_LABELS[key] = lab
     zb = np.arange(0.0, 0.3401, 0.01)
     hg = np.histogram(ev["z"][ev["host_type"] == 0], zb)[0]
     ha = np.histogram(ev["z"][ev["host_type"] == 1], zb)[0]
@@ -1176,6 +1185,20 @@ def draw_1d(ax, key, q, part, color, ls, lw=fs.LW, shade=False, zorder=4):
     return x, p, s
 
 
+def pointer(ax, x, p, frac, text, color, xytext, ha="left", va="center"):
+    """26 Nov (REVIEW_3 S6): a label that points at its curve: text at xytext (data units), a thin leader line in the curve's colour to
+    the curve point where the cumulative mass reaches frac."""
+    c = np.concatenate([[0.0], np.cumsum(0.5 * (p[1:] + p[:-1]) * np.diff(x))])
+    c /= c[-1]
+    xx = float(np.interp(frac, c, x))
+    yy = float(np.interp(xx, x, p))
+    return ax.annotate(text, xy=(xx, yy), xytext=xytext, color=color, ha=ha, va=va, fontsize=fs.FS_TEXT, zorder=9,
+                       arrowprops=dict(arrowstyle="-", color=color, lw=0.7, shrinkA=1.5, shrinkB=1.0))
+
+
+FIG9_LABELS = {}         # 26 Nov: the in-figure labels of fig9_validation, for the caption facts
+
+
 def label_at(ax, x, p, frac_x, text, color, dx=0.0, dy=0.0, ha="left", va="center", **kw):
     """Direct label placed at the curve point where the cumulative mass reaches frac_x, shifted by (dx, dy) in data units."""
     c = np.concatenate([[0.0], np.cumsum(0.5 * (p[1:] + p[:-1]) * np.diff(x))])
@@ -1190,9 +1213,17 @@ def fig2_anchor():
     name = "fig2_anchor"
     fig, (axa, axb) = plt.subplots(1, 2, figsize=(fs.PAGE, 2.9), layout="constrained", gridspec_kw=dict(width_ratios=[1.0, 1.25]))
     k = "KnownBoth"
-    cA, cC = kcol(k, fs.BOTH, 0), kcol(k, fs.BOTH, 0)
-    draw_joint(axa, PHJ[k]["joint"]["A"], cA, ls="--", fill=False)
-    draw_joint(axa, PHJ[k]["joint"]["Comb"], cC, ls="-", fill=True, alpha=0.35)
+    cA, cC = kcol(k, fs.acolor("known_both"), 0), kcol(k, fs.acolor("known_both"), 0)
+    # 26 Nov (REVIEW_3 S7): one analysis, its line style (solid); the reference realization an outline, the combination filled
+    jA = draw_joint(axa, PHJ[k]["joint"]["A"], cA, ls=fs.als("known_both"), fill=False)
+    jC = draw_joint(axa, PHJ[k]["joint"]["Comb"], cC, ls=fs.als("known_both"), fill=True, alpha=0.35)
+
+    def edge(j, side):
+        """(x, y) of the top or bottom of a 90% region (the highest or lowest lattice row inside it, its mean x)."""
+        x_, y_, P_, lev_ = j
+        ii, jj = np.where(np.asarray(P_) >= lev_)
+        jr = jj.max() if side == "top" else jj.min()
+        return float(np.mean(np.asarray(x_)[ii[jj == jr]])), float(np.asarray(y_)[jr])
     axa.plot([IN_H0], [IN_F], marker="+", ms=11, mew=1.6, color=fs.INPUT, zorder=8)
     for part in ("A", "Comb"):
         chk_key(name, k, "Hzero", part)
@@ -1201,14 +1232,18 @@ def fig2_anchor():
     axa.set_ylim(0.13, 0.43)
     axa.set_xlabel(fs.H0_LABEL)
     axa.set_ylabel(r"$f_{\rm AGN}$")
-    fs.label(axa, 70.55, 0.372, "realization A", cA, ha="left", va="bottom")
-    fs.label(axa, 69.35, 0.282, "combined over\nrealizations", cC, ha="left", va="center")
+    # 26 Nov: each label outside every contour, joined to its region by a leader line (until 26 Nov "realization A", and the label of the
+    # combination sat on the outline of realization A)
+    for j_, side, txt, xy_t, c_ in ((jA, "top", "reference realization", (69.25, 0.408), cA), (jC, "bottom", "combined over realizations", (66.0, 0.147), cC)):
+        p_ = edge(j_, side)
+        axa.annotate(txt, xy=p_, xytext=xy_t, color=c_, ha="left", va="center", fontsize=fs.FS_TEXT, zorder=9,
+                     arrowprops=dict(arrowstyle="-", color=c_, lw=0.7, shrinkA=1.5, shrinkB=1.0))
     fs.panel_label(axa, "(a)")
     if not fin(k):
         ph_word(axa)
-    # (b) H0 with each catalog, realization A
-    specs = [("KnownBoth", fs.BOTH, "both catalogs", 0, "-"), ("KnownGal", fs.GAL, "galaxy catalog alone", 1, "--"),
-             ("KnownAGN", fs.AGN, "AGN catalog alone", 2, "-."), ("KnownNone", NONE_C, "no catalog", 3, ":")]
+    # (b) H0 with each catalog, realization A (26 Nov: colours and line styles of figstyle.ANALYSIS)
+    specs = [(key, fs.acolor(fs.KEY_ANALYSIS[key]), lab, i, fs.als(fs.KEY_ANALYSIS[key])) for key, lab, i in
+             (("KnownBoth", "both catalogs", 0), ("KnownGal", "galaxy catalog alone", 1), ("KnownAGN", "AGN catalog alone", 2), ("KnownNone", "no catalog", 3))]
     top = 0.0
     curves = {}
     for key, fc, lab, i, ls in specs:
@@ -1225,10 +1260,13 @@ def fig2_anchor():
     xA, pA, cAg = curves["KnownAGN"]
     axb.annotate("", xy=(99.4, 0.985 * ymax), xytext=(99.4, 0.80 * ymax), arrowprops=dict(arrowstyle="->", color=cAg, lw=1.2))
     fs.label(axb, 98.6, 0.92 * ymax, "AGN catalog alone:\nrises to the prior edge,\npeak off scale", cAg, ha="right", va="top")
-    for key, frac, lab, dx, dy, ha in (("KnownBoth", 0.80, "both catalogs", 0.6, 0.004, "left"), ("KnownGal", 0.93, "galaxy catalog\nalone", 0.7, 0.0, "left"),
-                                       ("KnownNone", 0.06, "no catalog", -0.8, 0.0, "right")):
+    x, p, c = curves["KnownBoth"]
+    label_at(axb, x, p, 0.80, "both catalogs", c, dx=0.6, dy=0.004, ha="left")
+    # 26 Nov: the labels of the galaxy catalog alone and of no catalog in free space, each joined to its curve by a leader line (until 26 Nov
+    # they sat on the dotted curve)
+    for key, frac, lab, xy_t in (("KnownGal", 0.72, "galaxy catalog alone", (75.5, 0.175)), ("KnownNone", 0.85, "no catalog", (79.5, 0.105))):
         x, p, c = curves[key]
-        label_at(axb, x, p, frac, lab, c, dx=dx, dy=dy, ha=ha)
+        pointer(axb, x, p, frac, lab, c, xy_t, ha="left")
     axb.set_xlabel(fs.H0_LABEL)
     axb.set_ylabel(fs.H0_DENS)
     fs.panel_label(axb, "(b)")
@@ -1294,9 +1332,9 @@ FIG3B_A15 = [  # (tag, label, [(macro, factor)], marker, filled, x offset, curve
      "complete catalogs with the hosts normalized to z = 5 (Analysis 15, scans p1_complete and c_complete_x2; the input AGN density and twice it)"),
     ("prod", "complete, normalized to $z=1.10$", [("NormfCompleteProd", 1.0), ("NormfCompleteProdTwo", 2.0)], "o", False, 0.987, ":",
      "complete catalogs with the hosts normalized to z = 1.10 (Analysis 15, scans b_complete_x1 and b_complete_x2)")]
-FIG3B_PROD = [  # (limit word, m_lim, colour index of fs.COMP, marker, x offset, curve style)
-    ("Twenty", 20, 1, "s", 1.013, "-"),
-    ("Eighteen", 18, 3, "D", 1.04, "-.")]
+FIG3B_PROD = [  # (limit word, m_lim, colour index of fs.COMP, marker, x offset, curve style; 26 Nov: the flux limits' styles, figstyle.FLUX)
+    ("Twenty", 20, 1, "s", 1.013, fs.FLUX["m20"][2]),
+    ("Eighteen", 18, 3, "D", 1.04, fs.FLUX["m18"][2])]
 LS_NAME = {"-": "solid", "-.": "dash-dot", ":": "dotted", "--": "dashed"}
 
 
@@ -1413,7 +1451,7 @@ def write_fig3_facts(drawn):
         L.append(f"  - {d['desc']}: black {'filled' if d['filled'] else 'open'} circles ("
                  + ", ".join(f"factor {x:g} {mfmt(m)}" for m, x in d["points"])
                  + f"; x offset {[a for a in FIG3B_A15 if a[0] == d['tag']][0][5]:g}); one realization (catalog A, the exploratory event set "
-                 "events.h5), darksirens-core e7c3007; final. Identity curve: black " + LS_NAME[d["ls"]]
+                 "events.h5), darksirens-core e7c3007; final. Identity curve: black " + fs.ls_name(d["ls"])
                  + (f", F_AGN = {mfmt('NormFAGNComplete')} at H0 = 67.74 (H0-dependent: densities in Mpc^-3), Analysis 15's map of its zero-density "
                     "grid row by row in H0, through the factor-1 point; its shift at factor 2 is " + mfmt(d["pred"]) + " (measured "
                     + mfmt("NormDeltafTwoCompleteFive") + ")" if d["tag"] == "five" else
@@ -1424,7 +1462,7 @@ def write_fig3_facts(drawn):
         L.append(f"  - m < {d['mlim']} (Analysis 16, stage 2, realization A; the runs of `values/production_map.json` 'density_response' and of key "
                  f"`Flux{d['word']}` at factor 1): filled {'squares' if d['marker'] == 's' else 'diamonds'} in the colour of m < {d['mlim']} in (a) "
                  f"(x offset {d['offset']:g}): factor 0.5 {mfmt(n[0.5])}, 1 {mfmt(n[1.0])}, 2 {mfmt(n[2.0])}; final. "
-                 + (f"Identity curve: black {LS_NAME[d['ls']]}, the unit-factor grid of realization A mapped through the identity with "
+                 + (f"Identity curve: black {fs.ls_name(d['ls'])}, the unit-factor grid of realization A mapped through the identity with "
                     f"F_AGN = {mfmt('NormFAGN' + d['word'] + 'Counts')} (H0-independent: densities in h^3 Mpc^-3), through the factor-1 point; "
                     f"predicted shifts {mfmt(d['preds'][0.5])} (factor 0.5) and {mfmt(d['preds'][2.0])} (factor 2), measured "
                     f"{mfmt(n[0.5].replace('fAGN', 'DeltafAGN'))} and {mfmt(n[2.0].replace('fAGN', 'DeltafAGN'))}; the map carries the "
@@ -1474,6 +1512,41 @@ def key_state(key, q, part):
     return f"red placeholder, {src}" + (f" (`{f}`)" if f and src.startswith("exploratory") else "")
 
 
+def write_style_facts():
+    """26 Nov (REVIEW_3 S7): the block `style` of figures/CAPTION_FACTS.md, the one mapping analysis -> (colour, line style) of figstyle.ANALYSIS
+    and the flux limits' mapping figstyle.FLUX, in words, so that captions can name them; inserted before Fig. 1 the first time."""
+    beg, end = "<!-- style: written by scripts/make_figures.py; do not edit -->", "<!-- end style -->"
+    figs = {"known_both": "Figs. 2, 3 (host class unknown), 6, 10", "known_gal": "Figs. 2, 3 (horizontal line)", "known_agn": "Fig. 2",
+            "known_none": "Figs. 2, 3 (horizontal line), 6", "single_both": "Figs. 6, 7, 8, 10", "single_none": "Fig. 6",
+            "assumed": "Figs. 7, 8", "host": "Figs. 3 (open square), 7, 8, 10", "pops": "Fig. 3 (squares; diamonds at twice the offsets)",
+            "hosts_known": "Fig. 3 (triangles)"}
+    L = [beg, "## Colours and line styles (one per analysis; written by the figure script from scripts/figstyle.py)", "",
+         "- One colour and one line style per analysis in every figure that draws it (26 Nov, REVIEW_3 S7; `figstyle.ANALYSIS`). Every analysis",
+         "  has its own line style as well as its own colour, so the curves of one panel stay apart in grayscale and a line style means one",
+         "  analysis throughout. Placeholders keep the analysis's line style in red tones. Paper figure numbers (file names differ):",
+         "  Fig. 1 `fig1_mocks`, 2 `fig2_anchor`, 3 `fig_classes`, 4 `fig3_flux_limits`, 5 `fig4_densities`, 6 `fig5_population`,",
+         "  7 `fig6_host_dependent`, 8 `fig7_observed_like`, 9 `fig8_summary` (no analysis colours: black and red), 10 `fig9_validation`."]
+    for a, (name, col, ls) in fs.ANALYSIS.items():
+        keys = ", ".join(f"`{k}`" for k, v in fs.KEY_ANALYSIS.items() if v == a) or "(the experiment's runs, classes.py)"
+        L.append(f"  - \"{name}\": {fs.COLOR_WORD[col]} ({col}), {ls}; keys {keys}; in {figs[a]}.")
+    L += ["- Flux limits (Figs. 1(b), 4, 5; `figstyle.FLUX`), the names of Table II, the completeness purples light to dark:"]
+    for rk, w, m in bv.RUNGS:
+        c, mk, ls = fs.FLUX[rk]
+        L.append(f"  - m < {m}: {c}, marker {mk}, {fs.ls_name(ls)}.")
+    L += ["- Until 26 Nov green meant both \"population known, both catalogs\" (Figs. 2, 6, 10) and \"host-dependent populations\" (Fig. 7),",
+          "  and a dotted line both \"no catalog\" (Figs. 2, 6) and \"population assumed\" (Figs. 7, 8). Captions that name a line style must",
+          "  use the words above (e.g. \"long-dashed\" for the single population, no longer \"dashed\").", end]
+    block = "\n".join(L)
+    cf = FIGDIR / "CAPTION_FACTS.md"
+    t = cf.read_text()
+    if beg in t:
+        t = t.split(beg)[0] + block + t.split(end, 1)[1]
+    else:
+        i = t.index("## Fig. 1 ")
+        t = t[:i] + block + "\n\n" + t[i:]
+    cf.write_text(t)
+
+
 def write_facts_block(name, heading, lines):
     """Replace the block of figure `name` in figures/CAPTION_FACTS.md (between its two markers; the first time, the hand-written
     section that starts with `heading`, up to the next section)."""
@@ -1505,7 +1578,7 @@ def write_fig4_facts(ya):
          f"`\\PriorLognAGNLo`, `\\PriorLognAGNHi`) and the text quotes (Table IV, Sec. IV C); y-axis label log10[n_AGN/(h^3 Mpc^-3)]. "
          f"The drawn densities are {hnote}.",
          "- (a) Joint posterior of f_AGN and log10 n_AGN with both number densities inferred (log10 n_gal marginalized): 90% regions at "
-         "m < 21 (dashed) and m < 18 (solid) (`\\FreeTwentyOnefAGN`, `\\FreeEighteenfAGN`; 90% upper limits on log10 n_AGN "
+         "m < 21 (dashed outline) and m < 18 (solid outline), each filled lightly in its colour because both run off the panel (26 Nov) (`\\FreeTwentyOnefAGN`, `\\FreeEighteenfAGN`; 90% upper limits on log10 n_AGN "
          f"{mfmt('FreeTwentyOneLognAGNULh')} and {mfmt('FreeEighteenLognAGNULh')}). "
          + ("Gaussian kernel density of the run's samples (0.3 sd per axis, reflected at the prior edges) on a lattice, smoothed by 1.5 cells. " if prod else
             f"50 x 50 histograms, on the production prior box (f [0, 1] x [{ylo:g}, {yhi:g}] in h^3 Mpc^-3; bin centres "
@@ -1523,7 +1596,7 @@ def write_fig4_facts(ya):
          f"({mfmt('MockfAGN')}, {mfmt('MockLognAGNh')}); the curve passes through it. Axes: f_AGN [0, 1]; log10 n_AGN [{ylo:.2f}, {yhi:.2f}] "
          "(the production prior box, `\\PriorLognAGNLo`, `\\PriorLognAGNHi`; every drawn region and limit lies inside it)."
          + " The same limits in Mpc^-3 (each sample converted with its own H0) are the macros without the final h, not drawn.",
-         "- (b) Posterior of the merger rate per AGN over that per galaxy at m < 21, 20, 19, 18 (solid, dashed, dash-dot, dotted; "
+         "- (b) Posterior of the merger rate per AGN over that per galaxy at m < 21, 20, 19, 18 (dashed, dash-dotted, dotted, solid: the flux limits' line styles of block `style`, as in (a); until 26 Nov solid, dashed, dash-dot, dotted; "
          + ", ".join(mfmt(f"{k}RateRatio") for k in keys) + "), computed per posterior sample as [f_AGN/(1 - f_AGN)] Z_gal/Z_AGN with "
          "that sample's densities. The ratio has no unit and does not depend on the unit of the densities: in production Z_k = N_k + n_k "
          "V_miss,k(H0 = 100) with the sampled n_k in h^3 Mpc^-3, in the exploratory placeholder the same Z_k from n_k in Mpc^-3 with the volume "
@@ -1542,11 +1615,14 @@ def panel_free_joint(axa, name, label="(a)"):
     J = smooth_joint(PI, 2.0)
     draw_joint(axa, J, "0.55", ls="-", fill=True, alpha=0.30, lw=0.8, zorder=1)
     joints = {}
-    for i, (k, mlim, ls) in enumerate((("FreeTwentyOne", 21, "--"), ("FreeEighteen", 18, "-"))):
-        c = kcol(k, fs.COMP[0 if mlim == 21 else 3], 2 * i)
+    # 26 Nov (REVIEW_3 S6): the two 90% regions run off the panel (open), so each is filled lightly in its colour; colours and line
+    # styles of the flux limits (figstyle.FLUX: m < 21 dashed, m < 18 solid, as in (b))
+    for i, (k, rk) in enumerate((("FreeTwentyOne", "m21"), ("FreeEighteen", "m18"))):
+        cF, _mk, ls = fs.FLUX[rk]
+        c = kcol(k, cF, 2 * i)
         JA = PHJ[k]["joint"]["A"]
         assert JA["params"] == ["fAGN", "LognAGNh"] and JA.get("units_y") == "log10 h^3 Mpc^-3", (k, JA.get("params"), JA.get("units_y"))
-        joints[k] = draw_joint(axa, smooth_joint(JA, 1.5), c, ls=ls, fill=False, zorder=4)
+        joints[k] = draw_joint(axa, smooth_joint(JA, 1.5), c, ls=ls, fill=True, alpha=0.10, zorder=4)
         chk_key(name, k, "fAGN", "A")
         chk(name, ("macros", f"{k}LognAGNULh", "value"), PHJ[k]["quantities"]["LognAGN"]["A"]["ul90_h"], "90% upper limit of the drawn log10 n_AGN [h^3 Mpc^-3]")
     assert PI["params"] == ["fAGN", "LognAGNh"] and PI.get("units_y") == "log10 h^3 Mpc^-3", (PI.get("params"), PI.get("units_y"))
@@ -1584,9 +1660,16 @@ def panel_free_joint(axa, name, label="(a)"):
     axa.set_ylabel(r"$\log_{10}[n_{\rm AGN}/(h^3\,{\rm Mpc^{-3}})]$")
     # labels in axes coordinates (the vertical range differs between the placeholder and the production prior box)
     ta = axa.transAxes
-    fs.label(axa, 0.60, 0.98, "constant merger rate per host", "k", ha="right", va="top", transform=ta, bbox=dict(fc="white", ec="none", pad=0.5, alpha=0.8))
+    # 26 Nov (REVIEW_3 S6): the label of the black curve in the gap right of its upper end, clear of every contour, with a leader to the curve
+    # (until 26 Nov at the top edge, where the m < 18 contour and the curve itself crossed it)
+    f_c = odds / (1 + odds)
+    y_lab = ylo + 0.915 * (yhi - ylo)
+    x_pt = float(np.interp(y_lab - 0.02 * (yhi - ylo), la, f_c))
+    axa.annotate("constant merger\nrate per host", xy=(x_pt, y_lab - 0.02 * (yhi - ylo)), xytext=(0.585, y_lab), color="k", ha="left", va="center",
+                 fontsize=fs.FS_TEXT - 0.5, linespacing=1.0, zorder=9, bbox=dict(fc="white", ec="none", pad=0.3, alpha=0.85),
+                 arrowprops=dict(arrowstyle="-", color="k", lw=0.7, shrinkA=1.5, shrinkB=1.0))
     fs.label(axa, 0.56, 0.14, "allowed by\nthe priors", "0.30", ha="left", va="center", transform=ta)
-    c18, c21 = kcol("FreeEighteen", fs.COMP[3], 2), kcol("FreeTwentyOne", fs.COMP[0], 0)
+    c18, c21 = kcol("FreeEighteen", fs.FLUX["m18"][0], 2), kcol("FreeTwentyOne", fs.FLUX["m21"][0], 0)
     for k, c, txt, x0 in (("FreeEighteen", c18, "$m<18$", 0.45), ("FreeTwentyOne", c21, "$m<21$", 0.70)):
         x_, y_, P_, lev_ = joints[k]
         # just below the lower edge of the 90% contour at f_AGN = x0 (above its upper edge when the lower edge is the axis)
@@ -1612,8 +1695,8 @@ def panel_rate_ratio(axb, name, label="(b)"):
     top = 0.0
     for i, (rk, w, mlim) in enumerate(bv.RUNGS):
         k = f"Free{w}"
-        c = kcol(k, fs.COMP[i], i)
-        x, p, s = draw_1d(axb, k, "RateRatio", "A", c, LS4[i])
+        c = kcol(k, fs.FLUX[rk][0], i)
+        x, p, s = draw_1d(axb, k, "RateRatio", "A", c, fs.FLUX[rk][2])      # 26 Nov: the flux limits' line styles (figstyle.FLUX), as (a)
         chk_key(name, k, "RateRatio", "A")
         top = max(top, float(p.max()))
         j = int(np.argmax(p))
@@ -1625,8 +1708,8 @@ def panel_rate_ratio(axb, name, label="(b)"):
     for i, (rk, w, mlim) in enumerate(bv.RUNGS):
         x, p, s = q1(f"Free{w}", "RateRatio")
         yy = [0.95, 0.83, 0.71, 0.59][i] * 1.25 * top
-        fs.label(axb, 72, yy, f"$m<{mlim}$", kcol(f"Free{w}", fs.COMP[i], i), ha="left")
-        axb.plot([64, 70.5], [yy, yy], color=kcol(f"Free{w}", fs.COMP[i], i), ls=LS4[i], lw=fs.LW)
+        fs.label(axb, 72, yy, f"$m<{mlim}$", kcol(f"Free{w}", fs.FLUX[rk][0], i), ha="left")
+        axb.plot([64, 70.5], [yy, yy], color=kcol(f"Free{w}", fs.FLUX[rk][0], i), ls=fs.FLUX[rk][2], lw=fs.LW)
     fs.panel_label(axb, label)
     if not all(fin(f"Free{w}") for _, w, _ in bv.RUNGS):
         ph_word(axb, x=0.03, ha="left", y=0.86)
@@ -1636,8 +1719,10 @@ def panel_rate_ratio(axb, name, label="(b)"):
 def fig5_population():
     name = "fig5_population"
     fig, (axa, axb) = plt.subplots(1, 2, figsize=(fs.PAGE, 2.9), layout="constrained", gridspec_kw=dict(width_ratios=[1.2, 1.0]))
-    specs = [("KnownBoth", fs.BOTH, 0, "-", "population known,\nboth catalogs"), ("KnownNone", NONE_C, 3, ":", "population known,\nno catalog"),
-             ("SingleBoth", SINGLE_C, 1, "--", "single population,\nboth catalogs"), ("SingleNone", "#7F7F7F", 2, "-.", "single population,\nno catalog")]
+    # 26 Nov (REVIEW_3 S7): colours and line styles of figstyle.ANALYSIS
+    specs = [(key, fs.acolor(fs.KEY_ANALYSIS[key]), i, fs.als(fs.KEY_ANALYSIS[key]), lab) for key, i, lab in
+             (("KnownBoth", 0, "population known,\nboth catalogs"), ("KnownNone", 3, "population known,\nno catalog"),
+              ("SingleBoth", 1, "single population,\nboth catalogs"), ("SingleNone", 2, "single population,\nno catalog"))]
     top = 0.0
     cur = {}
     for key, fc, i, ls, lab in specs:
@@ -1650,7 +1735,7 @@ def fig5_population():
     axa.set_xlim(50, 90)
     axa.set_ylim(0, 1.15 * top)
     for key, xy, ha in (("KnownBoth", (70.3, 0.33), "left"), ("SingleBoth", (66.2, 0.235), "right"), ("KnownNone", (71.6, 0.16), "left"),
-                        ("SingleNone", (76.0, 0.06), "left")):
+                        ("SingleNone", (79.0, 0.07), "left")):
         x, p, c, lab = cur[key]
         fs.label(axa, *xy, lab, c, ha=ha)
     axa.set_xlabel(fs.H0_LABEL)
@@ -1659,24 +1744,39 @@ def fig5_population():
     if not all(fin(k) for k, *_ in specs):
         ph_word(axa)
     box = []
-    for key, i, ls in (("SingleNone", 2, "-."), ("SingleBoth", 1, "--")):
-        c = kcol(key, SINGLE_C if key == "SingleBoth" else "#7F7F7F", i)
+    open_edges = []
+    for key, i in (("SingleNone", 2), ("SingleBoth", 1)):
+        ls = fs.als(fs.KEY_ANALYSIS[key])
+        c = kcol(key, fs.acolor(fs.KEY_ANALYSIS[key]), i)
         x_, y_, P_, lev_ = draw_joint(axb, PHJ[key]["joint"]["A"], c, ls=ls, fill=(key == "SingleBoth"), alpha=0.25)
         chk_key(name, key, "MuG", "A")
         ii, jj = np.where(P_ >= lev_)
         box.append((x_[ii.min()], x_[ii.max()], y_[jj.min()], y_[jj.max()]))
-        # the 90% region must close inside the stored lattice (it is clipped otherwise)
-        assert 0 < ii.min() and ii.max() < len(x_) - 1 and 0 < jj.min() and jj.max() < len(y_) - 1, (key, "90% region reaches the lattice edge")
+        # the 90% region must close inside the stored lattice (it is clipped otherwise), except where the lattice ends at a prior edge of
+        # H0: there the posterior itself ends and the region is drawn open (29 Nov: the single population with no catalog on the reference
+        # realization reaches H0 = 50)
+        h_lo, h_hi = 50.0, 100.0                                   # prior range of H0 (PRIOR_RANGE["Hzero"], defined below)
+        at_lo = ii.min() == 0 and abs(x_[0] - h_lo) < 1e-6
+        at_hi = ii.max() == len(x_) - 1 and abs(x_[-1] - h_hi) < 1e-6
+        assert (0 < ii.min() or at_lo) and (ii.max() < len(x_) - 1 or at_hi) and 0 < jj.min() and jj.max() < len(y_) - 1, \
+            (key, "90% region reaches the lattice edge")
+        open_edges += [e for e, hit in ((h_lo, at_lo), (h_hi, at_hi)) if hit]
+        if at_lo or at_hi:
+            note(name, f"(b) {key}: the 90% region is open at the prior edge of H0 ({', '.join(f'{e:g}' for e, hit in ((h_lo, at_lo), (h_hi, at_hi)) if hit)})")
         note(name, f"(b) {key}: 90% region H0 [{box[-1][0]:.1f}, {box[-1][1]:.1f}], mu_G [{box[-1][2]:.2f}, {box[-1][3]:.2f}]; lattice H0 [{x_[0]:.1f}, {x_[-1]:.1f}], mu_G [{y_[0]:.2f}, {y_[-1]:.2f}]")
     axb.plot([IN_H0], [IN["muG"]], marker="+", ms=11, mew=1.6, color=fs.INPUT, zorder=8)
     x0b, x1b = min(b[0] for b in box), max(b[1] for b in box)
     y0b, y1b = min(b[2] for b in box), max(b[3] for b in box)
-    axb.set_xlim(x0b - 0.08 * (x1b - x0b), x1b + 0.08 * (x1b - x0b))
+    xl0, xl1 = x0b - 0.08 * (x1b - x0b), x1b + 0.08 * (x1b - x0b)
+    for e in set(open_edges):                                   # the panel ends at a prior edge that a region reaches, marked as in Fig. 2
+        axb.axvline(e, color=fs.PRIOR, lw=0.9, ls=":", zorder=1)
+        xl0, xl1 = (e, xl1) if e <= x0b else (xl0, e)
+    axb.set_xlim(xl0, xl1)
     axb.set_ylim(y0b - 0.10 * (y1b - y0b), y1b + 0.16 * (y1b - y0b))
     # direct labels: "no catalog" above the upper-left end of its region, "both catalogs" to the right of the filled region
     bN, bB = box[0], box[1]
-    fs.label(axb, bN[0] + 0.12 * (bN[1] - bN[0]), bN[3] + 0.05 * (y1b - y0b), "no catalog", kcol("SingleNone", "#7F7F7F", 2), ha="left", va="bottom")
-    cB = kcol("SingleBoth", SINGLE_C, 1)
+    fs.label(axb, bN[0] + 0.12 * (bN[1] - bN[0]), bN[3] + 0.05 * (y1b - y0b), "no catalog", kcol("SingleNone", fs.acolor("single_none"), 2), ha="left", va="bottom")
+    cB = kcol("SingleBoth", fs.acolor("single_both"), 1)
     xy_tip = (bB[1] - 0.03 * (bB[1] - bB[0]), bB[2] + 0.42 * (bB[3] - bB[2]))     # at the right-hand edge of the filled region
     axb.annotate("both catalogs", xy=xy_tip, xytext=(bB[1] + 0.12 * (x1b - x0b), bB[3] + 0.06 * (y1b - y0b)), color=cB, fontsize=fs.FS_TEXT, ha="left", va="bottom",
                  arrowprops=dict(arrowstyle="-", color=cB, lw=0.8, shrinkA=1, shrinkB=2), zorder=9)
@@ -1695,10 +1795,45 @@ HOST_LEGEND = ("population assumed", "single population", "host-dependent popula
 
 
 def host_curves(pre):
-    """The three analyses of Figs. 6 and 7 in legend order: (key, colour, line style, legend text)."""
+    """The three analyses of Figs. 6 and 7 in legend order: (key, colour, line style, legend text); 26 Nov: colours and line styles of
+    figstyle.ANALYSIS (population assumed sky blue short-dashed, single population reddish purple long-dashed, host-dependent populations
+    orange long-dash-dotted)."""
     kA, kS, kH = f"{pre}Assumed", f"{pre}Single", f"{pre}Host"
-    return [(kA, kcol(kA, ASSUMED_C, 2), ":", HOST_LEGEND[0]), (kS, kcol(kS, SINGLE_C, 1), "--", HOST_LEGEND[1]),
-            (kH, kcol(kH, fs.BOTH, 0), "-", HOST_LEGEND[2])]
+    return [(k, kcol(k, fs.acolor(fs.KEY_ANALYSIS[k]), i), fs.als(fs.KEY_ANALYSIS[k]), lab)
+            for k, i, lab in ((kA, 2, HOST_LEGEND[0]), (kS, 1, HOST_LEGEND[1]), (kH, 0, HOST_LEGEND[2]))]
+
+
+@lru_cache(None)
+def common_posterior(key, q):
+    """26 Nov (REVISION_DECISIONS 14b): (x, p, summary) of `key`'s posterior of q (Hzero, fAGN) combined over the common realizations of
+    Sec. IV E (values.json NrealHDCommon), by the code of the key's own Comb (run_posteriors.combined), as build_values.build_revision
+    computes <Key>Common<q>Comb; None while the macro is red (the key's placeholder is drawn instead)."""
+    import production as PRD_
+    import run_posteriors as RP
+    if VALUES["macros"][f"{key}Common{q}Comb"]["class"] == "ph":
+        return None
+    common = VALUES["macros"]["NrealHDCommon"]["extra"]["realizations"]
+    sp = PRD_.load_map()["keys"][key]
+    s, x, p, _x0 = RP.combined([PRD_.key_dir(sp, r) for r in common], {"Hzero": "H0", "fAGN": "f_agn"}[q])
+    return np.asarray(x), np.asarray(p), s
+
+
+def draw_host_1d(ax, name, k, q, c, ls, lw, common):
+    """One curve of Figs. 6, 7 (a) or (c): combined over the common realizations (common=True, Fig. 6; 26 Nov) or over the key's own
+    realizations (Fig. 7), checked against the macro it draws."""
+    cp = common_posterior(k, q) if common else None
+    if cp is None:
+        x, p, s = draw_1d(ax, k, q, "Comb", c, ls, lw=lw, shade=False)
+        if common:
+            # a red common macro: the key's own placeholder is drawn (its own realizations)
+            note(name, f"{k} {q}: {k}Common{q}Comb is red, the key's placeholder Comb is drawn")
+        chk_key(name, k, q, "Comb")
+        return x, p
+    x, p, s = cp
+    ax.plot(x, p, color=c, ls=ls, lw=lw, zorder=4)
+    for kk, v in (("median", s["median"]), ("ci90.0", s["ci90"][0]), ("ci90.1", s["ci90"][1])):
+        chk(name, ("macros", f"{k}Common{q}Comb", "value", *kk.split(".")), v, "drawn posterior over the common realizations")
+    return x, p
 
 
 def curve_range(curves, lo_p, hi_p, tail=5e-4, pad=0.08):
@@ -1713,25 +1848,27 @@ def curve_range(curves, lo_p, hi_p, tail=5e-4, pad=0.08):
     return max(lo_p, lo - pad * w), min(hi_p, hi + pad * w)
 
 
-def fig_host(pre, name, outdir=None):
+def fig_host(pre, name, outdir=None, common=False):
+    """Figs. 6 and 7 (the paper's Figs. 7 and 8). common=True (Fig. 6, peak-dominated spectrum; 26 Nov, REVISION_DECISIONS 14b): every
+    curve of (a) and (c) combined over the common realizations of Sec. IV E (NrealHDCommon), so that widths can be compared."""
     fig, axs = plt.subplots(1, 3, figsize=(fs.PAGE, 2.6), layout="constrained", gridspec_kw=dict(width_ratios=[1.1, 1.0, 1.0]))
     curves = host_curves(pre)
     kS, kH = f"{pre}Single", f"{pre}Host"
     cH = curves[2][1]
-    # (a) H0: the three analyses combined over their realizations (23 Nov: population assumed, dotted), one legend
+    # (a) H0: the three analyses combined over their realizations (23 Nov: population assumed, dotted; 26 Nov: line styles of
+    # figstyle.ANALYSIS, Fig. 6 over the common realizations), one legend
     ax = axs[0]
     top = 0.0
     cur = {}
     for k, c, ls, _lab in curves:
-        x, p, s = draw_1d(ax, k, "Hzero", "Comb", c, ls, lw=fs.LW + (0.4 if ls == ":" else 0.0), shade=False)
-        chk_key(name, k, "Hzero", "Comb")
+        x, p = draw_host_1d(ax, name, k, "Hzero", c, ls, fs.LW, common)
         top = max(top, float(p.max()))
         cur[k] = (x, p)
     fs.input_vline(ax, IN_H0, ymax=0.68)
     ax.set_xlim(*curve_range(cur.values(), *PRIOR_RANGE["Hzero"]))
     ax.set_ylim(0, 1.55 * top)
-    ax.legend(handles=[Line2D([], [], color=c, ls=ls, lw=fs.LW + (0.4 if ls == ":" else 0.0)) for _k, c, ls, _l in curves],
-              labels=[lab for *_r, lab in curves], loc="upper right", fontsize=fs.FS_TEXT - 0.5, frameon=False, handlelength=2.2,
+    ax.legend(handles=[Line2D([], [], color=c, ls=ls, lw=fs.LW) for _k, c, ls, _l in curves],
+              labels=[lab for *_r, lab in curves], loc="upper right", fontsize=fs.FS_TEXT - 0.5, frameon=False, handlelength=3.0,
               borderaxespad=0.3, labelspacing=0.25)
     ax.set_xlabel(fs.H0_LABEL)
     ax.set_ylabel(fs.H0_DENS)
@@ -1741,7 +1878,7 @@ def fig_host(pre, name, outdir=None):
     # (b) the two offsets
     ax = axs[1]
     J = PHJ[kH]["joint"]["Comb"]
-    x_, y_, P, lev = draw_joint(ax, J, cH, ls="-", fill=True, alpha=0.30)
+    x_, y_, P, lev = draw_joint(ax, J, cH, ls=fs.als(fs.KEY_ANALYSIS[kH]), fill=True, alpha=0.30)
     chk_key(name, kH, "DmuG", "Comb")
     chk_key(name, kH, "DmuChi", "Comb")
     ax.plot([IN["dmuG"]], [IN["dmuChi"]], marker="+", ms=11, mew=1.6, color=fs.INPUT, zorder=8)
@@ -1763,8 +1900,7 @@ def fig_host(pre, name, outdir=None):
     top = 0.0
     curf = {}
     for k, c, ls, _lab in curves:
-        x, p, s = draw_1d(ax, k, "fAGN", "Comb", c, ls, lw=fs.LW + (0.4 if ls == ":" else 0.0))
-        chk_key(name, k, "fAGN", "Comb")
+        x, p = draw_host_1d(ax, name, k, "fAGN", c, ls, fs.LW, common)
         top = max(top, float(p.max()))
         curf[k] = (x, p)
     fs.input_vline(ax, IN_F, ymax=0.68)
@@ -1776,14 +1912,17 @@ def fig_host(pre, name, outdir=None):
     if not all(fin(k) for k, *_r in curves):
         ph_word(ax)
     fs.save(fig, outdir or FIGDIR, name)
-    return {"curves": [(k, ls, lab, fin(k), PHJ[k]["N_comb"]) for k, _c, ls, lab in curves], "xlim_a": axs[0].get_xlim(), "xlim_c": axs[2].get_xlim()}
+    reals_b = PHJ[kH].get("realizations") or []
+    return {"curves": [(k, ls, lab, fin(k), PHJ[k]["N_comb"]) for k, _c, ls, lab in curves], "xlim_a": axs[0].get_xlim(), "xlim_c": axs[2].get_xlim(),
+            "common": ({k: common_posterior(k, "Hzero") is not None for k, *_r in curves} if common else None),
+            "realizations_b": reals_b}
 
 
 HOST_DRAWN = {}       # pre -> what fig_host drew (for the caption facts of Figs. 6 and 7)
 
 
 def fig6_host_dependent():
-    HOST_DRAWN["HD"] = fig_host("HD", "fig6_host_dependent")
+    HOST_DRAWN["HD"] = fig_host("HD", "fig6_host_dependent", common=True)
     write_fig67_facts()
 
 
@@ -1795,27 +1934,45 @@ def fig7_observed_like():
 def write_fig67_facts():
     """The generated block of Figs. 6 and 7 in figures/CAPTION_FACTS.md (23 Nov: three analyses in panels (a) and (c)), from values.json and
     placeholder_results.json; the figure not drawn in this call is described from the same files."""
+    st = lambda k: f"{fs.ANALYSIS[fs.KEY_ANALYSIS[k]][2]}, {fs.COLOR_WORD[fs.acolor(fs.KEY_ANALYSIS[k])]}"
+    V = VALUES["macros"]
+    common = V["NrealHDCommon"]["extra"]["realizations"]
     L = ["## Fig. 6 `fig6_host_dependent` and Fig. 7 `fig7_observed_like` (written by the figure script from values.json and placeholder_results.json)", "",
-         "- Mergers with host-dependent populations (AGN-hosted mergers: mass peak +5 Msun, spin mean +0.10), both catalogs; Fig. 6 the",
-         "  peak-dominated spectrum (keys `HD...`), Fig. 7 the observed-like spectrum (keys `Obs...`). Every curve is combined over the",
-         "  realizations of its key (each its own number, below); posterior densities normalized, units on the y axis.",
-         "- Line styles and legend (panel (a); panel (c) the same): \"population assumed\" dotted (the galaxy class's mass and spin",
-         "  distribution assumed for both classes, f_AGN inferred: keys `HDAssumed`, `ObsAssumed`, the experiment's sets peak_f0p30_s1 and",
-         "  obslike_f0p30_s1), \"single population\" dashed (`HDSingle`, `ObsSingle`), \"host-dependent populations\" solid (`HDHost`,",
-         "  `ObsHost`). Final colours: sky blue, reddish purple, bluish green; red tones while a key is a placeholder."]
+         "- The paper's Figs. 7 and 8 (Sec. IV E and IV F). Mergers with host-dependent populations (AGN-hosted mergers: mass peak +5 Msun, spin",
+         "  mean +0.10), both catalogs; Fig. 6 the peak-dominated spectrum (keys `HD...`), Fig. 7 the observed-like spectrum (keys `Obs...`).",
+         f"  26 Nov: in Fig. 6 every curve of (a) and (c) is combined over the SAME realizations, the common realizations of Sec. IV E",
+         f"  (`\\NrealHDCommon` = {unwrap_ph(V['NrealHDCommon']['render'])}: {', '.join(map(str, common))}; the realizations present in all of keys HDHost, HDSingle,",
+         "  HDPops and HDAssumed), drawn from the `\\<Key>CommonHzeroComb` and `\\<Key>CommonfAGNComb` posteriors, so that the widths compare;",
+         "  in Fig. 7 every curve is combined over the realizations of its own key (each its own number, below). Posterior densities",
+         "  normalized, units on the y axis.",
+         "- Legend (panel (a); panel (c) the same analyses and styles; the colours and line styles of every figure, block `style` at the top of this file):",
+         f"  \"population assumed\" ({st('HDAssumed')}; the galaxy class's mass and spin distribution assumed for both classes, f_AGN",
+         "  inferred: keys `HDAssumed`, `ObsAssumed`, the experiment's sets peak_f0p30_s1 and obslike_f0p30_s1), \"single population\"",
+         f"  ({st('HDSingle')}; `HDSingle`, `ObsSingle`), \"host-dependent populations\" ({st('HDHost')}; `HDHost`, `ObsHost`). Red tones",
+         "  (same line styles) while a key is a placeholder. Until 26 Nov: dotted, dashed, solid in sky blue, reddish purple, bluish green."]
     for pre, fig in (("HD", "Fig. 6"), ("Obs", "Fig. 7")):
         parts = []
-        for k, ls, lab in ((f"{pre}Assumed", "dotted", HOST_LEGEND[0]), (f"{pre}Single", "dashed", HOST_LEGEND[1]), (f"{pre}Host", "solid", HOST_LEGEND[2])):
-            E = PHJ[k]
-            parts.append(f"{lab} ({ls}; {mfmt(k + 'HzeroComb')}, {mfmt(k + 'fAGNComb')}; "
-                         f"{E['N_comb']} realizations; {'real' if E.get('final') else 'red placeholder'})")
         d = HOST_DRAWN.get(pre)
+        for k, lab in ((f"{pre}Assumed", HOST_LEGEND[0]), (f"{pre}Single", HOST_LEGEND[1]), (f"{pre}Host", HOST_LEGEND[2])):
+            E = PHJ[k]
+            if pre == "HD" and V[f"{k}CommonHzeroComb"]["class"] != "ph":
+                parts.append(f"{lab} ({fs.ANALYSIS[fs.KEY_ANALYSIS[k]][2]}; over the {len(common)} common realizations: {mfmt(k + 'CommonHzeroComb')}, "
+                             f"half-width {mfmt(k + 'CommonHzeroCombHalfWid')}, input at {mfmt(k + 'CommonHzeroCL', '%')}; "
+                             f"{mfmt(k + 'CommonfAGNComb')}, input at {mfmt(k + 'CommonfAGNCL', '%')}; the key's own {E['N_comb']} realizations "
+                             f"give {mfmt(k + 'HzeroComb')}, not drawn)")
+            else:
+                parts.append(f"{lab} ({fs.ANALYSIS[fs.KEY_ANALYSIS[k]][2]}; {mfmt(k + 'HzeroComb')}, {mfmt(k + 'fAGNComb')}; "
+                             f"{E['N_comb']} realizations {E.get('realizations')}; {'real' if E.get('final') else 'red placeholder'})")
         xr = (f" Axes: (a) H0 [{d['xlim_a'][0]:.1f}, {d['xlim_a'][1]:.1f}], (c) f_AGN [{d['xlim_c'][0]:.3f}, {d['xlim_c'][1]:.3f}], each holding every "
               "curve to its 0.05% and 99.95% quantiles (no curve cropped).") if d else ""
-        L.append(f"- {fig}: " + "; ".join(parts) + "." + xr)
+        rb = PHJ[f"{pre}Host"].get("realizations") or []
+        xb = (f" (b) combines the {len(rb)} realizations of key {pre}Host ({', '.join(map(str, rb))})"
+              + (", which are the common realizations." if pre == "HD" and list(rb) == list(common) else
+                 (" -- NOT the common realizations of (a) and (c)." if pre == "HD" else ".")))
+        L.append(f"- {fig}: " + "; ".join(parts) + "." + xr + xb)
     L += ["- (b) Joint posterior of the AGN offsets of the mass peak and of the spin mean, host-dependent populations, combined over",
-          "  realizations, 90% highest-density region (`\\HDHostDmuGComb`, `\\HDHostDmuChiComb` / `\\ObsHost...`). Black \"+\": input (5, 0.10);",
-          "  black \"x\": no offset (0, 0); gray dotted lines at zero.",
+          "  realizations, 90% highest-density region (`\\HDHostDmuGComb`, `\\HDHostDmuChiComb` / `\\ObsHost...`), filled, outline in the",
+          "  analysis's line style. Black \"+\": input (5, 0.10); black \"x\": no offset (0, 0); gray dotted lines at zero.",
           "- Input lines (black dashed) stop below the legend. The observed-like spectrum has `\\ObsPeakFrac` of the mergers in its Gaussian",
           "  peak but `\\ObsHDDetPeakShare` of the detected ones (`\\MockHDDetPeakShare` for the peak-dominated spectrum)."]
     write_facts_block("fig6_fig7_host_dependent", "## Fig. 6 `fig6_host_dependent` and Fig. 7 `fig7_observed_like`", L)
@@ -1963,8 +2120,10 @@ def write_fig8_facts(fig):
 def fig9_validation(outdir=None, stem=None):
     name = stem or "fig9_validation"
     fig, (axa, axb) = plt.subplots(1, 2, figsize=(fs.PAGE, 2.6), layout="constrained")
-    specs = [("KnownBoth", fs.BOTH, 0, "-", "population known"), ("SingleBoth", SINGLE_C, 1, "--", "single population"),
-             ("HDHost", "#009E73", 2, "-.", "host-dependent populations")]
+    # 26 Nov (REVIEW_3 S6, S7): colours and line styles of figstyle.ANALYSIS (the three analyses of (a) differ in both); every in-figure
+    # label points at its curve with a leader line (the point where the curve holds `frac` of its mass, on its rising or falling side)
+    specs = [(key, fs.acolor(fs.KEY_ANALYSIS[key]), i, fs.als(fs.KEY_ANALYSIS[key]), lab) for key, i, lab in
+             (("KnownBoth", 0, "population known"), ("SingleBoth", 1, "single population"), ("HDHost", 2, "host-dependent populations"))]
     top = 0.0
     cur = {}
     for key, fc, i, ls, lab in specs:
@@ -1976,27 +2135,34 @@ def fig9_validation(outdir=None, stem=None):
     fs.input_vline(axa, IN_H0)
     axa.set_xlim(65.3, 70.7)
     axa.set_ylim(0, 1.18 * top)
-    for key, xy, ha in (("KnownBoth", (68.75, 0.90), "left"), ("SingleBoth", (65.45, 0.86), "left"), ("HDHost", (65.45, 0.60), "left")):
+    FIG9_LABELS.clear()
+    # (key, cumulative mass of the curve point, label position x, y in units of the panel's top density, alignment)
+    for key, frac, tx, ty, ha in (("KnownBoth", 0.85, 68.45, 0.87, "left"), ("SingleBoth", 0.15, 66.85, 0.50, "right"), ("HDHost", 0.85, 69.0, 0.40, "left")):
         x, p, c, lab = cur[key]
-        fs.label(axa, xy[0], xy[1] * top, lab.replace(" ", "\n", 1) if key != "KnownBoth" else lab, c, ha=ha)
+        txt = lab.replace(" ", "\n", 1) if key != "KnownBoth" else lab
+        pointer(axa, x, p, frac, txt, c, (tx, ty * top), ha=ha)
+        FIG9_LABELS[f"(a) {key}"] = lab
     axa.set_xlabel(fs.H0_LABEL)
     axa.set_ylabel(fs.H0_DENS)
     fs.panel_label(axa, "(a)")
     if not all(fin(k) for k, *_ in specs):
         ph_word(axa)
     top = 0.0
-    for key, x0, i, ls, lab in (("CtrlZero", 0.0, 0, "-", "input 0"), ("CtrlTenth", 0.10, 1, "--", "input 0.10"), ("KnownBoth", IN_F, 2, "-.", "input 0.30")):
-        c = kcol(key, fs.BOTH, i)
-        x, p, s = draw_1d(axb, key, "fAGN", "Comb", c, ls)
+    # (b) one analysis (population known, both catalogs) on three sets of mergers: its colour and line style for all three; the curves
+    # stand apart by their position and each label points at its curve
+    for key, x0, i, lab in (("CtrlZero", 0.0, 0, "input 0"), ("CtrlTenth", 0.10, 1, "input 0.10"), ("KnownBoth", IN_F, 2, "input 0.30")):
+        c = kcol(key, fs.acolor("known_both"), i)
+        x, p, s = draw_1d(axb, key, "fAGN", "Comb", c, fs.als("known_both"))
         chk_key(name, key, "fAGN", "Comb")
         axb.axvline(x0, ymax=0.82, color=fs.INPUT, lw=fs.LW_INPUT, ls="--", zorder=1)
         cur[key] = (x, p, c, lab)
         top = max(top, float(p.max()))
     axb.set_xlim(-0.005, 0.40)
     axb.set_ylim(0, 1.15 * top)
-    for key, xx, yy in (("CtrlZero", 0.035, 0.86), ("CtrlTenth", 0.13, 0.55), ("KnownBoth", 0.32, 0.40)):
+    for key, frac, tx, ty in (("CtrlZero", 0.55, 0.03, 0.62), ("CtrlTenth", 0.75, 0.13, 0.32), ("KnownBoth", 0.75, 0.315, 0.38)):
         x, p, c, lab = cur[key]
-        fs.label(axb, xx, yy * 1.15 * top, lab, c, ha="left")
+        pointer(axb, x, p, frac, lab, c, (tx, ty * 1.15 * top), ha="left")
+        FIG9_LABELS[f"(b) {key}"] = lab
     axb.set_xlabel(r"$f_{\rm AGN}$")
     axb.set_ylabel(r"$p(f_{\rm AGN})$")
     fs.panel_label(axb, "(b)", x=0.97, ha="right")
@@ -2013,20 +2179,29 @@ def write_fig9_facts():
     allk = ("KnownBoth", "SingleBoth", "HDHost", "CtrlZero", "CtrlTenth")
     nreal = sum(fin(k) for k in allk)
     st = "all real" if nreal == len(allk) else ("all placeholder" if nreal == 0 else f"{nreal} of {len(allk)} keys real")
+    sty = lambda a: f"{fs.ANALYSIS[a][2]}, {fs.COLOR_WORD[fs.acolor(a)]}"
     L = [f"## Fig. 9 `fig9_validation` ({st}; written by the figure script from values.json and placeholder_results.json)", "",
-         "- Every curve is combined over realizations (log-likelihoods summed for grids, product of kernel densities for nested runs); "
-         "real curves in the final palette, placeholders in red tones (same line styles).",
-         f"- (a) H0 posteriors with both catalogs: population known (solid, {mfmt('KnownBothHzeroComb')}, input at the "
-         f"{mfmt('KnownBothHzeroCL', '%')} level; {key_state('KnownBoth', 'Hzero', 'Comb')}), single population (dashed, "
-         f"{mfmt('SingleBothHzeroComb')}; {key_state('SingleBoth', 'Hzero', 'Comb')}), host-dependent populations on host-dependent events "
-         f"(dash-dot, {mfmt('HDHostHzeroComb')}; {key_state('HDHost', 'Hzero', 'Comb')}). Axis [65.3, 70.7]. Black dashed: input "
+         "- The paper's Fig. 10. Every curve is combined over the realizations of its key (log-likelihoods summed for grids, product of kernel "
+         "densities for nested runs): (a) population known "
+         f"{PHJ['KnownBoth']['N_comb']} (`\\NrealKnown`), single population {PHJ['SingleBoth']['N_comb']} (`\\NrealSingle`), host-dependent "
+         f"populations {PHJ['HDHost']['N_comb']} (`\\NrealHD`); (b) input 0 {PHJ['CtrlZero']['N_comb']}, input 0.10 {PHJ['CtrlTenth']['N_comb']} "
+         f"(`\\NrealCtrl`), input 0.30 {PHJ['KnownBoth']['N_comb']} (`\\NrealKnown`). Real curves in the colours and line styles of block `style`, "
+         "placeholders in red tones (same line styles). 26 Nov: every in-figure label points at its curve with a thin leader line; the three "
+         "analyses of (a) differ in colour and line style (until 26 Nov two of them were green).",
+         f"- (a) H0 posteriors with both catalogs: population known ({sty('known_both')}, {mfmt('KnownBothHzeroComb')}, input at the "
+         f"{mfmt('KnownBothHzeroCL', '%')} level; {key_state('KnownBoth', 'Hzero', 'Comb')}), single population ({sty('single_both')}, "
+         f"{mfmt('SingleBothHzeroComb')}; {key_state('SingleBoth', 'Hzero', 'Comb')}), host-dependent populations on host-dependent mergers "
+         f"({sty('host')}, {mfmt('HDHostHzeroComb')}; {key_state('HDHost', 'Hzero', 'Comb')}). Labels: "
+         + ", ".join(f"\"{v}\"" for k_, v in FIG9_LABELS.items() if k_.startswith("(a)")) + f". Axis [65.3, 70.7]. Black dashed: input "
          f"{mfmt('MockHzero')}.",
-         f"- (b) f_AGN posteriors for inputs 0 (solid, {mfmt('CtrlZerofAGNComb')}, 90% upper limit {mfmt('CtrlZerofAGNCombUL')}; "
-         f"{key_state('CtrlZero', 'fAGN', 'Comb')}), {unwrap_ph(VALUES['macros']['MockfAGNTenth']['render'])} (dashed, "
+         f"- (b) f_AGN posteriors of one analysis, population known with both catalogs ({sty('known_both')}, all three curves), on the sets "
+         f"with input 0 ({mfmt('CtrlZerofAGNComb')}, 90% upper limit {mfmt('CtrlZerofAGNCombUL')}; "
+         f"{key_state('CtrlZero', 'fAGN', 'Comb')}), {unwrap_ph(VALUES['macros']['MockfAGNTenth']['render'])} ("
          f"{mfmt('CtrlTenthfAGNComb')}, input at the {mfmt('CtrlTenthfAGNCL', '%')} level, input `\\MockfAGNTenth`; "
-         f"{key_state('CtrlTenth', 'fAGN', 'Comb')}) and {unwrap_ph(VALUES['macros']['MockfAGN']['render'])} (dash-dot, "
-         f"{mfmt('KnownBothfAGNComb')}; {key_state('KnownBoth', 'fAGN', 'Comb')}); black dashed lines at the three inputs. "
-         "Axis f_AGN [-0.005, 0.40].",
+         f"{key_state('CtrlTenth', 'fAGN', 'Comb')}) and {unwrap_ph(VALUES['macros']['MockfAGN']['render'])} ("
+         f"{mfmt('KnownBothfAGNComb')}; {key_state('KnownBoth', 'fAGN', 'Comb')}); the curves stand apart by position, each labelled "
+         + ", ".join(f"\"{v}\"" for k_, v in FIG9_LABELS.items() if k_.startswith("(b)")) + " with a leader line; black dashed lines at the "
+         "three inputs. Axis f_AGN [-0.005, 0.40]. (Until 26 Nov: solid, dashed, dash-dot.)",
          "- The two control sets. Input 0: " + (PHJ["CtrlZero"].get("production_settings") or "placeholder") + ". Input 0.10: "
          + (PHJ["CtrlTenth"].get("production_settings") or "placeholder") + "."]
     write_facts_block("fig9_validation", "## Fig. 9 `fig9_validation`", L)
@@ -2037,19 +2212,28 @@ def write_fig9_facts():
 # fig1_budget (a, b) and fig_populations (c) are the model for the layout; words and symbols are this paper's.
 # host-dependent populations in orange (stated offsets) and brown (twice): reddish purple means "single population" elsewhere in the
 # paper, and orange stays apart from the red tones of the placeholders
-CL_FINAL = {"unknown": fs.BOTH, "known": "#000000", "pops": "#E69F00", "pops2": "#8C510A", "host": "#E69F00", "none": NONE_C, "galaxy": fs.GAL}
+# 26 Nov (REVIEW_3 S7): every series in the colour and line style of its analysis (figstyle.ANALYSIS): host class unknown = population
+# known, both catalogs (bluish green, solid); host class known (black, long-and-short-dashed); populations known on the host-dependent
+# mergers (brown, dash-dash-dotted; squares, and diamonds at twice the offsets: the same analysis on other mergers); host-dependent
+# populations (orange open square); no catalog (dark gray, dotted) and the galaxy catalog alone (blue, dashed) as horizontal lines.
+# Until 26 Nov: orange and brown for the two offsets, black dotted, long and short dashes for the lines.
+CL_ANALYSIS = {"unknown": "known_both", "known": "hosts_known", "pops": "pops", "pops2": "pops", "host": "host", "none": "known_none", "galaxy": "known_gal"}
+CL_FINAL = {k: fs.acolor(a) for k, a in CL_ANALYSIS.items()}
 CL_RED = {"unknown": RED[0], "known": RED[2], "pops": RED[1], "pops2": RED[3], "host": RED[1], "none": RED[2], "galaxy": RED[0]}
-CL_STYLE = {"unknown": ("-", "o"), "known": (":", "^"), "pops": ("--", "s"), "pops2": ("--", "D"), "host": ("none", "s")}
+CL_STYLE = {"unknown": (fs.als("known_both"), "o"), "known": (fs.als("hosts_known"), "^"), "pops": (fs.als("pops"), "s"), "pops2": (fs.als("pops"), "D"),
+            "host": ("none", "s")}
 CL_DODGE = {"unknown": -0.03, "pops": -0.01, "pops2": 0.01, "known": 0.03, "host": 0.05}
-CL_LINES = {"none": (0, (7, 2.5)), "galaxy": (0, (2.2, 1.6))}
+CL_LINES = {"none": fs.als("known_none"), "galaxy": fs.als("known_gal")}
 AGN_DARK = "#A63F00"                     # the truly AGN-hosted mergers of (c): a darker shade of the AGN vermilion
 
 
 def cl_labels():
     dG, dX = VALUES["macros"]["MockDmuG"]["render"], VALUES["macros"]["MockDmuChi"]["render"]
+    # 26 Nov (REVISION_DECISIONS 14h, S4): the text's names: "populations known" for the two populations at their inputs, "host-dependent
+    # populations" for the analysis that infers them with H0 (until 26 Nov: "host-dependent populations, ...", "... inferred with H0")
     return {"unknown": "host class unknown", "known": "host class known",
-            "pops": rf"host-dependent populations, $\Delta\mu_{{\rm G}}={dG}\,M_\odot$, $\Delta\mu_\chi={dX}$",
-            "pops2": "host-dependent populations, twice those offsets", "host": r"host-dependent populations inferred with $H_0$",
+            "pops": rf"populations known, $\Delta\mu_{{\rm G}}={dG}\,M_\odot$, $\Delta\mu_\chi={dX}$",
+            "pops2": "populations known, twice those offsets", "host": "host-dependent populations",
             "none": "no catalog", "galaxy": r"galaxy catalog alone, $f_{\rm AGN}=0$"}
 
 
@@ -2176,7 +2360,7 @@ def fig_classes(outdir=None):
     hs = {**hb_, **ha_}
     order = [k for k in ("unknown", "known", "pops", "pops2", "host") if k in hs]
     fig.legend([hs[k] for k in order], [lab[k] for k in order], loc="upper center", ncol=2, fontsize=7.4,
-               bbox_to_anchor=((xa + (xb + wb - xa) / 2) / W, 1.0), handlelength=2.6, columnspacing=1.6, labelspacing=0.32,
+               bbox_to_anchor=((xa + (xb + wb - xa) / 2) / W, 1.0), handlelength=3.4, columnspacing=1.6, labelspacing=0.32,
                handletextpad=0.5, borderaxespad=0.25)
     for mac in ("MockDmuG", "MockDmuChi"):
         chk_text(name, mac, VALUES["macros"][mac]["render"], "legend offset")
@@ -2204,10 +2388,14 @@ def write_classes_facts(facts, data):
          f"{V['NrealClasses']['extra']['realizations']}) of the 90% half-width of H0 of each realization (its run summary), against the input "
          "f_AGN; bars from the smallest to the largest half-width over those realizations; population known, complete catalogs, 1000 detected "
          "mergers. Points of one f are spread by up to +-0.05 in f so that they do not overlap. Horizontal lines: the mean half-width (no bar). "
-         "Final colours: host class unknown bluish green (circles, solid), host class known black (triangles, dotted), host-dependent populations "
-         "orange (squares, dashed; twice the offsets: brown diamonds, dashed; inferred with H0: open orange square), no catalog dark gray "
-         "(long dashes, labelled below the line), galaxy catalog alone blue (short dashes, labelled below the line). An element whose macro is red is drawn in red tones (same marker and line style); "
-         "a connecting line is red when any of its points is. No word in a panel marks a placeholder.",
+         "Final colours and line styles (26 Nov: those of every figure, block `style`): host class unknown (= population known, both "
+         "catalogs) bluish green, circles, solid; host class known black, triangles, long-and-short-dashed; populations known (the two "
+         "populations at their inputs) brown, squares, dash-dash-dotted, and at twice the offsets brown diamonds, dash-dash-dotted (the same "
+         "analysis on other mergers; the legend names both); host-dependent populations: open orange square; no catalog dark gray dotted and "
+         "galaxy catalog alone blue dashed, horizontal lines labelled below the line. (Until 26 Nov: populations known orange and brown "
+         "dashed, host class known dotted, the lines long and short dashes.) An element whose macro is red is drawn in red tones (same marker "
+         "and line style); a connecting line is red when any of its points is. No word in a panel marks a placeholder. Legend: "
+         + "; ".join(f"\"{v}\"" for k_, v in cl_labels().items() if k_ in ("unknown", "known", "pops", "pops2", "host")) + ".",
          "- (a) peak-dominated spectrum, equal populations except the host-dependent series (AGN-hosted mergers heavier by \\MockDmuG Msun, spin mean "
          "higher by \\MockDmuChi). (b) observed-like spectrum, the same analyses at the fractions that were run. The open square is the "
          "host-dependent populations analysis with the populations and H0 inferred (keys HDHost, ObsHost: \\NrealHD and \\NrealObs realizations).",
@@ -2253,7 +2441,7 @@ FIGS = {"fig1": fig1_mocks, "fig2": fig2_anchor, "fig3": fig3_flux_limits, "fig4
         "fig6": fig6_host_dependent, "fig7": fig7_observed_like, "fig8": fig8_summary, "fig9": fig9_validation, "classes": fig_classes}
 NAMES = {"fig1": "fig1_mocks", "fig2": "fig2_anchor", "fig3": "fig3_flux_limits", "fig4": "fig4_densities", "fig5": "fig5_population",
          "fig6": "fig6_host_dependent", "fig7": "fig7_observed_like", "fig8": "fig8_summary", "fig9": "fig9_validation", "classes": "fig_classes"}
-# the first-draft figures (functions above, kept to reproduce figures/v1/; not drawn by default)
+# the first-draft figures (functions above, kept to reproduce figures_v1_unused/, moved out of figures/ on 26 Nov; not drawn by default)
 V1_FIGS = {"fig2_two_catalogs": fig2_two_catalogs, "fig3_host_information": fig3_host_information, "fig4_host_dependent_h0": fig4_host_dependent_h0,
            "fig5_offsets": fig5_offsets, "fig6_flux_limits": fig6_flux_limits, "fig7_free_densities": fig7_free_densities,
            "fig8_validation": fig8_validation, "figC1_corner": figC1_corner}
@@ -2271,6 +2459,7 @@ INPUTS_DRAWN = {"fig1": ["muG", "dmuG", "muChi", "dmuChi"], "fig2": ["H0", "f"],
 
 def main(argv):
     fs.configure()
+    write_style_facts()          # 26 Nov: the colours and line styles of every figure, in words (CAPTION_FACTS.md, block `style`)
     which = argv[1:] or list(FIGS)
     for w in which:
         if w not in FIGS:

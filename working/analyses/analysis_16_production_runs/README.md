@@ -220,6 +220,7 @@ the experiment's grids (f = 0.3 sets first, then 0.1 and 0.5, then the rest; s, 
 | 9 | stage 3 on realizations 106-110 |
 | 9.5 | stage V8 on realizations 106-110 (25 Nov; unif, then rslice automatically): after all of stage 3, before stage 5's eight-parameter runs |
 | 10 | stage 5, the eight-parameter runs (mixed sampler; 23 Nov): after every six-parameter run |
+| 10.5 | stage 5, the eight-parameter runs on realizations 106-110 (26 Nov; `STAGE5_EIGHT_LATER`): after those of 100-105, last on the lanes |
 
 **One lane** (default; this project may run one job at a time on RITA-GPU): every job the launcher
 submits, and every successor a lane job submits, depends (afterany) on all of the user's pending or running
@@ -278,7 +279,7 @@ lane has 2.9e6 detected injections against the record's 2.2e6.
 | 2 flux-limited catalogs (grids; free densities nested) | 44 | 56 | 216,704 | 10.0 | 10.0 |
 | 3 equal-population events, single population | 20 | 40 | 650,000 | 60.4 | 60.4 |
 | 4 host-dependent events (peak lane; 23 Nov: one eight-parameter run left, realization 100) | 16 | 31 | 777,000 | 83.6 | 83.6 |
-| 5 observed-like spectrum, host-dependent events (obslike lane; 23 Nov: eight-parameter runs with the mixed sampler; cost from V8's five finished runs; 23 Nov, 23:30: `--redraw-mixture support`, names kept; 25 Nov: the two single-population classes also on 106-110) | 25 | 45 | 1,733,115 | 247.8 | 247.8 |
+| 5 observed-like spectrum, host-dependent events (obslike lane; 23 Nov: eight-parameter runs with the mixed sampler; cost from V8's five finished runs; 23 Nov, 23:30: `--redraw-mixture support`, names kept; 25 Nov: the two single-population classes also on 106-110; 26 Nov: the eight-parameter class also on 106-110) | 30 | 50 | 2,816,230 | 424.5 | 424.5 |
 | V8 the eight-parameter sampler (realization 100's stopped uniform run, held; its continuation; 101-105 automatic; 25 Nov: 106-110 automatic) | 11 | 12 | 2,137,782 | 298.7 | 296.4 |
 | X checks of analysis settings, not production (23 Nov: with realization 106's two observed-like grids at 32000 samples; 25 Nov: with the twelve redraw grids of realizations 100 and 109 of `peak_f0p30_s1`) | 131 | 131 | 101,320 | 31.5 | 31.3 |
 | E1 experiment grids, peak family (25 Nov: with the ten grids of `peak_f0p30_s1` on 106-110) | 245 | 245 | 160,075 | 30.3 | 30.3 |
@@ -349,6 +350,13 @@ host-dependent events and lane 23 Nov (E2's 106-115), surveys 17 Sep. CPU resolv
   single-population run of the realization (field `lane_record`). Why: stage 4's single population puts realization 109 at H0 64.2
   [62.5, 66.3]; these grids say whether its mergers are a low draw. The paper's keys HDPops and HDAssumed keep their five
   (`build_values.KEY_REALIZATIONS_HELD`; the edit that extends them: `paper_prd/notes/MACRO_REQUESTS.md` J).
+- (D) 26 Nov, approved by the owner: `STAGE5_EIGHT_LATER`, `build_stage5_eight_later`:
+  `host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_1{06..10}_unif_then_rslice`, stage 5's own entries for
+  those realizations (the mixed sampler, one part, `--redraw-mixture support --run-name <name>`), appended after the twenty-five; the
+  arguments of stage 5's eight-parameter entries of 100-105 but the realization and the `--run-name` value (checked by the builder); cost
+  theirs (216,623 calls at 0.587 s per call, 35.3 GPU-h each, 176.7 for the five); lane rank 10.5, last on the lanes. The paper's key
+  ObsHost keeps its five (`build_values.KEY_REALIZATIONS_HELD`; the edit that extends it: `paper_prd/notes/MACRO_REQUESTS.md` J). Queue:
+  `$PY scripts/launch.py --lanes 2 stage 5 --match 'host_dependent_obslike/realization_1(06|07|08|09|10)_unif_then_rslice'`.
 Queue (dry runs in the 25 Nov report): `$PY scripts/launch.py --lanes 2 stage E1 --spread --match
 '^two_tracers_(one_population|two_populations)/both_catalogs/complete/peak_f0p30_s1/realization_1(0[6-9]|10)$'`; `$PY scripts/launch.py
 --lanes 2 stage V8 --match '^host_dependent_populations/both_catalogs/complete/host_dependent/realization_1(0[6-9]|10)_unif_then_rslice$'`;

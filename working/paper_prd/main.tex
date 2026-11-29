@@ -52,46 +52,36 @@ with host-dependent black hole masses and spins}
 \date{\today}
 
 \begin{abstract}
-We infer the Hubble constant $H_0$ from binary black hole mergers together
-with the fraction $\fagn$ of mergers hosted by active galactic nuclei (AGN),
-assigning each merger to a galaxy catalog or to an AGN catalog that trace one
-density field and letting the mass and spin distributions depend on the host.
-In simulations of \MockNev{} detected mergers in which AGN-hosted mergers have
-a mass peak $\MockDmuG\msun$ higher and a mean effective spin \MockDmuChi{}
-higher, an analysis that assumes the population of the galaxy-hosted mergers
-for all of them returns $H_0=\HDAssumedHzeroComb\,\kms$ for an input of
-\MockHzero, one that infers a single population returns
-$\HDSingleHzeroComb\,\kms$, and the host-dependent analysis returns
-$\HDHostHzeroComb\,\kms$ (90\% credible intervals of posteriors combined over
-\NrealHDAssumed, \NrealHDSingle{} and \NrealHD{} realizations; \MockPeakFrac{}
-of the mergers in the mass peak).
-The host-dependent analysis is preferred to the single population with
-$\lB$ between \HDLBMin{} and \HDLBMax{} in each realization, and in the mean
-over them the single population needs \CostSingleHost{} times as many mergers
-for the same 90\% half-width of $H_0$.
-With a mass spectrum like the observed one, in which \ObsPeakFrac{} of the
-mergers are in the peak, assuming the population moves the median of $H_0$
-by $\ObsAssumedShiftHzero\,\kms$, where the peak-dominated spectrum gave
-$\HDAssumedShiftHzero\,\kms$.
+%% About 295 words as pdftotext would split the rendered text (intervals, "=" and units as separate words), about 277 as a reader counts; count again on the built PDF.
+We study how the Hubble constant $H_0$ is measured from binary black hole
+mergers hosted by galaxies and by active galactic nuclei (AGN) when masses
+and spins depend on the host.
+The mergers and catalogs are simulated, and one likelihood assigns each
+merger to a galaxy catalog or an AGN catalog.
+With a fraction $\fagn=\MockfAGN$ of mergers hosted by AGN, their mass peak
+$\MockDmuG\msun$ and their mean effective spin \MockDmuChi{} higher,
+assuming the population of the galaxy-hosted mergers for all gives
+$H_0=\HDAssumedHzeroComb\,\kms$ for an input of \MockHzero{} (90\% credible
+interval; \NrealHDAssumed{} combined realizations of \MockNev{} detected
+mergers; \MockPeakFrac{} of mergers in the mass peak).
+Inferring a single population removes that bias, $H_0=\HDSingleHzeroComb$,
+and returns $\fagn=\HDSinglefAGNComb$, where AGN host \MockHDfDetMean{} of
+the detected mergers.
+One population per host class gives $H_0=\HDHostHzeroComb$ and
+$\fagn=\HDHostfAGNComb$ over \NrealHD{} realizations, a mass offset of
+$\HDHostDmuGComb\msun$ and a spin offset of $\HDHostDmuChiComb$, its input
+at the \HDHostDmuChiCL\% credible level.
+With a mass spectrum like the observed one (\ObsPeakFrac{} of mergers in the
+peak) the assumed population moves $H_0$ by $\ObsAssumedShiftHzero\,\kms$
+instead of \HDAssumedShiftHzero, against a 90\% half-width of \HWPopsThirty{}
+from one realization.
 With flux-limited catalogs the mergers measure the merger rate per AGN
-relative to that per galaxy, and $\fagn$ follows only once the number of AGN
-is given: with catalogs that hold the hosts of \MockEventCompTwenty\% of
-the detected mergers, a factor of two in that number moves $\fagn$ by
-$\FluxTwentyDoubleDeltafAGN$, against a 90\% half-width of
-\FluxTwentyfAGNHalfWid.
-With the population known and complete catalogs, the half-width of the 90\%
-credible interval of $H_0$ falls from \HWUnknownZero{} to
-$\HWUnknownHundred\,\kms$ as the mergers hosted by AGN go from none to all
-(means over \NrealClasses{} realizations), and with three in ten hosted by
-AGN the analysis needs \CostUnknownThirty{} times as many mergers as it would
-if the host class of each were known, for a half-width that falls as the
-inverse square root of their number.
-Under the same assumptions the inputs of $H_0$ and $\fagn$ lie inside the
-90\% credible intervals of the posterior combined over \NrealKnown{}
-realizations, and mergers with no AGN hosts give
-$\fagn<\CtrlZerofAGNCombUL$.
-A dark siren measurement from more than one kind of host has to infer where
-the mergers are and what they are together. % EXPECTED
+relative to that per galaxy, and $\fagn$ needs the number of AGN.
+With the population known, \NrealKnown{} combined realizations hold both
+inputs inside their 90\% intervals; sky pixels half as wide move $H_0$ by
+$\SkyResAllMeanShiftHzero\,\kms$.
+A dark siren measurement with two kinds of host must infer the population
+with $H_0$, and one population per kind to say how many mergers each hosts. % EXPECTED
 \end{abstract}
 
 \maketitle
@@ -128,12 +118,13 @@ be heavier than those formed elsewhere, with spins that tend to align with
 the disk \cite{Yang:2019okq,McKernan:2021nwk}. Spatial searches correlate the localization
 volumes of the mergers with an AGN catalog and infer the fraction of mergers
 hosted by AGN, $\fagn$ \cite{Bartos:2017ggb}: with the Quaia catalog
-\cite{Storey-Fisher:2023gca} the observed mergers limit the fraction hosted
-by unobscured AGN with bolometric luminosities above $10^{44.5}\,{\rm
-erg\,s^{-1}}$ to at most 0.21 \cite{Veronesi:2024tef}, or to between 0.41 and
-0.61, depending on the luminosity threshold, once AGN redshift errors and
-gravitational-wave selection effects are modeled \cite{Pouw:2026lar} (95\%
-credibility). Searches for AGN flares coincident with mergers have found
+\cite{Storey-Fisher:2023gca} the observed mergers give an upper limit of
+0.21 on the fraction hosted by unobscured AGN with bolometric luminosities
+above $10^{44.5}\,{\rm erg\,s^{-1}}$ \cite{Veronesi:2024tef}, and upper
+limits of 0.41 to 0.61, depending on the luminosity threshold, once AGN
+redshift errors and gravitational-wave selection effects are modeled
+\cite{Pouw:2026lar} (95\% credibility). Searches for AGN flares coincident
+with mergers have found
 candidates, and several analyses find no confident association
 \cite{Graham:2020gwr,Graham:2022xxu,Palmese:2021wcv,Veronesi:2024pjq};
 Kumar and Torres-Orjuela \cite{Kumar:2026bqt} retain 13 of 28 proposed AGN
@@ -157,38 +148,37 @@ mergers are assigned to which host class.
 Parts of the joint problem have been solved. Bom and Palmese
 \cite{Bom:2023zgw} infer $H_0$ together with the fraction of mergers hosted
 by AGN, from AGN flares and from an AGN catalog, with no constraint from the
-mergers outside AGN. Cross-Parkin \textit{et
-al.}~\cite{Cross-Parkin:2026pua} infer $H_0$ with the mixing fraction of two
-host weightings of one complete galaxy catalog. Pouw \textit{et
-al.}~\cite{Pouw:2026lar} write a hierarchical likelihood for $\fagn$ with
-selection effects and an incomplete AGN catalog and apply it to the observed
-mergers, at fixed cosmology. None of these infers a mass or spin
-distribution that depends on the host class, a freedom that the dark siren
-likelihood of Ref.~\cite{Mastrogiovanni:2023emh} states and does not use. Bom
-and
-Palmese simulate the case in which only mergers with primary masses above
-$35\msun$ occur in AGN: their $H_0$ precision is little changed when flares
-identify the hosts and degrades from 5--10\% to 11--27\% with an AGN catalog
-alone, and their likelihood contains no mass distribution. All three leave
-the inference to future work: Pouw \textit{et al.} assume the same mass and
-spin distributions for both channels, Cross-Parkin \textit{et al.} propose to
-model host weights and population parameters together, and Bom and Palmese
-point to the combination of AGN hosts with spectral sirens.
+mergers outside AGN and no mass distribution in the likelihood. They
+simulate the case in which only mergers with primary masses above $35\msun$
+occur in AGN: their $H_0$ precision is little changed when flares identify
+the hosts and degrades from 5--10\% to 11--27\% with an AGN catalog alone,
+and they point to the combination of AGN hosts with spectral sirens as
+future work. Cross-Parkin \textit{et al.}~\cite{Cross-Parkin:2026pua} infer
+$H_0$ with the mixing fraction of two host weightings of one complete galaxy
+catalog, and propose to model host weights and population parameters
+together. Pouw \textit{et al.}~\cite{Pouw:2026lar} write a hierarchical
+likelihood for $\fagn$ with selection effects and an incomplete AGN catalog
+and apply it to the observed mergers, at fixed cosmology and with one mass
+and spin distribution assumed for both channels, whose inference they leave
+to future work. None of these infers a mass or spin distribution that
+depends on the host class, a freedom that the dark siren likelihood of
+Ref.~\cite{Mastrogiovanni:2023emh} states and does not use.
 
 This paper carries out that inference on simulated mergers and catalogs. One
 likelihood assigns each merger to a galaxy or to an AGN, gives each host
 class its own catalog on a shared density field and its own mass and spin
 distribution, and infers $H_0$, $\fagn$ and the populations together. We
-then remove one assumption at a time: a known population with complete
-catalogs, as a proof of principle, where we also ask which mergers carry the
+then remove one assumption at a time. With a known population and complete
+catalogs, the proof of principle, we also ask which mergers carry the
 constraint on $H_0$ and what is lost because the host class of a merger is
-not known (Sec.~\ref{sec:classes}); flux-limited catalogs, where the mergers
-constrain the merger rate per host of one class relative to the other; an
-inferred population, where the mass scale gives back part of its $H_0$
-information; populations that differ between the host classes, where an
-analysis that assumes one population is biased in $H_0$, one that infers a
-single population is not, and the host-dependent analysis measures the
-difference; and a mass spectrum like the observed one. % EXPECTED
+not known (Sec.~\ref{sec:classes}). With flux-limited catalogs the mergers
+constrain the merger rate per host of one class relative to the other. With
+an inferred population the mass scale gives back part of its $H_0$
+information. % EXPECTED
+With populations that differ between the host classes, an analysis that
+assumes one population is biased in $H_0$, one that infers a single
+population is not, and the host-dependent analysis measures the difference.
+The last step is a mass spectrum like the observed one.
 All results concern simulated mergers and catalogs: we make no statement
 about the observed BBHs and no forecast for a given observing run.
 
@@ -202,12 +192,12 @@ $\Omega_m=\MockOmegam$, close to the Planck 2015 values
 priors are uniform (Table~\ref{tab:priors}). Uncertainties are 90\%
 equal-tailed credible intervals unless stated otherwise, and two-dimensional
 regions are 90\% highest-density regions. The precision of a measurement is
-quoted as its 90\% half-width, half the width of the 90\% equal-tailed
-interval. Model comparisons are $\lB$, the base-10 logarithm of the Bayes
-factor,
-positive when the first-named
-analysis is preferred and quoted with the prior range of every parameter the
-two do not share.
+quoted as the 90\% half-width of one realization, half the width of its 90\%
+equal-tailed interval. A mean over realizations is followed in brackets by
+the smallest and the largest value among them. Model comparisons are $\lB$, the base-10
+logarithm of the Bayes factor, positive when the first-named analysis is
+preferred and quoted with the prior range of every parameter the two do not
+share.
 
 %% ==========================================================================
 \section{Method}
@@ -238,7 +228,7 @@ with $f_{\rm gal}=1-\fagn$ and $p_k(z,\Omega)$ the probability density that
 a host of class $k$ lies at redshift $z$ in the direction $\Omega$. Both
 $p_k$ and $p_{\rm pop}$ integrate to one, so $\fagn$ is the fraction of
 mergers at $0<z<z_{\rm max}$ whose host is an AGN, detected or not. For $N$
-detected events with data $d_i$, and writing $x=(\theta,z,\Omega)$, the
+detected mergers with data $d_i$, and writing $x=(\theta,z,\Omega)$, the
 likelihood marginalized over the total merger rate with a log-uniform prior
 is \cite{Mandel:2018mve}
 \begin{equation}
@@ -248,9 +238,10 @@ is \cite{Mandel:2018mve}
 \label{eq:like}
 \end{equation}
 where $\Lambda$ collects $H_0$, $\fagn$, the population parameters and the
-number densities of the hosts. The denominator is the
+number densities of the hosts. The denominator, the selection term, is the
 detected fraction of the same mixture, so that a host class whose mergers are
-louder is not mistaken for one that hosts more of them.
+louder is not mistaken for one that hosts more of them; it is estimated from
+simulated signals (injections).
 
 The host density of class $k$ is built from its catalog and from the hosts
 that the catalog misses,
@@ -275,9 +266,10 @@ Z_k=N_k+n_k\int_0^{z_{\rm max}}\left[1-C_k(z)\right]\frac{dV_c}{dz}\,dz ,
 \end{equation}
 with $N_k$ the number of cataloged objects. $Z_k$ is the number of hosts of
 class $k$ out to $z_{\rm max}$, and the fraction of them that the catalog
-holds, $F_k=N_k/Z_k$, is dubbed here as the cataloged share. We take $z_{\rm
-max}=\NormZmaxProd$, just beyond the most distant simulated signal that is
-detected, and $n_k$ from the counts of each catalog where it is complete.
+holds, $F_k=N_k/Z_k$, is dubbed here as the cataloged share. We take $n_k$
+from the counts of each catalog where it is complete, and $z_{\rm
+max}=\NormZmaxProd$, just beyond the catalogs and the most distant detected
+injection (Appendix~\ref{app:like}).
 
 For $p_{\rm pop}$ we take a power law with a Gaussian peak in the primary
 mass \cite{Talbot:2018cva}, a power law in the mass ratio and a Gaussian in
@@ -294,8 +286,10 @@ $\sigma_\chi$ and the two offsets. Setting $\dmuG=\dmuchi=0$ gives the
 single-population analysis, in which only the positions carry the host
 class. Holding the four population parameters at their inputs as well gives
 the analysis with the population known, whose parameters are $H_0$ and
-$\fagn$; for mergers with host-dependent populations, the analysis with the
-populations known holds the two offsets at their inputs and not at zero.
+$\fagn$. For mergers with host-dependent populations, the analysis with the
+populations known holds the two offsets at their inputs, and the analysis
+with the population assumed holds them at zero: it takes the population of
+the galaxy-hosted mergers for both classes.
 Setting $\fagn=0$ recovers the galaxy-catalog dark siren analysis
 \cite{Gray:2019ksv,Gair:2022zsa}, and $\fagn=1$ the same analysis with the AGN
 catalog. With no catalog, $N_k=0$ and $C_k=0$, the hosts are uniform in
@@ -309,8 +303,8 @@ number of hosts that the catalogs miss is inferred from the mergers.
 
 The fraction $\fagn$ counts mergers, and the catalogs count hosts. What the
 positions of the mergers constrain is the ratio of the two, the merger rate
-per host, $r_k\propto f_k/Z_k$ for class $k$. Where the detected mergers, and
-the simulated signals that give the detected fraction, lie in the part of
+per host, $r_k\propto f_k/Z_k$ for class $k$. Where the detected mergers and
+the detected injections lie in the part of
 the catalogs that is complete, the second term of Eq.~(\ref{eq:hosts})
 vanishes and each cataloged host contributes mergers at the rate of its
 class: Eq.~(\ref{eq:mixture}) is proportional to $\sum_k r_k\,c_k\,p_{\rm
@@ -349,9 +343,13 @@ Table~\ref{tab:priors} lists the parameters with their priors and the value
 at which each is held when it is not inferred. Number densities are held or
 sampled in $h^3\,{\rm Mpc^{-3}}$, with $h=H_0/(100\,\kms)$: a count of
 objects out to a given redshift fixes the density in that unit at every
-$H_0$. The power law, the mass ratio
-distribution and a merger rate per host that does not evolve are held at
-their inputs throughout. Posteriors and evidences come from grids or from
+$H_0$. A density held in ${\rm Mpc^{-3}}$ makes that count fall as
+$H_0^{-3}$, and where we test it the response of $H_0$ to an assumed density
+changes sign with the unit (Sec.~\ref{sec:flux}). The power law with its
+mass limits, the
+fraction of mergers in the peak, the mass ratio distribution and a merger
+rate per host that does not evolve are held at their inputs throughout.
+Posteriors and evidences come from grids or from
 nested sampling \cite{Speagle:2019ivv}, and for nested analyses the Bayes
 factor is the Savage--Dickey ratio of the prior to the posterior density at
 the nested value. The realizations of a set share one input, so their
@@ -392,24 +390,26 @@ $\log_{10}[\nagn/(h^3\,{\rm Mpc^{-3}})]$ & U$[\PriorLognAGNLo,\PriorLognAGNHi]$ 
 
 One realization of the simulation is a lognormal density field, a dense
 galaxy catalog and a sparse, more strongly clustered AGN catalog drawn from
-it, \MockNev{} detected BBH mergers hosted by both, and the simulated signals
-that give the detected fraction (Fig.~\ref{fig:mocks},
-Table~\ref{tab:sims}). Figures of a single realization all show the same
-one, dubbed here as realization A.
+it, \MockNev{} detected BBH mergers hosted by both, and the injections that
+give the selection term (Fig.~\ref{fig:mocks}, Table~\ref{tab:sims}). A
+figure or a number of a single realization is of the same one throughout,
+the reference realization.
 
 \begin{figure*}[t]
 \figslot{fig1_mocks}{5.7in}
+%% Panel (b), top: written for curves labeled by their flux limit (REVISION_DECISIONS item 14k); the figure of 26 Nov still labels them with the percentage of hosts inside z = \MockzHorizon.
 \caption{The simulation. (a) A slab of declination $|\delta|<3^\circ$ through
-the two catalogs of realization A, in comoving distance: galaxies, AGN, and
-the hosts of the detected mergers in it (galaxy-hosted merger, AGN-hosted
-merger); dashed arcs are lines of constant redshift. (b) Top: completeness of the catalogs against redshift
-for the four flux limits, each labeled with the fraction of the hosts inside
-$z=\MockzHorizon$ that the catalog holds; bottom: redshifts of the galaxy
-hosts and AGN hosts of the \MockNev{} detected mergers. (c) Source-frame
-primary mass and (d) effective spin of the detected mergers with
-host-dependent populations and the peak-dominated spectrum, each host class
-normalized to unit area; black dashed lines are the input peak locations and
-spin means. The two host classes overlap in mass and in spin.}
+the two catalogs of the reference realization, in comoving distance:
+galaxies (small blue dots) and AGN (small orange dots), and the hosts of the
+detected mergers in the slab, galaxies (blue circles) and AGN (orange
+diamonds); dashed arcs are lines of constant redshift. (b) Top: completeness
+of the catalogs against redshift for the four flux limits, each curve
+labeled with its limit; bottom: redshifts of the galaxy hosts (blue) and AGN
+hosts (orange) of the \MockNev{} detected mergers. (c) Source-frame primary
+mass and (d) effective spin of the detected mergers with host-dependent
+populations and the peak-dominated spectrum, in the same colors, each host
+class normalized to unit area; black dashed lines are the input peak
+locations and spin means. The two host classes overlap in mass and in spin.}
 \label{fig:mocks}
 \end{figure*}
 
@@ -442,8 +442,7 @@ the apparent magnitude that follows at its redshift; an
 AGN is given the apparent magnitude of a host galaxy drawn in this way, so
 that one flux limit thins both catalogs with the same completeness. The
 cataloged redshift of every object is its true redshift with a Gaussian
-error of $\sigma_z=\MockDz\,(1+z)$, so the catalogs are spectroscopic in
-quality.
+error of $\sigma_z=\MockDz\,(1+z)$.
 
 \subsection{Mergers and their measurement}
 \label{sec:events}
@@ -473,15 +472,17 @@ signal-to-noise ratio, the number on which the posterior is conditioned
 quantities, so the posterior of a merger is exact for the data that selected
 it.
 
-Mergers are drawn until \MockNev{} are detected. In realization A the most
+Mergers are drawn until \MockNev{} are detected. In the reference
+realization the most
 distant detected merger is at $z=\MockzHorizon$ and the median redshift is
 \MockzMedian. These mergers are closer and better localized than
 most detections to date, so the precision reached here is not a forecast.
 
-\subsection{Event sets and mass spectra}
+\subsection{Sets of mergers and mass spectra}
 \label{sec:sets}
 
-We use two event sets. With equal populations, both host classes draw masses
+Every set of mergers has one of two populations and one of two mass spectra
+(Table~\ref{tab:sims}). With equal populations, both host classes draw masses
 and spins from the one distribution above. With host-dependent populations,
 AGN-hosted mergers have their mass peak at $\MockMuGAGN\msun$, an offset of
 $\dmuG=\MockDmuG\msun$, and a mean effective spin offset by
@@ -491,37 +492,40 @@ expected of mergers in disks
 choices: each offset equals the width of the distribution it shifts, so no
 single merger can be assigned to a class by its mass or its spin. Heavier
 mergers are louder, so AGN host \MockHDNagn{} of the \MockNev{} detected
-mergers of realization A, a fraction \MockHDfDet{} for an input of
-\MockfAGN; the detected fraction in Eq.~(\ref{eq:like}) accounts for the
+mergers of the reference realization, a fraction \MockHDfDet{} for an input
+of \MockfAGN; the selection term of Eq.~(\ref{eq:like}) accounts for the
 difference.
 
-Each set is drawn with two mass spectra (Table~\ref{tab:sims}). In the
-peak-dominated spectrum the Gaussian peak holds \MockPeakFrac{} of the
-mergers, a design choice that makes the mass scale a sharp ruler:
+In the peak-dominated spectrum the Gaussian peak holds \MockPeakFrac{} of
+the mergers, a design choice that makes the mass scale a sharp ruler:
 with the peak known, the redshifted mass of almost any merger gives its
 redshift. The observed-like spectrum has the power law plus peak fitted to
-the third gravitational-wave catalog \cite{KAGRA:2021duu}, with
-\ObsPeakFrac{} of the mergers in the peak. The mergers of the peak are
+the third gravitational-wave catalog \cite{KAGRA:2021duu}. With the
+smoothing of that fit at low masses applied, the peak holds \ObsPeakFrac{}
+of the mergers, more than the mixing fraction of the fit, which is defined
+before the smoothing. The mergers of the peak are
 heavier than most of the power law and are detected to larger distances, so
-the peak holds \ObsDetPeakShare{} of the detected mergers of realization A
-(\ObsHDDetPeakShare{} with host-dependent populations), against
+the peak holds \ObsDetPeakShare{} of the detected mergers of the reference
+realization (\ObsHDDetPeakShare{} with host-dependent populations), against
 \MockDetPeakShare{} for the peak-dominated spectrum.
 Sections~\ref{sec:anchor} to \ref{sec:hd} use the peak-dominated spectrum and
-Sec.~\ref{sec:obs} the observed-like one. Further sets vary the fraction of
-mergers hosted by AGN (Secs.~\ref{sec:classes}, \ref{sec:hd}, \ref{sec:obs}
-and \ref{sec:validation}): with equal populations none, one in ten, half or
-all of the mergers (none or all for the observed-like spectrum), and with
-host-dependent populations one in ten or half. At these two fractions and at
-three in ten we also draw sets with offsets twice as large.
+Sec.~\ref{sec:obs} the observed-like one. Three mergers in ten are hosted by
+AGN unless stated otherwise; Table~\ref{tab:sims} lists the other fractions
+at which sets are drawn, and the sets with offsets twice as large. Sets with
+different inputs are independent draws, and a difference between two of them
+is compared with the range over the realizations.
 
 \begin{table}
-\caption{The simulation. Top: the two catalogs. Middle: the flux limits, with
-the redshift to which each catalog is complete and the completeness weighted
-by the detected mergers, that is the percentage of the detected mergers of
-realization A whose host is in the catalog. Bottom: the two mass spectra and
-the offsets of the AGN class in the event sets with host-dependent
-populations.}
+\caption{The simulation. Top: the two catalogs. Second block: the flux
+limits, with the redshift to which each catalog is complete and the
+completeness weighted by the detected mergers, that is the percentage of the
+detected mergers of the reference realization whose host is in the catalog.
+Third block: the two mass spectra and the offsets of the AGN class in the
+sets with host-dependent populations. Bottom: the fractions of mergers
+hosted by AGN at which sets of each population are drawn with each
+spectrum.}
 \label{tab:sims}
+\setlength{\tabcolsep}{2pt}
 \begin{ruledtabular}
 \begin{tabular}{lcc}
  & Galaxies & AGN\\
@@ -548,11 +552,17 @@ Mass range [$M_\odot$] & \MockMmin--\MockMmax & \ObsMmin--\ObsMmax\\
 \hline
 AGN offset $\dmuG$ [$M_\odot$] & \multicolumn{2}{c}{\MockDmuG}\\
 AGN offset $\dmuchi$ & \multicolumn{2}{c}{\MockDmuChi}\\
+\hline
+Input $\fagn$ of the sets & Peak-dominated & Observed-like\\
+\hline
+Equal populations & 0,\,\MockfAGNTenth,\,\MockfAGN,\,\MockfAGNHalf,\,1 & 0,\,\MockfAGN,\,1\\
+Host-dependent & \MockfAGNTenth,\,\MockfAGN,\,\MockfAGNHalf & \MockfAGN\\
+Twice the offsets & \MockfAGNTenth,\,\MockfAGN,\,\MockfAGNHalf & \\
 \end{tabular}
 \end{ruledtabular}
 \end{table}
 
-\subsection{Flux-limited catalogs}
+\subsection{Flux limits}
 \label{sec:fluxcats}
 
 Apparent-magnitude limits of $m<\MockMlimTwentyOne$, \MockMlimTwenty,
@@ -582,7 +592,7 @@ The same mergers are used at every limit.
 
 With the population known and complete catalogs, the likelihood measures
 $H_0$ and $\fagn$ together (Fig.~\ref{fig:anchor},
-Table~\ref{tab:results}). On realization A we find
+Table~\ref{tab:results}). On the reference realization we find
 $H_0=\KnownBothHzero\,\kms$ and $\fagn=\KnownBothfAGN$, and the posterior
 combined over \NrealKnown{} realizations gives
 $H_0=\KnownBothHzeroComb\,\kms$ and $\fagn=\KnownBothfAGNComb$, with the
@@ -602,67 +612,80 @@ $[\PriorfLo,\PriorfHi]$ in $\fagn$.
 
 \begin{figure*}[t]
 \figslot{fig2_anchor}{2.9in}
+%% Curves are named by their labels in the panels and not by line style or color: both change when one color and one line style per analysis are set across Figs. 2, 6, 7, 8 and 10 (REVISION_DECISIONS item 14k).
 \caption{Known population and complete catalogs. (a) Joint posterior of $H_0$
-and $\fagn$ with both catalogs: 90\% highest-density regions for realization
-A (dashed outline) and combined over \NrealKnown{} realizations (filled); the
-black plus sign is the input. (b) Posterior density of $H_0$ on realization A with both
-catalogs (solid), the galaxy catalog alone (dashed), no catalog (dotted) and
-the AGN catalog alone (dash-dotted), which rises to the prior edge, off the
-scale of the panel; the black dashed line is the input. The galaxy catalog
-narrows what the known mass scale gives and the AGN catalog narrows it
-again; the AGN catalog alone is biased.}
+and $\fagn$ with both catalogs: 90\% highest-density regions for the
+reference realization (outline) and combined over \NrealKnown{} realizations
+(filled); the black plus sign is the input. (b) Posterior density of $H_0$
+on the reference realization with both catalogs, with the galaxy catalog
+alone, with no catalog and with the AGN catalog alone, as labeled; the last
+rises to the prior edge, off the scale of the panel, and the black dashed
+line is the input. Each analysis keeps one color and one line style in
+Figs.~\ref{fig:anchor}, \ref{fig:population}, \ref{fig:hd}, \ref{fig:obs}
+and \ref{fig:validation}. The galaxy catalog narrows what the known mass
+scale gives and the AGN catalog narrows it again; the AGN catalog alone is
+biased.}
 \label{fig:anchor}
 \end{figure*}
 
 \begin{table*}[t]
 \caption{Results by analysis, in the order of Sec.~\ref{sec:results}:
-posteriors combined over the stated number of realizations, of \MockNev{}
-detected mergers each. $\dmuG$ and $\dmuchi$ are the offsets of the AGN class in the mass
-peak and in the spin mean. $\lB$ is the Bayes factor of the host-dependent
-analysis against the single-population analysis of the same mergers with
-both catalogs, for the priors of Table~\ref{tab:priors}. The inputs are
+medians and 90\% intervals of the posteriors combined over $N$
+realizations, of \MockNev{} detected mergers each. The half-width column
+is the mean over the realizations of a row of the 90\% half-width of $H_0$
+from one realization, in $\kms$. Rows combine different numbers of
+realizations, so the widths of their combined intervals are not to be
+compared from row to row; the half-widths are. $\dmuG$ and $\dmuchi$ are the
+offsets of the AGN class in the mass peak and in the spin mean. $\lB$ is the
+Bayes factor of the host-dependent analysis against the single-population
+analysis of the same mergers with both catalogs, for priors uniform on
+$[\PriorDmuGLo,\PriorDmuGHi]\msun$ in $\dmuG$ and on
+$[\PriorDmuChiLo,\PriorDmuChiHi]$ in $\dmuchi$. The inputs are
 $H_0=\MockHzero\,\kms$ and $\fagn=\MockfAGN$, and for host-dependent
 populations $\dmuG=\MockDmuG\msun$ and $\dmuchi=\MockDmuChi$. For those
 mergers ``population assumed'' is the analysis that takes the population of
-the galaxy-hosted mergers for both host classes. Medians and
-90\% intervals, except for the single population with no catalog on mergers
-with host-dependent populations, whose posterior of $H_0$ extends to the
-lower edge of the prior and is given as a 90\% upper limit. With the number
-densities inferred $\fagn$ follows its prior. % EXPECTED
-}
+the galaxy-hosted mergers for both host classes. With a single population
+and no catalog the posterior of $H_0$ lies against the lower edge of the
+prior (Sec.~\ref{sec:single}); on mergers with host-dependent populations
+and the peak-dominated spectrum it is given as a 90\% upper limit, with a
+dash in place of a half-width. The half-width of the population assumed on
+those mergers includes one realization whose posterior reaches the upper
+edge of the prior; the \NrealHDAssumed{} realizations range from
+\HDAssumedHzeroHalfWidMin{} to \HDAssumedHzeroHalfWidMax. With the number densities
+inferred $\fagn$ follows its prior.}
 \label{tab:results}
 \begin{ruledtabular}
-\begin{tabular}{lcccccc}
-Analysis & Realizations & $H_0$ [$\kms$] & $\fagn$ & $\dmuG$ [$M_\odot$] & $\dmuchi$ & $\lB$\\
+\begin{tabular}{lccccccc}
+Analysis & $N$ & $H_0$ [$\kms$] & Half-width & $\fagn$ & $\dmuG$ [$M_\odot$] & $\dmuchi$ & $\lB$\\
 \hline
-\multicolumn{7}{l}{Equal populations, peak-dominated spectrum}\\
-Population known, both catalogs & \NrealKnown & $\KnownBothHzeroComb$ & $\KnownBothfAGNComb$ & & & \\
-Population known, galaxy catalog alone & \NrealKnownAlone & $\KnownGalHzeroComb$ & & & & \\
-Population known, no catalog & \NrealKnownAlone & $\KnownNoneHzeroComb$ & & & & \\
-Population known, flux limit $m<\MockMlimEighteen$ & \NrealFlux & $\FluxEighteenHzeroComb$ & $\FluxEighteenfAGNComb$ & & & \\
-Number densities inferred, flux limit $m<\MockMlimEighteen$ & \NrealFree & $\FreeEighteenHzeroComb$ & $\FreeEighteenfAGNComb$ & & & \\
-Single population, both catalogs & \NrealSingle & $\SingleBothHzeroComb$ & $\SingleBothfAGNComb$ & & & \\
-Single population, no catalog & \NrealSingle & $\SingleNoneHzeroComb$ & & & & \\
+\multicolumn{8}{l}{Equal populations, peak-dominated spectrum}\\
+Population known, both catalogs & \NrealKnownNum & $\KnownBothHzeroComb$ & \KnownBothHzeroHalfWidMean & $\KnownBothfAGNComb$ & & & \\
+Population known, galaxy catalog alone & \NrealKnownAloneNum & $\KnownGalHzeroComb$ & \KnownGalHzeroHalfWidMean & & & & \\
+Population known, no catalog & \NrealKnownAloneNum & $\KnownNoneHzeroComb$ & \KnownNoneHzeroHalfWidMean & & & & \\
+Population known, flux limit $m<\MockMlimEighteen$ & \NrealFluxNum & $\FluxEighteenHzeroComb$ & \FluxEighteenHzeroHalfWidMean & $\FluxEighteenfAGNComb$ & & & \\
+Number densities inferred, flux limit $m<\MockMlimEighteen$ & \NrealFreeNum & $\FreeEighteenHzeroComb$ & \FreeEighteenHzeroHalfWidMean & $\FreeEighteenfAGNComb$ & & & \\
+Single population, both catalogs & \NrealSingleNum & $\SingleBothHzeroComb$ & \SingleBothHzeroHalfWidMean & $\SingleBothfAGNComb$ & & & \\
+Single population, no catalog & \NrealSingleNum & $\SingleNoneHzeroComb$ & \SingleNoneHzeroHalfWidMean & & & & \\
 \hline
-\multicolumn{7}{l}{Host-dependent populations, peak-dominated spectrum}\\
-Population assumed, both catalogs & \NrealHDAssumed & $\HDAssumedHzeroComb$ & $\HDAssumedfAGNComb$ & & & \\
-Single population, both catalogs & \NrealHDSingle & $\HDSingleHzeroComb$ & $\HDSinglefAGNComb$ & & & \\
-Host-dependent populations, both catalogs & \NrealHD & $\HDHostHzeroComb$ & $\HDHostfAGNComb$ & $\HDHostDmuGComb$ & $\HDHostDmuChiComb$ & $\HDHostLBComb$\\
-Single population, no catalog & \NrealHDNone & $<\HDNoneHzeroCombUL$ & & & & \\
+\multicolumn{8}{l}{Host-dependent populations, peak-dominated spectrum}\\
+Population assumed, both catalogs & \NrealHDAssumedNum & $\HDAssumedHzeroComb$ & \HDAssumedHzeroHalfWidMean & $\HDAssumedfAGNComb$ & & & \\
+Single population, both catalogs & \NrealHDSingleNum & $\HDSingleHzeroComb$ & \HDSingleHzeroHalfWidMean & $\HDSinglefAGNComb$ & & & \\
+Host-dependent populations, both catalogs & \NrealHDNum & $\HDHostHzeroComb$ & \HDHostHzeroHalfWidMean & $\HDHostfAGNComb$ & $\HDHostDmuGComb$ & $\HDHostDmuChiComb$ & $\HDHostLBComb$\\
+Single population, no catalog & \NrealHDNoneNum & $<\HDNoneHzeroCombUL$ & -- & & & & \\
 \hline
-\multicolumn{7}{l}{Host-dependent populations, observed-like spectrum}\\
-Population assumed, both catalogs & \NrealObsAssumed & $\ObsAssumedHzeroComb$ & $\ObsAssumedfAGNComb$ & & & \\
-Single population, both catalogs & \NrealObsSingle & $\ObsSingleHzeroComb$ & $\ObsSinglefAGNComb$ & & & \\
-Host-dependent populations, both catalogs & \NrealObs & $\ObsHostHzeroComb$ & $\ObsHostfAGNComb$ & $\ObsHostDmuGComb$ & $\ObsHostDmuChiComb$ & $\ObsHostLBComb$\\
-Single population, no catalog & \NrealObsNone & $\ObsNoneHzeroComb$ & & & & \\
+\multicolumn{8}{l}{Host-dependent populations, observed-like spectrum}\\
+Population assumed, both catalogs & \NrealObsAssumedNum & $\ObsAssumedHzeroComb$ & \ObsAssumedHzeroHalfWidMean & $\ObsAssumedfAGNComb$ & & & \\
+Single population, both catalogs & \NrealObsSingleNum & $\ObsSingleHzeroComb$ & \ObsSingleHzeroHalfWidMean & $\ObsSinglefAGNComb$ & & & \\
+Host-dependent populations, both catalogs & \NrealObsNum & $\ObsHostHzeroComb$ & \ObsHostHzeroHalfWidMean & $\ObsHostfAGNComb$ & $\ObsHostDmuGComb$ & $\ObsHostDmuChiComb$ & $\ObsHostLBComb$\\
+Single population, no catalog & \NrealObsNoneNum & $\ObsNoneHzeroComb$ & \ObsNoneHzeroHalfWidMean & & & & \\
 \end{tabular}
 \end{ruledtabular}
 \end{table*}
 
 What each catalog adds is measured against the mass scale
 [Fig.~\ref{fig:anchor}(b)]. With no catalog, the known mass peak alone gives
-$H_0=\KnownNoneHzero\,\kms$ on realization A, a 90\% half-width of
-$\KnownNoneHzeroHalfWid\,\kms$. The galaxy catalog alone gives
+$H_0=\KnownNoneHzero\,\kms$ on the reference realization, a 90\% half-width
+of $\KnownNoneHzeroHalfWid\,\kms$. The galaxy catalog alone gives
 $\KnownGalHzero\,\kms$, a half-width of \KnownGalHzeroHalfWid, and both
 catalogs $\KnownBothHzero\,\kms$, a half-width of \KnownBothHzeroHalfWid,
 \MassScaleShareKnown{} times smaller than with no catalog: the galaxy
@@ -670,14 +693,21 @@ catalog cuts the half-width from the mass scale nearly in half, and the AGN
 catalog narrows it again.
 
 The AGN catalog alone is a biased analysis of these mergers, of which seven
-in ten are hosted by galaxies that it does not hold. On realization A its
-posterior has no interior maximum in the prior range, with a median of
-$\KnownAGNHzeroMed\,\kms$ against the upper prior edge of \PriorHzeroHi, as
-in \KnownAGNNoPeak{} of the \NrealKnownAlone{} realizations. In the fifth the
-posterior has an interior maximum, $H_0=\KnownAGNPeakOneHzero\,\kms$, and the
-input lies at the \KnownAGNPeakOneHzeroCL\% credible level. A catalog without
-the hosts of most of the mergers returns a narrow posterior in the wrong
-place.
+in ten are hosted by galaxies that it does not hold. On the reference
+realization its posterior has no interior maximum in the prior range, with a
+median of $\KnownAGNHzeroMed\,\kms$ against the upper prior edge of
+\PriorHzeroHi, as in \KnownAGNNoPeak{} of the \NrealKnownAlone{}
+realizations. In the remaining one the posterior has an interior maximum,
+$H_0=\KnownAGNPeakOneHzero\,\kms$, and the input lies at the
+\KnownAGNPeakOneHzeroCL\% credible level. A catalog without the hosts of
+most of the mergers returns a narrow posterior in the wrong place.
+
+The galaxy catalog alone also lacks the hosts of three mergers in ten, and
+it stays on the input: combined over \NrealKnownAlone{} realizations it
+gives $H_0=\KnownGalHzeroComb\,\kms$, with the input at the
+\KnownGalHzeroCL\% credible level. We read this as the galaxies tracing the
+density field of the AGN that they do not hold; the known mass scale, which
+alone gives $\KnownNoneHzeroComb\,\kms$, also holds $H_0$ in place.
 
 \subsection{The constraint from each host class}
 \label{sec:classes}
@@ -687,45 +717,43 @@ give a 90\% half-width of $H_0$ of $\HWKnownHundred\,\kms$; with every merger
 hosted by a galaxy, the galaxy catalog gives \HWKnownZero, and no catalog
 \HWNone{} [Fig.~\ref{fig:classes}(a)]. Half-widths in this subsection are
 means over \NrealClasses{} realizations, with the population known and
-complete catalogs. Brackets after a mean over realizations, here and in
-Secs.~\ref{sec:hd} and \ref{sec:obs}, hold the smallest and the largest
-value among the realizations. We read the difference as one of the
-number of candidate hosts: a 90\% localization volume holds
-\PureGalHostsPerVol{} galaxies and \PureAGNHostsPerVol{} AGN (medians over
-the mergers of these two sets in realization A). A lower number density of
-AGN is known to give a tighter $H_0$ \cite{Bom:2023zgw}. Here the AGN are a
-hundred times rarer than the galaxies and their bias is \MockbAGN{} against
-\MockbGal, and we have not separated the two.
+complete catalogs. We read the difference as one of the number of candidate
+hosts: a 90\% localization volume holds \PureGalHostsPerVol{} galaxies and
+\PureAGNHostsPerVol{} AGN (medians over the mergers of these two sets in the
+reference realization). A lower number density of AGN is known to give a
+tighter $H_0$ \cite{Bom:2023zgw}. The AGN here are a hundred times rarer
+than the galaxies and also more strongly biased, \MockbAGN{} against
+\MockbGal, and no set of this paper separates the number of hosts from their
+clustering.
 
 \begin{figure*}[t]
 \figslot{fig_classes}{3.45in}
-%% The open squares are means over \NrealHD (panel a) and \NrealObs (panel b) realizations, five each like \NrealClasses.
+%% The open squares are means over \NrealHD (panel a) and \NrealObs (panel b) realizations; every other point over \NrealClasses.
 \caption{The constraint from each host class, with complete catalogs and,
 except for the open squares, the population known. (a) 90\% half-width of
 $H_0$ from \MockNev{} mergers against the fraction of mergers hosted by AGN,
 for the peak-dominated spectrum: host class unknown (circles, solid line);
 host class known (triangles, dotted line); host-dependent populations with
 $\dmuG=\MockDmuG\msun$ and $\dmuchi=\MockDmuChi$ (squares, dashed line) and
-with twice those offsets (diamonds, dashed line), both known to the analysis
-and with the host class unknown; and host-dependent populations inferred
+with twice those offsets (diamonds, dashed line), both with the populations
+known and the host class unknown; and host-dependent populations inferred
 with $H_0$ (open square). The horizontal lines are no catalog (long dashes)
 and the galaxy catalog alone at $\fagn=0$ (short dashes). Points are means
-over \NrealClasses{} realizations, bars run from the smallest to the largest
+over \NrealClasses{} realizations (the open squares over \NrealHD{} in (a)
+and \NrealObs{} in (b)), bars run from the smallest to the largest
 half-width among them, and the points of one fraction are set apart
 horizontally. (b) The same for the observed-like spectrum, with none, three
 in ten or all of the mergers hosted by AGN and without the series of twice
 the offsets, on its own vertical scale. (c) Distribution over the mergers of
-realization A, with host-dependent populations and an input $\fagn$ of
-\MockfAGN{} (black dashed line), of the probability of an AGN host
-[Eq.~(\ref{eq:phost})], from positions alone (top, evaluated at
+the reference realization, with host-dependent populations and an input
+$\fagn$ of \MockfAGN{} (black dashed line), of the probability of an AGN
+host [Eq.~(\ref{eq:phost})], from positions alone (top, evaluated at
 $\fagn=\ProbEvalfAGNPos$) and from positions with masses and spins (bottom,
 at \ProbEvalfAGNPops): mergers truly hosted by galaxies (filled) and truly
 hosted by AGN (line), each normalized to unit area, with triangles and
-numbers at the means. The series with host-dependent populations and panel
-(c) belong to Sec.~\ref{sec:hd}, and panel (b) to Sec.~\ref{sec:obs}. In the
-mean over realizations, the unknown host class costs most where one merger
-in ten is hosted by an AGN, and the two analyses coincide where one class
-hosts every merger.}
+numbers at the means. In the mean over realizations, the unknown host class
+costs most where one merger in ten is hosted by an AGN, and the two analyses
+coincide where one class hosts every merger.}
 \label{fig:classes}
 \end{figure*}
 
@@ -733,12 +761,10 @@ Between these two ends the half-width follows the fraction of mergers hosted
 by AGN, and not evenly. With both catalogs and $\fagn$ inferred we find
 $\HWUnknownThirty\,\kms$ with three mergers in ten hosted by AGN and
 \HWUnknownFifty{} with half. With one in ten we find \HWUnknownTen{}
-[\HWUnknownTenMin, \HWUnknownTenMax], where mergers with no AGN host give
-\HWUnknownZero{} [\HWUnknownZeroMin, \HWUnknownZeroMax].
-Averaged over realizations, mergers of which one in ten is hosted by an AGN
-constrain $H_0$ no better than mergers with no AGN host; this is a statement
-about the means, since the sets of different fractions are different mergers
-and the two ranges overlap.
+[\HWUnknownTenMin, \HWUnknownTenMax], and mergers with no AGN host give
+\HWUnknownZero{} [\HWUnknownZeroMin, \HWUnknownZeroMax]. In the mean over
+realizations, mergers of which one in ten is hosted by an AGN constrain
+$H_0$ no better than mergers with no AGN host, and the two ranges overlap.
 
 What is missing there is the host class of each merger. In a simulation, and
 only there, it is known, and the galaxy-hosted mergers can be analyzed with
@@ -757,20 +783,18 @@ number of mergers, the unknown host class costs a factor of \CostUnknownTen{}
 [\CostUnknownFiftyMin, \CostUnknownFiftyMax] in that number: the analysis
 needs that many times the mergers to reach the half-width that the known
 host class gives. Each factor is the squared ratio of the two mean
-half-widths, and its brackets hold the smallest and the largest ratio of a
-single realization. Where one class hosts every merger the two analyses give
-the same half-width to within one in the last digit
+half-widths before rounding, and its brackets hold the smallest and the
+largest ratio of a single realization. Where one class hosts every merger
+the two analyses give the same half-width to within one in the last digit
 (Sec.~\ref{sec:validation}).
 
 With the host class known, most of the constraint comes from the AGN-hosted
-mergers. At $\fagn=\MockfAGN$ they alone give $\HWKnownAGNThirty\,\kms$
-where all \MockNev{} mergers give \HWKnownThirty, and at \MockfAGNTenth{}
-they give \HWKnownAGNTen{} where all give \HWKnownTen. By the ratio of the
-squared half-widths, three mergers in ten carry about \ShareAGNThirty\% of
-the information on $H_0$ and one in ten about \ShareAGNTen\%; the measure is
-exact only for Gaussian posteriors, and at \MockfAGN{} the percentages of
-the two classes add to \ShareSumThirty\%. With the host class unknown the
-information cannot be divided between the classes in this way.
+mergers: at $\fagn=\MockfAGN$ they alone give $\HWKnownAGNThirty\,\kms$
+where all \MockNev{} mergers give \HWKnownThirty, about \ShareAGNThirty\% of
+the information on $H_0$ by the ratio of the squared half-widths
+(\ShareAGNTen\% at $\fagn=\MockfAGNTenth$), a measure that is exact only for
+Gaussian posteriors (at \MockfAGN{} the two classes add to
+\ShareSumThirty\%).
 
 The analysis with the host class unknown has to find the AGN-hosted mergers
 by their positions, and the positions say little. For merger $i$ the
@@ -786,49 +810,48 @@ P^{\rm AGN}_i=\frac{\fagn\,\Lcal_{i,{\rm AGN}}}
 \end{equation}
 which we evaluate at the posterior median of the parameters. A merger whose
 data say nothing about its host class, $\Lcal_{i,{\rm AGN}}=\Lcal_{i,{\rm
-gal}}$, has the $\fagn$ of that median. For the mergers of realization A
-with three in ten hosted by AGN the median is $\fagn=\ProbEvalfAGNEqual$,
-and the probability has a mean of \ProbAGNEqual{} over the AGN-hosted
-mergers and of \ProbGalEqual{} over the galaxy-hosted ones, \ProbAllEqual{}
-over all. We read the small difference as owed to the candidates that the
-two kinds of merger share: the localization volume of a galaxy-hosted merger
-holds \PureAGNHostsPerVolGalEvents{} AGN and that of an AGN-hosted merger
+gal}}$, has the $\fagn$ of that median. For the mergers of the reference
+realization with three in ten hosted by AGN the median is
+$\fagn=\ProbEvalfAGNEqual$, and the probability has a mean of
+\ProbAGNEqual{} over the AGN-hosted mergers and of \ProbGalEqual{} over the
+galaxy-hosted ones, \ProbAllEqual{} over all. We attribute the small
+difference to the candidates that the two kinds of merger share: the
+localization volume of a galaxy-hosted merger holds
+\PureAGNHostsPerVolGalEvents{} AGN and that of an AGN-hosted merger
 \PureAGNHostsPerVol, beside \PureGalHostsPerVol{} and
-\PureGalHostsPerVolAGNEvents{} galaxies (medians over the sets of
-realization A with every merger hosted by one class). Galaxies and AGN also
-trace one density field here, which we have not separated from the count.
-Masses and spins that depend on the host add to what the positions say
+\PureGalHostsPerVolAGNEvents{} galaxies (medians over the sets of the
+reference realization with every merger hosted by one class). Masses and
+spins that depend on the host add to what the positions say
 (Sec.~\ref{sec:hd}).
 
 \subsection{Flux-limited catalogs}
 \label{sec:flux}
 
 A flux limit removes hosts from both catalogs, and the measurement of
-Sec.~\ref{sec:anchor} holds as long as the number density of each host class
-is known [Fig.~\ref{fig:flux}(a), Table~\ref{tab:flux}].
+Sec.~\ref{sec:anchor} survives it as long as the number density of each host
+class is known [Fig.~\ref{fig:flux}(a)].
 At $m<\MockMlimEighteen$, where \MockEventCompEighteen\% of the detected
 mergers have their host in the catalog, we find
-$H_0=\FluxEighteenHzero\,\kms$ and $\fagn=\FluxEighteenfAGN$ on realization
-A, with 90\% half-widths of $\FluxEighteenHzeroHalfWid\,\kms$ and
-\FluxEighteenfAGNHalfWid{} against $\KnownBothHzeroHalfWid\,\kms$ and
-\KnownBothfAGNHalfWid{} for complete catalogs. We attribute the small cost to
-two things.
-The mergers are nearer than most of the hosts that the limit removes, and
-the hosts that the catalog misses enter Eq.~(\ref{eq:hosts}) with their true
-number density, so the model dilutes the cataloged structure by the right
-amount; a completion that follows the large-scale structure would cost
-less than our uniform one \cite{Dalang:2023ehp,Barbieri:2026fdy}. In the
-association searches the completeness of the AGN catalog limits $\fagn$
-\cite{Pouw:2026lar}, since the two enter the likelihood as a product
-\cite{Veronesi:2023ugk,Veronesi:2024tef,Zhu:2025rdv}; the cost
-is small here because the model is given the number of hosts that the
-catalog misses.
+$H_0=\FluxEighteenHzero\,\kms$ and $\fagn=\FluxEighteenfAGN$ on the
+reference realization, with 90\% half-widths of
+$\FluxEighteenHzeroHalfWid\,\kms$ and \FluxEighteenfAGNHalfWid{} against
+$\KnownBothHzeroHalfWid\,\kms$ and \KnownBothfAGNHalfWid{} for complete
+catalogs. We attribute the small cost to two things: the mergers are nearer
+than most of the hosts that the limit removes, and the hosts that the
+catalog misses enter Eq.~(\ref{eq:hosts}) with their true number density, so
+the model dilutes the cataloged structure by the right amount. A completion
+that follows the large-scale structure would cost less than our uniform one
+\cite{Dalang:2023ehp,Barbieri:2026fdy}. In the association searches the
+completeness of the AGN catalog limits $\fagn$ \cite{Pouw:2026lar}, since
+the two enter the likelihood as a product
+\cite{Veronesi:2023ugk,Veronesi:2024tef,Zhu:2025rdv}; here the model is
+given the number of hosts that the catalog misses.
 
 \begin{figure*}[t]
 \figslot{fig3_flux_limits}{3.6in}
-\caption{Flux-limited catalogs (realization A). (a) Medians and 90\%
-intervals of $H_0$ (top) and of $\fagn$ (bottom) against the flux limit of
-both catalogs, with the number densities known; the upper axis gives the
+\caption{Flux-limited catalogs (the reference realization). (a) Medians and
+90\% intervals of $H_0$ (top) and of $\fagn$ (bottom) against the flux limit
+of both catalogs, with the number densities known; the upper axis gives the
 completeness weighted by the detected mergers. (b) Median and 90\% interval
 of $\fagn$ against the assumed AGN number density in units of its input:
 complete catalogs with the hosts normalized to $z=\NormZmax$ (filled
@@ -838,10 +861,12 @@ hosts normalized to $z=\NormZmaxProd$. Black curves are the predictions of
 the identity of Eq.~(\ref{eq:rates}): dotted for the complete catalogs,
 solid for $m<\MockMlimTwenty$ and dash-dotted for $m<\MockMlimEighteen$.
 Points at one density are set apart horizontally, and the gray dotted line
-marks the input density. Black dashed lines are the inputs. The flux limit
-hardly moves either parameter, and the assumed number density moves $\fagn$
-unless the catalog is complete over the volume to which the hosts are
-normalized.}
+marks the input density. Black dashed lines are the inputs. The
+$m<\MockMlimEighteen$ points depart from their curve:
+\MockEventCompEighteen\% of the detected mergers have their host in that
+catalog. The flux limit hardly moves either parameter, and the assumed
+number density moves $\fagn$ unless the catalog is complete over the volume
+to which the hosts are normalized.}
 \label{fig:flux}
 \end{figure*}
 
@@ -849,59 +874,48 @@ What the mergers measure at every flux limit is the merger rate per host
 (Sec.~\ref{sec:rates}): $\rr=\FluxEighteenRateRatio$ at
 $m<\MockMlimEighteen$ and $\KnownBothRateRatio$ for complete catalogs, for
 an input of \MockRateRatio. The fraction $\fagn$ inherits whatever is
-assumed for the number of AGN [Fig.~\ref{fig:flux}(b)]. With complete
-catalogs no number density enters: doubling the assumed AGN number density
-moves the median of $\fagn$ by \NormDeltafTwoCompleteProd, because the
-catalog counts its own hosts. That holds for the volume the catalog covers.
-If the hosts are normalized to $z=\NormZmax$, far beyond catalogs that end
-at $z=\MockzCat$, the complete AGN catalog holds a share $F_{\rm
-AGN}=\NormFAGNComplete$ of them and the doubling moves $\fagn$ by
+assumed for the number of AGN [Fig.~\ref{fig:flux}(b)]. A complete catalog
+counts its own hosts, and doubling the assumed AGN number density moves the
+median of $\fagn$ by \NormDeltafTwoCompleteProd. That is true of the volume
+the catalog covers: with the hosts normalized to $z=\NormZmax$, far beyond
+catalogs that end at $z=\MockzCat$, the complete AGN catalog holds a share
+$F_{\rm AGN}=\NormFAGNComplete$ of them and the doubling moves $\fagn$ by
 \NormDeltafTwoCompleteFive, the \NormDeltafTwoCompleteFivePred{} that
-Eq.~(\ref{eq:rates}) predicts, although no host is missing where the mergers
-are.
+Eq.~(\ref{eq:rates}) predicts.
 
 A flux-limited catalog holds a small share of the hosts of the volume, and
-$\fagn$ follows the assumed density even where the catalog holds the host
-of nearly every merger. At $m<\MockMlimTwenty$, where
-\MockEventCompTwenty\% of the detected mergers have their host in the
-catalog and $F_{\rm AGN}=\NormFAGNTwentyCounts$, an AGN number density
-assumed at twice its value moves $\fagn$ from $\FluxTwentyfAGN$ to
-$\FluxTwentyDoublefAGN$ on realization A, and one assumed at half its value
-moves it to $\FluxTwentyHalffAGN$. The shifts of the median,
-$\FluxTwentyDoubleDeltafAGN$ and $\FluxTwentyHalfDeltafAGN$, are the
-$\FluxTwentyDoubleDeltafAGNPred$ and $\FluxTwentyHalfDeltafAGNPred$ that
-Eq.~(\ref{eq:rates}) predicts, and they exceed the 90\% half-width of
-\FluxTwentyfAGNHalfWid. Over \NrealFluxDensity{} realizations they are
+$\fagn$ follows the assumed density even where the catalog has the host of
+nearly every merger. At $m<\MockMlimTwenty$, where \MockEventCompTwenty\% of
+the detected mergers have their host in the catalog and $F_{\rm
+AGN}=\NormFAGNTwentyCounts$, an AGN number density assumed at twice its
+value moves $\fagn$ from $\FluxTwentyfAGN$ to $\FluxTwentyDoublefAGN$ on the
+reference realization. The shift of the median,
+$\FluxTwentyDoubleDeltafAGN$, is the $\FluxTwentyDoubleDeltafAGNPred$ that
+Eq.~(\ref{eq:rates}) predicts and exceeds the 90\% half-width of
+\FluxTwentyfAGNHalfWid; over \NrealFluxDensity{} realizations it is
 $\FluxTwentyDoubleDeltafAGNMean$ [$\FluxTwentyDoubleDeltafAGNMin$,
-$\FluxTwentyDoubleDeltafAGNMax$] and $\FluxTwentyHalfDeltafAGNMean$
-[$\FluxTwentyHalfDeltafAGNMin$, $\FluxTwentyHalfDeltafAGNMax$], where the
-brackets hold the smallest and the largest shift among the realizations.
-$H_0$ stays where it was: the doubling moves its median by
-$\FluxTwentyDoubleDeltaHzeroMean$ [$\FluxTwentyDoubleDeltaHzeroMin$,
+$\FluxTwentyDoubleDeltafAGNMax$]. $H_0$ stays where it was: the doubling
+moves its median by $\FluxTwentyDoubleDeltaHzeroMean$
+[$\FluxTwentyDoubleDeltaHzeroMin$,
 $\FluxTwentyDoubleDeltaHzeroMax$]$\,\kms$, against a half-width of
 \FluxTwentyHzeroHalfWid.
 
-At $m<\MockMlimEighteen$ the catalog holds the hosts of
+At $m<\MockMlimEighteen$ the catalog has the host of
 \MockEventCompEighteen\% of the detected mergers and $F_{\rm
-AGN}=\NormFAGNEighteenCounts$. The doubling moves $\fagn$ by
-$\FluxEighteenDoubleDeltafAGN$ on realization A and by
-$\FluxEighteenDoubleDeltafAGNMean$ [$\FluxEighteenDoubleDeltafAGNMin$,
-$\FluxEighteenDoubleDeltafAGNMax$] over the \NrealFluxDensity, where
-Eq.~(\ref{eq:rates}) predicts $\FluxEighteenDoubleDeltafAGNPred$, and the
-halving moves it by $\FluxEighteenHalfDeltafAGN$ where the prediction is
-$\FluxEighteenHalfDeltafAGNPred$. $H_0$ moves as well, by
+AGN}=\NormFAGNEighteenCounts$; the other mergers lie where the catalog is
+incomplete, and for them the assumed density also sets how much of each
+merger is given to the uniform hosts. Doubling the AGN number density moves
+$\fagn$ by $\FluxEighteenDoubleDeltafAGNMean$
+[$\FluxEighteenDoubleDeltafAGNMin$, $\FluxEighteenDoubleDeltafAGNMax$] over
+the \NrealFluxDensity{} realizations, where Eq.~(\ref{eq:rates}), which
+describes the normalization of the hosts alone, predicts
+$\FluxEighteenDoubleDeltafAGNPred$, and it moves $H_0$ by
 $\FluxEighteenDoubleDeltaHzeroMean$ [$\FluxEighteenDoubleDeltaHzeroMin$,
-$\FluxEighteenDoubleDeltaHzeroMax$]$\,\kms$ under the doubling, against a
-half-width of $\FluxEighteenHzeroHalfWid\,\kms$; under the halving it moves
-by $\FluxEighteenHalfDeltaHzeroMean$ [$\FluxEighteenHalfDeltaHzeroMin$,
-$\FluxEighteenHalfDeltaHzeroMax$], with no definite sign. Equation
-(\ref{eq:rates}) describes the normalization of the hosts and predicts
-neither departure. We read both as owed to the mergers that lie where this
-catalog is incomplete, half of those detected: for them the assumed density
-also sets how much of each merger is given to the uniform hosts. The
-response of $H_0$ depends as well on the unit in which the density is given.
-With the same densities given in ${\rm Mpc^{-3}}$, the doubling moves the
-median of $H_0$ on realization A by
+$\FluxEighteenDoubleDeltaHzeroMax$]$\,\kms$, against a 90\% half-width of
+\FluxEighteenHzeroHalfWid; we read both departures as owed to those mergers.
+The sign of the shift of $H_0$ follows the unit of the density. With the
+same densities given in ${\rm Mpc^{-3}}$, the doubling moves the median of
+$H_0$ on the reference realization by
 $\FluxEighteenPhysDoubleDeltaHzero\,\kms$, where it moved it by
 $\FluxEighteenDoubleDeltaHzero$ with the densities in $h^3\,{\rm
 Mpc^{-3}}$. At a fixed density in ${\rm Mpc^{-3}}$ the number of hosts in a
@@ -909,60 +923,31 @@ redshift shell falls as $H_0^{-3}$, and we read the positive shift as a
 larger $H_0$ taking up part of the doubled density. The fraction of
 mergers hosted by AGN thus refers to a volume and needs the number of AGN in
 it, as Pouw \textit{et al.}~\cite{Pouw:2026lar} note for the maximum
-redshift of their merger populations. This is why each number density is
-counted where its catalog is complete (Sec.~\ref{sec:fluxcats}); a factor of
-two remains the size of the question for hosts that a catalog holds at no
-redshift, such as obscured AGN.
-
-\begin{table*}[t]
-\caption{Flux-limited catalogs (realization A): the completeness weighted
-by the detected mergers; $H_0$, $\fagn$ and the merger rate per AGN relative
-to that per galaxy, $\rr$, with the number densities known; and, with both
-number densities inferred, $H_0$, $\rr$ and the 90\% upper limit on
-$\log_{10}[\ngal/(h^3\,{\rm Mpc^{-3}})]$ beside the limit that the priors
-allow once $\rr$ is measured.
-The inputs are $H_0=\MockHzero\,\kms$, $\fagn=\MockfAGN$,
-$\rr=\MockRateRatio$ and $\log_{10}[\ngal/(h^3\,{\rm
-Mpc^{-3}})]=\MockLognGalh$.
-Medians and 90\% intervals, $H_0$ in $\kms$.}
-\label{tab:flux}
-\begin{ruledtabular}
-\begin{tabular}{lcccccccc}
- & & \multicolumn{3}{c}{Number densities known} & \multicolumn{4}{c}{Number densities inferred}\\
-Flux limit & Weighted compl. & $H_0$ & $\fagn$ & $\rr$ & $H_0$ & $\rr$ & $\log_{10}\ngal$ & Priors allow\\
-\hline
-none & & $\KnownBothHzero$ & $\KnownBothfAGN$ & $\KnownBothRateRatio$ & & & & \\
-$m<\MockMlimTwentyOne$ & \MockEventCompTwentyOne\% & $\FluxTwentyOneHzero$ & $\FluxTwentyOnefAGN$ & $\FluxTwentyOneRateRatio$ & $\FreeTwentyOneHzero$ & $\FreeTwentyOneRateRatio$ & $<\FreeTwentyOneLognGalULh$ & $<\FreeTwentyOneLognGalPriorULh$\\
-$m<\MockMlimTwenty$ & \MockEventCompTwenty\% & $\FluxTwentyHzero$ & $\FluxTwentyfAGN$ & $\FluxTwentyRateRatio$ & $\FreeTwentyHzero$ & $\FreeTwentyRateRatio$ & $<\FreeTwentyLognGalULh$ & $<\FreeTwentyLognGalPriorULh$\\
-$m<\MockMlimNineteen$ & \MockEventCompNineteen\% & $\FluxNineteenHzero$ & $\FluxNineteenfAGN$ & $\FluxNineteenRateRatio$ & $\FreeNineteenHzero$ & $\FreeNineteenRateRatio$ & $<\FreeNineteenLognGalULh$ & $<\FreeNineteenLognGalPriorULh$\\
-$m<\MockMlimEighteen$ & \MockEventCompEighteen\% & $\FluxEighteenHzero$ & $\FluxEighteenfAGN$ & $\FluxEighteenRateRatio$ & $\FreeEighteenHzero$ & $\FreeEighteenRateRatio$ & $<\FreeEighteenLognGalULh$ & $<\FreeEighteenLognGalPriorULh$\\
-\end{tabular}
-\end{ruledtabular}
-\end{table*}
+redshift of their merger populations. Each number density is therefore
+counted where its catalog is complete (Sec.~\ref{sec:fluxcats}); for hosts
+that no catalog holds at any redshift, such as obscured AGN, that count is
+not available, and $\fagn$ inherits whatever number is assumed.
 
 With both number densities inferred, the mergers still measure the rate per
-host and leave $\fagn$ to its prior (Fig.~\ref{fig:free},
-Table~\ref{tab:flux}).
+host and leave $\fagn$ to its prior (Fig.~\ref{fig:free}).
 At $m<\MockMlimEighteen$ we find $\rr=\FreeEighteenRateRatio$, against
-$\FluxEighteenRateRatio$ with the densities known, while
-$\fagn=\FreeEighteenfAGN$ spans most of its prior range and follows
+$\FluxEighteenRateRatio$ with the densities known, while the posterior of
+$\fagn$ spans most of its prior range (Table~\ref{tab:results}) and follows
 $\log_{10}\nagn$ along the curve of constant $\rr$
-[Fig.~\ref{fig:free}(a)].
-What Eq.~(\ref{eq:rates}) leaves free is the ratio $\nagn/\ngal$, and the
-priors of Table~\ref{tab:priors} decide where $\fagn$ falls. Where the
-catalog is incomplete the mergers add an upper limit on the galaxy density
-(Table~\ref{tab:flux}), which we read as too many uniform hosts erasing the
-clustering that the mergers follow.
-We find $\log_{10}[\ngal/(h^3\,{\rm Mpc^{-3}})]<\FreeEighteenLognGalULh$ at
-90\% credibility for an input of $\MockLognGalh$, where the priors allow
-$\FreeEighteenLognGalPriorULh$ once $\rr$ is measured; at
-$m<\MockMlimTwentyOne$, where every detected merger has its host in the
-catalog, the limit is $\FreeTwentyOneLognGalULh$ and the priors allow
+[Fig.~\ref{fig:free}(a)]: what Eq.~(\ref{eq:rates}) leaves free is the ratio
+$\nagn/\ngal$, and the priors of Table~\ref{tab:priors} decide where $\fagn$
+falls. Where the catalog is incomplete the mergers add an upper limit on the
+galaxy density, $\log_{10}[\ngal/(h^3\,{\rm
+Mpc^{-3}})]<\FreeEighteenLognGalULh$ at 90\% credibility for an input of
+$\MockLognGalh$, where the priors allow $\FreeEighteenLognGalPriorULh$ once
+$\rr$ is measured; we read it as too many uniform hosts erasing the
+clustering that the mergers follow. At $m<\MockMlimTwentyOne$, where every
+detected merger has its host in the catalog, the limit is
+$\FreeTwentyOneLognGalULh$ and the priors allow
 $\FreeTwentyOneLognGalPriorULh$. On the AGN density the mergers add no limit
-of their own: we find $\log_{10}[\nagn/(h^3\,{\rm
-Mpc^{-3}})]<\FreeEighteenLognAGNULh$ for an input of $\MockLognAGNh$, where
-the priors allow $\FreeEighteenLognAGNPriorULh$, both near the upper edge of
-the prior at $\PriorLognAGNHi$, and the same holds at every flux limit.
+of their own at any flux limit: at $m<\MockMlimEighteen$ we find
+$\log_{10}[\nagn/(h^3\,{\rm Mpc^{-3}})]<\FreeEighteenLognAGNULh$, where the
+priors allow $\FreeEighteenLognAGNPriorULh$.
 $H_0$ is spared: we find $\FreeEighteenHzero\,\kms$, against
 $\FluxEighteenHzero\,\kms$ with the densities known.
 Bom and Palmese \cite{Bom:2023zgw} suggested leaving the AGN number density
@@ -970,12 +955,13 @@ free. Doing so keeps $H_0$ and the rate per host, and gives up $\fagn$.
 
 \begin{figure*}[t]
 \figslot{fig4_densities}{3.0in}
-\caption{Number densities inferred from the mergers (realization A). (a)
-Joint posterior of $\fagn$ and the AGN number density: 90\% highest-density
-regions at $m<\MockMlimTwentyOne$ (dashed) and $m<\MockMlimEighteen$ (solid);
-the black curve is the line of constant merger rate per host through the
-input (black plus sign), and the gray area is the 90\% region allowed by the
-priors once that rate is measured.
+\caption{Number densities inferred from the mergers (the reference
+realization). (a) Joint posterior of $\fagn$ and the AGN number density:
+90\% highest-density regions at $m<\MockMlimTwentyOne$ (dashed outline) and
+$m<\MockMlimEighteen$ (solid outline); the black curve is the line of
+constant merger rate per host through the input (black plus sign), and the
+gray area is the 90\% region allowed by the priors once that rate is
+measured.
 (b) Posterior density of the merger rate per AGN relative to that per galaxy
 at the four flux limits; the black dashed line is the input. Along the line
 of constant rate, $\fagn$ and the AGN number density follow their priors.}
@@ -988,11 +974,13 @@ of constant rate, $\fagn$ and the AGN number density follow their priors.}
 When the mass and spin distribution is inferred with $H_0$, the mass scale
 returns part of the information it gave, and the catalogs supply what
 remains (Fig.~\ref{fig:population}). % EXPECTED
+The catalogs are complete here and in the subsections that follow: flux
+limits and an inferred population are not combined in this paper.
 The single-population analysis with both catalogs gives
-$H_0=\SingleBothHzero\,\kms$ on realization A, a 90\% half-width of
-$\SingleBothHzeroHalfWid\,\kms$ against $\KnownBothHzeroHalfWid\,\kms$ with
-the population known, and $\fagn=\SingleBothfAGN$ against $\KnownBothfAGN$,
-since the positions set it. % EXPECTED
+$H_0=\SingleBothHzero\,\kms$ on the reference realization, a 90\% half-width
+of $\SingleBothHzeroHalfWid\,\kms$ against $\KnownBothHzeroHalfWid\,\kms$
+with the population known, and $\fagn=\SingleBothfAGN$ against
+$\KnownBothfAGN$, since the positions set it. % EXPECTED
 The population is inferred with them: $\mu_{\rm
 G}=\SingleBothMuG\msun$, $\sigma_{\rm G}=\SingleBothSigmaG\msun$,
 $\mu_\chi=\SingleBothMuChi$ and $\sigma_\chi=\SingleBothSigmaChi$, for
@@ -1013,6 +1001,20 @@ $\mu_{\rm G}$ is $r=\CorrHzeroMuGNone$ and the peak is located to
 $\SingleNoneMuG\msun$; the catalogs tie the redshifts to the structure that
 the mergers trace, the correlation falls to $\CorrHzeroMuGBoth$, and the
 peak is located to $\SingleBothMuG\msun$. % EXPECTED
+Without a catalog $H_0$ is then barely measured. The 90\% region of
+Fig.~\ref{fig:population}(b) ends at the lower edge of the prior, and the
+posterior combined over the \NrealSingle{} realizations lies against that
+edge: $H_0=\SingleNoneHzeroComb\,\kms$, with the input at the
+\SingleNoneHzeroCL\% credible level and outside the 90\% interval, and
+$\mu_{\rm G}=\SingleNoneMuGComb\msun$, with its input at the
+\SingleNoneMuGCL\% level.
+% "outside the 90% interval": \SingleNoneHzeroCL is 99.7 and \SingleNoneMuGCL 98 over ten realizations
+The same mergers hold the input of $H_0$ with the population known and no
+catalog, $\KnownNoneHzeroComb\,\kms$ over \NrealKnownAlone{} realizations,
+and with a single population and both catalogs,
+$\SingleBothHzeroComb\,\kms$. % EXPECTED
+The pull acts along the degeneracy, where neither a catalog nor a known
+population holds $H_0$, and we have not identified its origin.
 We read what remains of $H_0$ without a catalog as owed to the parts of the
 spectrum that stay fixed, the power law and its mass limits; the same
 correlation grows as a catalog becomes incomplete
@@ -1020,15 +1022,16 @@ correlation grows as a catalog becomes incomplete
 
 \begin{figure*}[t]
 \figslot{fig5_population}{2.9in}
-\caption{An unknown population (realization A, equal populations). (a)
-Posterior density of $H_0$ with the population known and both catalogs
-(solid), with a single population inferred and both catalogs (dashed), with
-the population known and no catalog (dotted), and with a single population
-inferred and no catalog (dash-dotted); the black dashed line is the input.
+\caption{An unknown population (the reference realization, equal
+populations). (a) Posterior density of $H_0$ with the population known and
+with a single population inferred, each with both catalogs and with no
+catalog, as labeled; the black dashed line is the input, and the axis ends
+at 90$\,\kms$ where the prior runs to \PriorHzeroHi.
 (b) Joint posterior of $H_0$ and the mass-peak location $\mu_{\rm G}$ in the
 single-population analysis: 90\% highest-density regions with no catalog
-(dash-dotted) and with both catalogs (filled); the black plus sign is the
-input.
+(outline) and with both catalogs (filled); the black plus sign is the
+input. The region with no catalog ends at the lower edge of the prior,
+$H_0=\PriorHzeroLo\,\kms$.
 The catalogs break the degeneracy between $H_0$ and the mass scale. % EXPECTED
 }
 \label{fig:population}
@@ -1040,21 +1043,22 @@ The catalogs break the degeneracy between $H_0$ and the mass scale. % EXPECTED
 If AGN-hosted mergers are heavier and spin faster, an analysis that assumes
 one known population for both host classes is biased in $H_0$. Inferring a
 single population removes the bias, and inferring one for each host class
-measures how the classes differ and narrows $H_0$ (Fig.~\ref{fig:hd},
-Table~\ref{tab:results}).
+measures how the classes differ and returns the input fraction
+(Fig.~\ref{fig:hd}, Table~\ref{tab:results}).
 For mergers with host-dependent populations and both catalogs, the analysis
-of Sec.~\ref{sec:anchor} with the mass and spin distribution of the
-galaxy-hosted mergers assumed for both classes gives
+with the population assumed (Sec.~\ref{sec:mixture}) gives
 $H_0=\HDAssumedHzeroComb\,\kms$ combined over \NrealHDAssumed{} realizations,
-with the input \MockHzero{} at the \HDAssumedHzeroCL\% credible level, where
-the same mergers with the two populations at their inputs give
+with the input \MockHzero{} at the \HDAssumedHzeroCL\% credible level,
+whereas the same mergers with the populations known give
 $\HDPopsHzeroComb\,\kms$, with the input at the \HDPopsHzeroCL\% level.
 Realization by realization the median of $H_0$ moves by
 $\HDAssumedShiftHzero\,\kms$ between the two analyses (the median of the
 \NrealHDAssumed{} shifts, which run from \HDAssumedShiftHzeroMin{} to
-\HDAssumedShiftHzeroMax); the largest belongs to a realization whose
-posterior favors few mergers in AGN and extends to the upper edge of the
-prior on $H_0$.
+\HDAssumedShiftHzeroMax), against a 90\% half-width of \HWPopsThirty{} from
+\MockNev{} mergers with the populations known
+[Fig.~\ref{fig:classes}(a)]; the largest shift belongs to a realization
+whose posterior favors few mergers in AGN and extends to the upper edge of
+the prior on $H_0$.
 We read the bias as the mass-scale error of a
 spectral siren measurement \cite{Mastrogiovanni:2021wsd,Pierra:2023deu}
 acting on one host class: the AGN-hosted mergers arrive heavier than the
@@ -1067,132 +1071,146 @@ population is also a different host class, and the catalogs see it.
 With offsets twice as large the posterior of $H_0$ has no interior maximum
 in any of the \NrealHDAssumedTwice{} realizations: on
 % "any": \HDAssumedTwiceNoPeak equals \NrealHDAssumedTwice (audit check J5); re-read if either changes
-realization A its median is \HDAssumedTwiceHzeroMed{} against the upper
-prior edge of \PriorHzeroHi, with $\fagn<\HDAssumedTwicefAGNUL$ at 90\%
-credibility.
+the reference realization its median is \HDAssumedTwiceHzeroMed{} against
+the upper prior edge of \PriorHzeroHi, with $\fagn<\HDAssumedTwicefAGNUL$ at
+90\% credibility.
 
 A single population with its mass and spin parameters inferred
 (Sec.~\ref{sec:single}) shows no such bias in $H_0$.
 Combined over \NrealHDSingle{} realizations it gives
 $H_0=\HDSingleHzeroComb\,\kms$, with the input at the \HDSingleHzeroCL\%
-credible level and inside the 90\% interval, and realization A alone has a
-90\% half-width of $\HDSingleHzeroHalfWid\,\kms$.
-Taken singly, \HDSingleHzeroInside{} of the \NrealHDSingle{} realizations
-hold the input inside their 90\% interval; the lowest and the highest of the
-others give $\HDSingleHzeroOutsideLo$ and $\HDSingleHzeroOutsideHi\,\kms$.
-With the two populations at their inputs \HDPopsHzeroInside{} of
-\NrealHDAssumed{} do, so the scatter beyond the intervals is not owed to the
-inferred population. Monte Carlo noise is a small part of it: for these
-mergers the median of realization A varies between redraws of the posterior
-samples by $\MCHDHzeroSdEightK\,\kms$, \MCHDHzeroSdRelEightK{} of its 68\%
-half-width (Appendix~\ref{app:like}). We read most of it as the draw of the
-realization that lies lowest, which does so in every analysis of its
-mergers and stays at $\MCHDLowHzeroMean\,\kms$ in the mean over
-\MCHDNdraws{} redraws.
+credible level and inside the 90\% interval.
 % "inside the 90% interval": \HDSingleHzeroCL is 81 over ten realizations; re-read if realizations are added
-The mass peak of the single population settles at
-$\mu_{\rm G}=\HDSingleMuG\msun$, between the
-$\MockMuG\msun$ of the galaxy class and the $\MockMuGAGN\msun$ of the AGN
-class, and its spin mean at $\HDSingleMuChi$. We read this as the inferred
-peak following the mass scale of the detected mergers as a whole, which an
-assumed peak cannot do. With offsets twice as large the
-single population gives $H_0=\HDSingleTwiceHzeroComb\,\kms$ over
-\NrealHDSingleTwice{} realizations, with the input at the
-\HDSingleTwiceHzeroCL\% credible level and a peak at
-$\HDSingleTwiceMuG\msun$ on realization A.
-The fraction that the single population returns is not the input:
-$\fagn=\HDSinglefAGNComb$, with \MockfAGN{} at the \HDSinglefAGNCL\% credible
-level. Heavier mergers are detected to larger distances, so that
-\MockHDfDetMean{} of the detected mergers are AGN-hosted in the mean over
-the realizations, and a single population, with one detection probability
-for both classes, returns that share.
-The catalogs carry the measurement of $H_0$: with no catalog and the mass
-and spin distributions inferred, the posterior of $H_0$ on realization A
-extends from \HDNoneHzeroLo{} to $\HDNoneHzeroHi\,\kms$ at 90\% credibility,
-most of the prior range of \PriorHzeroLo{} to \PriorHzeroHi, against a 90\%
-half-width of $\HDSingleHzeroHalfWid\,\kms$ with both catalogs.
+What is inferred is the location and the width of the mass peak and of the
+spin distribution; the power law with its mass limits, the fraction of
+mergers in the peak and the mass ratio distribution are common to the two
+classes here and stay at their inputs (Sec.~\ref{sec:priors}).
+For $H_0$, then, an analysis that infers one population with it, the form in
+which dark and spectral sirens are combined
+\cite{Mastrogiovanni:2023emh,Gray:2023wgj}, is not biased by a second host
+class of this kind.
+One at a time the \NrealHDSingle{} realizations scatter about the input by
+more than their intervals: the lowest gives $\HDSingleHzeroOutsideLo$ and
+the highest $\HDSingleHzeroOutsideHi\,\kms$. With the populations known the
+same realizations lie low and high, so the scatter is not owed to the
+inferred population (Sec.~\ref{sec:validation}).
+On the reference realization the mass peak of the single population settles
+at $\mu_{\rm G}=\HDSingleMuG\msun$, between the $\MockMuG\msun$ of the
+galaxy class and the $\MockMuGAGN\msun$ of the AGN class, and its spin mean
+at $\HDSingleMuChi$. We argue that the inferred peak follows the mass scale
+of the detected mergers as a whole, which an assumed peak cannot do. With
+offsets twice as large the single population gives
+$H_0=\HDSingleTwiceHzeroComb\,\kms$ over \NrealHDSingleTwice{} realizations,
+with the input at the \HDSingleTwiceHzeroCL\% credible level and a peak at
+$\HDSingleTwiceMuG\msun$ on the reference realization.
+
+The fraction that an analysis with one population returns is not the input:
+$\fagn=\HDSinglefAGNComb$ for the single population, with \MockfAGN{} at the
+\HDSinglefAGNCL\% credible level, and $\HDAssumedfAGNComb$ with the
+population assumed, at the \HDAssumedfAGNCL\% level, where AGN host
+\MockHDfDetMean{} of the detected mergers in the mean over the realizations. We read the returned fraction as that of
+the detected mergers, heavier mergers being detected to larger distances and
+an analysis with one population having one detection probability for both
+classes. The reading does not carry over to the observed-like spectrum
+(Sec.~\ref{sec:obs}), and with the populations known the same mergers give
+$\fagn=\HDPopsfAGNComb$, with the input at the \HDPopsfAGNCL\% credible
+level and outside the 90\% interval.
+% "outside the 90% interval": \HDPopsfAGNCL is 92 over ten realizations; re-read if realizations are added
+
+The catalogs carry the measurement of $H_0$. With no catalog and the mass
+and spin distributions inferred, the posterior of $H_0$ on the reference
+realization extends from \HDNoneHzeroLo{} to $\HDNoneHzeroHi\,\kms$ at 90\%
+credibility, most of the prior range of \PriorHzeroLo{} to \PriorHzeroHi,
+against a 90\% half-width of $\HDSingleHzeroHalfWid\,\kms$ with both
+catalogs. Combined over \NrealHDNone{} realizations the posterior extends to
+the lower edge of the prior, as it does for mergers with equal populations
+(Sec.~\ref{sec:single}): $H_0<\HDNoneHzeroCombUL\,\kms$ at 90\%
+credibility for an input of \MockHzero, which lies at the \HDNoneHzeroCL\%
+credible level and outside the 90\% interval. The second population is
+therefore not what moves it.
+% "outside the 90% interval": \HDNoneHzeroCL is 91 over five realizations; re-read if realizations are added
 
 \begin{figure*}[t]
 \figslot{fig6_host_dependent}{2.6in}
+%% Written for the figure as it will be drawn: every curve combined over the common realizations (REVISION_DECISIONS item 14k). "On the edge of the region" in (b) and the closing sentence are to be re-read against the redrawn figure.
 \caption{Mergers with host-dependent populations and the peak-dominated
-spectrum, both catalogs, posteriors combined over \NrealHDAssumed{}
-realizations with the population assumed, over \NrealHDSingle{} with a
-single population and over \NrealHD{} with host-dependent populations. (a)
-Posterior density of $H_0$ with the population assumed (dotted), with a
-single population (dashed) and with host-dependent populations (solid); the
-black dashed line is the input. (b)
-Joint posterior of the AGN offsets of the mass peak and of the spin mean
-with host-dependent populations (90\% highest-density region), with the
-input (black plus sign) and no offset (black cross). (c) Posterior density
-of $\fagn$ for the three analyses. Assuming the population of the
-galaxy-hosted mergers biases $H_0$; a single population removes that bias
-and returns the AGN share of the detected mergers in place of $\fagn$.
+spectrum, both catalogs: posteriors combined over the \NrealHDCommon{}
+realizations that carry all three analyses. (a) Posterior density of $H_0$
+with the population assumed, with a single population and with
+host-dependent populations, as labeled; the black dashed line is the input.
+(b) Joint posterior of the AGN offsets of the mass peak and of the spin mean
+with host-dependent populations (90\% highest-density region), with no
+offset (black cross) and the input (black plus sign), which lies on the edge
+of the region: the spin offset is recovered high, with its input at the
+\HDHostDmuChiCL\% credible level. (c) Posterior density of $\fagn$ for the
+three analyses. Assuming the population of the galaxy-hosted mergers biases
+$H_0$; a single population removes that bias and, like the assumed one,
+returns a fraction above the input.
 }
 \label{fig:hd}
 \end{figure*}
 
 The host-dependent analysis measures how the two classes differ
 [Fig.~\ref{fig:hd}(b)].
-We find $\dmuG=\HDHostDmuGComb\msun$ for an input of \MockDmuG, with the
-input at the \HDHostDmuGCL\% credible level, and
-$\dmuchi=\HDHostDmuChiComb$ for an input of \MockDmuChi, at the
+Combined over \NrealHD{} realizations we find $\dmuG=\HDHostDmuGComb\msun$
+for an input of \MockDmuG, with the input at the \HDHostDmuGCL\% credible
+level, and $\dmuchi=\HDHostDmuChiComb$ for an input of \MockDmuChi, at the
 \HDHostDmuChiCL\% level and below the 90\% interval;
 % "below the 90% interval": \HDHostDmuChiCL is 98 over five realizations; re-read if realizations are added
-realization A alone gives $\HDHostDmuG\msun$ and $\HDHostDmuChi$, the
-second also with its input below the 90\% interval. The Bayes
-factor of the host-dependent analysis against the single-population analysis
-of the same mergers is $\lB=\HDLB$ on realization A and lies between
-\HDLBMin{} and \HDLBMax{} over the \NrealHD{} realizations, for priors
-uniform on $[\PriorDmuGLo,\PriorDmuGHi]\msun$ in $\dmuG$ and on
+the reference realization alone gives $\HDHostDmuG\msun$ and
+$\HDHostDmuChi$, the second also with its input below the 90\% interval. The
+Bayes factor of the host-dependent analysis against the single-population
+analysis of the same mergers is $\lB=\HDLB$ on the reference realization and
+lies between \HDLBMin{} and \HDLBMax{} over the \NrealHD{} realizations, for
+priors uniform on $[\PriorDmuGLo,\PriorDmuGHi]\msun$ in $\dmuG$ and on
 $[\PriorDmuChiLo,\PriorDmuChiHi]$ in $\dmuchi$. The analysis returns the
 input fraction, $\fagn=\HDHostfAGNComb$ with \MockfAGN{} at the
 \HDHostfAGNCL\% credible level, and $H_0=\HDHostHzeroComb\,\kms$ with the
-input at the \HDHostHzeroCL\% level. The offsets are not paid for in $H_0$.
-Its 90\% half-width is $\HWHost\,\kms$ [\HWHostMin, \HWHostMax] in the mean
-over the \NrealHD{} realizations, against \HWHDSingle{} [\HWHDSingleMin,
-\HWHDSingleMax] for the single population on the same mergers, which
-therefore needs \CostSingleHost{} [\CostSingleHostMin, \CostSingleHostMax]
-times as many mergers for the same half-width; on realization A no
-correlation coefficient of $H_0$ with another parameter exceeds
-\HDHostMaxAbsCorrHzero{} in absolute value.
+input at the \HDHostHzeroCL\% level.
+
+In one realization of \MockNev{} mergers the offsets are not paid for in
+$H_0$. The 90\% half-width of $H_0$ is \HWHost{} [\HWHostMin,
+\HWHostMax]$\,\kms$ in the mean over the \NrealHD{} realizations [open
+square in Fig.~\ref{fig:classes}(a)], against \HWHDPops{} [\HWHDPopsMin,
+\HWHDPopsMax] with the populations known and \HWHDSingle{} [\HWHDSingleMin,
+\HWHDSingleMax] for the single population, all on the same mergers. The
+single population therefore needs \CostSingleHost{} [\CostSingleHostMin,
+\CostSingleHostMax] times as many mergers for the same half-width. The
+posteriors combined over these realizations show the differences less
+clearly: their 90\% half-widths are \HDHostCommonHzeroCombHalfWid,
+\HDPopsCommonHzeroCombHalfWid{} and
+$\HDSingleCommonHzeroCombHalfWid\,\kms$ in the same order. We read this as
+owed to the medians of the realizations, which scatter by more than their
+widths: the width of a product of posteriors is then set by their tails,
+which are heavier for the host-dependent analysis. On the reference
+realization no correlation coefficient of $H_0$ with another parameter
+exceeds \HDHostMaxAbsCorrHzero{} in absolute value.
 
 Masses and spins that depend on the host add to what the positions say
 about the host class [Fig.~\ref{fig:classes}(c)]. From positions alone, that
-is with one population for both classes held at the inputs of the galaxy
-class, the probability of an AGN host [Eq.~(\ref{eq:phost})] has a mean of
-\ProbAGNPos{} over the AGN-hosted mergers of realization A and of
-\ProbGalPos{} over the galaxy-hosted ones, where a merger whose data say
-nothing has \ProbEvalfAGNPos, the posterior median of $\fagn$ in that
-analysis. The means differ from those of Sec.~\ref{sec:classes} because the
-mergers are different ones and so is the median. With the two populations at
-their inputs the means are \ProbAGNPops{} and \ProbGalPops, for a median of
-\ProbEvalfAGNPops{} and a mean over all the mergers of \ProbAllPops. With
-the populations known, the
-90\% half-width of $H_0$ is $\HWPopsThirty\,\kms$ [\HWPopsThirtyMin,
-\HWPopsThirtyMax] in the mean over \NrealClasses{} realizations, between the
-\HWUnknownThirty{} of the unknown and the \HWKnownThirty{} of the known host
-class for equal populations [Fig.~\ref{fig:classes}(a)], a gain that we read
-as the masses and spins adding to the weight that the AGN-hosted mergers
-place on the AGN catalog. The three numbers are not from the same mergers,
-however: heavier mergers are louder, \MockHDfDet{} of the detected mergers
-of realization A are AGN-hosted against \MockfAGNRealised{} with equal
-populations, and that alone lowers the half-width. On the same mergers the
-known host class gives \HWKnownPopsThirty{} [\HWKnownPopsThirtyMin,
-\HWKnownPopsThirtyMax], so the unknown host class costs a factor of
-\CostPopsThirty{} [\CostPopsThirtyMin, \CostPopsThirtyMax] in the number of
-mergers, where it cost \CostUnknownThirty{} [\CostUnknownThirtyMin,
-\CostUnknownThirtyMax] with equal populations; part of that difference is
-again the larger share of AGN-hosted mergers, with which the cost falls
+is with the population assumed, the probability of an AGN host
+[Eq.~(\ref{eq:phost})] has a mean of \ProbAGNPos{} over the AGN-hosted
+mergers of the reference realization and of \ProbGalPos{} over the
+galaxy-hosted ones, where a merger whose data say nothing has
+\ProbEvalfAGNPos, the posterior median of $\fagn$ in that analysis. With the
+populations known the means are \ProbAGNPops{} and \ProbGalPops, for a
+median of \ProbEvalfAGNPops{} and a mean over all the mergers of
+\ProbAllPops. With the populations known the 90\% half-width of $H_0$ is
+\HWPopsThirty{} [\HWPopsThirtyMin, \HWPopsThirtyMax]$\,\kms$ in the mean
+over \NrealClasses{} realizations [Fig.~\ref{fig:classes}(a)], and the known
+host class gives \HWKnownPopsThirty{} [\HWKnownPopsThirtyMin,
+\HWKnownPopsThirtyMax] on the same mergers: the unknown host class costs a
+factor of \CostPopsThirty{} [\CostPopsThirtyMin, \CostPopsThirtyMax] in the
+number of mergers, where it cost \CostUnknownThirty{} [\CostUnknownThirtyMin,
+\CostUnknownThirtyMax] with equal populations. Part of that difference is
+owed to the detected mergers themselves: AGN host \MockHDfDet{} of them in
+the reference realization against \MockfAGNRealised{} with equal
+populations, and the cost falls with that fraction
 (Sec.~\ref{sec:classes}).
 With offsets twice as large the two means move to \ProbAGNPopsTwice{} and
 \ProbGalPopsTwice{} and the cost is \CostPopsTwiceThirty{}
 [\CostPopsTwiceThirtyMin, \CostPopsTwiceThirtyMax], a range that contains
 one, the value at which the unknown host class costs nothing.
-With the populations inferred and not known, the mean half-width is
-$\HWHost\,\kms$ [open square in Fig.~\ref{fig:classes}(a)], against
-\HWPopsThirty{} with them known, a difference inside the range over the
-realizations: the two populations are inferred from the same mergers at no
-measured cost in $H_0$.
 
 \subsection{A mass spectrum like the observed one}
 \label{sec:obs}
@@ -1206,59 +1224,73 @@ spectrum. With both catalogs the half-widths follow those of the
 peak-dominated spectrum at every fraction of mergers hosted by AGN: with
 three in ten and the host class unknown we find \HWObsUnknownThirty{}
 against $\HWUnknownThirty\,\kms$, and for mergers with host-dependent
-populations, known to the analysis, \HWObsPopsThirty{} against \HWPopsThirty{}
-(Sec.~\ref{sec:hd}). Each difference between the spectra is inside the range
-over the realizations [Fig.~\ref{fig:classes}(a) and (b)]. We read this as
-$H_0$ resting on the hosts once the catalogs are complete, whatever the mass
-scale gives without them. The detected
-mergers of the observed-like spectrum are also nearer, with a median
-redshift of \ObsDetzMedian{} against \MockzMedian{} on realization A, which
-we have not separated from the form of the spectrum.
+populations, with the populations known, \HWObsPopsThirty{} against
+\HWPopsThirty{} (Sec.~\ref{sec:hd}). Each difference between the spectra is
+inside the range over the realizations [Fig.~\ref{fig:classes}(a) and (b)].
+We argue that $H_0$ rests on the hosts once the catalogs are complete,
+whatever the mass scale gives without them. The detected mergers of the
+observed-like spectrum are also nearer, with a median redshift of
+\ObsDetzMedian{} against \MockzMedian{} in the reference realization, a
+second difference between the two sets.
 
 The bias of an assumed population acts through the mass scale, and with
 this spectrum it is smaller (Fig.~\ref{fig:obs}).
 In the observed-like spectrum \ObsPeakFrac{} of the mergers and
 \ObsHDDetPeakShare{} of the detected ones are in the peak, against
 \MockPeakFrac{} and \MockHDDetPeakShare. With both catalogs and the
-population of the galaxy-hosted mergers assumed, the median of $H_0$ rises
-by $\ObsAssumedShiftHzero\,\kms$ from that of the same mergers with the two
-populations at their inputs (the median of \NrealObsAssumed{} shifts, which
-run from \ObsAssumedShiftHzeroMin{} to \ObsAssumedShiftHzeroMax), where the
-peak-dominated spectrum gave $\HDAssumedShiftHzero\,\kms$. Combined over the
-\NrealObsAssumed{} realizations the assumed population gives
-$H_0=\ObsAssumedHzeroComb\,\kms$, with the input at the
+population assumed, the median of $H_0$ rises by
+$\ObsAssumedShiftHzero\,\kms$ from that of the same mergers with the
+populations known (the median of \NrealObsAssumed{} shifts, which run from
+\ObsAssumedShiftHzeroMin{} to \ObsAssumedShiftHzeroMax), whereas the
+peak-dominated spectrum gave $\HDAssumedShiftHzero\,\kms$, against 90\%
+half-widths of \HWObsPopsThirty{} and \HWPopsThirty{} from \MockNev{}
+mergers with the populations known.
+Combined over the \NrealObsAssumed{} realizations the assumed population
+gives $H_0=\ObsAssumedHzeroComb\,\kms$, with the input at the
 \ObsAssumedHzeroCL\% credible level and outside the 90\% interval, and the
-two populations at their inputs give $\ObsPopsHzeroComb\,\kms$, with the
-input at the \ObsPopsHzeroCL\% level.
-The \NrealObsFirst{} realizations that carry the host-dependent analysis
-below, and half of the single-population analysis, lie low: with the two populations at their inputs they
-combine to $\ObsPopsFirstHzeroComb\,\kms$, the input at the
-\ObsPopsFirstHzeroCL\% level, against $\ObsPopsLaterHzeroComb\,\kms$ and the
-\ObsPopsLaterHzeroCL\% level for the other \NrealObsLater, which we read as
-the draw of those \NrealObsFirst.
-With no catalog
-the single-population analysis gives $H_0=\ObsNoneHzero\,\kms$ on
-realization A, against $\HDNoneHzero\,\kms$ for the peak-dominated spectrum.
+populations known give $\ObsPopsHzeroComb\,\kms$, with the input at the
+\ObsPopsHzeroCL\% level.
+The assumed population returns $\fagn=\ObsAssumedfAGNComb$, with the input
+at the \ObsAssumedfAGNCL\% credible level, where AGN host
+\ObsAssumedfDetMean{} [\ObsAssumedfDetMin, \ObsAssumedfDetMax] of the
+detected mergers; the populations known give $\ObsPopsfAGNComb$. With this
+spectrum the assumed population thus returns the input and not the AGN
+fraction of the detected mergers.
+With no catalog the single-population analysis combined over
+\NrealObsNone{} realizations gives $H_0=\ObsNoneHzeroComb\,\kms$, with the
+input at the \ObsNoneHzeroCL\% credible level.
 With both catalogs the single-population analysis combined over
-\NrealObsSingle{} realizations gives $H_0=\ObsSingleHzeroComb\,\kms$, with the input at the
-\ObsSingleHzeroCL\% credible level; the 90\% half-width of realization A
-alone is $\ObsSingleHzeroHalfWid\,\kms$. % EXPECTED
-The host-dependent analysis gives $H_0=\ObsHostHzeroComb\,\kms$, with the
-input at the \ObsHostHzeroCL\% level, and $\fagn=\ObsHostfAGNComb$ against
-$\ObsSinglefAGNComb$ for the single population.
-Its 90\% half-width is $\HWObsHost\,\kms$ in the mean over \NrealObs{}
-realizations, against \HWObsPopsThirty{} with the populations known
-[Fig.~\ref{fig:classes}(b)] and \HWObsSingle{} for the single population.
+\NrealObsSingle{} realizations gives $H_0=\ObsSingleHzeroComb\,\kms$, with
+the input at the \ObsSingleHzeroCL\% credible level; the 90\% half-width of
+the reference realization alone is $\ObsSingleHzeroHalfWid\,\kms$.
+The host-dependent analysis gives $H_0=\ObsHostHzeroComb\,\kms$ over
+\NrealObs{} realizations, with the input at the \ObsHostHzeroCL\% level, and
+$\fagn=\ObsHostfAGNComb$; the single population gives
+$\fagn=\ObsSinglefAGNComb$, to be compared with the input \MockfAGN{} and
+with the \ObsAssumedfDetMean{} of the detected mergers that AGN host. % EXPECTED
+In one realization the 90\% half-width of the host-dependent analysis is
+$\HWObsHost\,\kms$ in the mean over the \NrealObs{} realizations, against
+\HWObsPops{} with the populations known [Fig.~\ref{fig:classes}(b)] and
+\HWObsSingle{} for the single population, on the same realizations. % EXPECTED
+The \NrealObsFirst{} realizations of the host-dependent analysis lie low:
+with the populations known they combine to $\ObsPopsFirstHzeroComb\,\kms$,
+with the input at the \ObsPopsFirstHzeroCL\% level and outside the 90\%
+interval, whereas the other \NrealObsLater{} give
+$\ObsPopsLaterHzeroComb\,\kms$, with the input at the
+\ObsPopsLaterHzeroCL\% level.
+% "outside the 90% interval": \ObsPopsFirstHzeroCL is 91 over five realizations; \NrealObsFirst counts the realizations that carry the host-dependent analysis; re-read when it has ten
 
 \begin{figure*}[t]
 \figslot{fig7_observed_like}{2.6in}
 \caption{As Fig.~\ref{fig:hd}, for the observed-like mass spectrum:
 (a) $H_0$, (b) the two AGN offsets and (c) $\fagn$, with the population
-assumed (dotted), with a single population (dashed) and with host-dependent
-populations (solid), combined over realizations. With \ObsPeakFrac{} of the
-mergers in the peak, and \ObsHDDetPeakShare{} of the detected ones, the
-bias of the assumed population is smaller and the mass offset is less well
-measured, while the spin offset is measured as before. % EXPECTED
+assumed, with a single population and with host-dependent populations,
+combined over \NrealObsAssumed, \NrealObsSingle{} and \NrealObs{}
+realizations, so that the widths of the three curves are not to be compared.
+With \ObsPeakFrac{} of the mergers in the peak, and \ObsHDDetPeakShare{} of
+the detected ones, the bias of the assumed population is smaller and the
+mass offset is less well measured, while the spin offset is measured as
+before. % EXPECTED
 }
 \label{fig:obs}
 \end{figure*}
@@ -1273,39 +1305,29 @@ $\HDHostDmuChiComb$. % EXPECTED
 The Bayes factor of the host-dependent analysis against the
 single-population analysis is $\lB=\ObsHostLBComb$ for the combined
 realizations, against \HDHostLBComb{} for the peak-dominated spectrum and
-the same priors; we read what remains of the preference as owed mostly to
-the spins. % EXPECTED
+the same priors on the two offsets; we read what remains of the preference
+as owed mostly to the spins. % EXPECTED
 An analysis of this kind therefore learns of a second host class from the
-positions and the spins first, and an assumed population exposes its $H_0$
-to the masses in proportion to how sharp a feature the two classes do not
+positions and the spins first, and the bias of an assumed population is
+smaller when fewer mergers lie in the feature that the two classes do not
 share. % EXPECTED
 
-\subsection{One assumption at a time}
+\subsection{Results under each set of assumptions}
 \label{sec:summary}
 
-Figure~\ref{fig:summary} and Table~\ref{tab:results} collect $H_0$ and
-$\fagn$ under each set of assumptions. $H_0$ leaves the input in two cases,
-and in both the analysis lacks something that the mergers have: the AGN
-catalog alone lacks the galaxies that host seven mergers in ten
-(Sec.~\ref{sec:anchor}), and an assumed population lacks the heavier,
-faster-spinning mergers that AGN host (Sec.~\ref{sec:hd}). With the
-observed-like spectrum the second moves the median by
-$\ObsAssumedShiftHzero\,\kms$ instead of \HDAssumedShiftHzero, and
-\NrealObsAssumed{} combined realizations place the input at the
-\ObsAssumedHzeroCL\% credible level (Sec.~\ref{sec:obs}).
-The galaxy catalog alone also lacks the hosts of three mergers in ten and
-stays on the input, $H_0=\KnownGalHzeroComb\,\kms$ with the input at the
-\KnownGalHzeroCL\% credible level. We read this as the galaxies tracing the
-density field of the AGN that they do not hold; the known mass scale, which
-alone gives $\KnownNoneHzeroComb\,\kms$, also holds $H_0$ in place, and we
-have not separated the two.
-The fraction $\fagn$ keeps its interval from the first row to the last, with
-two exceptions. On mergers with host-dependent populations an analysis with
-one population for both classes, assumed or inferred, has one detection
-probability for both and returns the AGN share of the detected mergers,
-$\HDAssumedfAGNComb$ with the population assumed and \MockfAGN{} at the
-\HDAssumedfAGNCL\% credible level; and $\fagn$ follows its prior when the
-number densities are inferred. % EXPECTED
+$H_0$ leaves the input in three cases (Fig.~\ref{fig:summary},
+Table~\ref{tab:results}). In two the analysis lacks something that the
+mergers have: the AGN catalog alone lacks the galaxies that host seven
+mergers in ten, and an assumed population lacks the heavier, faster-spinning
+mergers that AGN host. In the third, a single population with no catalog,
+nothing holds $H_0$ against the location of the mass peak, and the combined
+posterior lies against the lower edge of the prior whether or not the
+populations depend on the host (Secs.~\ref{sec:single} and \ref{sec:hd}).
+In every row that infers it, $\fagn$ holds its input inside its 90\%
+interval, except for an analysis with one population for both classes on
+mergers with host-dependent populations and the peak-dominated spectrum
+(Sec.~\ref{sec:hd}); when the number densities are inferred that interval is
+the one of the prior. % EXPECTED
 No row uses the host class of a merger; what that costs is measured where
 the populations are known (Secs.~\ref{sec:classes} and \ref{sec:hd}).
 
@@ -1314,6 +1336,9 @@ the populations are known (Secs.~\ref{sec:classes} and \ref{sec:hd}).
 \caption{$H_0$ (left) and $\fagn$ (right) under each set of assumptions, in
 the order of Sec.~\ref{sec:results}: medians and 90\% intervals of the
 posteriors combined over realizations; black dashed lines are the inputs.
+The rows combine between \NrealFree{} and \NrealKnown{} realizations
+(Table~\ref{tab:results}), so the widths of different rows are not to be
+compared.
 The rows under ``Populations that depend on the host'' and ``A mass spectrum
 like the observed one'' use mergers with host-dependent populations, the
 other rows mergers with equal populations. The label ``not inferred'' marks
@@ -1323,9 +1348,11 @@ maximum and lies at the upper edge of the prior on $H_0$. The cap with an
 arrow pointing left is a 90\% upper limit: with no catalog, the posterior of
 the single population on mergers with host-dependent populations extends to
 the lower edge of the prior. The rows labeled ``population assumed'' take
-the population of the galaxy-hosted mergers for both host classes. Among
-the rows with an interval, only the two with the population assumed have
-the input outside that of $H_0$. % EXPECTED
+the population of the galaxy-hosted mergers for both host classes. The input
+of $H_0$ lies outside the 90\% interval in the two rows with the population
+assumed and, on the peak-dominated spectrum, in the two rows of the single
+population with no catalog, whose posteriors lie against the lower edge of
+the prior.
 }
 \label{fig:summary}
 \end{figure*}
@@ -1336,8 +1363,10 @@ the input outside that of $H_0$. % EXPECTED
 
 We test the analysis on sets of realizations that share one input, whose
 combined posterior can be held against that input more tightly than any
-single realization (Fig.~\ref{fig:validation}). First, $H_0$ is recovered
-at each level of freedom [Fig.~\ref{fig:validation}(a)]. % EXPECTED
+single realization (Fig.~\ref{fig:validation}). First, with both catalogs
+$H_0$ is recovered with the population known, with a single population
+inferred and with a population inferred for each host class
+[Fig.~\ref{fig:validation}(a)]. % EXPECTED
 With the population known and both catalogs,
 \NrealKnown{} realizations combined give $H_0=\KnownBothHzeroComb\,\kms$,
 with the input at the \KnownBothHzeroCL\% credible level. The
@@ -1352,11 +1381,10 @@ $\mu_\chi$ and $\sigma_\chi$ at the \HDHostMuGCL\%, \HDHostSigmaGCL\%,
 the spin mean of the galaxy class, above $\mu_\chi=\HDHostMuChiComb$, and
 that of the spin offset of the AGN class, below
 $\dmuchi=\HDHostDmuChiComb$ (Sec.~\ref{sec:hd}).
-Taken singly, the realizations hold the input of $H_0$ inside their 90\%
-interval in \KnownBothHzeroInside{} of \NrealKnown{} cases with the
-population known and in \HDHostHzeroInside{} of \NrealHD{} with
-host-dependent populations, and that of $\fagn$ in \KnownBothfAGNInside{} of
-\NrealKnown{} and in \HDHostfAGNInside{} of \NrealHD.
+With no catalog the single-population analysis does not recover $H_0$: for
+mergers with equal populations the combined posterior lies against the lower
+edge of the prior, with the input at the \SingleNoneHzeroCL\% credible level
+(Sec.~\ref{sec:single}).
 % "Two inputs ... both in the spins": \HDHostMuChiCL 95 and \HDHostDmuChiCL 98; all other levels of key HDHost below 90; re-read if realizations are added
 
 Second, the analysis does not find AGN-hosted mergers where there are none,
@@ -1380,81 +1408,99 @@ catalog alone.
 
 \begin{figure*}[t]
 \figslot{fig9_validation}{2.6in}
-\caption{Posteriors combined over realizations. (a) Posterior density of
-$H_0$ with both catalogs: population known (solid) and single population
-(dashed) on mergers with equal populations, host-dependent populations
-(dash-dotted) on mergers with host-dependent populations; the black dashed
-line is the input. (b) Posterior density of $\fagn$ with the population known for
-mergers with input $\fagn$ of 0 (solid), \MockfAGNTenth{} (dashed) and
-\MockfAGN{} (dash-dotted); black dashed lines are the inputs.}
+\caption{Recovery of the inputs in posteriors combined over realizations.
+(a) Posterior density of $H_0$ with both catalogs, as labeled: population
+known (\NrealKnown{} realizations) and single population (\NrealSingle) on
+mergers with equal populations, host-dependent populations (\NrealHD) on
+mergers with host-dependent populations; the black dashed line is the
+input. (b) Posterior density of $\fagn$ with the population known for
+mergers with input $\fagn$ of 0 (\NrealCtrl{} realizations), \MockfAGNTenth{}
+(\NrealCtrl) and \MockfAGN{} (\NrealKnown); black dashed lines are the
+inputs. The posterior for an input of 0 peaks at zero, and every other
+posterior holds its input inside its 90\% interval. % EXPECTED
+}
 \label{fig:validation}
 \end{figure*}
 
 Third, the Monte Carlo sums of the likelihood are accurate at the level of
-the intervals quoted (Appendix~\ref{app:like}). With \ProdNsamp{} posterior
-samples per merger, drawing the samples anew moves the median of $H_0$ by
-$\MCMixedHzeroSdEightK\,\kms$ and that of $\fagn$ by \MCMixedfSdEightK{}
-(standard deviations over redraws, population known and complete catalogs,
-realization A), against 90\% half-widths of $\KnownBothHzeroHalfWid\,\kms$
-and \KnownBothfAGNHalfWid. Drawing the simulated signals of the detected
-fraction anew moves them by $\MCMixedInjHzeroSd\,\kms$ and \MCMixedInjfSd.
+the intervals of one realization (Appendix~\ref{app:like}). With \ProdNsamp{}
+posterior samples per merger, drawing the samples anew moves the median of
+$H_0$ by $\MCMixedHzeroSdEightK\,\kms$ and that of $\fagn$ by
+\MCMixedfSdEightK{} (standard deviations over redraws, population known and
+complete catalogs, the reference realization), against 90\% half-widths of
+$\KnownBothHzeroHalfWid\,\kms$ and \KnownBothfAGNHalfWid. Drawing the
+injections anew moves them by $\MCMixedInjHzeroSd\,\kms$ and \MCMixedInjfSd.
 For mergers all hosted by AGN, whose sparse catalog is the hardest case, the
 median of $H_0$ moves by $\MCAGNHzeroSdEightK\,\kms$, and by
 $\MCAGNHzeroSdThirtyTwoK\,\kms$ with the \MCNsampHi{} samples per merger that
 we use for these sets, against a 90\% half-width of
 $\AGNhostedHzeroHalfWid\,\kms$.
+For mergers with host-dependent populations and the populations known,
+drawing the samples anew moves the median of $H_0$ of the reference
+realization by $\MCHDHzeroSdEightK\,\kms$, against a 90\% half-width of
+\HDPopsHzeroHalfWid, and that of the realization that lies lowest in
+Sec.~\ref{sec:hd} by \MCHDLowHzeroSdEightK{} about a mean of
+$\MCHDLowHzeroMean\,\kms$: its place belongs to the mergers drawn and not to
+the Monte Carlo sums.
 
 Finally, we repeat the analysis with pixels half as wide. The finer pixels
-hold a quarter of the objects each, and the Monte Carlo sums of the
-likelihood are noisier with them: the variance of $\ln\hat\Lcal$ owed to the
-posterior samples rises from \SkyResVarPEThirtyTwo{} to
-\SkyResVarPESixtyFour{} at the posterior maximum of realization A
-(Appendix~\ref{app:like}). With the population known and both catalogs, the
-90\% interval of $H_0$ from one realization narrows by \SkyResAllNarrowPct\%
-and its median rises by $\SkyResAllMeanShiftHzero\,\kms$ on average over the
-\NrealKnown{} realizations, with a standard deviation of
-\SkyResAllSdShiftHzero{} between them, against a 90\% half-width of
-$\KnownBothHzeroHalfWid\,\kms$ from one realization. The rise is not owed to
-the Monte Carlo sums: with \MCNsampHi{} posterior samples per merger and
-\SkyResMCNsets{} sets of simulated signals, on \SkyResNreal{} of the
-realizations, the median rises in each, by $\SkyResMCMeanShiftHzero\,\kms$
-on average. The median of $\fagn$ moves by \SkyResAllMeanShiftfAGN{} on
-average, with a standard deviation of \SkyResAllSdShiftfAGN. The shift of
+hold a quarter of the objects each, and the Monte Carlo sums are noisier
+with them: the variance of $\ln\hat\Lcal$ owed to the posterior samples
+rises from \SkyResVarPEThirtyTwo{} to \SkyResVarPESixtyFour{} for the
+reference realization (Appendix~\ref{app:like}). With the population known
+and both catalogs, the median of $H_0$ from one realization rises by
+$\SkyResAllMeanShiftHzero\,\kms$ on average over the \NrealKnown{}
+realizations, and the 90\% interval narrows by \SkyResAllNarrowPct\%. The
+rise is not owed to the Monte Carlo sums: with the variance of
+$\ln\hat\Lcal$ reduced, on \SkyResNreal{} of the realizations, the median
+rises in each, by \SkyResMCMeanShiftHzero{} [\SkyResHalfShiftHzeroMin,
+\SkyResHalfShiftHzeroMax]$\,\kms$ in the mean. It does not go on growing: at
+a quarter of the pixel size, where the sums are noisier still, the same
+realizations give \SkyResQuarterShiftHzeroMean{}
+[\SkyResQuarterShiftHzeroMin, \SkyResQuarterShiftHzeroMax]. The median of
+$\fagn$ moves by \SkyResAllMeanShiftfAGN{} on average over the \NrealKnown{}
+realizations. The shift of
 $H_0$ has no common sign across sets of mergers: with half of the mergers
 hosted by AGN the median moves by $\SkyResHalfMeanShiftHzero\,\kms$ on
 average over \NrealClasses{} realizations, and with all of them hosted by
 AGN, analyzed with the AGN catalog alone, by
 $+\SkyResAGNMeanShiftHzero\,\kms$. Combined over the \NrealKnown{}
-realizations, the finer pixels give $H_0=\SkyResAllHzeroComb\,\kms$ with the
-input at the \SkyResAllHzeroCL\% credible level, where the pixels used
-throughout give $\KnownBothHzeroComb\,\kms$ with the input at the
-\KnownBothHzeroCL\% level. The pixel size thus moves $H_0$ by
-\SkyResAllShiftPctHalfWid\% of the 90\% half-width that \MockNev{} mergers
-give.
+realizations, the finer pixels give $H_0=\SkyResAllHzeroComb\,\kms$, with
+the input at the \SkyResAllHzeroCL\% credible level and outside the 90\%
+interval, whereas the pixels used throughout give
+$\KnownBothHzeroComb\,\kms$ with the input at the \KnownBothHzeroCL\% level.
+The pixel size thus moves $H_0$ by \SkyResAllMeanShiftHzero{} to
+$\SkyResMCMeanShiftHzero\,\kms$. The first is \SkyResAllShiftPctHalfWid\% of
+the 90\% half-width of one realization; the half-width of the \NrealKnown{}
+combined is \KnownBothHzeroCombHalfWid. The credible levels of $H_0$ quoted
+for combined posteriors carry this term; the differences between two
+analyses of the same mergers do not.
 
 %% ==========================================================================
 \section{Conclusions}
 \label{sec:conclusions}
 
 BBH mergers hosted by two classes of object can be told apart as populations
-by where they are and by what they are, and a dark siren measurement of
-$H_0$ from them holds when both are inferred together.
+by where they are and by what they are. For $H_0$ it is enough that the
+population is inferred and not assumed. For the fraction of mergers that
+each class hosts, and for the differences between the classes, each class
+needs its own.
 On simulated mergers,
 one likelihood with a galaxy catalog, an AGN catalog and a mass and spin
 distribution for each host class returns $H_0$, the fraction of mergers
-hosted by AGN and the differences in mass and spin between the classes
-(the spin offset $\HDHostDmuChiComb$ for an input of \MockDmuChi, at the
-\HDHostDmuChiCL\% credible level of \NrealHD{} realizations),
-where an assumed population returns a biased $H_0$ and a single inferred
-population returns the AGN share of the detected mergers in place of the
-fraction.
+hosted by AGN and the differences in mass and spin between the classes:
+$H_0=\HDHostHzeroComb\,\kms$ for an input of \MockHzero, a mass offset of
+$\HDHostDmuGComb\msun$ for an input of \MockDmuG, and a spin offset of
+$\HDHostDmuChiComb$ for an input of \MockDmuChi, the last with its input at
+the \HDHostDmuChiCL\% credible level of the posterior combined over
+\NrealHD{} realizations and outside its 90\% interval.
 This is the inference that the analyses of
 Refs.~\cite{Bom:2023zgw,Cross-Parkin:2026pua,Pouw:2026lar} leave to future
 work. With the host class known, most of the constraint on $H_0$ comes from
 the AGN-hosted mergers; positions alone do not single them out, and that is
 what the unknown host class costs.
 
-These statements depend on named inputs. The first is the number of AGN:
+Four inputs set these numbers. The first is the number of AGN:
 the fraction of mergers hosted by AGN follows from the rate per host only
 with the number density of AGN in the volume it refers to, where the
 association
@@ -1462,13 +1508,14 @@ studies adopt $10^{-4.75}\,{\rm Mpc^{-3}}$ for luminous AGN
 \cite{Veronesi:2022hql,Bom:2023zgw} and the current limits on $\fagn$ do not
 cover obscured AGN \cite{Pouw:2026lar}. The second is the form of the mass
 spectrum: the bias of an assumed population and the precision of the mass
-offset scale with how many mergers sit in a feature that the two classes do
-not share, \ObsPeakFrac{} of the mergers and \ObsHDDetPeakShare{} of the
-detected ones for the peak fitted to the third catalog
-\cite{KAGRA:2021duu}, and each further feature of the spectrum is a ruler
-that a second host class can displace. % EXPECTED
+offset both fall when fewer mergers sit in a feature that the two classes do
+not share ($\ObsAssumedShiftHzero$ against $\HDAssumedShiftHzero\,\kms$ for
+\ObsHDDetPeakShare{} against \MockHDDetPeakShare{} of the detected mergers,
+with the peak fitted to the third catalog \cite{KAGRA:2021duu}), and each
+further feature of the spectrum is a ruler that a second host class can
+displace. % EXPECTED
 The third is the redshift precision of the catalogs,
-spectroscopic here, where errors above about 0.01 limit $\fagn$
+$\sigma_z=\MockDz\,(1+z)$ here, where errors above about 0.01 limit $\fagn$
 \cite{Pouw:2026lar}. The fourth is the fraction itself: with the population
 known, complete catalogs and \MockNev{} mergers, the 90\% half-width of
 $H_0$ in the mean over realizations is $\HWUnknownTen\,\kms$ when one merger
@@ -1477,8 +1524,11 @@ in ten is hosted by an AGN, against \HWUnknownZero{} when none is and
 upper limits between 0.21 and 0.61 for luminous unobscured AGN
 \cite{Veronesi:2024tef,Pouw:2026lar} (95\% credibility).
 
-The likelihood applies as it stands to the observed mergers, with the Quaia
-catalog \cite{Storey-Fisher:2023gca} beside a galaxy catalog. A flare that
+Applied to the observed mergers, with the Quaia catalog
+\cite{Storey-Fisher:2023gca} beside a galaxy catalog, the likelihood meets
+what the simulation did not test: AGN that are also entries of the galaxy
+catalog, and two catalogs that differ in completeness and in redshift error.
+A flare that
 identified the AGN host of a merger, like the candidates found so far
 \cite{Graham:2020gwr,Graham:2022xxu}, would give its redshift, which is
 more than its host class: what Sec.~\ref{sec:classes} measures is the worth
@@ -1486,7 +1536,7 @@ of the class alone. The step
 change is the fifth observing run, planned with a larger reach
 \cite{KAGRA:2013rdx}, together with AGN samples that are complete to fainter
 limits.
-Two effects stay open at that level: hosts that the catalogs miss and that
+Two effects stay open: hosts that the catalogs miss and that
 cluster as the cataloged ones do, and distances biased by the environment of
 a supermassive black hole \cite{Li:2025eig}. The mergers will say how many
 more of them an AGN hosts than a galaxy does, and whether those are heavier
@@ -1528,12 +1578,19 @@ object has the same weight. The completeness $C_k(z)$ of a flux-limited
 catalog is the fraction of the Schechter function above the luminosity cut
 of the sample that is brighter than the flux limit at redshift $z$, with its
 parameters held at values fitted to the catalogs; it does not depend on
-$H_0$.
+$H_0$. The normalization of Eq.~(\ref{eq:norm}) runs to $z_{\rm
+max}=\NormZmaxProd$: the catalogs end at $z=\MockzCat$, and the most distant
+detected injection lies at $z=\MockzInjMax$ for the input $H_0$; at the
+upper edge of the prior, $H_0=\PriorHzeroHi\,\kms$, \MockNInjBeyondZmaxHundred{}
+of the $\MockNInjDet$ detected injections lie beyond $z_{\rm max}$ and are
+left out. Between
+$z=\MockzCat$ and $z_{\rm max}$ the model holds only the hosts of the second
+term of Eq.~(\ref{eq:hosts}), none for a complete catalog.
 
 \textit{Monte Carlo sums.} Each merger has $S=\ProdNsamp$ posterior samples
 $x_{ij}$ ($\MCNsampHi$ in the sets with every merger hosted by an AGN), drawn
-under a prior $p_{\rm PE}$, and the detected fraction is
-estimated from simulated signals drawn from a density $p_{\rm draw}$ and
+under a prior $p_{\rm PE}$, and the selection term is
+estimated from injections drawn from a density $p_{\rm draw}$ and
 passed through the detection rule of the mergers. With
 $w_{ij}=\pi(x_{ij}|\Lambda)/p_{\rm PE}(x_{ij})$ and $\pi$ expressed in the
 variables of the samples, that is divided by $(1+z)\,dd_L/dz$, the estimate
@@ -1544,9 +1601,9 @@ of Eq.~(\ref{eq:like}) is
 \label{eq:estimator}
 \end{equation}
 where $\sigma_i^2$ is the variance of the logarithm of the sample mean of
-event $i$, $\hat\mu$ is the mean of $\pi/p_{\rm draw}$ over all drawn
-signals, counted as zero for those not detected, $N_{\rm eff}$ is the
-effective number of detected signals, and the last term corrects for the
+merger $i$, $\hat\mu$ is the mean of $\pi/p_{\rm draw}$ over all drawn
+injections, counted as zero for those not detected, $N_{\rm eff}$ is the
+effective number of detected injections, and the last term corrects for the
 uncertainty of $\hat\mu$ \cite{Farr:2019rap}. The term $\sigma_i^2/2$ removes
 to first order the bias of the logarithm of a Monte Carlo mean.
 The power law of the observed-like spectrum ends sharply at
@@ -1558,10 +1615,10 @@ below the edge for some $H_0$ of the prior, and every sample is weighted by
 the inverse of the density of this mixture relative to the posterior
 \cite{Hesterberg:1995,Owen:2000}, which leaves the estimate unbiased for any
 population.
-For
-realization A $\MockNinjDrawn$ signals are drawn and $\MockNinjFound$ are
+For the reference
+realization $\MockNinjDrawn$ injections are drawn and $\MockNinjFound$ are
 detected, part of them concentrated on the cataloged AGN so that the sparse
-AGN term of the detected fraction is sampled at every $H_0$ of the prior. A
+AGN part of the selection term is sampled at every $H_0$ of the prior. A
 point of parameter space is admitted only if $N_{\rm eff}>\NeffFactor N$.
 
 \textit{Accuracy.} The variance of $\ln\hat\Lcal$ is the sum of the
@@ -1569,28 +1626,32 @@ $\sigma_i^2$ and $N^2/N_{\rm eff}$. Analyses of the observed mergers limit
 it to one \cite{LIGOScientific:2025pvj,Talbot:2023pex}. With
 sparse hosts few posterior samples of a merger fall on the narrow kernels of
 its candidate AGN and that limit is costly, so we measure the effect of the
-variance instead, by drawing the posterior samples and the simulated signals
+variance instead, by drawing the posterior samples and the injections
 anew (population known, complete catalogs). With \MCNsampLo, \MCNsampMid{} and
 \MCNsampHi{} samples per merger the variance at the posterior maximum is
 \MCMixedLnLVarTwoK, \MCMixedLnLVarEightK{} and \MCMixedLnLVarThirtyTwoK{} for
-realization A. The median of $H_0$ then varies between redraws with a
+the reference realization. The median of $H_0$ then varies between redraws
+with a
 standard deviation of \MCMixedHzeroSdTwoK, \MCMixedHzeroSdEightK{} and
 $\MCMixedHzeroSdThirtyTwoK\,\kms$, and that of $\fagn$ with
 \MCMixedfSdTwoK, \MCMixedfSdEightK{} and \MCMixedfSdThirtyTwoK. Without the
 term $\sigma_i^2/2$ the median of $\fagn$ is \MCMixedfMedTwoK{} at
 \MCNsampLo{} samples and \MCMixedfMedThirtyTwoK{} at \MCNsampHi, because the
-variance grows with the weight of the AGN term. For mergers all hosted by
+variance grows with the weight of the AGN term; with the full estimate of
+Eq.~(\ref{eq:estimator}) it is \MCMixedfMedCorrTwoK{} and
+\MCMixedfMedCorrThirtyTwoK. For mergers all hosted
+by
 AGN the variance is \MCAGNLnLVarEightK{} at \MCNsampMid{} samples and the
 median of $H_0$ varies by $\MCAGNHzeroSdEightK\,\kms$; at the \MCNsampHi{}
 samples used for these sets they are \MCAGNLnLVarThirtyTwoK{} and
 $\MCAGNHzeroSdThirtyTwoK\,\kms$.
-For mergers with host-dependent populations and the two populations at
-their inputs, the median of $H_0$ of realization A varies between
-\MCHDNdraws{} redraws by $\MCHDHzeroSdEightK\,\kms$ at \MCNsampMid{}
-samples, and that of the realization that lies lowest by
+For mergers with host-dependent populations and the populations known, the
+median of $H_0$ of the reference realization varies between
+\MCHDNdraws{} draws of the samples by $\MCHDHzeroSdEightK\,\kms$ at
+\MCNsampMid{} samples, and that of the realization that lies lowest by
 \MCHDLowHzeroSdEightK, about a mean of $\MCHDLowHzeroMean\,\kms$.
 Between sets of
-simulated signals the medians vary by $\MCMixedInjHzeroSd\,\kms$ and
+injections the medians vary by $\MCMixedInjHzeroSd\,\kms$ and
 \MCMixedInjfSd.
 
 \section{Measurement model of the simulated mergers}

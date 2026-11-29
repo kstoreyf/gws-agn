@@ -312,7 +312,8 @@ def map_block(_runs=None, keys=None):
                 missing[name] = f"the production runs of {pat.rsplit('/realization_', 1)[0]} in {RUNLIST.name} are {rec['run']}, not key {sel[1]}'s {pat}"
                 continue
             if rec is not None:
-                rec = dict(rec, key=sel[1])
+                # 26 Nov (bv.KEY_REALIZATIONS_HELD): HWObsHost keeps key ObsHost's five while stage 5's runs of 106-110 wait in the run list
+                rec = dict(rec, key=sel[1], realizations=bv.held_realizations(sel[1], rec["realizations"]))
         if rec is not None and e.get("realizations_of"):
             # 23 Nov: restricted to the realizations of another macro's record (HW<pre>Single: those of HWHost / HWObsHost), all of which the
             # key's runs must have

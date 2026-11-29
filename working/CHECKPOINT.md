@@ -1,10 +1,82 @@
-# Checkpoint, 26 Nov 2026, 10:50 UTC (read this first after a context clear)
+# Checkpoint, 29 Nov 2026, 02:10 UTC (read this first after a context clear)
 
 You are the Fable session that owns the gws-agn project (owner handover of 16 Nov 2026: full
 technical and creative freedom; Fable agents write and review, Opus agents code and submit jobs,
 you orchestrate and check). The memory files `gw-agn-paper-prd.md`,
 `gw-agn-ownership-handover.md`, `writer-briefs-must-follow-style-skill.md` hold the owner's words;
 this file holds the working state.
+
+## STATE 29 Nov 02:10 UTC (READ THIS BLOCK FIRST; the blocks of 26 Nov below are history where this one speaks)
+The session was stopped by a usage limit from about 12:00 UTC 26 Nov to 01:40 UTC 29 Nov. The lanes ran on.
+THIS SESSION'S SLURM JOB (1494715, MIKO) ENDS 16:56 UTC 30 Nov: after that the owner restarts the session and
+says "resume from the latest checkpoint"; watchers die with it; the lanes do not.
+- GIT: HEAD 9ba4124 (local; review and decisions). GitHub has 12867c2. UNCOMMITTED (about 40 tracked files,
+  all checked or to be checked as below): the REVIEW_3 text pass (`main.tex`, `notes/MACRO_REQUESTS.md`
+  Secs. J and L), the chain and figure changes of item 14k, the run lists (`STAGE5_EIGHT_LATER`, rank 9.2 for
+  the nside-16 runs), `figures/v1/` moved to `figures_v1_unused/`. COMMIT ALL OF IT after the refresh exits 0
+  and the reading below is done.
+- RUNS (01:45 UTC 29 Nov; none failed): stage 5's twenty six-parameter runs DONE; stage 3: 18 of 20 done,
+  the second parts of `single_population/both_catalogs/complete/equal_populations/realization_{109,110}`
+  end about 06:00 UTC on lane 1 (SingleBoth is 8 of 10 until then, red); then on lane 1 the five nside-16
+  grids (QUEUED 01:45 UTC, rank 9.2, 10.9 h), then V8 107/109... Lane 2 is on the eight-parameter runs of
+  106 to 110 (rank 9.5), then stage 5's eight-parameter runs (rank 10), then the five approved on 26 Nov
+  (rank 10.5; queued 26 Nov 11:00 UTC). To do: 253 and 269 GPU-h: about 9 to 10 Dec. Jobs: lane 1 1592195
+  (successor 1594437), lane 2 1592194 (successor 1592931). NO WATCHER IS ARMED (`b333sm0y9` fired at its
+  time limit 22:08 UTC 28 Nov with 36 of 40). Next events: SingleBoth complete about 06:00 UTC 29 Nov;
+  nside 16 about 17:00 UTC 29 Nov; group A (eight-parameter, 106 to 110) about 3 to 4 Dec.
+- THE REVISION (item 14 of `paper_prd/REVISION_DECISIONS.md`): the writer's pass and the chain agent's pass
+  are both DONE (26 Nov). Checked by me: the common-realization values equal my recomputation (HDHost 67.9
+  +0.9 -0.8, hw 0.87; HDSingle five 68.2 +- 0.9, 0.91; HDPops five 67.7 +- 0.8, 0.78; detected fraction
+  0.336 [0.323, 0.360]; pixel shifts 0.39 [0.18, 0.67] and 0.23 [-0.44, 0.90]); the abstract, Sec. IV E's
+  precision paragraph and the Validation's pixel paragraph read in the source. Audit 102 of 102 (26 Nov).
+  FIRST REFRESH OF 29 Nov FAILED in `fig5_population` (paper Fig. 6): SingleNone is real now and its 90%
+  region in (H0, mu_G) reaches the lower prior edge H0 = 50; FIXED by me in `make_figures.py` (the region
+  is drawn open at a prior edge of H0; label moved). Second refresh started 01:59 UTC (log in the
+  scratchpad, `refresh_1129b.log`).
+- STILL TO DO IN `main.tex` (mine; then refresh, commit, PDF `..._draft_2026-11-29a.pdf`, ask for a push):
+  1. Captions of Figs. 2, 6, 7, 8, 10 name curves only by their labels: add the colours and line styles of
+     the mapping (`figures/CAPTION_FACTS.md`, block `style`); Fig. 6's caption must say that (a) ends at 90
+     while the prior runs to 100 and that the no-catalog region of (b) ends at the lower prior edge.
+  2. Appendix A, the end of the redshift grid: at H0 = 100 `\MockNInjBeyondZmaxHundred` (nine) of
+     `\MockNInjDet` (2 205 380) detected injections lie beyond z_max and are left out.
+  3. Table III, row "population assumed" (peak-dominated): `\HDAssumedHzeroHalfWidMean` is 3.3 [1.4, 13],
+     driven by realization 101 whose posterior reaches the upper prior edge; print the range or a note.
+  4. Appendix A's S15 sentence: `\MCMixedfMedCorr...` (0.277, 0.278) carry sigma^2/2 AND the production's
+     -N/(2 N_eff); word it so.
+  5. SEC. IV F with stage 5's six-parameter results (black now): single population inferred, observed-like
+     spectrum, ten realizations: H0 67.6 +- 0.6 (34%), f_AGN 0.311 +0.022 -0.021 (61%; the detected fraction
+     0.336 is just outside), half-width 1.8 [1.6, 2.1]; no catalog 64 +- 4 (83%), half-width 12. Per
+     realization (both catalogs): 67.4, 67.0, 68.8, 66.2, 67.2, 69.3, 68.9, 66.3, 66.8, 68.3. Re-read every
+     sentence of Sec. IV F and its `% EXPECTED` tags; realization 100's marginal (edge merger 494): look.
+  6. THE NO-CATALOG SINGLE POPULATION (new, 29 Nov; changes item 14c): on EQUAL-population mergers
+     (SingleNone, ten realizations) the combined posterior is 57 +- 6 with the input at the 99.7% level;
+     medians 70.2, 65.6, 58.8, 62.3, 58.4, 55.8, 68.7, 60.5, 60.2, 56.8; seven of ten reach the lower prior
+     edge; mu_G 35.41 +0.25 -0.28 (98%). The same mergers with both catalogs sit on the input (68.0, 67.9,
+     68.3, 69.4, 67.7, 67.2, 69.2, 69.3; mu_G 34.5 to 35.3), and with the population known and no catalog
+     too (68.3 +- 2.7, 28%). So HDNone's low value (59 +- 8) is NOT owed to host-dependent mergers: the text
+     of the REVIEW_3 pass that counts it as a "third case" where "the analysis lacks something that the
+     mergers have" (Sec. IV G, Fig. 9 caption, Sec. IV E) is WRONG and must be reworded: without a catalog
+     and with the mass peak free, H0 follows its degeneracy with the peak location (correlation -0.87) to
+     the lower prior edge; it is not measured. WHAT I CHECKED (stored nested samples, `logl` and `blob`):
+     the profile likelihood itself prefers low H0 (summed over ten: the bin 65 to 70 lies 3.5 below the bin
+     55 to 60; per realization -0.35 on average, sd 0.6, three of ten prefer the input); the Monte Carlo
+     variance of the posterior-sample sums is flat along H0 (1.49 at 50, 1.44 at 100), so the half-variance
+     bias is not the cause; the selection sum has n_eff 6e5 (noise of N log mu 1.3, its H0-differential
+     part a fraction of that, independent between realizations). Origin NOT identified (finite-sample skew
+     of a barely constrained parameter, or a small mismatch that only shows where nothing else measures
+     H0). BOUND for the paper: a tilt of 0.035 in ln L per km/s/Mpc per realization moves H0 by 0.04 where
+     both catalogs give a posterior sd of 1.1, and by 0.45 with the population known and no catalog.
+     PAPER: Sec. IV D, Table III (rows without a catalog and a single population: say that the posterior
+     reaches the prior edge; give the combined result as measured with its level), Validation's first
+     test, Sec. IV G "cases", Fig. 9 caption. A mechanism hunt on CPU (one Opus agent) is a possible next
+     step, NOT started: decide after the PDF is out.
+- AFTER THE PDF: when SingleBoth is complete (06:00 UTC): refresh, Sec. IV D black: re-read it whole
+  (`\SingleBothHzeroComb` is 67.8 +- 0.8 on eight). When the nside-16 grids are in: extend the pixel
+  sequence (macros through an Opus agent or `tests/skyres_sequence.py`), one sentence in the Validation.
+  Group A (about 3 to 4 Dec): HDHost to ten (`notes/MACRO_REQUESTS.md` Sec. J). About 9 to 10 Dec: ObsHost
+  five, then ten. Then the layout pass (Fig. 3 split, floats), the build gates, the reference list.
+- USAGE: the session hit its limit on 26 Nov with three agents in one afternoon (review, writer, chain:
+  about 1.9 M subagent tokens). Until the owner says otherwise: no new agent for what a few commands do.
 
 ## STATE 26 Nov 10:50 UTC: THE REVIEW_3 REVISION IS IN PROGRESS (read this block before the 09:10 block below)
 The context was cleared at 09:10 UTC and resumed at 10:07 UTC. Since then:
@@ -27,23 +99,30 @@ The context was cleared at 09:10 UTC and resumed at 10:07 UTC. Since then:
   92%; M5 no coverage counts (owner's rule), no 68%; abstract rewritten; closing claim per parameter;
   Table IV cut; Sec. IV C and IV G shortened; one name per object ("the reference realization").
 - AGENTS AT WORK (26 Nov 10:45 UTC):
-  * Opus `a26b5feabd997dbaa`: run-list entries for the five observed-like eight-parameter runs
+  * DONE 11:00 UTC: the five observed-like eight-parameter runs
     `host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_1{06..10}_unif_then_rslice`
-    (stage 5, rank 10.5, mixture option on), key ObsHost HELD at five, edits for ten into
-    `notes/MACRO_REQUESTS.md` Sec. J. WHEN IT REPORTS: check the YAML diff against HEAD (five added, none
-    removed, no existing argument changed), then queue with its launcher command (dry run first), check both
-    lane files end with the new runs. THEN queue the coarser pixel test (referee question 1; mine,
-    10.9 GPU-h): `launch.py --lanes 2 stage X --match 'equal_populations/realization_10[0-5]_nside16_s32000_inj6'
-    --dry-run`; look where the five land in the lane files; they must NOT go ahead of stage 3's first five
-    or of stage 5's six-parameter runs (reorder the lane files by hand, atomically, to put them after
-    stage 3's second five and before the eight-parameter runs of 106 to 110, if the launcher puts them
-    first). No text reads them until they exist.
+    are in the run list (stage 5, rank 10.5, `STAGE5_EIGHT_LATER`; checked by me from the YAML against
+    HEAD: 282 -> 287 runs, none removed, no existing run changed, 32 arguments equal to partner 105's but
+    the realization, mixture option on, events, injection and survey files exist) and QUEUED: lane 1 gets
+    107 and 109, lane 2 gets 106, 108, 110, last on both (292.8 and 319.3 GPU-h to do: about 9 to 10 Dec).
+    Key ObsHost is HELD at five (`KEY_REALIZATIONS_HELD`, also in `placeholder_results`, `classes`, the
+    audit's own copy); the edit for ten is in `notes/MACRO_REQUESTS.md` Sec. J. Build and audit exit 0
+    (97 pass); no macro value changed. UNCOMMITTED until the two agents below are done (same files).
+  * THE COARSER PIXEL TEST (mine, 10.9 GPU-h, five runs `known_population/both_catalogs/complete/
+    equal_populations/realization_10[0-5]_nside16_s32000_inj6`): the launcher would put them at rank 2.85,
+    FIRST on lane 1, so they are NOT queued yet. The Opus agent below gives them rank 9.2 (Task 0 of its
+    brief); when it reports, check that only their rank changed, then queue with
+    `launch.py --lanes 2 stage X --match 'equal_populations/realization_10[0-5]_nside16_s32000_inj6'`
+    (dry run first; they must sit after stage 3's second five and before the rank-9.5 runs).
+  * Opus `abd4af42adb36179c` (started 11:05 UTC): Task 0 above; item 14k's macros (common realizations of
+    Sec. IV E, `\<Key>HzeroHalfWidMean` for Table III, `\ObsAssumedfDet...`, the pixel-sequence shifts, the
+    writer's Sec. L if present); figures (Fig. 7 on common realizations, one colour per analysis, Fig. 1(b),
+    5(a), 10; `figures/v1/` moved to `figures_v1_unused/`). It builds values, audit and figures, NOT the PDF.
+    WHEN IT REPORTS: compare its common-realization values with mine (HDHost 67.9 +0.9 -0.8, hw 0.87;
+    HDSingle five 68.2 +- 0.9, hw 0.91; HDPops five 67.7 +- 0.8, hw 0.78; ObsAssumed detected fraction
+    0.336 [0.323, 0.360]; pixel shifts +0.39 [0.18, 0.67] and +0.23), look at Figs. 7, 10, 1, 5.
   * Fable `a05985c5494cb2883`: the writer, applies item 14 to `main.tex` (does not build; may append
     Sec. L to `notes/MACRO_REQUESTS.md`).
-  * NEXT, AFTER THE RUN-LIST AGENT (same scripts, so sequential): one Opus agent for item 14k (new macros,
-    Fig. 7 on common realizations, one colour per analysis, Fig. 1(b) labels, Fig. 10 labels, Fig. 5(a)
-    fills, `figures/v1/` out of `figures/`, the writer's Sec. L requests). It runs the values build, the
-    audit and the figures, not the full refresh while the writer is editing.
   * THEN (me): `bash working/refresh_papers.sh` in the background (13 min; exit 0), read the rendered
     abstract, Sec. IV E, Sec. IV F, the Validation's pixel paragraph, the Conclusions and Table III against
     item 14; commit (run lists, scripts, text, review, decisions); PDF to the owner as

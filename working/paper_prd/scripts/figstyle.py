@@ -7,17 +7,21 @@ Colours (few, each with one meaning everywhere in the paper)
     GAL    blue         galaxies, the galaxy catalog, galaxy-hosted mergers, an analysis with
                         the galaxy catalog alone
     AGN    vermilion    AGN, the AGN catalog, AGN-hosted mergers, the AGN number density
-    BOTH   bluish green an analysis with both catalogs (the two-population model)
+    BOTH   bluish green the analysis with the population known and both catalogs (ANALYSIS "known_both")
     INPUT  black        input values of the simulated catalogs (lines or markers)
     PRIOR  grey         prior densities and range edges (dotted)
     COMP   four purples completeness of the flux-limited catalogs, light (most complete)
                         to dark (least complete), always with the same marker per level
 
-Line styles for the population model (Figs. 4 and 5)
-    solid    host-dependent model, reference population fixed at its input
-    dashdot  host-dependent model, reference peak location and spin mean free
-    dotted   host-dependent model, reference population and both widths free
-    dashed   common population (one mass and spin distribution for both host classes)
+One colour and one line style per analysis (26 Nov, REVIEW_3 S7): ANALYSIS below is the one mapping, used by every figure that
+draws an analysis (fig2_anchor, fig_classes, fig5_population, fig6_host_dependent, fig7_observed_like, fig9_validation; the paper's
+Figs. 2, 3, 6, 7, 8, 10). Every analysis has its own line style as well as its own colour, so that the curves of one panel stay
+apart in grayscale and a line style has one meaning in the paper. Placeholders keep the red tones of make_figures.RED with the
+analysis's line style. The flux limits (Figs. 1(b), 4, 5) have their own mapping, FLUX: the completeness purples COMP, one marker and
+one line style per limit. figures/CAPTION_FACTS.md carries both mappings in words (write_style_facts in make_figures.py).
+
+(Until 26 Nov: line styles for the population model of the first-draft figures, kept for figures_v1_unused (until 26 Nov figures/v1): LS_FIXED solid, LS_FREE
+dashdot, LS_EIGHT dotted, LS_COMMON dashed.)
 """
 from __future__ import annotations
 
@@ -41,6 +45,62 @@ COMP = ["#B79BD0", "#8C62AA", "#62327F", "#33114A"]
 COMP_MARKERS = ["o", "s", "^", "D"]
 
 LS_FIXED, LS_FREE, LS_EIGHT, LS_COMMON = "-", "-.", ":", "--"
+
+# ---- 26 Nov: one colour and one line style per analysis (REVIEW_3 S7); the names are those of the text
+# line styles: (name in words for the captions, matplotlib dash pattern in units of the line width)
+LS = {"solid": "-",
+      "dashed": (0, (5, 2)),
+      "dotted": (0, (1, 1.5)),
+      "dash-dotted": (0, (5, 1.6, 1, 1.6)),
+      "long-dashed": (0, (10, 2.5)),
+      "dash-dot-dotted": (0, (5, 1.5, 1, 1.5, 1, 1.5)),
+      "short-dashed": (0, (2.4, 1.5)),
+      "long-dash-dotted": (0, (10, 2, 1.5, 2)),
+      "dash-dash-dotted": (0, (4, 1.3, 4, 1.3, 1, 1.3)),
+      "long-and-short-dashed": (0, (10, 2, 3.5, 2))}
+ANALYSIS = {
+    # key            name in the text (legends and labels)              colour     line style
+    "known_both":   ("population known, both catalogs",                  BOTH,      "solid"),
+    "known_gal":    ("population known, galaxy catalog alone",           GAL,       "dashed"),
+    "known_agn":    ("population known, AGN catalog alone",              AGN,       "dash-dotted"),
+    "known_none":   ("population known, no catalog",                     "#4D4D4D", "dotted"),
+    "single_both":  ("single population, both catalogs",                 "#CC79A7", "long-dashed"),
+    "single_none":  ("single population, no catalog",                    "#7F7F7F", "dash-dot-dotted"),
+    "assumed":      ("population assumed, both catalogs",                "#56B4E9", "short-dashed"),
+    "host":         ("host-dependent populations, both catalogs",        "#E69F00", "long-dash-dotted"),
+    "pops":         ("populations known, both catalogs",                 "#8C510A", "dash-dash-dotted"),
+    "hosts_known":  ("host class known",                                 "#000000", "long-and-short-dashed"),
+}
+COLOR_WORD = {BOTH: "bluish green", GAL: "blue", AGN: "vermilion", "#4D4D4D": "dark gray", "#CC79A7": "reddish purple", "#7F7F7F": "mid gray",
+              "#56B4E9": "sky blue", "#E69F00": "orange", "#8C510A": "brown", "#000000": "black"}
+# the analysis of each key of the paper (values/placeholder_results.json); a key not listed draws no curve of its own
+KEY_ANALYSIS = {"KnownBoth": "known_both", "CtrlZero": "known_both", "CtrlTenth": "known_both", "KnownGal": "known_gal", "KnownAGN": "known_agn",
+                "KnownNone": "known_none", "SingleBoth": "single_both", "HDSingle": "single_both", "ObsSingle": "single_both",
+                "SingleNone": "single_none", "HDNone": "single_none", "ObsNone": "single_none", "HDAssumed": "assumed", "ObsAssumed": "assumed",
+                "HDHost": "host", "ObsHost": "host", "HDPops": "pops", "ObsPops": "pops"}
+
+
+def acolor(analysis):
+    return ANALYSIS[analysis][1]
+
+
+def als(analysis):
+    """The analysis's matplotlib line style."""
+    return LS[ANALYSIS[analysis][2]]
+
+
+def ls_name(ls):
+    """The words of a line style (a key of LS, or its pattern)."""
+    for k, v in LS.items():
+        if v == ls:
+            return k
+    return {"-": "solid", "--": "dashed", ":": "dotted", "-.": "dash-dotted"}.get(ls, str(ls))
+
+
+# the flux limits of Figs. 1(b), 4 and 5: completeness purple (light: most complete), marker and line style per limit, the names of
+# Table II (m < 21, 20, 19, 18)
+FLUX = {"m21": (COMP[0], COMP_MARKERS[0], LS["dashed"]), "m20": (COMP[1], COMP_MARKERS[1], LS["dash-dotted"]),
+        "m19": (COMP[2], COMP_MARKERS[2], LS["dotted"]), "m18": (COMP[3], COMP_MARKERS[3], LS["solid"])}
 
 LW = 1.6          # primary curves (>= 1.5 pt)
 LW_THIN = 0.6     # ensemble members (one curve per simulated catalog)

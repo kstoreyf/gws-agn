@@ -733,6 +733,7 @@ def audit_keys(mac):
     audit_skyres_all(mac)
     audit_skyres_sets(mac)
     audit_classes_comb(mac)
+    audit_revision(mac, doc)          # 26 Nov: J11-J13, S14
 
 
 # the further macros of PAPER_SKELETON.md Sec. 6 and the keys they are built from
@@ -799,7 +800,11 @@ def audit_requests(mac, doc):
             "NrealHDNone": n("single_population", "none", "complete", "host_dependent", None)}
     runs_txt = (OUT / "runs.txt").read_text()
     # 25 Nov: stage 5's single-population classes have ten realizations, the host-dependent class five: one count each
-    want["NrealObs"] = n("host_dependent_populations", "both", "complete", "host_dependent_obslike", None)
+    # (26 Nov: the host-dependent class counts the realizations key ObsHost reads while the run list carries more, _OWN_KEY_REALIZATIONS_HELD)
+    _oh = {int(x) for x in cnt.get(("host_dependent_populations", "both", "complete", "host_dependent_obslike", None), ())}
+    if "ObsHost" in _OWN_KEY_REALIZATIONS_HELD:
+        _oh = _oh & set(_OWN_KEY_REALIZATIONS_HELD["ObsHost"]) if set(_OWN_KEY_REALIZATIONS_HELD["ObsHost"]) <= _oh else set()
+    want["NrealObs"] = len(_oh)
     want["NrealObsSingle"] = n("single_population", "both", "complete", "host_dependent_obslike", None)
     want["NrealObsNone"] = n("single_population", "none", "complete", "host_dependent_obslike", None)
     rx = yaml.safe_load((B.AN / "analysis_16_production_runs" / "runs" / "RUNLIST_experiment.yaml").read_text())
@@ -1339,6 +1344,11 @@ def audit_hdhost_mixed(mac, doc, specs):
     so = specs.get("ObsHost") or {}
     obs5 = sorted(int(m.group(1)) for n, (st, _a) in idx.items() if st == "5"
                   for m in [re.fullmatch(re.escape(_OBS_HOST).replace(re.escape("{R}"), r"(\d{3})"), n)] if m)
+    if "ObsHost" in _OWN_KEY_REALIZATIONS_HELD:
+        # 26 Nov: the key reads its five although stage 5 carries its runs of 106-110 too (own list)
+        if not set(_OWN_KEY_REALIZATIONS_HELD["ObsHost"]) <= set(obs5):
+            why.append(f"stage 5 lacks some of ObsHost's realizations {_OWN_KEY_REALIZATIONS_HELD['ObsHost']}")
+        obs5 = [R for R in obs5 if R in _OWN_KEY_REALIZATIONS_HELD["ObsHost"]]
     if so.get("run") != _OBS_HOST or so.get("realizations") != obs5 or so.get("stage") != "5":
         why.append(f"map ObsHost run {so.get('run')} realizations {so.get('realizations')} stage {so.get('stage')} vs stage 5's {obs5}")
     blk = ((_jr(OUT / "values" / "production_map.json").get("classes") or {}).get("macros") or {})
@@ -1422,7 +1432,9 @@ _SAME_MERGERS = (("HDAssumed", "HDPops"), ("HDAssumedTwice", "HDSingleTwice"), (
 # grids of 106-110, queued, not run; build_values.KEY_REALIZATIONS_HELD, which must equal this); and the stage-V8 runs of 106-110 that match
 # key HDHost's pattern without being read by it (analysis_16 make_runlist.V8_LATER; the key's realizations are _own_hd_stage_v's)
 # (25 Nov, later: the grids of 106-110 finished; HDPops and HDAssumed read all ten, MACRO_REQUESTS J)
-_OWN_KEY_REALIZATIONS_HELD = {}
+# 26 Nov: key ObsHost reads its five although RUNLIST.yaml's stage 5 carries its runs of 106-110 too (analysis_16 make_runlist.
+# STAGE5_EIGHT_LATER, queued, not run); applied by own code in I0 (NrealObs), J4 (the map's ObsHost, HWObsHost) and J6 (stage 5's realizations)
+_OWN_KEY_REALIZATIONS_HELD = {"ObsHost": (100, 101, 102, 103, 105)}
 _HD_V8_LATER = (106, 107, 108, 109, 110)
 
 
@@ -1611,6 +1623,8 @@ def audit_obslike_subsets(mac, specs):
                             for rx_ in (r"single_population/both_catalogs/complete/host_dependent_obslike/realization_(\d{3})",
                                         r"single_population/no_catalog/complete/host_dependent_obslike/realization_(\d{3})",
                                         r"host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_(\d{3})_unif_then_rslice")))
+    # 26 Nov: the host-dependent class on the realizations key ObsHost reads while stage 5 carries more (_OWN_KEY_REALIZATIONS_HELD)
+    s5 &= set(_OWN_KEY_REALIZATIONS_HELD.get("ObsHost", s5))
     common = sorted(set(own["ObsPops"]) & set(own["ObsAssumed"]))
     sub = {"First": [r for r in common if r in s5], "Later": [r for r in common if r not in s5]}
     for nm, t in (("NrealObsFirst", "First"), ("NrealObsLater", "Later")):
@@ -1855,18 +1869,16 @@ def audit_coverage(mac, doc):
         out.append(f"{nm} '{m['render']}' ({n_in} of {len(reals)} own intervals contain {x0:g}"
                    + (f"; outside: {', '.join(f'{R} {v[4]} ({v[0]:.2f} [{v[1]:.2f}, {v[2]:.2f}])' for R, v in outs.items())}" if outs else "") + ")")
         if nm in _COVER_OUT:
+            # 26 Nov (MACRO_REQUESTS L2): the lowest and highest H0 median among ALL the key's realizations (no condition on the interval)
             base = _COVER_OUT[nm]
-            if not outs:
-                if any(base + s_ in mac for s_ in ("Lo", "Hi")):
-                    bad.append(f"{base}Lo/Hi defined although no realization lies outside")
-                out.append(f"{base}Lo/Hi not defined (none outside)")
+            if not rows:
                 continue
-            for suf, R in (("Lo", min(outs, key=lambda R_: outs[R_][0])), ("Hi", max(outs, key=lambda R_: outs[R_][0]))):
+            for suf, R in (("Lo", min(rows, key=lambda R_: rows[R_][0])), ("Hi", max(rows, key=lambda R_: rows[R_][0]))):
                 n2 = base + suf
                 if n2 not in mac:
-                    bad.append(f"{n2} not defined although realization {R} lies outside")
+                    bad.append(f"{n2} not defined")
                     continue
-                v, (med, lo, hi) = mac[n2]["value"], outs[R][:3]
+                v, (med, lo, hi) = mac[n2]["value"], rows[R][:3]
                 if max(abs(v["median"] - med), abs(v["ci90"][0] - lo), abs(v["ci90"][1] - hi)) > 1e-12:
                     bad.append(f"{n2} value is not realization {R}'s summary")
                 want = _own_interval({"median": med, "ci90": [lo, hi]})
@@ -2378,6 +2390,12 @@ def audit_classes(mac, doc):
             # has the key's realizations (own parser, _own_hd_stage_v), all of them in the run list
             own_v = sorted(_own_hd_stage_v()[1])
             if sorted(rec["realizations"]) != own_v or not set(own_v) <= set(exp_idx.get(rec["run"], ())):
+                notlisted.append(name)
+        elif rec["run"] == _OBS_HOST and "ObsHost" in _OWN_KEY_REALIZATIONS_HELD:
+            # 26 Nov: stage 5's pattern also carries 106-110 (analysis_16 STAGE5_EIGHT_LATER), which key ObsHost and so HWObsHost do not read
+            # yet: the record has the key's realizations (own list, _OWN_KEY_REALIZATIONS_HELD), all of them in the run list
+            own_o = sorted(_OWN_KEY_REALIZATIONS_HELD["ObsHost"])
+            if sorted(rec["realizations"]) != own_o or not set(own_o) <= set(exp_idx.get(rec["run"], ())):
                 notlisted.append(name)
         elif sorted(exp_idx.get(rec["run"], ())) != sorted(rec["realizations"]):
             notlisted.append(name)
@@ -3646,6 +3664,291 @@ def _trap_median(x, L):
     p = np.exp(L - L.max())
     c = np.concatenate([[0.0], np.cumsum(0.5 * (p[1:] + p[:-1]) * np.diff(x))])
     return float(np.interp(0.5, c / c[-1], x))
+
+
+# ============================================================================================= #
+# J11-J13, S14 (26 Nov): the macros of the revision after the third review (build_values.build_revision, skyres.build_sequence), by own
+# code: the map's realizations intersected here; the combinations by J1's second code path (own summed splines of the grids, own
+# Scott-KDE products of the weighted samples); the summaries and events files read directly; RUNLIST.yaml parsed here; own formatting.
+# ============================================================================================= #
+_REV_COMMON_KEYS = ("HDHost", "HDSingle", "HDPops", "HDAssumed")
+# Table III of main.tex at git HEAD 9ba4124 (label tab:results): (key, count macro), typed here from the table
+_REV_TABLE3 = (("KnownBoth", "NrealKnown"), ("KnownGal", "NrealKnownAlone"), ("KnownNone", "NrealKnownAlone"), ("FluxEighteen", "NrealFlux"),
+               ("FreeEighteen", "NrealFree"), ("SingleBoth", "NrealSingle"), ("SingleNone", "NrealSingle"), ("HDAssumed", "NrealHDAssumed"),
+               ("HDSingle", "NrealHDSingle"), ("HDHost", "NrealHD"), ("HDNone", "NrealHDNone"), ("ObsAssumed", "NrealObsAssumed"),
+               ("ObsSingle", "NrealObsSingle"), ("ObsHost", "NrealObs"), ("ObsNone", "NrealObsNone"))
+_REV_LIMIT_ROWS = ("HDNone",)              # its combined H0 is printed as a 90% upper limit: no half-width macro
+_REV_ALIAS = {"HDHost": "HWHost", "ObsHost": "HWObsHost"}
+
+
+def _own_sig2_any(x):
+    """x to two significant figures for any magnitude (classes' rounding, stated independently)."""
+    e = math.floor(math.log10(abs(x)))
+    r = round(x, 1 - e)
+    e2 = math.floor(math.log10(abs(r)))
+    return f"{r:.{max(0, 1 - e2)}f}"
+
+
+def audit_revision(mac, doc):
+    specs = _jr(OUT / "values" / "production_map.json")["keys"]
+    fin = {k for k, E in doc.items() if E.get("final")}
+    val = lambda n: mac[n]["value"]
+    # ---- J11: the common realizations and the four keys combined over them
+    rows, bad, out = [], [], []
+
+    def cmp(name, got, want, tol, what):
+        d = abs(got - want)
+        rows.append((name, what, d, tol))
+        if not d <= tol:
+            bad.append(f"{name} {what}: {got:.6g} vs {want:.6g} (tol {tol:.2g})")
+    common = sorted(set.intersection(*(set(specs[k]["realizations"]) for k in _REV_COMMON_KEYS)))
+    N = len(common)
+    for nm, want in (("NrealHDCommon", _OWN_WORDS[N]), ("NrealHDCommonNum", str(N))):
+        if nm not in mac or val(nm) != N or mac[nm]["render"] != want or mac[nm]["class"] != "plain" or mac[nm]["extra"].get("realizations") != common:
+            bad.append(f"{nm} {mac.get(nm, {}).get('render')} vs {want}")
+    for k in _REV_COMMON_KEYS:
+        sp = specs[k]
+        runs = [RUNS16 / _key_run(sp, r) for r in common]
+        black = k in fin and all((r / "summary.json").exists() for r in runs)
+        grid = sp["mode"] == "grid"
+        if grid and black:
+            names, axes, tot = _grid_comb(runs)
+        for q, par in (("Hzero", "H0"), ("fAGN", "f_agn")):
+            base = f"{k}Common{q}"
+            nms = [base + "Comb", base + "CL"] + ([base + "CombWid", base + "CombHalfWid"] if q == "Hzero" else [])
+            if any(n not in mac for n in nms):
+                bad.append(f"{base}: missing macros")
+                continue
+            if any((mac[n]["class"] == "plain") != black for n in nms):
+                bad.append(f"{base}: black/red does not follow key {k} and its summaries")
+            if not black:
+                continue
+            x0 = float(_jr(runs[0] / "summary.json")["truth"][par])
+            if grid:
+                own = _quant(*_marg(names, axes, tot, par), x0)
+            else:
+                sets = [(lambda sw: (sw[0][:, 0], sw[1]))(_nested_w(r, [par])) for r in runs]
+                own = _quant(*_kde_prod(sets, *{"H0": (50.0, 100.0), "f_agn": (0.0, 1.0)}[par]), x0)
+            vC = val(base + "Comb")
+            hwC = 0.5 * (vC["ci90"][1] - vC["ci90"][0])
+            tolC = max((0.01 if grid else 0.08) * hwC, 5e-4 if q != "Hzero" else 0.005)
+            for nm_, a, b in (("median", vC["median"], own["median"]), ("lo", vC["ci90"][0], own["ci90"][0]), ("hi", vC["ci90"][1], own["ci90"][1])):
+                cmp(base + "Comb", a, b, tolC, f"{nm_} vs own {'summed splines' if grid else 'Scott-KDE product'}")
+            cmp(base + "CL", val(base + "CL"), own["level"], 0.01 if grid else 0.04, "credible level of the input")
+            if mac[base + "Comb"]["render"] != _own_interval(vC):
+                bad.append(f"{base}Comb render {mac[base + 'Comb']['render']} vs {_own_interval(vC)}")
+            lev = val(base + "CL")
+            pct = _own_pct(lev)
+            if pct is not None and mac[base + "CL"]["render"] != pct:
+                bad.append(f"{base}CL render {mac[base + 'CL']['render']} vs {pct}")
+            if q == "Hzero":
+                cmp(base + "CombWid", val(base + "CombWid"), vC["ci90"][1] - vC["ci90"][0], 1e-12, "= the Comb's 90% width")
+                cmp(base + "CombHalfWid", val(base + "CombHalfWid"), hwC, 1e-12, "= half the Comb's 90% width")
+                if mac[base + "CombHalfWid"]["render"] != _own_sig2_any(hwC):
+                    bad.append(f"{base}CombHalfWid render {mac[base + 'CombHalfWid']['render']} vs {_own_sig2_any(hwC)}")
+                out.append(f"{k} {mac[base + 'Comb']['render']} (half-width {mac[base + 'CombHalfWid']['render']}, input at {mac[base + 'CL']['render']}%)")
+            # on the key's own realizations the combination is the key's own Comb
+            if sorted(sp["realizations"]) == common and f"{k}{q}Comb" in mac:
+                vk = val(f"{k}{q}Comb")
+                cmp(base + "Comb", max(abs(vk["median"] - vC["median"]), abs(vk["ci90"][0] - vC["ci90"][0]), abs(vk["ci90"][1] - vC["ci90"][1])), 0.0,
+                    1e-12, f"= {k}{q}Comb (the key's realizations are the common ones)")
+    worst = max(rows, key=lambda r: r[2] / r[3] if r[3] > 0 else (0 if r[2] == 0 else np.inf)) if rows else ("-", "-", 0.0, 1.0)
+    check(not bad, f"J11 the common realizations of Sec. IV E ({', '.join(map(str, common))}: the intersection of the map's realizations of "
+                   f"{', '.join(_REV_COMMON_KEYS)}, own reading; NrealHDCommon '{mac.get('NrealHDCommon', {}).get('render')}'), and the four keys' H0 and "
+                   f"f_AGN combined over them by J1's second code path: {len(rows)} numbers, largest deviation {worst[2]:.2g} ({worst[0]}, {worst[1]}, "
+                   f"tolerance {worst[3]:.2g}); {'; '.join(out)}" + (f"; FAIL: {'; '.join(bad[:6])}" if bad else ""))
+    # ---- J12: Table III's half-width column and its numerals
+    bad, out, n_ = [], [], 0
+    for k, nr in _REV_TABLE3:
+        names = [f"{k}HzeroHalfWid{s}" for s in ("Mean", "Min", "Max")]
+        if k in _REV_LIMIT_ROWS:
+            if any(n in mac for n in names):
+                bad.append(f"{k}: a half-width macro exists for a row printed as a limit")
+            continue
+        if any(n not in mac for n in names):
+            bad.append(f"{k}: missing half-width macros")
+            continue
+        sp = specs[k]
+        hw = {}
+        for r in sp["realizations"]:
+            p = RUNS16 / _key_run(sp, r) / "summary.json"
+            if p.exists():
+                b = _jr(p)["posterior"]["H0"]
+                hw[r] = 0.5 * (b["ci90"][1] - b["ci90"][0])
+        black = k in fin
+        if any((mac[n]["class"] == "plain") != black for n in names):
+            bad.append(f"{k}: black/red does not follow the key")
+        if k in _REV_ALIAS:
+            a = _REV_ALIAS[k]
+            for n, s in zip(names, ("", "Min", "Max")):
+                if (val(n), mac[n]["render"], mac[n]["class"]) != (val(a + s), mac[a + s]["render"], mac[a + s]["class"]):
+                    bad.append(f"{n} differs from {a}{s}")
+        if black:
+            if len(hw) != len(sp["realizations"]):
+                bad.append(f"{k}: {len(hw)} summaries of {len(sp['realizations'])}")
+                continue
+            for n, want in zip(names, (float(np.mean(list(hw.values()))), min(hw.values()), max(hw.values()))):
+                if abs(val(n) - want) > 1e-12 or mac[n]["render"] != _own_sig2_any(want):
+                    bad.append(f"{n} {mac[n]['render']} ({val(n):.6g}) vs own {_own_sig2_any(want)} ({want:.6g})")
+            out.append(f"{k} {mac[names[0]]['render']} [{mac[names[1]]['render']}, {mac[names[2]]['render']}] ({len(hw)})")
+        else:
+            out.append(f"{k} red {mac[names[0]]['render']}")
+        n_ += 3
+    for nr in dict.fromkeys(n for _k, n in _REV_TABLE3):
+        m = mac.get(nr + "Num")
+        if m is None or m["value"] != val(nr) or m["render"] != str(int(val(nr))) or m["class"] != mac[nr]["class"]:
+            bad.append(f"{nr}Num {None if m is None else m['render']} vs {val(nr)}")
+    check(not bad, f"J12 Table III: {n_} half-width macros (mean, smallest, largest over each row's realizations of half the summaries' 90% width of H0, "
+                   f"own reading and own two-significant-figure rounding; none for {', '.join(_REV_LIMIT_ROWS)}; HDHost and ObsHost equal to HWHost, "
+                   f"HWObsHost) and the numerals of its {len(dict.fromkeys(n for _k, n in _REV_TABLE3))} count macros: {'; '.join(out)}"
+                   + (f"; FAIL: {'; '.join(bad[:6])}" if bad else ""))
+    # ---- J13: the AGN-hosted fraction of the detected mergers over key ObsAssumed's realizations: own from the events files' truth/host_type
+    bad, fr = [], {}
+    sp = specs["ObsAssumed"]
+    for R in sp["realizations"]:
+        ps = _jr(RUNS16 / _key_run(sp, R) / "summary.json")
+        ev = Path(ps["events_file"])
+        if ev.name != "events_marked_dmu0p10_dmuG5_obslike.h5" or ev.parent != B.DATA / f"seed{R}" / "events":
+            bad.append(f"{R}: events file {ev}")
+        with h5py.File(ev, "r") as h:
+            fr[R] = float(np.mean(np.asarray(h["truth/host_type"][()], int) == 1))
+        if abs(float(ps["planted"]["truth_f_agn"]) - fr[R]) > 1e-9:
+            bad.append(f"{R}: planted.truth_f_agn {ps['planted']['truth_f_agn']} vs {fr[R]}")
+    for s, want in (("Mean", float(np.mean(list(fr.values())))), ("Min", min(fr.values())), ("Max", max(fr.values()))):
+        n = f"ObsAssumedfDet{s}"
+        if n not in mac or abs(val(n) - want) > 1e-9 or mac[n]["render"] != f"{want:.3f}" or mac[n]["class"] != "plain":
+            bad.append(f"{n} {mac.get(n, {}).get('render')} vs {want:.4f}")
+    check(not bad, f"J13 ObsAssumedfDet<Mean|Min|Max> = {', '.join(mac[f'ObsAssumedfDet{s}']['render'] for s in ('Mean', 'Min', 'Max') if f'ObsAssumedfDet{s}' in mac)}: "
+                   f"the AGN-hosted fraction of the detected mergers over the {len(fr)} realizations of key ObsAssumed, own from the runs' events "
+                   f"files (truth/host_type) and equal to each summary's planted.truth_f_agn" + (f"; FAIL: {'; '.join(bad[:6])}" if bad else ""))
+    # ---- S14: the pixel-size sequence (skyres.build_sequence): own parser of RUNLIST.yaml, the summaries read directly, skyres_sequence.json
+    import yaml
+    rl = yaml.safe_load((RUNS16 / "RUNLIST.yaml").read_text())
+    idx = {r["name"]: (str(st["stage"]), _own_flags(list(r["args"]))) for st in rl["stages"] for r in st["runs"]}
+    seq = _jr(SEQ_JSON)["analyses"]["KnownBoth"]["nsides"]
+    bad, out = [], []
+    base = "known_population/both_catalogs/complete/equal_populations/realization_{R:03d}"
+    for tag, ns in (("Half", 64), ("Quarter", 128)):
+        names = [f"SkyRes{tag}ShiftHzero{s}" for s in ("Mean", "Min", "Max")]
+        if any(n not in mac for n in names):
+            bad.append(f"{tag}: missing macros")
+            continue
+        sh, ok = {}, True
+        for R in (100, 101, 102, 103, 105):
+            a, b = base.format(R=R) + f"_nside{ns}_s32000_inj6", base.format(R=R) + "_s32000_inj6"
+            fa, fb = idx.get(a), idx.get(b)
+            if not (fa and fb and fa[0] == "X" and fb[0] == "X" and fa[1].get("--nside") == str(ns) and "--nside" not in fb[1]
+                    and fa[1].get("--nsamp") == fb[1].get("--nsamp") == "32000"):
+                ok = False
+                continue
+            pa, pb = RUNS16 / a / "summary.json", RUNS16 / b / "summary.json"
+            if not (pa.exists() and pb.exists()):
+                ok = False
+                continue
+            sh[R] = _jr(pa)["posterior"]["H0"]["median"] - _jr(pb)["posterior"]["H0"]["median"]
+        if any((mac[n]["class"] == "plain") != ok for n in names):
+            bad.append(f"{tag}: black/red does not follow its summaries")
+        if not ok:
+            out.append(f"{tag} red")
+            continue
+        p2 = seq[str(ns)]["paired_to_nside32"]["H0"]
+        for n, want, js in zip(names, (float(np.mean(list(sh.values()))), min(sh.values()), max(sh.values())),
+                               (p2["stats"]["mean"], min(p2["median_minus_nside32"].values()), max(p2["median_minus_nside32"].values()))):
+            if abs(val(n) - want) > 1e-12 or abs(want - js) > 1e-9 or mac[n]["render"] != _own_fixed(want, 2):
+                bad.append(f"{n} {mac[n]['render']} ({val(n):.6g}) vs own {want:.6g}, skyres_sequence.json {js:.6g}")
+        out.append(f"{tag} (nside {ns}) {', '.join(mac[n]['render'] for n in names)}")
+    if "SkyResHalfShiftHzeroMean" in mac and "SkyResMCMeanShiftHzero" in mac:
+        a, b = mac["SkyResHalfShiftHzeroMean"], mac["SkyResMCMeanShiftHzero"]
+        if (a["value"], a["render"], a["class"]) != (b["value"], b["render"], b["class"]):
+            bad.append("SkyResHalfShiftHzeroMean differs from SkyResMCMeanShiftHzero")
+    check(not bad, f"S14 the pixel-size sequence on the five realizations at 32000 samples and six injection sets (own parser of RUNLIST.yaml: stage X, "
+                   f"--nside 64 / 128 against no --nside, --nsamp 32000; the summaries' H0 medians; analysis_16 skyres_sequence.json "
+                   f"paired_to_nside32): {'; '.join(out)}; SkyResHalfShiftHzeroMean = SkyResMCMeanShiftHzero"
+                   + (f"; FAIL: {'; '.join(bad[:6])}" if bad else ""))
+    audit_revision_l1(mac, doc, specs, fin)
+
+
+def audit_revision_l1(mac, doc, specs, fin):
+    """J14 (26 Nov, notes/MACRO_REQUESTS.md L1, L2 and the two injection counts), by own code."""
+    val = lambda n: mac[n]["value"]
+    bad, out = [], []
+    need = ["HWHDPops", "HWHDPopsMin", "HWHDPopsMax", "HWObsPops", "KnownBothHzeroCombHalfWid", "MCMixedfMedCorrTwoK", "MCMixedfMedCorrThirtyTwoK",
+            "MockfAGNHalf", "MockzInjMax", "MockNInjDet", "MockNInjBeyondZmaxHundred"]
+    miss = [n for n in need if n not in mac]
+    if miss:
+        check(False, f"J14 the macros of MACRO_REQUESTS L1 exist: missing {', '.join(miss)}")
+        return
+    # HWHDPops, HWObsPops: own reading of the summaries of HDPops / ObsPops on the realizations the classes block gives HWHost / HWObsHost
+    cblk = (_jr(OUT / "values" / "production_map.json").get("classes") or {}).get("macros") or {}
+    for nm, key, host, sufs in (("HWHDPops", "HDPops", "HWHost", ("", "Min", "Max")), ("HWObsPops", "ObsPops", "HWObsHost", ("",))):
+        reals = (cblk.get(host) or {}).get("realizations") or []
+        sp = specs[key]
+        hw = {}
+        for R in reals:
+            p = RUNS16 / _key_run(sp, R) / "summary.json"
+            if p.exists():
+                b = _jr(p)["posterior"]["H0"]
+                hw[R] = 0.5 * (b["ci90"][1] - b["ci90"][0])
+        black = mac[host]["class"] == "plain" and key in fin and len(hw) == len(reals) and bool(reals)
+        if any((mac[nm + s]["class"] == "plain") != black for s in sufs):
+            bad.append(f"{nm}: black/red does not follow {host} and the summaries")
+        if hw:
+            for s, want in zip(sufs, (float(np.mean(list(hw.values()))), min(hw.values()), max(hw.values()))):
+                r_ = _own_sig2_any(want)
+                if abs(val(nm + s) - want) > 1e-12 or mac[nm + s]["render"] != (r_ if black else f"\\ph{{{r_}}}"):
+                    bad.append(f"{nm}{s} {mac[nm + s]['render']} vs own {r_}")
+        out.append(f"{nm} {', '.join(mac[nm + s]['render'] for s in sufs)} on {reals}")
+    # KnownBothHzeroCombHalfWid = half KnownBothHzeroCombWid
+    w = val("KnownBothHzeroCombWid")
+    if abs(val("KnownBothHzeroCombHalfWid") - 0.5 * w) > 1e-12 or mac["KnownBothHzeroCombHalfWid"]["render"].replace("\\ph{", "").rstrip("}") != _own_sig2_any(0.5 * w) \
+            or mac["KnownBothHzeroCombHalfWid"]["class"] != mac["KnownBothHzeroComb"]["class"]:
+        bad.append(f"KnownBothHzeroCombHalfWid {mac['KnownBothHzeroCombHalfWid']['render']} vs half {w:.4f}")
+    out.append(f"KnownBothHzeroCombHalfWid {mac['KnownBothHzeroCombHalfWid']['render']}")
+    # MCMixedfMed[Corr]<TwoK|ThirtyTwoK>: own mean over Analysis 14's scan files of the mixed set of summary / summary_bias_corrected medians
+    scans = B.AN / "analysis_14_monte_carlo_accuracy" / "results" / "scans"
+    for ns, nw in ((2000, "TwoK"), (32000, "ThirtyTwoK")):
+        fs_ = sorted(scans.glob(f"b_pe_n{ns}_r*.json"))
+        if not fs_:
+            bad.append(f"no Analysis-14 scans b_pe_n{ns}")
+            continue
+        js = [_jr(p) for p in fs_]
+        mc = float(np.mean([j["summary_bias_corrected"]["f"]["median"] for j in js]))
+        mu = float(np.mean([j["summary"]["f"]["median"] for j in js]))
+        for n_, want in ((f"MCMixedfMedCorr{nw}", mc), (f"MCMixedfMed{nw}", mu)):
+            if abs(val(n_) - want) > 1e-9 or mac[n_]["render"] != f"{want:.3f}":
+                bad.append(f"{n_} {mac[n_]['render']} ({val(n_):.6f}) vs own mean of {len(js)} scans {want:.6f}")
+        out.append(f"f_AGN median at {ns}: {mac[f'MCMixedfMed{nw}']['render']} without, {mac[f'MCMixedfMedCorr{nw}']['render']} with the correction ({len(js)} redraws)")
+    # MockfAGNHalf: the planted fraction of the events file of the f = 0.5 set, from the h5 file
+    with h5py.File(B.DATA / "seed100" / "events" / "events_fagn0p50_corepop.h5", "r") as h:
+        fr_ = float(np.mean(np.asarray(h["truth/host_type"][()], int) == 1))
+    if abs(val("MockfAGNHalf") - 0.5) > 1e-12 or mac["MockfAGNHalf"]["render"] != "0.50":
+        bad.append(f"MockfAGNHalf {mac['MockfAGNHalf']['render']}")
+    out.append(f"MockfAGNHalf {mac['MockfAGNHalf']['render']} (detected AGN share of that set {fr_:.3f})")
+    # the injection set of KnownBoth's realization A: own distances (scipy quad of 1/E(z), Om0 of the file), own counts
+    from scipy.integrate import quad
+    from scipy.optimize import brentq
+    sA = _jr(RUNS16 / _key_run(specs["KnownBoth"], specs["KnownBoth"]["realization_A"]) / "summary.json")
+    with h5py.File(sA["injections_file"], "r") as h:
+        dl = np.asarray(h["dL"][()], float)
+        om = float(h.attrs["cosmology_Om0"])
+    dlz = lambda z, H0: (1 + z) * 299792.458 / H0 * quad(lambda x: 1.0 / math.sqrt(om * (1 + x) ** 3 + 1 - om), 0, z)[0]
+    zmx = brentq(lambda z: dlz(z, B.IN["H0"]) - dl.max(), 0.0, 5.0)
+    dl_edge = dlz(B.ZMAX_PROD, 100.0)
+    nb = int(np.sum(dl > dl_edge))
+    if abs(val("MockzInjMax") - zmx) > 1e-5 or mac["MockzInjMax"]["render"] != f"{zmx:.2f}":
+        bad.append(f"MockzInjMax {mac['MockzInjMax']['render']} vs own {zmx:.5f}")
+    if val("MockNInjDet") != len(dl) or mac["MockNInjDet"]["render"].replace("\\,", "") != str(len(dl)):
+        bad.append(f"MockNInjDet {mac['MockNInjDet']['render']} vs {len(dl)}")
+    if val("MockNInjBeyondZmaxHundred") != nb or mac["MockNInjBeyondZmaxHundred"]["render"] != _OWN_WORDS[nb]:
+        bad.append(f"MockNInjBeyondZmaxHundred {mac['MockNInjBeyondZmaxHundred']['render']} vs own {nb}")
+    out.append(f"injections: {len(dl)} detected, the farthest at z = {zmx:.4f} (H0 = {B.IN['H0']:g}), {nb} beyond d_L({B.ZMAX_PROD:g}; H0 = 100) = {dl_edge:.0f} Mpc")
+    # L2: HDSingleHzeroOutside<Lo|Hi> = the lowest and highest H0 median of all HDSingle realizations (J9 checks them in full); KnownNoneHzeroHalfWid
+    hk = val("KnownNoneHzeroHalfWid")
+    if mac["KnownNoneHzeroHalfWid"]["render"].replace("\\ph{", "").rstrip("}") != _own_sig2_any(hk):
+        bad.append(f"KnownNoneHzeroHalfWid {mac['KnownNoneHzeroHalfWid']['render']} vs two significant figures {_own_sig2_any(hk)}")
+    out.append(f"KnownNoneHzeroHalfWid {mac['KnownNoneHzeroHalfWid']['render']}")
+    check(not bad, "J14 MACRO_REQUESTS L1, L2 and the injection counts by own code (the summaries, Analysis 14's scan files, the events and injection "
+                   "files, own distances): " + "; ".join(out) + (f"; FAIL: {'; '.join(bad[:6])}" if bad else ""))
 
 
 if __name__ == "__main__":

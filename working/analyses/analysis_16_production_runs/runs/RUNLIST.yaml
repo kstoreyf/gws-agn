@@ -1,4 +1,4 @@
-generated_utc: '2026-11-26T04:50:47Z'
+generated_utc: '2026-11-26T11:02:11Z'
 driver: 'scripts/prod_driver.py (core e7c3007 venv); every run also gets the defaults: --nsamp 8000 --half-variance-correction on --max-var 20
   --zmax 1.10, nested --nlive 200 --dlogz 0.1, unif up to six parameters, rslice for eight'
 cost_model:
@@ -4621,12 +4621,12 @@ stages:
     data_exists: true
 - stage: 5
   title: observed-like mass spectrum, host-dependent events
-  n_runs: 25
-  n_tasks: 45
-  est_calls: 1733115
-  est_gpu_hours: 247.78
-  est_gpu_hours_existing_data: 247.78
-  est_gpu_hours_ready: 247.78
+  n_runs: 30
+  n_tasks: 50
+  est_calls: 2816230
+  est_gpu_hours: 424.51
+  est_gpu_hours_existing_data: 424.51
+  est_gpu_hours_ready: 424.51
   n_runs_held: 0
   runs:
   - name: single_population/both_catalogs/complete/host_dependent_obslike/realization_100
@@ -6294,6 +6294,461 @@ stages:
       why: stage 5's single-population analyses on five more realizations (approved 25 Nov); the paper's keys ObsSingle and ObsNone take ten realizations,
         ObsHost keeps its five
     surveys: []
+  - name: host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_106_unif_then_rslice
+    analysis: host_dependent_populations
+    args:
+    - --mode
+    - nested
+    - --analysis
+    - host_dependent_populations
+    - --catalogs
+    - both
+    - --flux
+    - complete
+    - --events-kind
+    - host_dependent
+    - --events-suffix
+    - _obslike
+    - --family-name
+    - obslike
+    - --population-family
+    - obslike
+    - --realization
+    - '106'
+    - --injections-lane
+    - injections/injections_targeted_obslike.h5
+    - --sample
+    - unif
+    - --auto-switch-sample
+    - rslice
+    - --auto-switch-cpi
+    - '60'
+    - --variant
+    - unif_then_rslice
+    - --redraw-mixture
+    - support
+    - --run-name
+    - host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_106_unif_then_rslice
+    injections_lane: injections/injections_targeted_obslike.h5
+    nsamp: 8000
+    injection_pool: []
+    stage: 5
+    mode: nested
+    free:
+    - H0
+    - f_agn
+    - mu_G
+    - sigma_G
+    - mu_chi
+    - sigma_chi
+    - dmu_G
+    - dmu_chi
+    n_parameters: 8
+    parts:
+    - nested_1
+    est_calls: 216623
+    est_seconds_per_call: 0.587
+    est_gpu_hours: 35.345
+    est_gpu_hours_per_part: 35.345
+    priority: 0.0
+    lane_rank: 10.5
+    events_file: /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed106/events/events_marked_dmu0p10_dmuG5_obslike.h5
+    injections_file: /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed106/injections/injections_targeted_obslike.h5
+    data_exists: true
+    est_calls_source: 'mean of the likelihood calls of stage V8''s finished runs realization_NNN_unif_then_rslice (5: 100: 230,137 (dynesty ncall_total
+      233,244); 101: 207,096 (dynesty ncall_total 212,705); 102: 214,184 (dynesty ncall_total 219,948); 103: 226,744 (dynesty ncall_total 237,667);
+      105: 204,953 (dynesty ncall_total 207,695); realization 100 with its stopped uniform run''s 30,102)'
+    est_seconds_per_call_source: '0.5092 s per call measured on the same runs (seconds in the likelihood over calls, pooled over their sessions)
+      x 1.1528 (lane_factor of the obslike family, catalogs both: its lane over the record lane; the peak family''s runs take 1)'
+    sampler: 'unif, then rslice once a 2,000-call chunk needs more than 60 calls per iteration (V8_AUTO_ARGS; stage V8''s mixed sampler, compared
+      against rslice on realization 100: tests/results/compare_r100_eight_parameter.json)'
+    redraw_mixture: support
+    run_name_kept: '--run-name: the run was queued on the lanes by this name before the option existed (23 Nov, 23:30 UTC; no run directory of
+      stage 5 existed), so the name carries no mix token'
+    extends:
+      stage: 5
+      partners:
+      - host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice
+      - host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_101_unif_then_rslice
+      - host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_102_unif_then_rslice
+      - host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_103_unif_then_rslice
+      - host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_105_unif_then_rslice
+      of_realizations:
+      - 100
+      - 101
+      - 102
+      - 103
+      - 105
+      differs_by: --realization and --run-name (the run name, realization replaced)
+      why: stage 5's eight-parameter analysis on five more realizations (approved 26 Nov); the paper's key ObsHost keeps its five until these
+        runs exist (paper_prd build_values.KEY_REALIZATIONS_HELD; notes/MACRO_REQUESTS.md J)
+    surveys:
+    - /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed106/surveys/survey_gal_complete_ns32.h5
+    - /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed106/surveys/survey_agn_complete_ns32.h5
+  - name: host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_107_unif_then_rslice
+    analysis: host_dependent_populations
+    args:
+    - --mode
+    - nested
+    - --analysis
+    - host_dependent_populations
+    - --catalogs
+    - both
+    - --flux
+    - complete
+    - --events-kind
+    - host_dependent
+    - --events-suffix
+    - _obslike
+    - --family-name
+    - obslike
+    - --population-family
+    - obslike
+    - --realization
+    - '107'
+    - --injections-lane
+    - injections/injections_targeted_obslike.h5
+    - --sample
+    - unif
+    - --auto-switch-sample
+    - rslice
+    - --auto-switch-cpi
+    - '60'
+    - --variant
+    - unif_then_rslice
+    - --redraw-mixture
+    - support
+    - --run-name
+    - host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_107_unif_then_rslice
+    injections_lane: injections/injections_targeted_obslike.h5
+    nsamp: 8000
+    injection_pool: []
+    stage: 5
+    mode: nested
+    free:
+    - H0
+    - f_agn
+    - mu_G
+    - sigma_G
+    - mu_chi
+    - sigma_chi
+    - dmu_G
+    - dmu_chi
+    n_parameters: 8
+    parts:
+    - nested_1
+    est_calls: 216623
+    est_seconds_per_call: 0.587
+    est_gpu_hours: 35.345
+    est_gpu_hours_per_part: 35.345
+    priority: 0.0
+    lane_rank: 10.5
+    events_file: /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed107/events/events_marked_dmu0p10_dmuG5_obslike.h5
+    injections_file: /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed107/injections/injections_targeted_obslike.h5
+    data_exists: true
+    est_calls_source: 'mean of the likelihood calls of stage V8''s finished runs realization_NNN_unif_then_rslice (5: 100: 230,137 (dynesty ncall_total
+      233,244); 101: 207,096 (dynesty ncall_total 212,705); 102: 214,184 (dynesty ncall_total 219,948); 103: 226,744 (dynesty ncall_total 237,667);
+      105: 204,953 (dynesty ncall_total 207,695); realization 100 with its stopped uniform run''s 30,102)'
+    est_seconds_per_call_source: '0.5092 s per call measured on the same runs (seconds in the likelihood over calls, pooled over their sessions)
+      x 1.1528 (lane_factor of the obslike family, catalogs both: its lane over the record lane; the peak family''s runs take 1)'
+    sampler: 'unif, then rslice once a 2,000-call chunk needs more than 60 calls per iteration (V8_AUTO_ARGS; stage V8''s mixed sampler, compared
+      against rslice on realization 100: tests/results/compare_r100_eight_parameter.json)'
+    redraw_mixture: support
+    run_name_kept: '--run-name: the run was queued on the lanes by this name before the option existed (23 Nov, 23:30 UTC; no run directory of
+      stage 5 existed), so the name carries no mix token'
+    extends:
+      stage: 5
+      partners:
+      - host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice
+      - host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_101_unif_then_rslice
+      - host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_102_unif_then_rslice
+      - host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_103_unif_then_rslice
+      - host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_105_unif_then_rslice
+      of_realizations:
+      - 100
+      - 101
+      - 102
+      - 103
+      - 105
+      differs_by: --realization and --run-name (the run name, realization replaced)
+      why: stage 5's eight-parameter analysis on five more realizations (approved 26 Nov); the paper's key ObsHost keeps its five until these
+        runs exist (paper_prd build_values.KEY_REALIZATIONS_HELD; notes/MACRO_REQUESTS.md J)
+    surveys:
+    - /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed107/surveys/survey_gal_complete_ns32.h5
+    - /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed107/surveys/survey_agn_complete_ns32.h5
+  - name: host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_108_unif_then_rslice
+    analysis: host_dependent_populations
+    args:
+    - --mode
+    - nested
+    - --analysis
+    - host_dependent_populations
+    - --catalogs
+    - both
+    - --flux
+    - complete
+    - --events-kind
+    - host_dependent
+    - --events-suffix
+    - _obslike
+    - --family-name
+    - obslike
+    - --population-family
+    - obslike
+    - --realization
+    - '108'
+    - --injections-lane
+    - injections/injections_targeted_obslike.h5
+    - --sample
+    - unif
+    - --auto-switch-sample
+    - rslice
+    - --auto-switch-cpi
+    - '60'
+    - --variant
+    - unif_then_rslice
+    - --redraw-mixture
+    - support
+    - --run-name
+    - host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_108_unif_then_rslice
+    injections_lane: injections/injections_targeted_obslike.h5
+    nsamp: 8000
+    injection_pool: []
+    stage: 5
+    mode: nested
+    free:
+    - H0
+    - f_agn
+    - mu_G
+    - sigma_G
+    - mu_chi
+    - sigma_chi
+    - dmu_G
+    - dmu_chi
+    n_parameters: 8
+    parts:
+    - nested_1
+    est_calls: 216623
+    est_seconds_per_call: 0.587
+    est_gpu_hours: 35.345
+    est_gpu_hours_per_part: 35.345
+    priority: 0.0
+    lane_rank: 10.5
+    events_file: /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed108/events/events_marked_dmu0p10_dmuG5_obslike.h5
+    injections_file: /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed108/injections/injections_targeted_obslike.h5
+    data_exists: true
+    est_calls_source: 'mean of the likelihood calls of stage V8''s finished runs realization_NNN_unif_then_rslice (5: 100: 230,137 (dynesty ncall_total
+      233,244); 101: 207,096 (dynesty ncall_total 212,705); 102: 214,184 (dynesty ncall_total 219,948); 103: 226,744 (dynesty ncall_total 237,667);
+      105: 204,953 (dynesty ncall_total 207,695); realization 100 with its stopped uniform run''s 30,102)'
+    est_seconds_per_call_source: '0.5092 s per call measured on the same runs (seconds in the likelihood over calls, pooled over their sessions)
+      x 1.1528 (lane_factor of the obslike family, catalogs both: its lane over the record lane; the peak family''s runs take 1)'
+    sampler: 'unif, then rslice once a 2,000-call chunk needs more than 60 calls per iteration (V8_AUTO_ARGS; stage V8''s mixed sampler, compared
+      against rslice on realization 100: tests/results/compare_r100_eight_parameter.json)'
+    redraw_mixture: support
+    run_name_kept: '--run-name: the run was queued on the lanes by this name before the option existed (23 Nov, 23:30 UTC; no run directory of
+      stage 5 existed), so the name carries no mix token'
+    extends:
+      stage: 5
+      partners:
+      - host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice
+      - host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_101_unif_then_rslice
+      - host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_102_unif_then_rslice
+      - host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_103_unif_then_rslice
+      - host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_105_unif_then_rslice
+      of_realizations:
+      - 100
+      - 101
+      - 102
+      - 103
+      - 105
+      differs_by: --realization and --run-name (the run name, realization replaced)
+      why: stage 5's eight-parameter analysis on five more realizations (approved 26 Nov); the paper's key ObsHost keeps its five until these
+        runs exist (paper_prd build_values.KEY_REALIZATIONS_HELD; notes/MACRO_REQUESTS.md J)
+    surveys:
+    - /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed108/surveys/survey_gal_complete_ns32.h5
+    - /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed108/surveys/survey_agn_complete_ns32.h5
+  - name: host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_109_unif_then_rslice
+    analysis: host_dependent_populations
+    args:
+    - --mode
+    - nested
+    - --analysis
+    - host_dependent_populations
+    - --catalogs
+    - both
+    - --flux
+    - complete
+    - --events-kind
+    - host_dependent
+    - --events-suffix
+    - _obslike
+    - --family-name
+    - obslike
+    - --population-family
+    - obslike
+    - --realization
+    - '109'
+    - --injections-lane
+    - injections/injections_targeted_obslike.h5
+    - --sample
+    - unif
+    - --auto-switch-sample
+    - rslice
+    - --auto-switch-cpi
+    - '60'
+    - --variant
+    - unif_then_rslice
+    - --redraw-mixture
+    - support
+    - --run-name
+    - host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_109_unif_then_rslice
+    injections_lane: injections/injections_targeted_obslike.h5
+    nsamp: 8000
+    injection_pool: []
+    stage: 5
+    mode: nested
+    free:
+    - H0
+    - f_agn
+    - mu_G
+    - sigma_G
+    - mu_chi
+    - sigma_chi
+    - dmu_G
+    - dmu_chi
+    n_parameters: 8
+    parts:
+    - nested_1
+    est_calls: 216623
+    est_seconds_per_call: 0.587
+    est_gpu_hours: 35.345
+    est_gpu_hours_per_part: 35.345
+    priority: 0.0
+    lane_rank: 10.5
+    events_file: /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed109/events/events_marked_dmu0p10_dmuG5_obslike.h5
+    injections_file: /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed109/injections/injections_targeted_obslike.h5
+    data_exists: true
+    est_calls_source: 'mean of the likelihood calls of stage V8''s finished runs realization_NNN_unif_then_rslice (5: 100: 230,137 (dynesty ncall_total
+      233,244); 101: 207,096 (dynesty ncall_total 212,705); 102: 214,184 (dynesty ncall_total 219,948); 103: 226,744 (dynesty ncall_total 237,667);
+      105: 204,953 (dynesty ncall_total 207,695); realization 100 with its stopped uniform run''s 30,102)'
+    est_seconds_per_call_source: '0.5092 s per call measured on the same runs (seconds in the likelihood over calls, pooled over their sessions)
+      x 1.1528 (lane_factor of the obslike family, catalogs both: its lane over the record lane; the peak family''s runs take 1)'
+    sampler: 'unif, then rslice once a 2,000-call chunk needs more than 60 calls per iteration (V8_AUTO_ARGS; stage V8''s mixed sampler, compared
+      against rslice on realization 100: tests/results/compare_r100_eight_parameter.json)'
+    redraw_mixture: support
+    run_name_kept: '--run-name: the run was queued on the lanes by this name before the option existed (23 Nov, 23:30 UTC; no run directory of
+      stage 5 existed), so the name carries no mix token'
+    extends:
+      stage: 5
+      partners:
+      - host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice
+      - host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_101_unif_then_rslice
+      - host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_102_unif_then_rslice
+      - host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_103_unif_then_rslice
+      - host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_105_unif_then_rslice
+      of_realizations:
+      - 100
+      - 101
+      - 102
+      - 103
+      - 105
+      differs_by: --realization and --run-name (the run name, realization replaced)
+      why: stage 5's eight-parameter analysis on five more realizations (approved 26 Nov); the paper's key ObsHost keeps its five until these
+        runs exist (paper_prd build_values.KEY_REALIZATIONS_HELD; notes/MACRO_REQUESTS.md J)
+    surveys:
+    - /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed109/surveys/survey_gal_complete_ns32.h5
+    - /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed109/surveys/survey_agn_complete_ns32.h5
+  - name: host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_110_unif_then_rslice
+    analysis: host_dependent_populations
+    args:
+    - --mode
+    - nested
+    - --analysis
+    - host_dependent_populations
+    - --catalogs
+    - both
+    - --flux
+    - complete
+    - --events-kind
+    - host_dependent
+    - --events-suffix
+    - _obslike
+    - --family-name
+    - obslike
+    - --population-family
+    - obslike
+    - --realization
+    - '110'
+    - --injections-lane
+    - injections/injections_targeted_obslike.h5
+    - --sample
+    - unif
+    - --auto-switch-sample
+    - rslice
+    - --auto-switch-cpi
+    - '60'
+    - --variant
+    - unif_then_rslice
+    - --redraw-mixture
+    - support
+    - --run-name
+    - host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_110_unif_then_rslice
+    injections_lane: injections/injections_targeted_obslike.h5
+    nsamp: 8000
+    injection_pool: []
+    stage: 5
+    mode: nested
+    free:
+    - H0
+    - f_agn
+    - mu_G
+    - sigma_G
+    - mu_chi
+    - sigma_chi
+    - dmu_G
+    - dmu_chi
+    n_parameters: 8
+    parts:
+    - nested_1
+    est_calls: 216623
+    est_seconds_per_call: 0.587
+    est_gpu_hours: 35.345
+    est_gpu_hours_per_part: 35.345
+    priority: 0.0
+    lane_rank: 10.5
+    events_file: /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed110/events/events_marked_dmu0p10_dmuG5_obslike.h5
+    injections_file: /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed110/injections/injections_targeted_obslike.h5
+    data_exists: true
+    est_calls_source: 'mean of the likelihood calls of stage V8''s finished runs realization_NNN_unif_then_rslice (5: 100: 230,137 (dynesty ncall_total
+      233,244); 101: 207,096 (dynesty ncall_total 212,705); 102: 214,184 (dynesty ncall_total 219,948); 103: 226,744 (dynesty ncall_total 237,667);
+      105: 204,953 (dynesty ncall_total 207,695); realization 100 with its stopped uniform run''s 30,102)'
+    est_seconds_per_call_source: '0.5092 s per call measured on the same runs (seconds in the likelihood over calls, pooled over their sessions)
+      x 1.1528 (lane_factor of the obslike family, catalogs both: its lane over the record lane; the peak family''s runs take 1)'
+    sampler: 'unif, then rslice once a 2,000-call chunk needs more than 60 calls per iteration (V8_AUTO_ARGS; stage V8''s mixed sampler, compared
+      against rslice on realization 100: tests/results/compare_r100_eight_parameter.json)'
+    redraw_mixture: support
+    run_name_kept: '--run-name: the run was queued on the lanes by this name before the option existed (23 Nov, 23:30 UTC; no run directory of
+      stage 5 existed), so the name carries no mix token'
+    extends:
+      stage: 5
+      partners:
+      - host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice
+      - host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_101_unif_then_rslice
+      - host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_102_unif_then_rslice
+      - host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_103_unif_then_rslice
+      - host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_105_unif_then_rslice
+      of_realizations:
+      - 100
+      - 101
+      - 102
+      - 103
+      - 105
+      differs_by: --realization and --run-name (the run name, realization replaced)
+      why: stage 5's eight-parameter analysis on five more realizations (approved 26 Nov); the paper's key ObsHost keeps its five until these
+        runs exist (paper_prd build_values.KEY_REALIZATIONS_HELD; notes/MACRO_REQUESTS.md J)
+    surveys:
+    - /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed110/surveys/survey_gal_complete_ns32.h5
+    - /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed110/surveys/survey_agn_complete_ns32.h5
 - stage: V8
   title: 'the eight-parameter sampler: stage 4''s host-dependent populations sampled uniformly (bootstrap 5) while that is cheaper than rslice
     and with rslice after (realization 100 continued from its stopped uniform run, which is held; realizations 101-105 with the automatic switch
@@ -10529,7 +10984,7 @@ stages:
     est_gpu_hours: 2.187
     est_gpu_hours_per_part: 2.187
     priority: 2.0
-    lane_rank: 2.85
+    lane_rank: 9.2
     events_file: /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed100/events/events_corepop.h5
     injections_file: /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed100/injections/injections_targeted.h5
     data_exists: true
@@ -10665,7 +11120,7 @@ stages:
     est_gpu_hours: 2.17
     est_gpu_hours_per_part: 2.17
     priority: 2.0
-    lane_rank: 2.85
+    lane_rank: 9.2
     events_file: /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed101/events/events_corepop.h5
     injections_file: /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed101/injections/injections_targeted.h5
     data_exists: true
@@ -10801,7 +11256,7 @@ stages:
     est_gpu_hours: 2.187
     est_gpu_hours_per_part: 2.187
     priority: 2.0
-    lane_rank: 2.85
+    lane_rank: 9.2
     events_file: /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed102/events/events_corepop.h5
     injections_file: /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed102/injections/injections_targeted.h5
     data_exists: true
@@ -10937,7 +11392,7 @@ stages:
     est_gpu_hours: 2.198
     est_gpu_hours_per_part: 2.198
     priority: 2.0
-    lane_rank: 2.85
+    lane_rank: 9.2
     events_file: /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed103/events/events_corepop.h5
     injections_file: /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed103/injections/injections_targeted.h5
     data_exists: true
@@ -11073,7 +11528,7 @@ stages:
     est_gpu_hours: 2.136
     est_gpu_hours_per_part: 2.136
     priority: 2.0
-    lane_rank: 2.85
+    lane_rank: 9.2
     events_file: /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed105/events/events_corepop.h5
     injections_file: /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed105/injections/injections_targeted.h5
     data_exists: true
