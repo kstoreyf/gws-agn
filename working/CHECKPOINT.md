@@ -10,11 +10,14 @@ this file holds the working state.
 The session was stopped by a usage limit from about 12:00 UTC 26 Nov to 01:40 UTC 29 Nov. The lanes ran on.
 THIS SESSION'S SLURM JOB (1494715, MIKO) ENDS 16:56 UTC 30 Nov: after that the owner restarts the session and
 says "resume from the latest checkpoint"; watchers die with it; the lanes do not.
-- GIT: HEAD 9ba4124 (local; review and decisions). GitHub has 12867c2. UNCOMMITTED (about 40 tracked files,
-  all checked or to be checked as below): the REVIEW_3 text pass (`main.tex`, `notes/MACRO_REQUESTS.md`
-  Secs. J and L), the chain and figure changes of item 14k, the run lists (`STAGE5_EIGHT_LATER`, rank 9.2 for
-  the nside-16 runs), `figures/v1/` moved to `figures_v1_unused/`. COMMIT ALL OF IT after the refresh exits 0
-  and the reading below is done.
+- GIT (02:35 UTC 29 Nov): HEAD 4996f31 (local) = the whole REVIEW_3 revision, the results of 28 Nov, the run
+  lists, this file. GitHub has 12867c2: TWO commits are unpushed (9ba4124, 4996f31); the owner was asked for
+  a push with the PDF. PDF SENT 02:35 UTC: `dark_sirens_galaxies_and_AGN_draft_2026-11-29a.pdf` (refresh
+  exit 0; audit 102 of 102; figures 515 with 0 mismatches; 20 pp; 215 of 234 result macros of the text real;
+  0 errors, 0 undefined, 0 overfull boxes by a direct tectonic compile; abstract 297 words by pdftotext).
+  NOTE: `refresh_papers.sh` deletes its log directory on success, so `ls -t /tmp/refresh_papers.*/prd-tex.log`
+  shows a STALE log (it reported 14 overfull boxes that were gone): count boxes with
+  `~/bin/tectonic --outdir <scratch> main.tex 2>&1 | grep -ci overfull`.
 - RUNS (01:45 UTC 29 Nov; none failed): stage 5's twenty six-parameter runs DONE; stage 3: 18 of 20 done,
   the second parts of `single_population/both_catalogs/complete/equal_populations/realization_{109,110}`
   end about 06:00 UTC on lane 1 (SingleBoth is 8 of 10 until then, red); then on lane 1 the five nside-16
@@ -33,22 +36,15 @@ says "resume from the latest checkpoint"; watchers die with it; the lanes do not
   region in (H0, mu_G) reaches the lower prior edge H0 = 50; FIXED by me in `make_figures.py` (the region
   is drawn open at a prior edge of H0; label moved). Second refresh started 01:59 UTC (log in the
   scratchpad, `refresh_1129b.log`).
-- STILL TO DO IN `main.tex` (mine; then refresh, commit, PDF `..._draft_2026-11-29a.pdf`, ask for a push):
-  1. Captions of Figs. 2, 6, 7, 8, 10 name curves only by their labels: add the colours and line styles of
-     the mapping (`figures/CAPTION_FACTS.md`, block `style`); Fig. 6's caption must say that (a) ends at 90
-     while the prior runs to 100 and that the no-catalog region of (b) ends at the lower prior edge.
-  2. Appendix A, the end of the redshift grid: at H0 = 100 `\MockNInjBeyondZmaxHundred` (nine) of
-     `\MockNInjDet` (2 205 380) detected injections lie beyond z_max and are left out.
-  3. Table III, row "population assumed" (peak-dominated): `\HDAssumedHzeroHalfWidMean` is 3.3 [1.4, 13],
-     driven by realization 101 whose posterior reaches the upper prior edge; print the range or a note.
-  4. Appendix A's S15 sentence: `\MCMixedfMedCorr...` (0.277, 0.278) carry sigma^2/2 AND the production's
-     -N/(2 N_eff); word it so.
-  5. SEC. IV F with stage 5's six-parameter results (black now): single population inferred, observed-like
-     spectrum, ten realizations: H0 67.6 +- 0.6 (34%), f_AGN 0.311 +0.022 -0.021 (61%; the detected fraction
-     0.336 is just outside), half-width 1.8 [1.6, 2.1]; no catalog 64 +- 4 (83%), half-width 12. Per
-     realization (both catalogs): 67.4, 67.0, 68.8, 66.2, 67.2, 69.3, 68.9, 66.3, 66.8, 68.3. Re-read every
-     sentence of Sec. IV F and its `% EXPECTED` tags; realization 100's marginal (edge merger 494): look.
-  6. THE NO-CATALOG SINGLE POPULATION (new, 29 Nov; changes item 14c): on EQUAL-population mergers
+- DONE IN `main.tex` 29 Nov (mine, in 4996f31): Fig. 6's caption (axis of (a) ends at 90; the no-catalog
+  region of (b) ends at the lower prior edge); Appendix A (nine of 2 205 380 detected injections beyond z_max
+  at H0 = 100; "the full estimate of Eq. (A1)"); Table III (header N, caption note on the assumed
+  population's half-width range 1.4 to 13 and on the no-catalog rows); Tables II and III narrowed (they
+  overflowed by 29 and 31 pt); Sec. IV F's no-catalog and single-population sentences black; item 6 below
+  worded into Secs. IV D, IV E, IV G, the Validation's first test, the Fig. 9 caption. NOT DONE: line
+  styles in the captions of Figs. 2, 6, 7, 8, 10 (they say "as labeled"; the panels label every curve;
+  colours cannot be named while placeholders are red): do it at the layout pass.
+- THE NO-CATALOG SINGLE POPULATION (new, 29 Nov; changes item 14c; IN THE PAPER as found, origin open): on EQUAL-population mergers
      (SingleNone, ten realizations) the combined posterior is 57 +- 6 with the input at the 99.7% level;
      medians 70.2, 65.6, 58.8, 62.3, 58.4, 55.8, 68.7, 60.5, 60.2, 56.8; seven of ten reach the lower prior
      edge; mu_G 35.41 +0.25 -0.28 (98%). The same mergers with both catalogs sit on the input (68.0, 67.9,
