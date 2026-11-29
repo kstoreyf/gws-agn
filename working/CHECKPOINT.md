@@ -34,8 +34,25 @@ says "resume from the latest checkpoint"; watchers die with it; the lanes do not
   (about one sigma); the H0 shift of the other two families not computed. Files:
   `analyses/analysis_16_production_runs/tests/nocat_pull/{tool,t1_score,t2_montecarlo,t3_ingredients,verify}`
   (scripts and READMEs committed; `results/` git-ignored, 485 M). Memory: `gw-agn-innermost-shell-deficit`.
-  NEXT: the owner is asked how far to carry the correction (reweight every no-catalog analysis on CPU,
-  rerun them on the GPUs, or explain only). In every case: Sec. III gets one sentence on the innermost
+  OWNER, 29 Nov 05:30 UTC (multiple choice): "Reweight all no-catalog results": every no-catalog analysis of
+  the paper gets the deficit in its assumed redshift law by reweighting stored results on CPU; no GPU time.
+  AGENT AT WORK: Opus `ad530a20ce0eb5b26` (started 05:35 UTC): correction tables c(H0) for every no-catalog
+  run the paper reads (tracked file `paper_prd/values/nocat_redshift_law.json`; scripts in
+  `tests/nocat_pull/correction/`), the chain reads corrected posteriors (grids: ln L + c; nested: weights
+  times exp(c)), new macros (`notes/MACRO_REQUESTS.md` Sec. M: `\MockzInner`, `\MockInnerDeficit`,
+  `\MockInnerMergerPct`, `\SingleNoneUniformHzeroComb/CL`, `\KnownNoneUniformHzeroComb`,
+  `\KnownNoneUniformShiftHzero`), figures. It does not build the PDF or edit `main.tex`.
+  WHEN IT REPORTS (me): compare its corrected SingleNone combination with the skeptic's 65.7 [61.7, 69.7]
+  (80.6%) and its known-population shift with +0.5; read its table of changed macros; THEN WRITE THE TEXT:
+  Sec. III (one sentence: the catalogs hold `\MockInnerDeficit` of the constant-density number inside
+  z = `\MockzInner`, and the mergers with them), Sec. II or IV A (the no-catalog analysis takes the
+  redshift distribution of the hosts as known), Sec. IV D (replace "The pull acts along the degeneracy ...
+  we have not identified its origin" and the "lies against the lower edge" sentences by the corrected
+  result, plus ONE sentence on the uncorrected analysis: a constant density assumed gives
+  `\SingleNoneUniformHzeroComb`), Secs. IV E, IV F, IV G ("three cases" back to two if HDNone holds its
+  input), the Validation's sentence "With no catalog the single-population analysis does not recover H0",
+  Table III caption and the Fig. 6 and Fig. 9 captions (all written on 29 Nov for the uncorrected result).
+  Then refresh, tectonic overfull check, commit, PDF `..._2026-11-29b.pdf` or `-30a`, ask for a push. In every case: Sec. III gets one sentence on the innermost
   shell, Sec. IV D states the cause in place of "we have not identified its origin", Secs. IV E, IV G, the
   Validation and the captions follow; numbers through macros from a tracked JSON.
 - RUNS (01:45 UTC 29 Nov; none failed): stage 5's twenty six-parameter runs DONE; stage 3: 18 of 20 done,
