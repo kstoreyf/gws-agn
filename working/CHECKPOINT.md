@@ -1,4 +1,4 @@
-# Checkpoint, 29 Nov 2026, 02:10 UTC (read this first after a context clear)
+# Checkpoint, 29 Nov 2026, 13:30 UTC (read this first after a context clear)
 
 You are the Fable session that owns the gws-agn project (owner handover of 16 Nov 2026: full
 technical and creative freedom; Fable agents write and review, Opus agents code and submit jobs,
@@ -6,7 +6,55 @@ you orchestrate and check). The memory files `gw-agn-paper-prd.md`,
 `gw-agn-ownership-handover.md`, `writer-briefs-must-follow-style-skill.md` hold the owner's words;
 this file holds the working state.
 
-## STATE 29 Nov 02:10 UTC (READ THIS BLOCK FIRST; the blocks of 26 Nov below are history where this one speaks)
+## STATE 29 Nov 13:30 UTC: COMPLETE RESUME BLOCK (read this one; every block below it is history or detail)
+THE SESSION'S SLURM JOB (1494715, MIKO) ENDS 16:56 UTC 30 Nov. After that the owner restarts the session
+and says "resume from the latest checkpoint". No watcher and no agent is running; the GPU lanes run on.
+- GIT: local = GitHub = c76633a (pushed 13:18 UTC 29 Nov on the owner's word, "Push now"), plus the commit
+  that carries this file. Ask before each later push.
+- PAPER (`working/paper_prd`): draft `dark_sirens_galaxies_and_AGN_draft_2026-11-29b.pdf` SENT 12:15 UTC.
+  20 pp; 230 of 237 result macros of the text real (the seven left are ObsHost's: stage 5's eight-parameter
+  runs); audit 103 of 103; figures 515 with 0 mismatches; 0 overfull boxes; abstract 297 words; 14
+  `% EXPECTED` tags left. What the draft contains since 26 Nov: the REVIEW_3 revision (item 14 of
+  `REVISION_DECISIONS.md`); Sec. IV D final (stage 3: single population, both catalogs, ten realizations
+  68.1 +- 0.6 at 67%, the four population parameters on their inputs); Sec. IV F's single-population part
+  final (observed-like, ten: 67.6 +- 0.6 at 34%, f_AGN 0.311); the no-catalog analyses with the redshift
+  distribution of the hosts (block "THE CORRECTION IS DONE" below; memory `gw-agn-innermost-shell-deficit`).
+- RUNS (13:18 UTC 29 Nov; none failed; lane 1 job 1592195 with successor 1594437, lane 2 job 1592194 with
+  successor 1592931; each job chains its own successor): to do, 7 and 8 tasks: the eight-parameter runs of
+  realizations 106 to 110 (group A, stage V8: two on lane 1, three on lane 2, 30.7 GPU-h each; lane 2
+  started them on 28 Nov), then stage 5's eight-parameter runs on 100 to 105 (rank 10), then on 106 to 110
+  (rank 10.5, approved 26 Nov). About 250 GPU-h per lane: ends about 10 Dec. Check:
+  `$PY scripts/launch.py --lanes 2 status` in the analysis-16 directory (`PY` in Sec. 3).
+- DO NEXT, IN ORDER:
+  1. THE PIXEL SEQUENCE IS COMPLETE (the five nside-16 grids finished 29 Nov). H0 median relative to the
+     production pixels, five realizations at 32,000 samples and six injection sets (my computation from the
+     summaries): twice the pixel size -0.57 [-1.92, +0.27]; half +0.39 [0.18, 0.67]; a quarter +0.23
+     [-0.44, 0.90]. So the median rises as the pixels shrink and stops between a half and a quarter of the
+     production size. NOT YET IN THE PAPER: add `"Double": 16` to the sequence macros
+     (`paper_prd/scripts/skyres.py` `SEQ`, the audit's loop, `tests/skyres_sequence.py` if its JSON lacks
+     the block) with the next chain job, then one sentence in the Validation's pixel paragraph after "It
+     does not go on growing".
+  2. GROUP A (about 3 to 4 Dec): HDHost to ten (`notes/MACRO_REQUESTS.md` Sec. J: the exact edits), the
+     common realizations of Sec. IV E become ten by themselves; refresh; re-read Sec. IV E's third
+     paragraph and precision paragraph, the abstract, the Conclusions (the two spin levels), the
+     Validation's "Two inputs lie outside"; Fig. 7's caption ("on the edge"). One Opus agent for the chain
+     edits (with item 1), text by me. PDF, push question.
+  3. STAGE 5 EIGHT-PARAMETER (first five about 7 Dec, ten about 10 Dec): ObsHost real, then to ten (Sec. J);
+     Sec. IV F's last paragraph, Fig. 8 (draw on common realizations as Fig. 7), Table III, abstract.
+  4. THEN the layout pass (split of Fig. 3 deferred from REVIEW_3 S8; floats; line styles in the captions of
+     Figs. 2, 6, 7, 8, 10), a short independent Fable check of the sections that changed after REVIEW_3,
+     the build gates, the reference list, and ONE question to the owner with funding and the availability
+     statement together (their instruction of 26 Nov).
+- OPEN, KNOWN, NOT BLOCKING: REVIEW_3's referee questions without new runs (5, 6, 8, 11, 16); the writer's
+  unsupported literature sentences (which published H0 analyses hold the population fixed; Quaia's redshift
+  errors; a citation for the Dark Energy Survey); a residual of 0.4 to 0.6 nat per realization in the
+  no-catalog likelihood after the correction (about one sigma); the sigma_G dependence of the correction
+  in the observed-like runs (up to 0.3 nat; H0 by +0.03); `\MockzInjMax` prints 1.00 for 0.9975.
+- USAGE (owner hit the limit on 26 Nov): Opus agents only for code, as a Workflow when more than one is
+  needed ("Use an opus workflow. Only opus. You check."); no agent for what a few commands do; check every
+  agent's key number by another route before using it.
+
+## (history, superseded by the block above) STATE 29 Nov 02:10 UTC (was: READ THIS BLOCK FIRST; the blocks of 26 Nov below are history where this one speaks)
 The session was stopped by a usage limit from about 12:00 UTC 26 Nov to 01:40 UTC 29 Nov. The lanes ran on.
 THIS SESSION'S SLURM JOB (1494715, MIKO) ENDS 16:56 UTC 30 Nov: after that the owner restarts the session and
 says "resume from the latest checkpoint"; watchers die with it; the lanes do not.
