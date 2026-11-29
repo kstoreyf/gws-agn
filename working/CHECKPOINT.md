@@ -16,19 +16,28 @@ says "resume from the latest checkpoint"; watchers die with it; the lanes do not
   text real; 0 errors, 0 undefined, 0 overfull boxes; abstract 297 words). Each later push is asked for.
   NOTE: `refresh_papers.sh` deletes its log directory on success, so `ls -t /tmp/refresh_papers.*/prd-tex.log`
   shows a STALE log: count overfull boxes with `~/bin/tectonic --outdir <scratch> main.tex 2>&1 | grep -ci overfull`.
-- WORKFLOW RUNNING (owner, 29 Nov: "Run it now. Use an opus workflow. Only opus. You check."): the diagnosis
-  of the no-catalog pull (block further down). Run id `wf_3a0fdbd7-807`, task `wnsvflkud`, script
-  `~/.claude/projects/-hildafs-projects-phy230014p-magana-gws-agn/b9a6b882-e059-41e6-864f-54326436dcf7/workflows/scripts/nocat-h0-pull-diagnosis-wf_3a0fdbd7-807.js`
-  (resume with `Workflow({scriptPath, resumeFromRunId})`). Five Opus agents: a CPU evaluator with
-  per-merger terms (`tests/nocat_pull/tool/nocat_eval.py`, validated against stored logl), three tests in
-  parallel (`t1_score`: gradient at the true parameters over ten realizations and who carries it;
-  `t2_montecarlo`: the pull against samples per merger, redraw streams, injection sets; `t3_ingredients`:
-  generation against analysis along the degeneracy), then a skeptic (`verify/`). Outputs under
-  `analyses/analysis_16_production_runs/tests/nocat_pull/`. WHEN IT REPORTS: read the verdict; CHECK IT
-  MYSELF on a sample (recompute the number the explanation rests on from the stored `blob` or with the
-  tool on a realization the tests did not use); then word Sec. IV D (the sentence "we have not identified
-  its origin") and the Validation to what was found, refresh, commit, PDF, tell the owner. If the session
-  died meanwhile: the agents' READMEs in those directories hold their numbers.
+- THE NO-CATALOG PULL IS EXPLAINED (workflow `wf_3a0fdbd7-807` done 05:20 UTC 29 Nov, five Opus agents,
+  1.6 M tokens; verdict NOT refuted; checked by me). CAUSE: the mock catalogs hold a quarter fewer objects
+  inside z = 0.0457 (about 200 Mpc) than a constant comoving density (`glass.linear_windows` is a partition
+  of unity only from the second node; documented in `data/generate_dataset.py` near line 1240 and in META);
+  the mergers sit in catalog objects and inherit it; the no-catalog likelihood assumes a constant density.
+  MY CHECK: galaxy catalog of seed 100: 25,021 objects inside z = 0.0457 against 33,548 for a constant
+  density (0.746; ramp predicts 0.75), 0.372 inside half that redshift (0.375), next shell on the constant
+  density; detected mergers inside z = 0.0457 in the ten sets: 23, 35, 18, 28, 23, 22, 28, 20, 17, 19 = 233
+  (the workflow's number; 283 for a constant density, 213 for the ramp). WORKFLOW NUMBERS (test 3 and the
+  skeptic's own numpy likelihood agree): the deficit is worth 1.10 +- 0.23 nat per realization between
+  H0 = 57 and the input; the product of the ten marginals goes from 57.1 [51.7, 62.8] (input at 99.85%) to
+  65.7 [61.7, 69.7] (80.6%) when the stored samples are reweighted with the deficit in the model; with the
+  population known the combined H0 moves by +0.5 (68.3 to 68.8); Monte Carlo error excluded (the pull is
+  the same at 128,000 samples per merger); same deficit by counts in the host-dependent sets (204 against
+  256) and the observed-like ones (1380 against 1743). OPEN: a residual of 0.4 to 0.6 nat per realization
+  (about one sigma); the H0 shift of the other two families not computed. Files:
+  `analyses/analysis_16_production_runs/tests/nocat_pull/{tool,t1_score,t2_montecarlo,t3_ingredients,verify}`
+  (scripts and READMEs committed; `results/` git-ignored, 485 M). Memory: `gw-agn-innermost-shell-deficit`.
+  NEXT: the owner is asked how far to carry the correction (reweight every no-catalog analysis on CPU,
+  rerun them on the GPUs, or explain only). In every case: Sec. III gets one sentence on the innermost
+  shell, Sec. IV D states the cause in place of "we have not identified its origin", Secs. IV E, IV G, the
+  Validation and the captions follow; numbers through macros from a tracked JSON.
 - RUNS (01:45 UTC 29 Nov; none failed): stage 5's twenty six-parameter runs DONE; stage 3: 18 of 20 done,
   the second parts of `single_population/both_catalogs/complete/equal_populations/realization_{109,110}`
   end about 06:00 UTC on lane 1 (SingleBoth is 8 of 10 until then, red); then on lane 1 the five nside-16
