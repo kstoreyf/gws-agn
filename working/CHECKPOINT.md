@@ -9,15 +9,15 @@ this file holds the working state.
 ## STATE 29 Nov 13:30 UTC: COMPLETE RESUME BLOCK (read this one; every block below it is history or detail)
 THE SESSION'S SLURM JOB (1494715, MIKO) ENDS 16:56 UTC 30 Nov. After that the owner restarts the session
 and says "resume from the latest checkpoint". No watcher and no agent is running; the GPU lanes run on.
-- RELAYED BY THE darksirens SESSION AS THE OWNER'S MESSAGE (30 Nov 07:25 UTC; a peer's relay, not the
-  owner's own word to me): (1) Jetstream2 is interrupted until 31 Dec (the A100 node js2a100 included),
-  start imminent; (2) the owner sets up a NEW miko holder job on 30 Nov; the present one (1494715) ends
-  16:56 UTC 30 Nov and this session with it. CHECKED 07:23 UTC: this project has nothing on Jetstream2 (no
-  reference in the scripts, the run lists or this file; every run is on RITA-GPU), so nothing to copy and
-  no plan changes. POSSIBLE CONSEQUENCE: other sessions (gaia ran on Jetstream2) may want the RITA GPUs;
-  the rule stands: hold or cancel the `agn-prod-l*` jobs only on the OWNER'S own word, and never touch
-  another session's jobs. Lanes at 07:23 UTC 30 Nov: lane 1 job 1594437 (successor 1731536), lane 2 job
-  1592931 (successor 1654849), both running.
+- RELAYED BY THE darksirens SESSION (30 Nov 07:25 UTC, CORRECTED BY IT 07:35 UTC; a peer's relay, not the
+  owner's own word to me): the owner sets up a NEW miko holder job on 30 Nov; the present one (1494715)
+  ends 16:56 UTC 30 Nov and this session with it. Jetstream2 is NOT interrupted: it is usable until
+  31 Dec (the first relay had it the wrong way round; the owner's words as quoted: "no jetstream2 is
+  usable until dec 31st"). Either way this project has nothing on Jetstream2 (checked 07:23 UTC: no
+  reference in the scripts, the run lists or this file; every run is on RITA-GPU). The rule stands: hold
+  or cancel the `agn-prod-l*` jobs only on the OWNER'S own word; never touch another session's jobs.
+  Lanes at 07:23 UTC 30 Nov: lane 1 job 1594437 (successor 1731536), lane 2 job 1592931 (successor
+  1654849), both running.
 - GIT: local = GitHub = c76633a (pushed 13:18 UTC 29 Nov on the owner's word, "Push now"), plus the commit
   that carries this file. Ask before each later push.
 - PAPER (`working/paper_prd`): draft `dark_sirens_galaxies_and_AGN_draft_2026-11-29b.pdf` SENT 12:15 UTC.
