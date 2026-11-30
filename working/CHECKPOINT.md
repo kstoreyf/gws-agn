@@ -29,8 +29,9 @@ session; the GPU lanes do not.
     photometric data set) for "the galaxies of the Dark Energy Survey"; the Introduction's third paragraph now says that
     several dark siren analyses take the mass distribution of the mergers as given (`Finke:2021aom`, `Palmese:2021mjm`,
     `LIGOScientific:2021aug`, the last also for "their H0 depends on it"): REVIEW_3's referee question 12;
-    `KAGRA:2013rdx` is the 2020 edition (Living Rev. Rel. 23, 3). STILL OPEN of the writer's literature sentences:
-    Quaia's redshift errors.
+    `KAGRA:2013rdx` is the 2020 edition (Living Rev. Rel. 23, 3). Quaia's redshift errors (the Conclusions' "differ in
+    completeness and in redshift error"): supported by the abstract of `Storey-Fisher:2023gca`, cited there; text unchanged.
+    None of the writer's literature sentences is open any more.
 - RUNS (07:50 UTC 30 Nov; none failed; 7 tasks to do on each lane): lane 1 job 1594437 (successor 1731536) is in the
   eight-parameter run of realization 108 (18.7 h of about 30.7 done), then 110, then stage 5's eight-parameter runs on
   100, 102, 105, 107, 109; lane 2 job 1592931 (successor 1654849; its limit is 04:35 UTC 1 Dec, the successor carries
@@ -58,8 +59,8 @@ session; the GPU lanes do not.
      6, 7, 8, 10), a short independent Fable check of the sections that changed after REVIEW_3, the build gates, the
      reference list, and ONE question to the owner with funding and the availability statement together (their
      instruction of 26 Nov).
-- OPEN, KNOWN, NOT BLOCKING: REVIEW_3's referee questions without new runs (5, 6, 8, 11, 16); Quaia's redshift
-  errors (a sentence without a source); a residual of 0.4 to 0.6 nat per realization in the no-catalog likelihood
+- OPEN, KNOWN, NOT BLOCKING: REVIEW_3's referee questions without new runs (5, 6, 8, 11, 16); a residual of 0.4 to
+  0.6 nat per realization in the no-catalog likelihood
   after the correction (about one sigma); the sigma_G dependence of the correction in the observed-like runs (up to
   0.3 nat; H0 by +0.03); `\MockzInjMax` prints 1.00 for 0.9975.
 - USAGE (owner hit the limit on 26 Nov): Opus agents only for code, as a Workflow when more than one is needed ("Use

@@ -137,3 +137,8 @@ underscore in the DOI of `Vitale:2020aaz` is escaped. Nothing else differs.
   and the first of them its dependence on that assumption.
   - `KAGRA:2013rdx`: the entry carried the DOI of the 2020 edition with the volume, page and year of the 2016 one. Now Living Rev. Rel.
     23, 3 (2020), as Crossref gives for DOI 10.1007/s41114-020-00026-9 (volume 23, issue 1, article 3, published 28 Sep 2020).
+  - `Storey-Fisher:2023gca` for the Conclusions' "two catalogs that differ in completeness and in redshift error": abstract read through
+    the arXiv API (2306.17749). Quaia's redshifts are estimates from Gaia's low-resolution BP/RP spectra improved with a k-nearest
+    neighbors model trained on SDSS; on the G < 20.0 sample "only 6% (10%) catastrophic errors with |Delta z/(1+z)| > 0.2 (0.1)"; the
+    catalog comes with "rigorous selection function models". The simulated catalogs have Gaussian errors of 0.003 (1+z) and one flux
+    limit for both classes, so the sentence holds as written; no number was added to it.
