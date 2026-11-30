@@ -117,3 +117,23 @@ underscore in the DOI of `Vitale:2020aaz` is escaped. Nothing else differs.
 - 2026-11-18: software references added for the acknowledgments: `Harris:2020xlr` (NumPy; Nature 585, 357 (2020)), `Virtanen:2019joe` (SciPy; Nature Methods 17, 261 (2020)) and `Astropy:2022ucr` (ApJ 935, 167; DOI 10.3847/1538-4357/ac7c74) read from the arXiv records 2006.10256, 1907.10121, 2206.14220; `Hunter:2007ouj` (Matplotlib; Comput. Sci. Eng. 9, 90-95 (2007)) and `Zonca:2019vzt` (healpy; JOSS 4, 1298 (2019)) read from their Crossref records; `Bradbury:2018JAX` copied from the bibliography of the first author's arXiv:2610.37617 project. Software citations; no result is quoted. The acknowledgments follow arXiv:2610.37617 (its text read from the arXiv HTML on this date).
 
 - 2026-11-23: `Hesterberg:1995` (Technometrics 37, 185-194; DOI 10.1080/00401706.1995.10484303) and `Owen:2000` (A. Owen and Y. Zhou, J. Am. Stat. Assoc. 95, 135-143; DOI 10.1080/01621459.2000.10473909, the publisher's form; JSTOR lists 10.2307/2669533) added for the mixture proposal of the posterior samples in Appendix A. Checked by web search on 23 Nov 2026: title, author(s), journal, volume and pages of both agree across the journal's own PDF listing and two indexes; the abstract of the first states that including the target distribution as one component of a mixture bounds the weights, which is the property the sentence uses; the second is cited for importance sampling from a mixture density. Full texts not read beyond the abstracts.
+
+- 2026-11-30 (REVIEW_3, "Named without a citation" and referee question 12):
+  - `DES:2025key` added (K. Bechtol et al., DES Collaboration, "Dark Energy Survey Year 6 Results: Photometric Dataset for Cosmology",
+    arXiv 2501.05739; Astrophys. J. Suppl. 282, 62 (2026), DOI 10.3847/1538-4365/ae18d3: the entry is INSPIRE's, title and first author
+    read on the arXiv page). It is cited for "the galaxies of the Dark Energy Survey" in the Introduction: the abstract of
+    `LIGOScientific:2026uyd` names "Dark Energy Survey Year 6 (DES-Y6)" (notes/PRIOR_WORK_VERIFIED.md). Whether GWTC-5.0 itself cites this
+    paper for the catalog was not checked.
+  - `LIGOScientific:2021aug` added (GWTC-3 cosmology; Astrophys. J. 949, 76 (2023), INSPIRE's entry). Abstract read through the arXiv API:
+    "Assuming a fixed BBH population, we estimate a value of H0 = 68 +8 -6 ... with the galaxy catalog method ... However, we show that
+    this result is strongly impacted by assumptions about the BBH source mass distribution".
+  - `Finke:2021aom`, full text (ar5iv), Sec. 3.1: "we fix all parameters related to the underlying astrophysical population to typical
+    values suggested by astrophysical models"; "In this paper we will limit ourselves to inference of the cosmological parameters, for
+    fixed choices of astrophysical population properties".
+  - `Palmese:2021mjm`, full text (ar5iv), Sec. 3: the selection term is computed for mergers whose "BHs follow a mass function described
+    by a power-law with index 1.6"; the paper names the simultaneous fit of the mass function and the cosmology as the ideal. The mass
+    function is not a fitted parameter.
+  These three support the Introduction's sentence that several dark siren analyses take the mass distribution of the mergers as given,
+  and the first of them its dependence on that assumption.
+  - `KAGRA:2013rdx`: the entry carried the DOI of the 2020 edition with the volume, page and year of the 2016 one. Now Living Rev. Rel.
+    23, 3 (2020), as Crossref gives for DOI 10.1007/s41114-020-00026-9 (volume 23, issue 1, article 3, published 28 Sep 2020).

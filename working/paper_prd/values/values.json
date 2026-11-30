@@ -19014,7 +19014,7 @@
    "value": {
     "median": 39.22728204747112,
     "ci68": [
-     30.283032087411623,
+     30.28303208741162,
      50.205032663614894
     ],
     "ci90": [
@@ -28392,8 +28392,8 @@
      46.0252819473382
     ],
     "ci90": [
-     23.396557651899943,
-     52.89555073036185
+     23.39655765189994,
+     52.89555073036184
     ],
     "ul90": 48.81947908234363,
     "level_of_input": 0.4953000000000001
@@ -28426,7 +28426,7 @@
   "FreeTwentyRateRatioLo": {
    "class": "plain",
    "render": "23",
-   "value": 23.396557651899943,
+   "value": 23.39655765189994,
    "units": "",
    "meaning": "lower end of the 90% interval of merger rate per AGN over merger rate per galaxy, [key FreeTwenty] equal populations; number densities inferred; both catalogs, m < 20, realization A (R = [f/(1-f)] Z_gal/Z_AGN per sample, Z_k = N_k + n_k V_miss,k (h-scaled densities of the sample, missing volume to z = 1.10))",
    "source": {
@@ -28439,7 +28439,7 @@
   "FreeTwentyRateRatioHi": {
    "class": "plain",
    "render": "53",
-   "value": 52.89555073036185,
+   "value": 52.89555073036184,
    "units": "",
    "meaning": "upper end of the 90% interval of merger rate per AGN over merger rate per galaxy, [key FreeTwenty] equal populations; number densities inferred; both catalogs, m < 20, realization A (R = [f/(1-f)] Z_gal/Z_AGN per sample, Z_k = N_k + n_k V_miss,k (h-scaled densities of the sample, missing volume to z = 1.10))",
    "source": {
@@ -28452,7 +28452,7 @@
   "FreeTwentyRateRatioWid": {
    "class": "plain",
    "render": "29",
-   "value": 29.498993078461904,
+   "value": 29.4989930784619,
    "units": "",
    "meaning": "full width of the 90% interval of merger rate per AGN over merger rate per galaxy, [key FreeTwenty] equal populations; number densities inferred; both catalogs, m < 20, realization A (R = [f/(1-f)] Z_gal/Z_AGN per sample, Z_k = N_k + n_k V_miss,k (h-scaled densities of the sample, missing volume to z = 1.10))",
    "source": {
@@ -28466,17 +28466,17 @@
    "class": "plain",
    "render": "39^{+10}_{-9}",
    "value": {
-    "median": 38.744486674826945,
+    "median": 38.74448667482695,
     "ci68": [
      33.13521903046602,
-     44.889184992480686
+     44.8891849924807
     ],
     "ci90": [
      29.703449577389932,
-     49.22998647773951
+     49.22998647773953
     ],
-    "ul90": 46.78970924295588,
-    "level_of_input": 0.49517074902572045
+    "ul90": 46.789709242955894,
+    "level_of_input": 0.49517074902571934
    },
    "units": "",
    "meaning": "merger rate per AGN over merger rate per galaxy, [key FreeTwenty] equal populations; number densities inferred; both catalogs, m < 20, combined over 3 realizations (R = [f/(1-f)] Z_gal/Z_AGN per sample, Z_k = N_k + n_k V_miss,k (h-scaled densities of the sample, missing volume to z = 1.10)) (median and 90% equal-tailed interval)",
@@ -28493,7 +28493,7 @@
   "FreeTwentyRateRatioCombMed": {
    "class": "plain",
    "render": "39",
-   "value": 38.744486674826945,
+   "value": 38.74448667482695,
    "units": "",
    "meaning": "median of merger rate per AGN over merger rate per galaxy, [key FreeTwenty] equal populations; number densities inferred; both catalogs, m < 20, combined over 3 realizations (R = [f/(1-f)] Z_gal/Z_AGN per sample, Z_k = N_k + n_k V_miss,k (h-scaled densities of the sample, missing volume to z = 1.10))",
    "source": {
@@ -28519,7 +28519,7 @@
   "FreeTwentyRateRatioCombHi": {
    "class": "plain",
    "render": "49",
-   "value": 49.22998647773951,
+   "value": 49.22998647773953,
    "units": "",
    "meaning": "upper end of the 90% interval of merger rate per AGN over merger rate per galaxy, [key FreeTwenty] equal populations; number densities inferred; both catalogs, m < 20, combined over 3 realizations (R = [f/(1-f)] Z_gal/Z_AGN per sample, Z_k = N_k + n_k V_miss,k (h-scaled densities of the sample, missing volume to z = 1.10))",
    "source": {
@@ -28532,7 +28532,7 @@
   "FreeTwentyRateRatioCombWid": {
    "class": "plain",
    "render": "20",
-   "value": 19.526536900349576,
+   "value": 19.526536900349598,
    "units": "",
    "meaning": "full width of the 90% interval of merger rate per AGN over merger rate per galaxy, [key FreeTwenty] equal populations; number densities inferred; both catalogs, m < 20, combined over 3 realizations (R = [f/(1-f)] Z_gal/Z_AGN per sample, Z_k = N_k + n_k V_miss,k (h-scaled densities of the sample, missing volume to z = 1.10))",
    "source": {
@@ -28545,7 +28545,7 @@
   "FreeTwentyRateRatioCL": {
    "class": "plain",
    "render": "50",
-   "value": 0.49517074902572045,
+   "value": 0.49517074902571934,
    "units": "%",
    "meaning": "two-sided credible level at which the input 42.7788 lies in FreeTwentyRateRatioComb (merger rate per AGN over merger rate per galaxy, [key FreeTwenty] equal populations; number densities inferred; both catalogs, m < 20)",
    "source": {
@@ -29273,8 +29273,8 @@
    "value": {
     "median": 36.61426633095006,
     "ci68": [
-     28.81512391388183,
-     46.361704556803105
+     28.815123913881823,
+     46.3617045568031
     ],
     "ci90": [
      24.247667453822032,
@@ -30159,13 +30159,13 @@
     "median": 40.65140232422645,
     "ci68": [
      31.55730518897457,
-     50.865960643929476
+     50.86596064392949
     ],
     "ci90": [
-     26.238423535252128,
+     26.238423535252124,
      58.20829895640491
     ],
-    "ul90": 53.45971701540504,
+    "ul90": 53.45971701540503,
     "level_of_input": 0.1847000000000001
    },
    "units": "",
@@ -30196,7 +30196,7 @@
   "FreeEighteenRateRatioLo": {
    "class": "plain",
    "render": "26",
-   "value": 26.238423535252128,
+   "value": 26.238423535252124,
    "units": "",
    "meaning": "lower end of the 90% interval of merger rate per AGN over merger rate per galaxy, [key FreeEighteen] equal populations; number densities inferred; both catalogs, m < 18, realization A (R = [f/(1-f)] Z_gal/Z_AGN per sample, Z_k = N_k + n_k V_miss,k (h-scaled densities of the sample, missing volume to z = 1.10))",
    "source": {
@@ -30222,7 +30222,7 @@
   "FreeEighteenRateRatioWid": {
    "class": "plain",
    "render": "32",
-   "value": 31.969875421152782,
+   "value": 31.969875421152786,
    "units": "",
    "meaning": "full width of the 90% interval of merger rate per AGN over merger rate per galaxy, [key FreeEighteen] equal populations; number densities inferred; both catalogs, m < 18, realization A (R = [f/(1-f)] Z_gal/Z_AGN per sample, Z_k = N_k + n_k V_miss,k (h-scaled densities of the sample, missing volume to z = 1.10))",
    "source": {
@@ -61803,6 +61803,198 @@
      ],
      "105": [
       "known_population/both_catalogs/complete/equal_populations/realization_105_nside128_s32000_inj6",
+      "known_population/both_catalogs/complete/equal_populations/realization_105_s32000_inj6"
+     ]
+    }
+   }
+  },
+  "SkyResDoubleShiftHzeroMean": {
+   "class": "plain",
+   "render": "\\ensuremath{-0.57}",
+   "value": -0.5677166658333874,
+   "units": "km/s/Mpc",
+   "meaning": "mean over the 5 realizations (100, 101, 102, 103, 105) of the change of the H0 median (population known, both catalogs complete) when the sky pixels are twice as wide (nside 16 against 32), at Analysis 14's Monte Carlo settings (32000 samples per merger, 6 pooled injection sets; both runs in stage X): median of the nside-16 run minus that of the nside-32 run, signed",
+   "source": {
+    "files": [
+     "analyses/analysis_16_production_runs/runs/known_population/both_catalogs/complete/equal_populations/realization_100_nside16_s32000_inj6/summary.json",
+     "analyses/analysis_16_production_runs/runs/known_population/both_catalogs/complete/equal_populations/realization_100_s32000_inj6/summary.json",
+     "analyses/analysis_16_production_runs/runs/known_population/both_catalogs/complete/equal_populations/realization_101_nside16_s32000_inj6/summary.json",
+     "analyses/analysis_16_production_runs/runs/known_population/both_catalogs/complete/equal_populations/realization_101_s32000_inj6/summary.json",
+     "analyses/analysis_16_production_runs/runs/known_population/both_catalogs/complete/equal_populations/realization_102_nside16_s32000_inj6/summary.json",
+     "analyses/analysis_16_production_runs/runs/known_population/both_catalogs/complete/equal_populations/realization_102_s32000_inj6/summary.json",
+     "analyses/analysis_16_production_runs/runs/known_population/both_catalogs/complete/equal_populations/realization_103_nside16_s32000_inj6/summary.json",
+     "analyses/analysis_16_production_runs/runs/known_population/both_catalogs/complete/equal_populations/realization_103_s32000_inj6/summary.json",
+     "analyses/analysis_16_production_runs/runs/known_population/both_catalogs/complete/equal_populations/realization_105_nside16_s32000_inj6/summary.json",
+     "analyses/analysis_16_production_runs/runs/known_population/both_catalogs/complete/equal_populations/realization_105_s32000_inj6/summary.json"
+    ],
+    "computation": "posterior.H0.median of the nside-16 summary minus that of the nside-32 summary, per realization; their mean, smallest, largest"
+   },
+   "claim": "validation",
+   "containment": null,
+   "extra": {
+    "decimals": 2,
+    "per_realization": {
+     "100": 0.2714214688223393,
+     "101": -0.8716230803894263,
+     "102": -1.9187420472917296,
+     "103": -0.3737721823775786,
+     "105": 0.054132512069458016
+    },
+    "realizations": [
+     100,
+     101,
+     102,
+     103,
+     105
+    ],
+    "nside": 16,
+    "runs": {
+     "100": [
+      "known_population/both_catalogs/complete/equal_populations/realization_100_nside16_s32000_inj6",
+      "known_population/both_catalogs/complete/equal_populations/realization_100_s32000_inj6"
+     ],
+     "101": [
+      "known_population/both_catalogs/complete/equal_populations/realization_101_nside16_s32000_inj6",
+      "known_population/both_catalogs/complete/equal_populations/realization_101_s32000_inj6"
+     ],
+     "102": [
+      "known_population/both_catalogs/complete/equal_populations/realization_102_nside16_s32000_inj6",
+      "known_population/both_catalogs/complete/equal_populations/realization_102_s32000_inj6"
+     ],
+     "103": [
+      "known_population/both_catalogs/complete/equal_populations/realization_103_nside16_s32000_inj6",
+      "known_population/both_catalogs/complete/equal_populations/realization_103_s32000_inj6"
+     ],
+     "105": [
+      "known_population/both_catalogs/complete/equal_populations/realization_105_nside16_s32000_inj6",
+      "known_population/both_catalogs/complete/equal_populations/realization_105_s32000_inj6"
+     ]
+    }
+   }
+  },
+  "SkyResDoubleShiftHzeroMin": {
+   "class": "plain",
+   "render": "\\ensuremath{-1.92}",
+   "value": -1.9187420472917296,
+   "units": "km/s/Mpc",
+   "meaning": "smallest over the 5 realizations (100, 101, 102, 103, 105) of the change of the H0 median (population known, both catalogs complete) when the sky pixels are twice as wide (nside 16 against 32), at Analysis 14's Monte Carlo settings (32000 samples per merger, 6 pooled injection sets; both runs in stage X): median of the nside-16 run minus that of the nside-32 run, signed",
+   "source": {
+    "files": [
+     "analyses/analysis_16_production_runs/runs/known_population/both_catalogs/complete/equal_populations/realization_100_nside16_s32000_inj6/summary.json",
+     "analyses/analysis_16_production_runs/runs/known_population/both_catalogs/complete/equal_populations/realization_100_s32000_inj6/summary.json",
+     "analyses/analysis_16_production_runs/runs/known_population/both_catalogs/complete/equal_populations/realization_101_nside16_s32000_inj6/summary.json",
+     "analyses/analysis_16_production_runs/runs/known_population/both_catalogs/complete/equal_populations/realization_101_s32000_inj6/summary.json",
+     "analyses/analysis_16_production_runs/runs/known_population/both_catalogs/complete/equal_populations/realization_102_nside16_s32000_inj6/summary.json",
+     "analyses/analysis_16_production_runs/runs/known_population/both_catalogs/complete/equal_populations/realization_102_s32000_inj6/summary.json",
+     "analyses/analysis_16_production_runs/runs/known_population/both_catalogs/complete/equal_populations/realization_103_nside16_s32000_inj6/summary.json",
+     "analyses/analysis_16_production_runs/runs/known_population/both_catalogs/complete/equal_populations/realization_103_s32000_inj6/summary.json",
+     "analyses/analysis_16_production_runs/runs/known_population/both_catalogs/complete/equal_populations/realization_105_nside16_s32000_inj6/summary.json",
+     "analyses/analysis_16_production_runs/runs/known_population/both_catalogs/complete/equal_populations/realization_105_s32000_inj6/summary.json"
+    ],
+    "computation": "posterior.H0.median of the nside-16 summary minus that of the nside-32 summary, per realization; their mean, smallest, largest"
+   },
+   "claim": "validation",
+   "containment": null,
+   "extra": {
+    "decimals": 2,
+    "per_realization": {
+     "100": 0.2714214688223393,
+     "101": -0.8716230803894263,
+     "102": -1.9187420472917296,
+     "103": -0.3737721823775786,
+     "105": 0.054132512069458016
+    },
+    "realizations": [
+     100,
+     101,
+     102,
+     103,
+     105
+    ],
+    "nside": 16,
+    "runs": {
+     "100": [
+      "known_population/both_catalogs/complete/equal_populations/realization_100_nside16_s32000_inj6",
+      "known_population/both_catalogs/complete/equal_populations/realization_100_s32000_inj6"
+     ],
+     "101": [
+      "known_population/both_catalogs/complete/equal_populations/realization_101_nside16_s32000_inj6",
+      "known_population/both_catalogs/complete/equal_populations/realization_101_s32000_inj6"
+     ],
+     "102": [
+      "known_population/both_catalogs/complete/equal_populations/realization_102_nside16_s32000_inj6",
+      "known_population/both_catalogs/complete/equal_populations/realization_102_s32000_inj6"
+     ],
+     "103": [
+      "known_population/both_catalogs/complete/equal_populations/realization_103_nside16_s32000_inj6",
+      "known_population/both_catalogs/complete/equal_populations/realization_103_s32000_inj6"
+     ],
+     "105": [
+      "known_population/both_catalogs/complete/equal_populations/realization_105_nside16_s32000_inj6",
+      "known_population/both_catalogs/complete/equal_populations/realization_105_s32000_inj6"
+     ]
+    }
+   }
+  },
+  "SkyResDoubleShiftHzeroMax": {
+   "class": "plain",
+   "render": "0.27",
+   "value": 0.2714214688223393,
+   "units": "km/s/Mpc",
+   "meaning": "largest over the 5 realizations (100, 101, 102, 103, 105) of the change of the H0 median (population known, both catalogs complete) when the sky pixels are twice as wide (nside 16 against 32), at Analysis 14's Monte Carlo settings (32000 samples per merger, 6 pooled injection sets; both runs in stage X): median of the nside-16 run minus that of the nside-32 run, signed",
+   "source": {
+    "files": [
+     "analyses/analysis_16_production_runs/runs/known_population/both_catalogs/complete/equal_populations/realization_100_nside16_s32000_inj6/summary.json",
+     "analyses/analysis_16_production_runs/runs/known_population/both_catalogs/complete/equal_populations/realization_100_s32000_inj6/summary.json",
+     "analyses/analysis_16_production_runs/runs/known_population/both_catalogs/complete/equal_populations/realization_101_nside16_s32000_inj6/summary.json",
+     "analyses/analysis_16_production_runs/runs/known_population/both_catalogs/complete/equal_populations/realization_101_s32000_inj6/summary.json",
+     "analyses/analysis_16_production_runs/runs/known_population/both_catalogs/complete/equal_populations/realization_102_nside16_s32000_inj6/summary.json",
+     "analyses/analysis_16_production_runs/runs/known_population/both_catalogs/complete/equal_populations/realization_102_s32000_inj6/summary.json",
+     "analyses/analysis_16_production_runs/runs/known_population/both_catalogs/complete/equal_populations/realization_103_nside16_s32000_inj6/summary.json",
+     "analyses/analysis_16_production_runs/runs/known_population/both_catalogs/complete/equal_populations/realization_103_s32000_inj6/summary.json",
+     "analyses/analysis_16_production_runs/runs/known_population/both_catalogs/complete/equal_populations/realization_105_nside16_s32000_inj6/summary.json",
+     "analyses/analysis_16_production_runs/runs/known_population/both_catalogs/complete/equal_populations/realization_105_s32000_inj6/summary.json"
+    ],
+    "computation": "posterior.H0.median of the nside-16 summary minus that of the nside-32 summary, per realization; their mean, smallest, largest"
+   },
+   "claim": "validation",
+   "containment": null,
+   "extra": {
+    "decimals": 2,
+    "per_realization": {
+     "100": 0.2714214688223393,
+     "101": -0.8716230803894263,
+     "102": -1.9187420472917296,
+     "103": -0.3737721823775786,
+     "105": 0.054132512069458016
+    },
+    "realizations": [
+     100,
+     101,
+     102,
+     103,
+     105
+    ],
+    "nside": 16,
+    "runs": {
+     "100": [
+      "known_population/both_catalogs/complete/equal_populations/realization_100_nside16_s32000_inj6",
+      "known_population/both_catalogs/complete/equal_populations/realization_100_s32000_inj6"
+     ],
+     "101": [
+      "known_population/both_catalogs/complete/equal_populations/realization_101_nside16_s32000_inj6",
+      "known_population/both_catalogs/complete/equal_populations/realization_101_s32000_inj6"
+     ],
+     "102": [
+      "known_population/both_catalogs/complete/equal_populations/realization_102_nside16_s32000_inj6",
+      "known_population/both_catalogs/complete/equal_populations/realization_102_s32000_inj6"
+     ],
+     "103": [
+      "known_population/both_catalogs/complete/equal_populations/realization_103_nside16_s32000_inj6",
+      "known_population/both_catalogs/complete/equal_populations/realization_103_s32000_inj6"
+     ],
+     "105": [
+      "known_population/both_catalogs/complete/equal_populations/realization_105_nside16_s32000_inj6",
       "known_population/both_catalogs/complete/equal_populations/realization_105_s32000_inj6"
      ]
     }

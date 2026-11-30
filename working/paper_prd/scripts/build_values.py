@@ -3746,7 +3746,8 @@ REV_DEFINITIONS = """## Definitions of the macros added on 26 Nov (revision afte
 - **`\\ObsAssumedfDetMean`, `\\ObsAssumedfDetMin`, `\\ObsAssumedfDetMax`**: the AGN-hosted fraction of the detected mergers
   (`realised.realised_f_agn` of each realization's events metadata, `events_meta_marked_dmu0p10_dmuG5_obslike.json`, as
   `\\ObsHDfDetMean` reads it) over the realizations of key `ObsAssumed`: mean, smallest, largest, three decimals.
-- **The pixel-size sequence, `\\SkyResHalfShiftHzero<Mean|Min|Max>`, `\\SkyResQuarterShiftHzero<Mean|Min|Max>`**: see the sky-resolution
+- **The pixel-size sequence, `\\SkyResHalfShiftHzero<Mean|Min|Max>`, `\\SkyResQuarterShiftHzero<Mean|Min|Max>`,
+  `\\SkyResDoubleShiftHzero<Mean|Min|Max>`**: see the sky-resolution
   definitions above (scripts/skyres.py, "26 Nov").
 - **notes/MACRO_REQUESTS.md L1.** `\\HWHDPops`, `\\HWHDPopsMin`, `\\HWHDPopsMax`: mean, smallest, largest over the realizations of
   `\\HWHost` (its record in classes.py; five now, ten when key HDHost is) of the 90% half-width of H0 of one realization of key `HDPops`

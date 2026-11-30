@@ -315,8 +315,10 @@ is black when both its summaries exist.
   read from RUNLIST.yaml by name and checked as `mc_pair`. **`\SkyResHalfShiftHzeroMean`**, **`...Min`**, **`...Max`**: the mean,
   smallest and largest over the five at half the pixel size, signed, two decimals; the mean is `\SkyResMCMeanShiftHzero` (the same
   runs and differences) and is defined as that macro. **`\SkyResQuarterShiftHzeroMean`**, **`...Min`**, **`...Max`**: the same at a
-  quarter of the pixel size. Black when every summary of the five pairs exists. Red: Half, `\SkyResMCMeanShiftHzero`'s value for all
-  three; Quarter, the Half values (no further change), else 0. Reference computation: analysis_16 `tests/skyres_sequence.py`
+  quarter of the pixel size. **`\SkyResDoubleShiftHzeroMean`**, **`...Min`**, **`...Max`** (30 Nov): the same at twice the pixel size
+  (nside 16, stage X's `.../realization_NNN_nside16_s32000_inj6`). Black when every summary of the five pairs exists. Red: Half,
+  `\SkyResMCMeanShiftHzero`'s value for all three; Quarter and Double, the Half values (no further change), else 0. Reference
+  computation: analysis_16 `tests/skyres_sequence.py`
   (`tests/results/skyres_sequence.json`, block KnownBoth, `paired_to_nside32`).
 
 
@@ -396,7 +398,8 @@ is black when both its summaries exist.
 - **`\ObsAssumedfDetMean`, `\ObsAssumedfDetMin`, `\ObsAssumedfDetMax`**: the AGN-hosted fraction of the detected mergers
   (`realised.realised_f_agn` of each realization's events metadata, `events_meta_marked_dmu0p10_dmuG5_obslike.json`, as
   `\ObsHDfDetMean` reads it) over the realizations of key `ObsAssumed`: mean, smallest, largest, three decimals.
-- **The pixel-size sequence, `\SkyResHalfShiftHzero<Mean|Min|Max>`, `\SkyResQuarterShiftHzero<Mean|Min|Max>`**: see the sky-resolution
+- **The pixel-size sequence, `\SkyResHalfShiftHzero<Mean|Min|Max>`, `\SkyResQuarterShiftHzero<Mean|Min|Max>`,
+  `\SkyResDoubleShiftHzero<Mean|Min|Max>`**: see the sky-resolution
   definitions above (scripts/skyres.py, "26 Nov").
 - **notes/MACRO_REQUESTS.md L1.** `\HWHDPops`, `\HWHDPopsMin`, `\HWHDPopsMax`: mean, smallest, largest over the realizations of
   `\HWHost` (its record in classes.py; five now, ten when key HDHost is) of the 90% half-width of H0 of one realization of key `HDPops`
@@ -2984,6 +2987,9 @@ these keys keeps its name and prints the corrected value.
 | `\SkyResQuarterShiftHzeroMean` | mean over the 5 realizations (100, 101, 102, 103, 105) of the change of the H0 median (population known, both catalogs complete) when the sky pixels are a quarter as wide (nside 128 against 32), at Analysis 14's Monte Carlo settings (32000 samples per merger, 6 pooled injection sets; both runs in stage X): median of the nside-128 run minus that of the nside-32 run, signed | $0.23$ | plain | validation |
 | `\SkyResQuarterShiftHzeroMin` | smallest over the 5 realizations (100, 101, 102, 103, 105) of the change of the H0 median (population known, both catalogs complete) when the sky pixels are a quarter as wide (nside 128 against 32), at Analysis 14's Monte Carlo settings (32000 samples per merger, 6 pooled injection sets; both runs in stage X): median of the nside-128 run minus that of the nside-32 run, signed | $\ensuremath{-0.44}$ | plain | validation |
 | `\SkyResQuarterShiftHzeroMax` | largest over the 5 realizations (100, 101, 102, 103, 105) of the change of the H0 median (population known, both catalogs complete) when the sky pixels are a quarter as wide (nside 128 against 32), at Analysis 14's Monte Carlo settings (32000 samples per merger, 6 pooled injection sets; both runs in stage X): median of the nside-128 run minus that of the nside-32 run, signed | $0.90$ | plain | validation |
+| `\SkyResDoubleShiftHzeroMean` | mean over the 5 realizations (100, 101, 102, 103, 105) of the change of the H0 median (population known, both catalogs complete) when the sky pixels are twice as wide (nside 16 against 32), at Analysis 14's Monte Carlo settings (32000 samples per merger, 6 pooled injection sets; both runs in stage X): median of the nside-16 run minus that of the nside-32 run, signed | $\ensuremath{-0.57}$ | plain | validation |
+| `\SkyResDoubleShiftHzeroMin` | smallest over the 5 realizations (100, 101, 102, 103, 105) of the change of the H0 median (population known, both catalogs complete) when the sky pixels are twice as wide (nside 16 against 32), at Analysis 14's Monte Carlo settings (32000 samples per merger, 6 pooled injection sets; both runs in stage X): median of the nside-16 run minus that of the nside-32 run, signed | $\ensuremath{-1.92}$ | plain | validation |
+| `\SkyResDoubleShiftHzeroMax` | largest over the 5 realizations (100, 101, 102, 103, 105) of the change of the H0 median (population known, both catalogs complete) when the sky pixels are twice as wide (nside 16 against 32), at Analysis 14's Monte Carlo settings (32000 samples per merger, 6 pooled injection sets; both runs in stage X): median of the nside-16 run minus that of the nside-32 run, signed | $0.27$ | plain | validation |
 | `\HWHDPops` | mean over the realizations of the 90% half-width of H0 of one realization (half the width of summary.json posterior.H0.ci90), populations known (key HDPops: the two populations at their inputs, both catalogs, peak-dominated spectrum), on the realizations of HWHost (100, 101, 102, 103, 105; the counterpart of HWHDSingle), two significant figures | $1.6$ | plain | revision,hw |
 | `\HWHDPopsMin` | smallest over the realizations of the 90% half-width of H0 of one realization (half the width of summary.json posterior.H0.ci90), populations known (key HDPops: the two populations at their inputs, both catalogs, peak-dominated spectrum), on the realizations of HWHost (100, 101, 102, 103, 105; the counterpart of HWHDSingle), two significant figures | $1.4$ | plain | revision,hw |
 | `\HWHDPopsMax` | largest over the realizations of the 90% half-width of H0 of one realization (half the width of summary.json posterior.H0.ci90), populations known (key HDPops: the two populations at their inputs, both catalogs, peak-dominated spectrum), on the realizations of HWHost (100, 101, 102, 103, 105; the counterpart of HWHDSingle), two significant figures | $1.9$ | plain | revision,hw |

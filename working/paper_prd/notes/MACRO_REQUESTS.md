@@ -457,3 +457,12 @@ and their `Min`, `Max`) keeps its name and prints the corrected value.
 Second request (29 Nov): `\HDNoneHzeroComb` is an ordinary interval with the correction; Table III gets `\HDNoneHzeroHalfWidMean`,
 `\HDNoneHzeroHalfWidMin`, `\HDNoneHzeroHalfWidMax` like the other rows; `\HDNoneHzeroCombUL` stays defined (no longer used); the summary
 figure draws the HDNone row as a median with its 90% interval.
+
+## N. The pixel sequence at twice the pixel size (30 Nov 2026)
+
+| macro | exact definition |
+|---|---|
+| `\SkyResDoubleShiftHzeroMean`, `\SkyResDoubleShiftHzeroMin`, `\SkyResDoubleShiftHzeroMax` | as `\SkyResQuarterShiftHzero<Mean|Min|Max>` with pixels twice as wide as the production ones (nside 16: stage X's `known_population/both_catalogs/complete/equal_populations/realization_NNN_nside16_s32000_inj6`, NNN = 100, 101, 102, 103, 105, finished 29 Nov) minus the nside-32 partner; signed, two decimals (-0.57, -1.92, 0.27) |
+
+Done 30 Nov: `scripts/skyres.py` (`SEQ`, `SEQ_WORD`), the audit's S14 loop, `tests/results/skyres_sequence.json` regenerated (block KnownBoth,
+nside 16, `paired_to_nside32`). Used in the Validation's pixel paragraph (one sentence after the quarter-size result).

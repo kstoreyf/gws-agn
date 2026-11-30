@@ -4122,7 +4122,7 @@ def audit_revision(mac, doc):
     seq = _jr(SEQ_JSON)["analyses"]["KnownBoth"]["nsides"]
     bad, out = [], []
     base = "known_population/both_catalogs/complete/equal_populations/realization_{R:03d}"
-    for tag, ns in (("Half", 64), ("Quarter", 128)):
+    for tag, ns in (("Half", 64), ("Quarter", 128), ("Double", 16)):
         names = [f"SkyRes{tag}ShiftHzero{s}" for s in ("Mean", "Min", "Max")]
         if any(n not in mac for n in names):
             bad.append(f"{tag}: missing macros")
@@ -4156,7 +4156,7 @@ def audit_revision(mac, doc):
         if (a["value"], a["render"], a["class"]) != (b["value"], b["render"], b["class"]):
             bad.append("SkyResHalfShiftHzeroMean differs from SkyResMCMeanShiftHzero")
     check(not bad, f"S14 the pixel-size sequence on the five realizations at 32000 samples and six injection sets (own parser of RUNLIST.yaml: stage X, "
-                   f"--nside 64 / 128 against no --nside, --nsamp 32000; the summaries' H0 medians; analysis_16 skyres_sequence.json "
+                   f"--nside 64 / 128 / 16 against no --nside, --nsamp 32000; the summaries' H0 medians; analysis_16 skyres_sequence.json "
                    f"paired_to_nside32): {'; '.join(out)}; SkyResHalfShiftHzeroMean = SkyResMCMeanShiftHzero"
                    + (f"; FAIL: {'; '.join(bad[:6])}" if bad else ""))
     audit_revision_l1(mac, doc, specs, fin)

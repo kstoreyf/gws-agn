@@ -1,4 +1,4 @@
-# Checkpoint, 29 Nov 2026, 13:30 UTC (read this first after a context clear)
+# Checkpoint, 30 Nov 2026, 08:10 UTC (read this first after a context clear)
 
 You are the Fable session that owns the gws-agn project (owner handover of 16 Nov 2026: full
 technical and creative freedom; Fable agents write and review, Opus agents code and submit jobs,
@@ -6,7 +6,71 @@ you orchestrate and check). The memory files `gw-agn-paper-prd.md`,
 `gw-agn-ownership-handover.md`, `writer-briefs-must-follow-style-skill.md` hold the owner's words;
 this file holds the working state.
 
-## STATE 29 Nov 13:30 UTC: COMPLETE RESUME BLOCK (read this one; every block below it is history or detail)
+## STATE 30 Nov 08:10 UTC: COMPLETE RESUME BLOCK (read this one; every block below it is history or detail)
+THE SESSION WAS RESTARTED by the owner at 07:40 UTC 30 Nov ("resume from the checkpoint") inside a NEW holder job:
+Slurm job 1750262 (`miko-darksirens`, MIKO), which ENDS 07:34 UTC 7 Dec. Never cancel it. Watchers die with the
+session; the GPU lanes do not.
+- GIT: GitHub = c76633a (pushed 29 Nov). Local is ahead by the checkpoint commits of 29 and 30 Nov and by the commit
+  that carries this file (the pixel sequence with the coarser pixels; the citations). NOT PUSHED: ask the owner at the
+  next PDF (group A), not before; nothing here is worth a draft of its own.
+- PAPER (`working/paper_prd`), refresh 08:00 UTC 30 Nov exit 0: audit 103 of 103; figures 515 with 0 mismatches; 20 pp;
+  231 of 238 result macros of the text real (the seven left are ObsHost's); tectonic: 0 errors, 0 undefined, 0 overfull;
+  14 `% EXPECTED` tags left. No new PDF was sent (last sent: `..._2026-11-29b.pdf`).
+  DONE 30 Nov (item 1 of the old list, and two points of REVIEW_3):
+  * THE PIXEL SEQUENCE HAS THE COARSER PIXELS: `tests/results/skyres_sequence.json` regenerated (git-ignored; 30 s on
+    CPU: `JAX_PLATFORMS=cpu CUDA_VISIBLE_DEVICES= $PY tests/skyres_sequence.py`); `skyres.SEQ` has `"Double": 16`;
+    the audit's S14 loop too; macros `\SkyResDoubleShiftHzero<Mean|Min|Max>` = -0.57 [-1.92, 0.27] (equal to my own
+    reading of the five summaries: +0.27, -0.87, -1.92, -0.37, +0.05); `notes/MACRO_REQUESTS.md` Sec. N. Validation,
+    after the quarter-size result: "With pixels twice as wide they give ... : on average the median rises as the pixels
+    shrink, and it levels off once they are half as wide as ours." FOR THE RECORD, combined over the five at 32,000
+    samples and six injection sets (not in the paper): nside 16: 67.72 [66.79, 68.68], input at 2%; 32: 68.22 (62%);
+    64: 68.74 (96%); 128: 68.58 (87%); variance of ln L from the posterior samples 0.53, 0.67, 1.26, 3.37.
+  * CITATIONS (each read at the source; `notes/CITATION_CHECKS.md`, entry of 30 Nov): `DES:2025key` (the Year 6
+    photometric data set) for "the galaxies of the Dark Energy Survey"; the Introduction's third paragraph now says that
+    several dark siren analyses take the mass distribution of the mergers as given (`Finke:2021aom`, `Palmese:2021mjm`,
+    `LIGOScientific:2021aug`, the last also for "their H0 depends on it"): REVIEW_3's referee question 12;
+    `KAGRA:2013rdx` is the 2020 edition (Living Rev. Rel. 23, 3). STILL OPEN of the writer's literature sentences:
+    Quaia's redshift errors.
+- RUNS (07:50 UTC 30 Nov; none failed; 7 tasks to do on each lane): lane 1 job 1594437 (successor 1731536) is in the
+  eight-parameter run of realization 108 (18.7 h of about 30.7 done), then 110, then stage 5's eight-parameter runs on
+  100, 102, 105, 107, 109; lane 2 job 1592931 (successor 1654849; its limit is 04:35 UTC 1 Dec, the successor carries
+  on) is in 107 (18.4 h done), then 109, then stage 5 on 101, 103, 106, 108, 110. Realization 106 is DONE: H0 69.11
+  [67.47, 70.58], f_AGN 0.310 [0.238, 0.386]. EXPECTED: 107 and 108 about 20:00 UTC 30 Nov; GROUP A COMPLETE about
+  03:00 UTC 2 Dec; stage 5 eight-parameter: first five about 7 Dec, ten about 10 Dec. `ls` prints LOCAL time (UTC - 5)
+  on this machine; `attempts.json` is in UTC.
+  WATCHER `bn4ta098o` (armed 07:50 UTC 30 Nov, a shell loop held by the session): the four summaries
+  `host_dependent_populations/both_catalogs/complete/host_dependent/realization_1{07,08,09,10}_unif_then_rslice/
+  summary.json`, or an `"outcome": "error"` in their `attempts.json`, or no `agn-prod-l*` job in the queue, or 12:00 UTC
+  3 Dec. If the session was restarted since, it is dead: check `launch.py --lanes 2 status` and re-arm.
+- DO NEXT, IN ORDER:
+  1. GROUP A (about 2 Dec): HDHost to ten. The edit is three lines and two commands, NO AGENT (`notes/
+     MACRO_REQUESTS.md` Sec. J, bullet `HDHost`: `build_values.STAGE_V_KEY_RUNS["HDHost"]["realizations"]`,
+     `audit_values._own_hd_stage_v` default `reals`, `_HD_V8_LATER = ()`; then `production.py --write-map`, then the
+     refresh in the background, 13 min). Before quoting: each new run's two-part agreement and its H0 marginal
+     (`summary.json` blocks `parts`, `convergence`). Then re-read with the rendered numbers: Sec. IV E's third
+     paragraph and precision paragraph (the common realizations become ten by themselves), the abstract, the
+     Conclusions (the two spin levels: still outside over ten?), the Validation's "Two inputs lie outside", Fig. 7's
+     caption ("on the edge"), main.tex's comment "five each". Commit, PDF `..._2026-12-0Xa.pdf`, ask for a push.
+  2. STAGE 5 EIGHT-PARAMETER (first five about 7 Dec, ten about 10 Dec): ObsHost real, then to ten (Sec. J, bullet
+     `ObsHost`); Sec. IV F's last paragraph, Fig. 8 (draw on common realizations as Fig. 7), Table III, abstract.
+     NOTE the holder job ends 07:34 UTC 7 Dec: the owner restarts the session about then.
+  3. THEN the layout pass (split of Fig. 3 deferred from REVIEW_3 S8; floats; line styles in the captions of Figs. 2,
+     6, 7, 8, 10), a short independent Fable check of the sections that changed after REVIEW_3, the build gates, the
+     reference list, and ONE question to the owner with funding and the availability statement together (their
+     instruction of 26 Nov).
+- OPEN, KNOWN, NOT BLOCKING: REVIEW_3's referee questions without new runs (5, 6, 8, 11, 16); Quaia's redshift
+  errors (a sentence without a source); a residual of 0.4 to 0.6 nat per realization in the no-catalog likelihood
+  after the correction (about one sigma); the sigma_G dependence of the correction in the observed-like runs (up to
+  0.3 nat; H0 by +0.03); `\MockzInjMax` prints 1.00 for 0.9975.
+- USAGE (owner hit the limit on 26 Nov): Opus agents only for code, as a Workflow when more than one is needed ("Use
+  an opus workflow. Only opus. You check."); no agent for what a few commands do; check every agent's key number by
+  another route before using it. Reference checks by `curl` on the arXiv, INSPIRE and Crossref APIs, not by an agent
+  (memory `reference-checks-by-curl-not-agent`: one web-fetch agent used 206k tokens for four papers on 30 Nov).
+- THE RULE ON THE GPUs STANDS: hold or cancel the `agn-prod-l*` jobs only on the OWNER'S own word; never touch another
+  session's jobs (the queue of this account holds many: `flow-*`, `s3p*`, `backpop-*`, `pairdiag-*`). This project
+  runs on RITA-GPU only; nothing on Jetstream2.
+
+## (history, superseded by the block above) STATE 29 Nov 13:30 UTC (was: COMPLETE RESUME BLOCK)
 THE SESSION'S SLURM JOB (1494715, MIKO) ENDS 16:56 UTC 30 Nov. After that the owner restarts the session
 and says "resume from the latest checkpoint". No watcher and no agent is running; the GPU lanes run on.
 - RELAYED BY THE darksirens SESSION (30 Nov 07:25 UTC, CORRECTED BY IT 07:35 UTC; a peer's relay, not the

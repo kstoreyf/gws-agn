@@ -103,7 +103,8 @@ distribution, which the detectors see redshifted
 \cite{Farr:2019twy,Ezquiaga:2022zkx,Mastrogiovanni:2021wsd};
 the two are now combined in one likelihood
 \cite{Mastrogiovanni:2023emh,Gray:2023wgj}. With 236 sources
-and the galaxies of the Dark Energy Survey, the LIGO--Virgo--KAGRA analysis
+and the galaxies of the Dark Energy Survey \cite{DES:2025key}, the
+LIGO--Virgo--KAGRA analysis
 of the fifth Gravitational-Wave Transient Catalog finds
 $H_0=71.7^{+17.7}_{-11.4}\,\kms$ (90\% interval, including the counterpart of
 GW170817) \cite{LIGOScientific:2026uyd}. Its hosts are one class, galaxies,
@@ -137,7 +138,10 @@ Each of these analyses fixes what another infers. The spatial searches hold
 the cosmology fixed and compare the AGN with a background of mergers that
 does not cluster \cite{Veronesi:2024tef,Zhu:2025rdv,Pouw:2026lar}. The dark
 siren analyses
-place every merger in a galaxy. The population studies leave positions out,
+place every merger in a galaxy, and several take the mass distribution of
+the mergers as given
+\cite{Finke:2021aom,Palmese:2021mjm,LIGOScientific:2021aug}, although their
+$H_0$ depends on it \cite{LIGOScientific:2021aug}. The population studies leave positions out,
 or bring them in only for mergers already identified as hierarchical
 \cite{Moncrieff:2025xle}. Yet galaxies and
 AGN trace the same large-scale structure, and if AGN-hosted mergers are
@@ -1455,7 +1459,11 @@ rises in each, by \SkyResMCMeanShiftHzero{} [\SkyResHalfShiftHzeroMin,
 \SkyResHalfShiftHzeroMax]$\,\kms$ in the mean. It does not go on growing: at
 a quarter of the pixel size, where the sums are noisier still, the same
 realizations give \SkyResQuarterShiftHzeroMean{}
-[\SkyResQuarterShiftHzeroMin, \SkyResQuarterShiftHzeroMax]. The median of
+[\SkyResQuarterShiftHzeroMin, \SkyResQuarterShiftHzeroMax]. With pixels
+twice as wide they give \SkyResDoubleShiftHzeroMean{}
+[\SkyResDoubleShiftHzeroMin, \SkyResDoubleShiftHzeroMax]: on average the
+median rises as the pixels shrink, and it levels off once they are half as
+wide as ours. The median of
 $\fagn$ moves by \SkyResAllMeanShiftfAGN{} on average over the \NrealKnown{}
 realizations. The shift of
 $H_0$ has no common sign across sets of mergers: with half of the mergers

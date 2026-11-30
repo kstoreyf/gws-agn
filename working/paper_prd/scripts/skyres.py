@@ -797,9 +797,12 @@ def build_sets(add, reg=None):
 # median at half the production pixel size (nside 64: mc_pair's own run) and at a quarter of it (nside 128: stage X's
 # realization_NNN_nside128_s32000_inj6, analysis_16 make_runlist build_checks (e)) minus that at the production pixel size (nside 32:
 # mc_pair's partner .../realization_NNN_s32000_inj6). Reference computation: analysis_16 tests/skyres_sequence.py (its block KnownBoth).
+# 30 Nov: the sequence also holds twice the production pixel size ("Double", nside 16: stage X's realization_NNN_nside16_s32000_inj6,
+# finished 29 Nov), the same difference to the nside-32 partner.
 # The runs are read from RUNLIST.yaml by name (not through the map, whose 'sky_resolution' block predates them), checked as mc_pair's.
-SEQ = {"Half": 64, "Quarter": 128}
-SEQ_WORD = {"Half": "half as wide (nside 64 against 32)", "Quarter": "a quarter as wide (nside 128 against 32)"}
+SEQ = {"Half": 64, "Quarter": 128, "Double": 16}                         # "Half" first (the red values of the others start from it)
+SEQ_WORD = {"Half": "half as wide (nside 64 against 32)", "Quarter": "a quarter as wide (nside 128 against 32)",
+            "Double": "twice as wide (nside 16 against 32)"}
 SEQ_RUN = PARTNER + "_nside{N}" + f"_s{MC_NSAMP}_inj{MC_SETS}"
 
 
@@ -844,11 +847,11 @@ def evaluate_sequence(tag):
 
 
 def build_sequence(add, reg):
-    """26 Nov: SkyRes<Half|Quarter>ShiftHzero<Mean|Min|Max>, the mean, smallest and largest over REALIZATIONS of the change of the H0
-    median at half (a quarter of) the production pixel size, signed, two decimals (as SkyResMCMeanShiftHzero). SkyResHalfShiftHzeroMean
+    """26 Nov (Double: 30 Nov): SkyRes<Half|Quarter|Double>ShiftHzero<Mean|Min|Max>, the mean, smallest and largest over REALIZATIONS of the
+    change of the H0 median at half (a quarter of, twice) the production pixel size, signed, two decimals (as SkyResMCMeanShiftHzero). SkyResHalfShiftHzeroMean
     prints exactly SkyResMCMeanShiftHzero (mc_pair's mean: the same runs and differences) and is defined as that macro. Black when every
-    summary of the five pairs exists; red: Half, mc_pair's mean (red or not) for all three; Quarter, the Half values (no further change),
-    else 0."""
+    summary of the five pairs exists; red: Half, mc_pair's mean (red or not) for all three; Quarter and Double, the Half values (no
+    further change), else 0."""
     import numpy as np
     look = {r["name"]: r for r in reg}
     vals = {}
@@ -963,8 +966,10 @@ is black when both its summaries exist.
   read from RUNLIST.yaml by name and checked as `mc_pair`. **`\\SkyResHalfShiftHzeroMean`**, **`...Min`**, **`...Max`**: the mean,
   smallest and largest over the five at half the pixel size, signed, two decimals; the mean is `\\SkyResMCMeanShiftHzero` (the same
   runs and differences) and is defined as that macro. **`\\SkyResQuarterShiftHzeroMean`**, **`...Min`**, **`...Max`**: the same at a
-  quarter of the pixel size. Black when every summary of the five pairs exists. Red: Half, `\\SkyResMCMeanShiftHzero`'s value for all
-  three; Quarter, the Half values (no further change), else 0. Reference computation: analysis_16 `tests/skyres_sequence.py`
+  quarter of the pixel size. **`\\SkyResDoubleShiftHzeroMean`**, **`...Min`**, **`...Max`** (30 Nov): the same at twice the pixel size
+  (nside 16, stage X's `.../realization_NNN_nside16_s32000_inj6`). Black when every summary of the five pairs exists. Red: Half,
+  `\\SkyResMCMeanShiftHzero`'s value for all three; Quarter and Double, the Half values (no further change), else 0. Reference
+  computation: analysis_16 `tests/skyres_sequence.py`
   (`tests/results/skyres_sequence.json`, block KnownBoth, `paired_to_nside32`).
 """
 
