@@ -142,3 +142,19 @@ underscore in the DOI of `Vitale:2020aaz` is escaped. Nothing else differs.
     neighbors model trained on SDSS; on the G < 20.0 sample "only 6% (10%) catastrophic errors with |Delta z/(1+z)| > 0.2 (0.1)"; the
     catalog comes with "rigorous selection function models". The simulated catalogs have Gaussian errors of 0.003 (1+z) and one flux
     limit for both classes, so the sentence holds as written; no number was added to it.
+- 2026-12-01: THE REFERENCE LIST AGAINST THE RECORDS (new script `scripts/check_references.py`; it edits nothing and can be run again
+  before the paper is sent: `python scripts/check_references.py --cache <dir> --out <report>`). The 62 entries that `main.tex` cites
+  were compared with their INSPIRE records (fetched by arXiv number, else DOI, else texkey; requests carry nothing else): journal,
+  volume, first page or article number, year, DOI, arXiv number, first author, number of authors, title. Both sides had a journal,
+  volume and page for 52 entries, a title and authors for 59. Result: 57 agree in every field compared. The other five:
+  - `Hesterberg:1995`, `Owen:2000` (statistics journals, not in INSPIRE): agree with Crossref (Technometrics 37, 185-194 (1995);
+    J. Am. Stat. Assoc. 95, 135-143 (2000); authors and titles as in the entries).
+  - `Tessore:2023zyk`: INSPIRE gives no journal; Crossref gives The Open Journal of Astrophysics, volume 6 (2023), no page, as the
+    entry has it since 17 Nov.
+  - `Astropy:2022ucr`: the entry's author is "Astropy Collaboration" where INSPIRE lists the first author by name; kept (the
+    project's own citation form).
+  - `Bradbury:2018JAX`: software, no record; kept as copied on 18 Nov.
+  The six cited preprints (`Barbieri:2026fdy`, `Bartos:2026xlt`, `Cross-Parkin:2026pua`, `Kumar:2026bqt`, `LIGOScientific:2026uyd`,
+  `Pouw:2026lar`) carry no journal reference and no DOI in the arXiv API on this date, and none in INSPIRE: they stay preprints.
+  Ask again when the paper is sent. The checker was tested on a deliberately wrong entry (volume, page, year and title of
+  `Planck:2015fie` changed: four differences reported). `refs.bib` holds 38 entries that the text does not cite; BibTeX leaves them out.

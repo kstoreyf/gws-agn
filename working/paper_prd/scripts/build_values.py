@@ -3759,7 +3759,7 @@ REV_DEFINITIONS = """## Definitions of the macros added on 26 Nov (revision afte
   `\\MCMixedfMed<TwoK|ThirtyTwoK>` are the same redraws' medians without it (each scan's uncorrected summary). `\\MockfAGNHalf`: the
   input f_AGN of the sets with half of the mergers hosted by AGN (`events_meta_fagn0p50_corepop.json`, planted_f_agn).
   `\\MockzInjMax`: the largest redshift at the input H0 of a detected injection of the reference realization's production injection set
-  (KnownBoth's realization A, `injections_targeted.h5`), two decimals. `\\MockNInjDet`: the number of its detected injections (thin spaces
+  (KnownBoth's realization A, `injections_targeted.h5`), three decimals. `\\MockNInjDet`: the number of its detected injections (thin spaces
   between groups of digits); `\\MockNInjBeyondZmaxHundred`: how many of them lie beyond z_max = `\\NormZmaxProd` when their luminosity
   distances are converted at H0 = 100 (a word). The quarter-pixel range is `\\SkyResQuarterShiftHzero<Min|Max>` above.
 - **notes/MACRO_REQUESTS.md L2.** `\\HDSingleHzeroOutsideLo`, `...Hi` are now the realizations of key HDSingle with the lowest and the highest
@@ -4076,7 +4076,7 @@ def build_revision_l1(specs, K, v, CLS, PRD_):
     add("MockfAGNHalf", "plain", fnum(fh, 2), fh, "", "input f_AGN of the sets with half of the mergers hosted by AGN (design value; as MockfAGNTenth)",
         {"file": rel(ph_), "key": "planted_f_agn"}, "mock,validation")
     # the reference realization's production injection set (KnownBoth's realization A): its detected injections, the most distant at the input
-    # H0 (MockzInjMax, two decimals), their number, and how many lie beyond the end of the redshift grid (ZMAX_PROD) at H0 = 100, the upper edge
+    # H0 (MockzInjMax, three decimals), their number, and how many lie beyond the end of the redshift grid (ZMAX_PROD) at H0 = 100, the upper edge
     # of the prior (luminosity distances converted by z_of_dl, flat LCDM with the mocks' Om0)
     sA = run_summary(PRD_.key_dir(specs["KnownBoth"], specs["KnownBoth"]["realization_A"]))
     pinj = Path(sA["injections_file"])
@@ -4089,8 +4089,8 @@ def build_revision_l1(specs, K, v, CLS, PRD_):
     srcI = {"file": rel(pinj), "computation": "the file holds the detected injections only (attrs n_detected = their number); dL converted to z by "
                                               "build_values.z_of_dl (flat LCDM, Om0 of the mocks)"}
     zmx = float(zin.max())
-    add("MockzInjMax", "plain", fnum(zmx, 2), zmx, "", f"largest redshift, at the input H0 = {IN['H0']:g}, of a detected injection of the reference "
-        f"realization's production injection set ({pinj.name}, the set of key KnownBoth's realization A), two decimals", srcI, "mock,appendixA")
+    add("MockzInjMax", "plain", fnum(zmx, 3), zmx, "", f"largest redshift, at the input H0 = {IN['H0']:g}, of a detected injection of the reference "
+        f"realization's production injection set ({pinj.name}, the set of key KnownBoth's realization A), three decimals (it lies just inside the catalogs' depth, which two decimals would hide)", srcI, "mock,appendixA")
     add("MockNInjDet", "plain", f"{len(dl):,}".replace(",", "\\,"), len(dl), "injections", f"number of detected injections in the reference "
         f"realization's production injection set ({pinj.name}), printed with thin spaces between groups of three digits", srcI, "mock,appendixA")
     nb = int(np.sum(z100 > ZMAX_PROD))

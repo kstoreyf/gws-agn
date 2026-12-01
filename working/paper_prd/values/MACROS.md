@@ -411,7 +411,7 @@ is black when both its summaries exist.
   `\MCMixedfMed<TwoK|ThirtyTwoK>` are the same redraws' medians without it (each scan's uncorrected summary). `\MockfAGNHalf`: the
   input f_AGN of the sets with half of the mergers hosted by AGN (`events_meta_fagn0p50_corepop.json`, planted_f_agn).
   `\MockzInjMax`: the largest redshift at the input H0 of a detected injection of the reference realization's production injection set
-  (KnownBoth's realization A, `injections_targeted.h5`), two decimals. `\MockNInjDet`: the number of its detected injections (thin spaces
+  (KnownBoth's realization A, `injections_targeted.h5`), three decimals. `\MockNInjDet`: the number of its detected injections (thin spaces
   between groups of digits); `\MockNInjBeyondZmaxHundred`: how many of them lie beyond z_max = `\NormZmaxProd` when their luminosity
   distances are converted at H0 = 100 (a word). The quarter-pixel range is `\SkyResQuarterShiftHzero<Min|Max>` above.
 - **notes/MACRO_REQUESTS.md L2.** `\HDSingleHzeroOutsideLo`, `...Hi` are now the realizations of key HDSingle with the lowest and the highest
@@ -2998,7 +2998,7 @@ these keys keeps its name and prints the corrected value.
 | `\MCMixedfMedCorrTwoK` | mean over redraws of the posterior median of f_AGN at 2000 samples per event WITH the Monte Carlo correction of Eq. (A2) (sigma_i^2/2 per merger; Analysis 14's bias-corrected posterior, which also carries -N/(2 N_eff) of the selection term, as every production run), mixed set (input f_AGN 0.30, seed 100); MCMixedfMedTwoK is the same without it | $0.277$ | plain | appendixA,item4 |
 | `\MCMixedfMedCorrThirtyTwoK` | mean over redraws of the posterior median of f_AGN at 32000 samples per event WITH the Monte Carlo correction of Eq. (A2) (sigma_i^2/2 per merger; Analysis 14's bias-corrected posterior, which also carries -N/(2 N_eff) of the selection term, as every production run), mixed set (input f_AGN 0.30, seed 100); MCMixedfMedThirtyTwoK is the same without it | $0.278$ | plain | appendixA,item4 |
 | `\MockfAGNHalf` | input f_AGN of the sets with half of the mergers hosted by AGN (design value; as MockfAGNTenth) | $0.50$ | plain | mock,validation |
-| `\MockzInjMax` | largest redshift, at the input H0 = 67.74, of a detected injection of the reference realization's production injection set (injections_targeted.h5, the set of key KnownBoth's realization A), two decimals | $1.00$ | plain | mock,appendixA |
+| `\MockzInjMax` | largest redshift, at the input H0 = 67.74, of a detected injection of the reference realization's production injection set (injections_targeted.h5, the set of key KnownBoth's realization A), three decimals (it lies just inside the catalogs' depth, which two decimals would hide) | $0.997$ | plain | mock,appendixA |
 | `\MockNInjDet` | number of detected injections in the reference realization's production injection set (injections_targeted.h5), printed with thin spaces between groups of three digits | $2\,205\,380$ | plain | mock,appendixA |
 | `\MockNInjBeyondZmaxHundred` | number of the detected injections of that set that lie beyond the end of the redshift grid, z_max = 1.1 (NormZmaxProd), when their luminosity distances are converted at H0 = 100, the upper edge of the H0 prior (a word below 21) | $nine$ | plain | mock,appendixA |
 | `\MockzInner` | redshift z1 below which the mock catalogs' dN/dz falls linearly to zero (W = z/z1; the second GLASS shell edge), two significant figures | $0.046$ | plain | mock,redshift_law |

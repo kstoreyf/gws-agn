@@ -1956,7 +1956,7 @@
 \newcommand{\MCMixedfMedCorrThirtyTwoK}{0.278}  % mean over redraws of the posterior median of f_AGN at 32000 samples per event WITH the Monte Carlo correction of Eq. (A2) (sigma_i^2/2 per merger; Analysis 14's bias-corrected posterior, which also carries -N/(2 N_eff) of the selection term, as every production run), mixed set (input f_AGN 0.30, seed 100); MCMixedfMedThirtyTwoK is the same without it
 %% mock
 \newcommand{\MockfAGNHalf}{0.50}  % input f_AGN of the sets with half of the mergers hosted by AGN (design value; as MockfAGNTenth)
-\newcommand{\MockzInjMax}{1.00}  % largest redshift, at the input H0 = 67.74, of a detected injection of the reference realization's production injection set (injections_targeted.h5, the set of key KnownBoth's realization A), two decimals
+\newcommand{\MockzInjMax}{0.997}  % largest redshift, at the input H0 = 67.74, of a detected injection of the reference realization's production injection set (injections_targeted.h5, the set of key KnownBoth's realization A), three decimals (it lies just inside the catalogs' depth, which two decimals would hide)
 \newcommand{\MockNInjDet}{2\,205\,380}  % number of detected injections in the reference realization's production injection set (injections_targeted.h5), printed with thin spaces between groups of three digits
 \newcommand{\MockNInjBeyondZmaxHundred}{nine}  % number of the detected injections of that set that lie beyond the end of the redshift grid, z_max = 1.1 (NormZmaxProd), when their luminosity distances are converted at H0 = 100, the upper edge of the H0 prior (a word below 21)
 \newcommand{\MockzInner}{0.046}  % redshift z1 below which the mock catalogs' dN/dz falls linearly to zero (W = z/z1; the second GLASS shell edge), two significant figures

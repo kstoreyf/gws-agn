@@ -4229,7 +4229,7 @@ def audit_revision_l1(mac, doc, specs, fin):
     zmx = brentq(lambda z: dlz(z, B.IN["H0"]) - dl.max(), 0.0, 5.0)
     dl_edge = dlz(B.ZMAX_PROD, 100.0)
     nb = int(np.sum(dl > dl_edge))
-    if abs(val("MockzInjMax") - zmx) > 1e-5 or mac["MockzInjMax"]["render"] != f"{zmx:.2f}":
+    if abs(val("MockzInjMax") - zmx) > 1e-5 or mac["MockzInjMax"]["render"] != f"{zmx:.3f}":
         bad.append(f"MockzInjMax {mac['MockzInjMax']['render']} vs own {zmx:.5f}")
     if val("MockNInjDet") != len(dl) or mac["MockNInjDet"]["render"].replace("\\,", "") != str(len(dl)):
         bad.append(f"MockNInjDet {mac['MockNInjDet']['render']} vs {len(dl)}")

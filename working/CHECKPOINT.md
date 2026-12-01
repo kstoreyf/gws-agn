@@ -1,4 +1,4 @@
-# Checkpoint, 1 Dec 2026, 09:00 UTC (read this first after a context clear)
+# Checkpoint, 1 Dec 2026, 09:45 UTC (read this first after a context clear)
 
 You are the Fable session that owns the gws-agn project (owner handover of 16 Nov 2026: full
 technical and creative freedom; Fable agents write and review, Opus agents code and submit jobs,
@@ -11,6 +11,11 @@ WHY THIS BLOCK: relayed by the darksirens session at 08:50 UTC 1 Dec as the owne
 owner's own word to me): the owner logs out and in again, clears every session, and continues this one from its
 checkpoint. Everything needed is here. After the restart: NO watcher and NO agent is alive (they die with the
 session); the GPU lanes run on by themselves.
+RESTARTED 08:55 UTC 1 Dec by the owner ("continue from the checkpoint, different org [my work]"): the session now runs
+under the owner's WORK organization, in the same holder job 1750262. What that changes, as far as seen: the tool
+SendUserFile does not exist here; a PDF goes to the owner with `mcp__shared-files__share` (a link served by their
+Jupyter server; give the link on a line of its own). The usage rules below stay as they are until the owner says
+otherwise (my reading: a new organization may have other limits, and nothing was said about them).
 
 ### What is running, and where
 - ONLY the two GPU lanes of Analysis 16 on partition RITA-GPU (node rita, two A100). Nothing on Jetstream2, no CPU
@@ -32,7 +37,8 @@ session); the GPU lanes run on by themselves.
 - THE RULE: hold or cancel the `agn-prod-l*` jobs only on the OWNER'S own word; never touch another session's jobs
   (this account's queue holds many: `flow-*`, `s3p*`, `backpop-*`, `pairdiag-*`).
 
-### The watcher to re-arm (one command; Bash with `run_in_background`, a long timeout)
+### The watcher (ARMED 08:59 UTC 1 Dec: task `b2kbx67ne`, group A, limit 12:00 UTC 3 Dec; it dies with the session)
+To re-arm after another restart (one command; Bash with `run_in_background`, timeout 259200000):
 New tracked script `scripts/watch_summaries.sh "<limit, UTC>" <run> ...` (tested 1 Dec): exits on all summaries, an
 `"outcome": "error"`, no lane job in the queue, or the time limit. For group A, from the analysis-16 directory:
 ```
@@ -54,13 +60,29 @@ and a limit of about `2026-12-08 12:00`.
   Inputs: H0 67.74, dmu_G +5, dmu_chi +0.10. All three hold H0, dmu_G and dmu_chi inside their 90% intervals.
   NOT in the paper yet: key HDHost stays at five realizations until 109 and 110 exist (it turns red otherwise).
   109: 7.5 GPU-h done at 03:53 UTC 1 Dec (ln Z still moving by 26); 110: running since 18:43 UTC 30 Nov.
-- Nothing else changed: the paper is as committed in 9ea4868 (30 Nov), described in the 30 Nov block below.
+- THE THREE FINISHED RUNS ARE LOOKED AT (1 Dec 09:10 UTC; 109 and 110 remain): 106, 107, 108 have a single H0 mode,
+  no parameter with more than 0.5% of its mass within 2% of a prior edge, n_eff about 1400; insertion test p = 0.037,
+  0.94, 0.25 over the whole run (no block of 25 below 0.01), bound volume above the contour volume throughout. The
+  same holds for 100 to 105. NEW tracked script for this look: `tests/marginal_edge_check.py <run> ...` (analysis 16).
+  Posterior mass below the input in single runs, for the re-read: 108 has mu_G at 97% and sigma_chi at 2%; 107 has
+  sigma_G at 94%; 106 has H0 at 8%; 100 has dmu_chi at 0% and sigma_chi at 99%; 103 has H0 at 1%.
+- THE REFERENCE LIST GATE IS DONE (1 Dec; `paper_prd/notes/CITATION_CHECKS.md`, entry of 1 Dec; new script
+  `paper_prd/scripts/check_references.py`): 62 cited entries against INSPIRE, 57 agree in every field, the other five
+  explained (two on Crossref, one journal without page, the Astropy author form, JAX); the six cited 2026 preprints
+  are still preprints. Before the paper is sent: run the script again (one minute) for those six.
+- `\MockzInjMax` prints three decimals (0.997, was 1.00): `build_values.py` and the audit's own check. Appendix A now
+  reads "the catalogs end at z = 1, and the most distant detected injection lies at z = 0.997".
+- BASELINE REFRESH after the restart, 09:35 UTC 1 Dec: exit 0; audit 103 of 103; figures 515 with 0 mismatches; 20 pp;
+  231 of 238 result macros of the text real (the seven left are ObsHost's); tectonic 0 overfull. The only macro that
+  changed is `\MockzInjMax`. Log: scratchpad `refresh_1201a.log`. No PDF sent (nothing new to read).
+- The text of the paper is as committed in 9ea4868 (30 Nov), described in the 30 Nov block below.
 
 ### Git
 - GitHub = c76633a (pushed 29 Nov on the owner's word). Local main is ahead by the commits of 29 Nov (three
   checkpoints), 9ea4868 (the pixel sequence with the coarser pixels, the citations), a7f5a37 (a citation note) and the
-  commit that carries this file (this block and `scripts/watch_summaries.sh`). NOT PUSHED. Working tree clean of
-  tracked changes. Ask for a push with the next PDF, not before.
+  commit f25fdb2 (the restart block and `scripts/watch_summaries.sh`) and the commit of 1 Dec that carries this file
+  (reference check, `\MockzInjMax`, `marginal_edge_check.py`). NOT PUSHED. Working tree clean of tracked changes.
+  Ask for a push with the next PDF, not before.
 
 ### Open decisions waiting on the owner
 - NONE that blocks. Two will be put to the owner later, as multiple choice with the context inside the question:
@@ -77,20 +99,22 @@ and a limit of about `2026-12-08 12:00`.
    (13 min; redirect its output to a file in the scratchpad: it deletes its own log directory on success). Exit 0,
    audit all PASS, figures 0 mismatches. Then `~/bin/tectonic --outdir <scratch> main.tex 2>&1 | grep -ci overfull`.
    BEFORE QUOTING a new run: these runs have ONE nested part (`summary.json` `convergence` is null), so look at
-   `tests/nested_diagnostics.py <run>/nested_1` and at the H0 marginal for a clump at a prior edge.
+   `tests/nested_diagnostics.py <run>/nested_1` and at `tests/marginal_edge_check.py <run>` (H0 marginal, prior
+   edges; 106 to 108 are done, see above: only 109 and 110 are left).
    THEN RE-READ with the rendered numbers: Sec. IV E's third paragraph and precision paragraph (the common
    realizations become ten by themselves), the abstract, the Conclusions (the two spin levels, 95% and 98% over five:
    still outside over ten?), the Validation's "Two inputs lie outside", Fig. 7's caption ("on the edge"), main.tex's
    comment "five each". Commit; PDF copy `dark_sirens_galaxies_and_AGN_draft_2026-12-0Xa.pdf` in the scratchpad, sent
-   with SendUserFile; ask for the push.
+   with `mcp__shared-files__share` (no SendUserFile in the work organization); ask for the push.
 2. STAGE 5 EIGHT-PARAMETER (first five about 7 Dec, all ten about 10 Dec): ObsHost real, then to ten (Sec. J, bullet
    `ObsHost`); Sec. IV F's last paragraph, Fig. 8 (draw on common realizations as Fig. 7), Table III, abstract.
 3. THEN the layout pass (split of Fig. 3, deferred from REVIEW_3 S8; floats; line styles in the captions of Figs. 2,
    6, 7, 8, 10), a short independent Fable check of the sections that changed after REVIEW_3, the build gates, the
-   reference list, and the one question to the owner (funding and availability).
+   reference list (DONE 1 Dec but for a last look at the six preprints), and the one question to the owner (funding
+   and availability).
 - OPEN, KNOWN, NOT BLOCKING: REVIEW_3's referee questions without new runs (5, 6, 8, 11, 16); a residual of 0.4 to
   0.6 nat per realization in the no-catalog likelihood after the correction (about one sigma); the sigma_G dependence
-  of the correction in the observed-like runs (up to 0.3 nat; H0 by +0.03); `\MockzInjMax` prints 1.00 for 0.9975.
+  of the correction in the observed-like runs (up to 0.3 nat; H0 by +0.03).
 - USAGE (owner hit the limit on 26 Nov): Opus agents only for code, as a Workflow when more than one is needed; no
   agent for what a few commands do; check every agent's key number by another route; reference checks by `curl` on
   the arXiv, INSPIRE and Crossref APIs (memory `reference-checks-by-curl-not-agent`).

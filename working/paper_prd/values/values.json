@@ -28466,17 +28466,17 @@
    "class": "plain",
    "render": "39^{+10}_{-9}",
    "value": {
-    "median": 38.74448667482695,
+    "median": 38.744486674826945,
     "ci68": [
      33.13521903046602,
-     44.8891849924807
+     44.889184992480686
     ],
     "ci90": [
-     29.703449577389932,
-     49.22998647773953
+     29.70344957738993,
+     49.22998647773951
     ],
-    "ul90": 46.789709242955894,
-    "level_of_input": 0.49517074902571934
+    "ul90": 46.78970924295588,
+    "level_of_input": 0.49517074902572045
    },
    "units": "",
    "meaning": "merger rate per AGN over merger rate per galaxy, [key FreeTwenty] equal populations; number densities inferred; both catalogs, m < 20, combined over 3 realizations (R = [f/(1-f)] Z_gal/Z_AGN per sample, Z_k = N_k + n_k V_miss,k (h-scaled densities of the sample, missing volume to z = 1.10)) (median and 90% equal-tailed interval)",
@@ -28493,7 +28493,7 @@
   "FreeTwentyRateRatioCombMed": {
    "class": "plain",
    "render": "39",
-   "value": 38.74448667482695,
+   "value": 38.744486674826945,
    "units": "",
    "meaning": "median of merger rate per AGN over merger rate per galaxy, [key FreeTwenty] equal populations; number densities inferred; both catalogs, m < 20, combined over 3 realizations (R = [f/(1-f)] Z_gal/Z_AGN per sample, Z_k = N_k + n_k V_miss,k (h-scaled densities of the sample, missing volume to z = 1.10))",
    "source": {
@@ -28506,7 +28506,7 @@
   "FreeTwentyRateRatioCombLo": {
    "class": "plain",
    "render": "30",
-   "value": 29.703449577389932,
+   "value": 29.70344957738993,
    "units": "",
    "meaning": "lower end of the 90% interval of merger rate per AGN over merger rate per galaxy, [key FreeTwenty] equal populations; number densities inferred; both catalogs, m < 20, combined over 3 realizations (R = [f/(1-f)] Z_gal/Z_AGN per sample, Z_k = N_k + n_k V_miss,k (h-scaled densities of the sample, missing volume to z = 1.10))",
    "source": {
@@ -28519,7 +28519,7 @@
   "FreeTwentyRateRatioCombHi": {
    "class": "plain",
    "render": "49",
-   "value": 49.22998647773953,
+   "value": 49.22998647773951,
    "units": "",
    "meaning": "upper end of the 90% interval of merger rate per AGN over merger rate per galaxy, [key FreeTwenty] equal populations; number densities inferred; both catalogs, m < 20, combined over 3 realizations (R = [f/(1-f)] Z_gal/Z_AGN per sample, Z_k = N_k + n_k V_miss,k (h-scaled densities of the sample, missing volume to z = 1.10))",
    "source": {
@@ -28532,7 +28532,7 @@
   "FreeTwentyRateRatioCombWid": {
    "class": "plain",
    "render": "20",
-   "value": 19.526536900349598,
+   "value": 19.52653690034958,
    "units": "",
    "meaning": "full width of the 90% interval of merger rate per AGN over merger rate per galaxy, [key FreeTwenty] equal populations; number densities inferred; both catalogs, m < 20, combined over 3 realizations (R = [f/(1-f)] Z_gal/Z_AGN per sample, Z_k = N_k + n_k V_miss,k (h-scaled densities of the sample, missing volume to z = 1.10))",
    "source": {
@@ -28545,7 +28545,7 @@
   "FreeTwentyRateRatioCL": {
    "class": "plain",
    "render": "50",
-   "value": 0.49517074902571934,
+   "value": 0.49517074902572045,
    "units": "%",
    "meaning": "two-sided credible level at which the input 42.7788 lies in FreeTwentyRateRatioComb (merger rate per AGN over merger rate per galaxy, [key FreeTwenty] equal populations; number densities inferred; both catalogs, m < 20)",
    "source": {
@@ -62215,10 +62215,10 @@
   },
   "MockzInjMax": {
    "class": "plain",
-   "render": "1.00",
+   "render": "0.997",
    "value": 0.9974779653019175,
    "units": "",
-   "meaning": "largest redshift, at the input H0 = 67.74, of a detected injection of the reference realization's production injection set (injections_targeted.h5, the set of key KnownBoth's realization A), two decimals",
+   "meaning": "largest redshift, at the input H0 = 67.74, of a detected injection of the reference realization's production injection set (injections_targeted.h5, the set of key KnownBoth's realization A), three decimals (it lies just inside the catalogs' depth, which two decimals would hide)",
    "source": {
     "file": "data/seed100/injections/injections_targeted.h5",
     "computation": "the file holds the detected injections only (attrs n_detected = their number); dL converted to z by build_values.z_of_dl (flat LCDM, Om0 of the mocks)"
