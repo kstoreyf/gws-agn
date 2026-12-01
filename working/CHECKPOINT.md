@@ -1,4 +1,4 @@
-# Checkpoint, 30 Nov 2026, 08:10 UTC (read this first after a context clear)
+# Checkpoint, 1 Dec 2026, 09:00 UTC (read this first after a context clear)
 
 You are the Fable session that owns the gws-agn project (owner handover of 16 Nov 2026: full
 technical and creative freedom; Fable agents write and review, Opus agents code and submit jobs,
@@ -6,7 +6,97 @@ you orchestrate and check). The memory files `gw-agn-paper-prd.md`,
 `gw-agn-ownership-handover.md`, `writer-briefs-must-follow-style-skill.md` hold the owner's words;
 this file holds the working state.
 
-## STATE 30 Nov 08:10 UTC: COMPLETE RESUME BLOCK (read this one; every block below it is history or detail)
+## STATE 1 Dec 09:00 UTC: COMPLETE RESTART BLOCK (read this one; every block below it is history or detail)
+WHY THIS BLOCK: relayed by the darksirens session at 08:50 UTC 1 Dec as the owner's request (a peer's relay, not the
+owner's own word to me): the owner logs out and in again, clears every session, and continues this one from its
+checkpoint. Everything needed is here. After the restart: NO watcher and NO agent is alive (they die with the
+session); the GPU lanes run on by themselves.
+
+### What is running, and where
+- ONLY the two GPU lanes of Analysis 16 on partition RITA-GPU (node rita, two A100). Nothing on Jetstream2, no CPU
+  job, no agent. Lane job = `scripts/submit_prod.sbatch` -> `scripts/lane_worker.py` (takes the lane file
+  `runs/_lanes/lane{1,2}.txt` in order) -> `scripts/prod_driver.py` per task; each job stops 15 min before its 48 h
+  limit and its chained successor resumes from `state.save`.
+  * LANE 1: job 1594437 RUNNING (limit 22:27 UTC 1 Dec), successor 1731536 PENDING (afterany). In the
+    eight-parameter run of realization 110 (started 18:43 UTC 30 Nov; a run takes 30 to 31 h: ends about 01:30 UTC
+    2 Dec, with the job change in between). Then stage 5's eight-parameter runs on 100, 102, 105, 107, 109.
+  * LANE 2: job 1654849 RUNNING (started 03:53 UTC 1 Dec), successor 1791428 PENDING. In the eight-parameter run of
+    realization 109 (started 20:22 UTC 30 Nov: ends about 03:00 UTC 2 Dec). Then stage 5 on 101, 103, 106, 108, 110.
+  * 6 tasks to do on each lane, 0 failed (08:53 UTC 1 Dec). Check, from `working/analyses/analysis_16_production_runs`:
+    `PY=/hildafs/home/magana/tmp_ondemand_hildafs_phy230014p_symlink/magana/.conda/envs/jax/bin/python;
+    $PY scripts/launch.py --lanes 2 status` (add `-v` for the list of runs).
+  * If a lane has tasks to do and NO job (running or pending): `$PY scripts/launch.py --lanes 2 stage 5 V8 --dry-run`
+    shows what it would submit; read it, then run without `--dry-run`. Do not submit while a job of that lane exists.
+- THE SESSION ITSELF runs in holder job 1750262 (`miko-darksirens`, MIKO; ends 07:34 UTC 7 Dec) unless the owner
+  starts a new one at the login: `echo $SLURM_JOB_ID; squeue -h -j $SLURM_JOB_ID -o "%i %j %e"`. Never cancel it.
+- THE RULE: hold or cancel the `agn-prod-l*` jobs only on the OWNER'S own word; never touch another session's jobs
+  (this account's queue holds many: `flow-*`, `s3p*`, `backpop-*`, `pairdiag-*`).
+
+### The watcher to re-arm (one command; Bash with `run_in_background`, a long timeout)
+New tracked script `scripts/watch_summaries.sh "<limit, UTC>" <run> ...` (tested 1 Dec): exits on all summaries, an
+`"outcome": "error"`, no lane job in the queue, or the time limit. For group A, from the analysis-16 directory:
+```
+B=host_dependent_populations/both_catalogs/complete/host_dependent
+bash scripts/watch_summaries.sh "2026-12-03 12:00" $B/realization_109_unif_then_rslice $B/realization_110_unif_then_rslice
+```
+(If it answers COMPLETE at once, group A is in: go to "Do next", item 1.) The watcher of this session, `bn4ta098o`
+(four summaries of 107 to 110, same exits), dies at the logout. For stage 5 later, the same script with
+`host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_{100,101,102,103,105}_unif_then_rslice`
+and a limit of about `2026-12-08 12:00`.
+
+### Results since the checkpoint of 30 Nov 08:10 UTC
+- Eight-parameter runs, host-dependent mergers, peak-dominated spectrum (group A), 90% intervals, one nested part each:
+  106: H0 69.11 [67.47, 70.58], f_AGN 0.310 [0.238, 0.386], dmu_G 5.29 [3.10, 7.17], dmu_chi 0.082 [0.046, 0.115]
+  107: H0 69.51 [67.26, 71.54], f_AGN 0.303 [0.230, 0.380], dmu_G 6.10 [4.49, 7.47], dmu_chi 0.099 [0.064, 0.133]
+       (finished 20:22 UTC 30 Nov; ln Z -2933.46 +- 0.37; 30.9 GPU-h)
+  108: H0 68.33 [66.58, 70.18], f_AGN 0.308 [0.236, 0.377], dmu_G 6.64 [4.81, 8.15], dmu_chi 0.099 [0.059, 0.132]
+       (finished 18:43 UTC 30 Nov)
+  Inputs: H0 67.74, dmu_G +5, dmu_chi +0.10. All three hold H0, dmu_G and dmu_chi inside their 90% intervals.
+  NOT in the paper yet: key HDHost stays at five realizations until 109 and 110 exist (it turns red otherwise).
+  109: 7.5 GPU-h done at 03:53 UTC 1 Dec (ln Z still moving by 26); 110: running since 18:43 UTC 30 Nov.
+- Nothing else changed: the paper is as committed in 9ea4868 (30 Nov), described in the 30 Nov block below.
+
+### Git
+- GitHub = c76633a (pushed 29 Nov on the owner's word). Local main is ahead by the commits of 29 Nov (three
+  checkpoints), 9ea4868 (the pixel sequence with the coarser pixels, the citations), a7f5a37 (a citation note) and the
+  commit that carries this file (this block and `scripts/watch_summaries.sh`). NOT PUSHED. Working tree clean of
+  tracked changes. Ask for a push with the next PDF, not before.
+
+### Open decisions waiting on the owner
+- NONE that blocks. Two will be put to the owner later, as multiple choice with the context inside the question:
+  (1) the push, with the next PDF (group A, about 2 Dec); (2) ONE question with the funding sentence and the data
+  and code availability statement together, when the paper is ready to send (their instruction of 26 Nov; do not
+  raise either before).
+
+### Do next, in order
+1. GROUP A COMPLETE (about 03:00 UTC 2 Dec): HDHost to ten. Three edits and two commands, NO AGENT
+   (`paper_prd/notes/MACRO_REQUESTS.md` Sec. J, bullet `HDHost`): `scripts/build_values.py`
+   `STAGE_V_KEY_RUNS["HDHost"]["realizations"]` -> `(100, 101, 102, 103, 105, 106, 107, 108, 109, 110)`;
+   `scripts/audit_values.py` `_own_hd_stage_v` default `reals` the same and `_HD_V8_LATER = ()`; then
+   `$PY scripts/production.py --write-map` in `paper_prd`, then `bash working/refresh_papers.sh` in the background
+   (13 min; redirect its output to a file in the scratchpad: it deletes its own log directory on success). Exit 0,
+   audit all PASS, figures 0 mismatches. Then `~/bin/tectonic --outdir <scratch> main.tex 2>&1 | grep -ci overfull`.
+   BEFORE QUOTING a new run: these runs have ONE nested part (`summary.json` `convergence` is null), so look at
+   `tests/nested_diagnostics.py <run>/nested_1` and at the H0 marginal for a clump at a prior edge.
+   THEN RE-READ with the rendered numbers: Sec. IV E's third paragraph and precision paragraph (the common
+   realizations become ten by themselves), the abstract, the Conclusions (the two spin levels, 95% and 98% over five:
+   still outside over ten?), the Validation's "Two inputs lie outside", Fig. 7's caption ("on the edge"), main.tex's
+   comment "five each". Commit; PDF copy `dark_sirens_galaxies_and_AGN_draft_2026-12-0Xa.pdf` in the scratchpad, sent
+   with SendUserFile; ask for the push.
+2. STAGE 5 EIGHT-PARAMETER (first five about 7 Dec, all ten about 10 Dec): ObsHost real, then to ten (Sec. J, bullet
+   `ObsHost`); Sec. IV F's last paragraph, Fig. 8 (draw on common realizations as Fig. 7), Table III, abstract.
+3. THEN the layout pass (split of Fig. 3, deferred from REVIEW_3 S8; floats; line styles in the captions of Figs. 2,
+   6, 7, 8, 10), a short independent Fable check of the sections that changed after REVIEW_3, the build gates, the
+   reference list, and the one question to the owner (funding and availability).
+- OPEN, KNOWN, NOT BLOCKING: REVIEW_3's referee questions without new runs (5, 6, 8, 11, 16); a residual of 0.4 to
+  0.6 nat per realization in the no-catalog likelihood after the correction (about one sigma); the sigma_G dependence
+  of the correction in the observed-like runs (up to 0.3 nat; H0 by +0.03); `\MockzInjMax` prints 1.00 for 0.9975.
+- USAGE (owner hit the limit on 26 Nov): Opus agents only for code, as a Workflow when more than one is needed; no
+  agent for what a few commands do; check every agent's key number by another route; reference checks by `curl` on
+  the arXiv, INSPIRE and Crossref APIs (memory `reference-checks-by-curl-not-agent`).
+- TIMES: `ls` prints LOCAL time (UTC - 5) on this machine; `attempts.json`, `summary.json` and this file are in UTC.
+
+## (history, superseded by the block above) STATE 30 Nov 08:10 UTC (was: COMPLETE RESUME BLOCK; its paper state still holds)
 THE SESSION WAS RESTARTED by the owner at 07:40 UTC 30 Nov ("resume from the checkpoint") inside a NEW holder job:
 Slurm job 1750262 (`miko-darksirens`, MIKO), which ENDS 07:34 UTC 7 Dec. Never cancel it. Watchers die with the
 session; the GPU lanes do not.
