@@ -236,3 +236,31 @@ Keep the previous version as main_v1.tex and main_v1.pdf before overwriting.
        Figures: Fig. 7 on the common realizations; one colour and one line style per analysis across Figs. 2,
        6, 7, 8, 10; Fig. 1(b) curves labelled by flux limit; Fig. 10 labels; Fig. 5(a) light fills;
        `figures/v1/` moved out of `figures/`.
+
+15. THE HOST-DEPENDENT ANALYSIS ON TEN REALIZATIONS (session owner, 2 Dec 2026; runs of 106 to 110 finished 30 Nov to 2 Dec).
+    a. WHAT CHANGED IN THE RESULT. Combined over ten: H0 67.7 +0.6 -0.5 (input at the 1.4% level; over five 67.9 +0.9 -0.8), f_AGN
+       0.318 +- 0.025 (76%), mass offset 5.2 +0.5 -0.6 (33%), spin offset 0.108 +0.012 -0.013 (69%; over five 0.126, 98%), spin mean of
+       the galaxy class -0.004 +- 0.006 (73%; over five 95%). All eight inputs lie inside their 90% intervals. The two spin inputs that
+       lay outside over five were a fluctuation of the first five. DECISION: every sentence that carried them is rewritten (abstract,
+       Sec. IV E, Fig. 7 caption, Validation, Conclusions); the reference realization keeps its own numbers, its spin offset still with
+       the input below the 90% interval.
+    b. REALIZATION 109. Its eight-parameter posterior is H0 = 63.7 +1.6 -1.2: the input lies 4.7 of its standard deviations above the
+       median. The same mergers give 64.0 with the populations known and 64.2 with the single population (the same posterior samples);
+       redraws with the populations known give 64.7 on average (sd 0.39) at 8000 samples and 65.1 at 32,000. So about 2.6 sd is the
+       draw of the mergers and about one the Monte Carlo sums of this draw. The run itself is sound (one H0 mode, nothing at a prior
+       edge, insertion test p = 0.99). DECISION: Sec. IV E names the lowest and the highest realization of the host-dependent
+       analysis as it does for the single population (new macros, `notes/MACRO_REQUESTS.md` O) and says that the same two lie lowest
+       and highest with the populations known; the Validation's redraw sentence already covers the realization.
+    c. WHAT THE COMBINATIONS GIVE WITHOUT REALIZATION 109 (my computation with the chain's functions, 2 Dec; NOT in the paper):
+       host-dependent 68.2 +0.7 -0.6 (input at the 80% level), populations known 68.1 +- 0.6 (66%), single population 68.6 +- 0.65
+       (97%, outside the 90% interval). The nine others lie 0.3 to 0.9 above the input together. DECISION: not printed. Leaving out
+       the lowest of ten raises the mean of the rest by construction (about half a combined standard deviation for Gaussian draws),
+       the three numbers would have to be given together, and the paper already shows the lowest realization with its interval
+       beside each combined result. Keep these numbers for a referee who asks.
+    d. PRECISION. Single realizations: 90% half-width 1.7 [1.4, 2.1] (host-dependent), 1.6 [1.4, 2.1] (populations known), 1.9
+       [1.5, 2.0] (single population); cost of the single population 1.3 [0.9, 1.8] in mergers. Combined over the ten: 0.57, 0.52,
+       0.61, the same order. DECISION: the sentence that read the smaller contrast of the combined widths as owed to the scatter of
+       the medians (item 14b, written for five) is replaced by one that gives the three combined widths.
+    e. THE COMBINATION OF NESTED RUNS uses the weighted samples from now on (`notes/MACRO_REQUESTS.md` O): the audit caught that the
+       resampled product depended on the kernel where realization 109 meets the others.
+

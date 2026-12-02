@@ -68,9 +68,9 @@ Inferring a single population removes that bias, $H_0=\HDSingleHzeroComb$,
 and returns $\fagn=\HDSinglefAGNComb$, where AGN host \MockHDfDetMean{} of
 the detected mergers.
 One population per host class gives $H_0=\HDHostHzeroComb$ and
-$\fagn=\HDHostfAGNComb$ over \NrealHD{} realizations, a mass offset of
-$\HDHostDmuGComb\msun$ and a spin offset of $\HDHostDmuChiComb$, its input
-at the \HDHostDmuChiCL\% credible level.
+$\fagn=\HDHostfAGNComb$, a mass offset of $\HDHostDmuGComb\msun$ and a spin
+offset of $\HDHostDmuChiComb$, each input inside its 90\% interval.
+% "each input inside": the levels of key HDHost over ten realizations are 1.5 (H0), 76 (f_AGN), 33 (mass offset), 69 (spin offset); the count of realizations is the one given above (\NrealHD = \NrealHDAssumed = \NrealHDSingle = ten since 2 Dec)
 With a mass spectrum like the observed one (\ObsPeakFrac{} of mergers in the
 peak) the assumed population moves $H_0$ by $\ObsAssumedShiftHzero\,\kms$
 instead of \HDAssumedShiftHzero, against a 90\% half-width of \HWPopsThirty{}
@@ -1092,7 +1092,7 @@ A single population with its mass and spin parameters inferred
 Combined over \NrealHDSingle{} realizations it gives
 $H_0=\HDSingleHzeroComb\,\kms$, with the input at the \HDSingleHzeroCL\%
 credible level and inside the 90\% interval.
-% "inside the 90% interval": \HDSingleHzeroCL is 81 over ten realizations; re-read if realizations are added
+% "inside the 90% interval": \HDSingleHzeroCL is 82 over ten realizations; re-read if realizations are added
 What is inferred is the location and the width of the mass peak and of the
 spin distribution; the power law with its mass limits, the fraction of
 mergers in the peak and the mass ratio distribution are common to the two
@@ -1140,7 +1140,7 @@ credible level.
 
 \begin{figure*}[t]
 \figslot{fig6_host_dependent}{2.6in}
-%% Written for the figure as it will be drawn: every curve combined over the common realizations (REVISION_DECISIONS item 14k). "On the edge of the region" in (b) and the closing sentence are to be re-read against the redrawn figure.
+%% Read against the figure drawn over the ten common realizations (2 Dec): in (b) the plus sign lies inside the region, left of and below its center.
 \caption{Mergers with host-dependent populations and the peak-dominated
 spectrum, both catalogs: posteriors combined over the \NrealHDCommon{}
 realizations that carry all three analyses. (a) Posterior density of $H_0$
@@ -1148,9 +1148,8 @@ with the population assumed, with a single population and with
 host-dependent populations, as labeled; the black dashed line is the input.
 (b) Joint posterior of the AGN offsets of the mass peak and of the spin mean
 with host-dependent populations (90\% highest-density region), with no
-offset (black cross) and the input (black plus sign), which lies on the edge
-of the region: the spin offset is recovered high, with its input at the
-\HDHostDmuChiCL\% credible level. (c) Posterior density of $\fagn$ for the
+offset (black cross) and the input (black plus sign), which lies inside the
+region. (c) Posterior density of $\fagn$ for the
 three analyses. Assuming the population of the galaxy-hosted mergers biases
 $H_0$; a single population removes that bias and, like the assumed one,
 returns a fraction above the input.
@@ -1163,10 +1162,10 @@ The host-dependent analysis measures how the two classes differ
 Combined over \NrealHD{} realizations we find $\dmuG=\HDHostDmuGComb\msun$
 for an input of \MockDmuG, with the input at the \HDHostDmuGCL\% credible
 level, and $\dmuchi=\HDHostDmuChiComb$ for an input of \MockDmuChi, at the
-\HDHostDmuChiCL\% level and below the 90\% interval;
-% "below the 90% interval": \HDHostDmuChiCL is 98 over five realizations; re-read if realizations are added
+\HDHostDmuChiCL\% level;
+% \HDHostDmuChiCL is 69 over ten realizations (it was 98, with the input below the 90% interval, over the first five)
 the reference realization alone gives $\HDHostDmuG\msun$ and
-$\HDHostDmuChi$, the second also with its input below the 90\% interval. The
+$\HDHostDmuChi$, the second with its input below the 90\% interval. The
 Bayes factor of the host-dependent analysis against the single-population
 analysis of the same mergers is $\lB=\HDLB$ on the reference realization and
 lies between \HDLBMin{} and \HDLBMax{} over the \NrealHD{} realizations, for
@@ -1174,7 +1173,11 @@ priors uniform on $[\PriorDmuGLo,\PriorDmuGHi]\msun$ in $\dmuG$ and on
 $[\PriorDmuChiLo,\PriorDmuChiHi]$ in $\dmuchi$. The analysis returns the
 input fraction, $\fagn=\HDHostfAGNComb$ with \MockfAGN{} at the
 \HDHostfAGNCL\% credible level, and $H_0=\HDHostHzeroComb\,\kms$ with the
-input at the \HDHostHzeroCL\% level.
+input at the \HDHostHzeroCL\% level. One at a time the realizations scatter
+as they do with the single population: the lowest gives
+$\HDHostHzeroOutsideLo$ and the highest $\HDHostHzeroOutsideHi\,\kms$, and
+with the populations known the same two lie lowest and highest.
+% the lowest is realization 109 and the highest 103 in key HDHost (63.69, 70.59) and in key HDPops (64.03, 70.03); in key HDSingle 109 and 107 (64.19, 70.57; 103 gives 70.55)
 
 In one realization of \MockNev{} mergers the offsets are not paid for in
 $H_0$. The 90\% half-width of $H_0$ is \HWHost{} [\HWHostMin,
@@ -1184,13 +1187,12 @@ square in Fig.~\ref{fig:classes}(a)], against \HWHDPops{} [\HWHDPopsMin,
 \HWHDSingleMax] for the single population, all on the same mergers. The
 single population therefore needs \CostSingleHost{} [\CostSingleHostMin,
 \CostSingleHostMax] times as many mergers for the same half-width. The
-posteriors combined over these realizations show the differences less
-clearly: their 90\% half-widths are \HDHostCommonHzeroCombHalfWid,
+posteriors combined over these realizations order the same way, with 90\%
+half-widths of \HDHostCommonHzeroCombHalfWid,
 \HDPopsCommonHzeroCombHalfWid{} and
-$\HDSingleCommonHzeroCombHalfWid\,\kms$ in the same order. We read this as
-owed to the medians of the realizations, which scatter by more than their
-widths: the width of a product of posteriors is then set by their tails,
-which are heavier for the host-dependent analysis. On the reference
+$\HDSingleCommonHzeroCombHalfWid\,\kms$.
+% "order the same way": single realizations 1.7, 1.6, 1.9 (host-dependent, populations known, single); combined over the ten 0.57, 0.52, 0.61. Over the first five the combined widths were 0.87, 0.78, 0.91 and the text read the smaller contrast as owed to the scatter of the medians
+On the reference
 realization no correlation coefficient of $H_0$ with another parameter
 exceeds \HDHostMaxAbsCorrHzero{} in absolute value.
 
@@ -1378,16 +1380,14 @@ level. The host-dependent analysis of mergers with host-dependent
 populations gives $\HDHostHzeroComb\,\kms$, with the input at the
 \HDHostHzeroCL\% level and those of $\mu_{\rm G}$, $\sigma_{\rm G}$,
 $\mu_\chi$ and $\sigma_\chi$ at the \HDHostMuGCL\%, \HDHostSigmaGCL\%,
-\HDHostMuChiCL\% and \HDHostSigmaChiCL\% levels. Two inputs lie outside the
-90\% intervals of these \NrealHD{} realizations, both in the spins: that of
-the spin mean of the galaxy class, above $\mu_\chi=\HDHostMuChiComb$, and
-that of the spin offset of the AGN class, below
-$\dmuchi=\HDHostDmuChiComb$ (Sec.~\ref{sec:hd}).
+\HDHostMuChiCL\% and \HDHostSigmaChiCL\% levels. With the fraction and the
+two offsets (Sec.~\ref{sec:hd}), all eight inputs lie inside the 90\%
+intervals of these \NrealHD{} realizations combined.
 With no catalog the single-population analysis holds the input too, at the
 \SingleNoneHzeroCL\% credible level for mergers with equal populations,
 provided that the redshift distribution assumed for the mergers is that of
 the hosts (Sec.~\ref{sec:single}).
-% "Two inputs ... both in the spins": \HDHostMuChiCL 95 and \HDHostDmuChiCL 98; all other levels of key HDHost below 90; re-read if realizations are added
+% "all eight inputs lie inside": the levels of key HDHost over ten realizations are 1.5 (H0), 76 (f_AGN), 25 (mu_G), 14 (sigma_G), 73 (mu_chi), 82 (sigma_chi), 33 (mass offset), 69 (spin offset); over the first five the spin mean (95) and the spin offset (98) lay outside
 
 Second, the analysis does not find AGN-hosted mergers where there are none,
 and it finds few where there are few [Fig.~\ref{fig:validation}(b)]. For
@@ -1419,7 +1419,8 @@ input. (b) Posterior density of $\fagn$ with the population known for
 mergers with input $\fagn$ of 0 (\NrealCtrl{} realizations), \MockfAGNTenth{}
 (\NrealCtrl) and \MockfAGN{} (\NrealKnown); black dashed lines are the
 inputs. The posterior for an input of 0 peaks at zero, and every other
-posterior holds its input inside its 90\% interval. % EXPECTED
+posterior holds its input inside its 90\% interval.
+% every curve is real since 2 Dec; levels: (a) 47 (population known), 67 (single population), 1.4 (host-dependent); (b) 15 (input 0.10), 40 (input 0.30)
 }
 \label{fig:validation}
 \end{figure*}
@@ -1497,9 +1498,8 @@ distribution for each host class returns $H_0$, the fraction of mergers
 hosted by AGN and the differences in mass and spin between the classes:
 $H_0=\HDHostHzeroComb\,\kms$ for an input of \MockHzero, a mass offset of
 $\HDHostDmuGComb\msun$ for an input of \MockDmuG, and a spin offset of
-$\HDHostDmuChiComb$ for an input of \MockDmuChi, the last with its input at
-the \HDHostDmuChiCL\% credible level of the posterior combined over
-\NrealHD{} realizations and outside its 90\% interval.
+$\HDHostDmuChiComb$ for an input of \MockDmuChi, each input inside the 90\%
+interval of the posterior combined over \NrealHD{} realizations.
 This is the inference that the analyses of
 Refs.~\cite{Bom:2023zgw,Cross-Parkin:2026pua,Pouw:2026lar} leave to future
 work. With the host class known, most of the constraint on $H_0$ comes from

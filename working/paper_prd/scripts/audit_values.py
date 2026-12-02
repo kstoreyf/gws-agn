@@ -1139,7 +1139,7 @@ _OBS_HOST = "host_dependent_populations/both_catalogs/complete/host_dependent_ob
 _OWN_SAMPLER_FLAGS = ("--sample", "--auto-switch-sample", "--auto-switch-cpi", "--init-from", "--switch-sample")
 
 
-def _own_hd_stage_v(idx=None, reals=(100, 101, 102, 103, 105)):
+def _own_hd_stage_v(idx=None, reals=(100, 101, 102, 103, 105, 106, 107, 108, 109, 110)):
     """(stage 4's realizations of the pure-rslice runs .../host_dependent/realization_NNN, {realization: run name} of key HDHost's runs):
     a stage-V8 run named realization_NNN_unif_then_rslice joins when NNN is one of 100, 101, 102, 103, 105 and its flags, the sampler's
     set aside (_OWN_SAMPLER_FLAGS), are, one by one, those every stage-4 run of the pattern shares (the realization set aside) with its
@@ -1565,7 +1565,7 @@ _SAME_MERGERS = (("HDAssumed", "HDPops"), ("HDAssumedTwice", "HDSingleTwice"), (
 # 26 Nov: key ObsHost reads its five although RUNLIST.yaml's stage 5 carries its runs of 106-110 too (analysis_16 make_runlist.
 # STAGE5_EIGHT_LATER, queued, not run); applied by own code in I0 (NrealObs), J4 (the map's ObsHost, HWObsHost) and J6 (stage 5's realizations)
 _OWN_KEY_REALIZATIONS_HELD = {"ObsHost": (100, 101, 102, 103, 105)}
-_HD_V8_LATER = (106, 107, 108, 109, 110)
+_HD_V8_LATER = ()  # 2 Dec: the runs of 106-110 exist and key HDHost reads them (was (106, 107, 108, 109, 110))
 
 
 def _own_pchip_marg(names, ax, l, par, refine=8):
@@ -1958,7 +1958,7 @@ _COVER = {"KnownBothHzeroInside": ("KnownBoth", "Hzero", "H0"), "KnownBothfAGNIn
           "HDSingleTwiceHzeroInside": ("HDSingleTwice", "Hzero", "H0"), "HDHostHzeroInside": ("HDHost", "Hzero", "H0"),
           "HDHostfAGNInside": ("HDHost", "fAGN", "f_agn"), "ObsPopsHzeroInside": ("ObsPops", "Hzero", "H0"),
           "SingleBothHzeroInside": ("SingleBoth", "Hzero", "H0")}
-_COVER_OUT = {"HDSingleHzeroInside": "HDSingleHzeroOutside"}
+_COVER_OUT = {"HDSingleHzeroInside": "HDSingleHzeroOutside", "HDHostHzeroInside": "HDHostHzeroOutside"}
 
 
 def audit_coverage(mac, doc):

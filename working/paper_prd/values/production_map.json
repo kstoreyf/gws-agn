@@ -1173,7 +1173,12 @@
     101,
     102,
     103,
-    105
+    105,
+    106,
+    107,
+    108,
+    109,
+    110
    ],
    "realization_A": 100,
    "settings": "the peak family's injection lane (injections_targeted_peak.h5, 2.5e8 draws, as the experiment of Sec. IV B) instead of the realization's record lane",
@@ -1191,7 +1196,12 @@
        101,
        102,
        103,
-       105
+       105,
+       106,
+       107,
+       108,
+       109,
+       110
       ],
       "combine": "product of the kernel densities (run_posteriors.chain_marginal_product)"
      },
@@ -1213,7 +1223,12 @@
        101,
        102,
        103,
-       105
+       105,
+       106,
+       107,
+       108,
+       109,
+       110
       ],
       "combine": "product of the kernel densities (run_posteriors.chain_marginal_product)"
      },
@@ -1235,7 +1250,12 @@
        101,
        102,
        103,
-       105
+       105,
+       106,
+       107,
+       108,
+       109,
+       110
       ],
       "combine": "product of the kernel densities (run_posteriors.chain_marginal_product)"
      },
@@ -1257,7 +1277,12 @@
        101,
        102,
        103,
-       105
+       105,
+       106,
+       107,
+       108,
+       109,
+       110
       ],
       "combine": "product of the kernel densities (run_posteriors.chain_marginal_product)"
      },
@@ -1279,7 +1304,12 @@
        101,
        102,
        103,
-       105
+       105,
+       106,
+       107,
+       108,
+       109,
+       110
       ],
       "combine": "product of the kernel densities (run_posteriors.chain_marginal_product)"
      },
@@ -1301,7 +1331,12 @@
        101,
        102,
        103,
-       105
+       105,
+       106,
+       107,
+       108,
+       109,
+       110
       ],
       "combine": "product of the kernel densities (run_posteriors.chain_marginal_product)"
      },
@@ -1323,7 +1358,12 @@
        101,
        102,
        103,
-       105
+       105,
+       106,
+       107,
+       108,
+       109,
+       110
       ],
       "combine": "product of the kernel densities (run_posteriors.chain_marginal_product)"
      },
@@ -1345,7 +1385,12 @@
        101,
        102,
        103,
-       105
+       105,
+       106,
+       107,
+       108,
+       109,
+       110
       ],
       "combine": "product of the kernel densities (run_posteriors.chain_marginal_product)"
      },
@@ -1360,7 +1405,12 @@
     101,
     102,
     103,
-    105
+    105,
+    106,
+    107,
+    108,
+    109,
+    110
    ],
    "stage_v_why": "the second deliberate exception to 'stages V and X never feed a key' (build_values.STAGE_V_KEY_RUNS): every realization is read from stage V8's run host_dependent_populations/both_catalogs/complete/host_dependent/realization_{R}_unif_then_rslice (the eight-parameter model sampled uniformly while that is cheap and by rslice after, the production sampler since its comparison with rslice on realization 100, analysis_16 tests/results/compare_r100_eight_parameter.json), with the arguments of stage 4's run host_dependent_populations/both_catalogs/complete/host_dependent/realization_{R} plus only the sampler options and --variant unif_then_rslice; stage 4's pure-rslice run of realization 100 is the sampler reference and feeds no key",
    "joint": {
@@ -3791,7 +3841,12 @@
      101,
      102,
      103,
-     105
+     105,
+     106,
+     107,
+     108,
+     109,
+     110
     ],
     "key": "HDHost",
     "how": "mean_hw"
@@ -3936,7 +3991,12 @@
      101,
      102,
      103,
-     105
+     105,
+     106,
+     107,
+     108,
+     109,
+     110
     ],
     "key": "HDSingle",
     "realizations_of": "HWHost",

@@ -652,7 +652,7 @@ def stage_x_key_runs(idx, key):
 STAGE_V_KEY_RUNS = {
     "HDHost": {"base": "host_dependent_populations/both_catalogs/complete/host_dependent/realization_{R}",
                "pattern": "host_dependent_populations/both_catalogs/complete/host_dependent/realization_{R}_unif_then_rslice",
-               "stage": "V8", "variant": "unif_then_rslice", "realizations": (100, 101, 102, 103, 105)},
+               "stage": "V8", "variant": "unif_then_rslice", "realizations": (100, 101, 102, 103, 105, 106, 107, 108, 109, 110)},
 }
 SAMPLER_FLAGS = ("--sample", "--auto-switch-sample", "--auto-switch-cpi", "--init-from", "--switch-sample")
 # 25 Nov: keys whose run pattern has more realizations in the run lists than the key reads yet. analysis_16's make_runlist.py added the
@@ -662,6 +662,7 @@ SAMPLER_FLAGS = ("--sample", "--auto-switch-sample", "--auto-switch-cpi", "--ini
 # code); key HDHost's realizations are STAGE_V_KEY_RUNS' own list. notes/MACRO_REQUESTS.md J gives the edit that extends each to ten.
 # 25 Nov, later: the ten grids of group C (two_tracers_{two_populations,one_population}/.../peak_f0p30_s1/realization_1{06..10}) finished,
 # so HDPops and HDAssumed read all ten (MACRO_REQUESTS J); HDHost keeps STAGE_V_KEY_RUNS' five until group A has run.
+# 2 Dec: group A has run (the eight-parameter runs of 106-110, finished 30 Nov to 2 Dec); HDHost reads all ten.
 # 26 Nov (approved by the owner): analysis_16's make_runlist.py added stage 5's eight-parameter runs on 106-110 (STAGE5_EIGHT_LATER, run
 # names .../host_dependent_obslike/realization_1{06..10}_unif_then_rslice, queued, not run), which match key ObsHost's pattern: ObsHost
 # reads its five until they exist, and so do its paired macros (NrealObs, ObsLB..., HWObsHost, HWObsSingle, CostObsSingleHost; the
@@ -3058,7 +3059,7 @@ def build_keys_three_steps(K, q, addf, srcf, fin):
 # lowest and the highest H0 median among their realizations whose own interval misses the input (<Key>HzeroOutside<Lo|Hi>)
 COVERAGE = (("KnownBoth", "Hzero"), ("KnownBoth", "fAGN"), ("HDPops", "Hzero"), ("HDSingle", "Hzero"), ("HDSingleTwice", "Hzero"),
             ("HDHost", "Hzero"), ("HDHost", "fAGN"), ("ObsPops", "Hzero"), ("SingleBoth", "Hzero"))
-COVERAGE_OUTSIDE = ("HDSingle",)
+COVERAGE_OUTSIDE = ("HDSingle", "HDHost")  # 2 Dec: HDHost too (its ten realizations exist; Sec. IV E names its lowest and highest)
 
 
 def build_coverage(K, fin, srcf):

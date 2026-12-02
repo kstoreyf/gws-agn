@@ -466,3 +466,23 @@ figure draws the HDNone row as a median with its 90% interval.
 
 Done 30 Nov: `scripts/skyres.py` (`SEQ`, `SEQ_WORD`), the audit's S14 loop, `tests/results/skyres_sequence.json` regenerated (block KnownBoth,
 nside 16, `paired_to_nside32`). Used in the Validation's pixel paragraph (one sentence after the quarter-size result).
+
+## O. The host-dependent analysis on ten realizations (2 Dec 2026)
+
+Done 2 Dec, by the session itself (no agent): the edit of Sec. J, bullet `HDHost` (group A finished 02:08 UTC 2 Dec):
+`build_values.STAGE_V_KEY_RUNS["HDHost"]["realizations"]` and `audit_values._own_hd_stage_v` read ten realizations,
+`_HD_V8_LATER = ()`, `production.py --write-map`. `\NrealHD`, `\NrealHDCommon` are ten.
+
+| macro | exact definition |
+|---|---|
+| `\HDHostHzeroOutsideLo`, `\HDHostHzeroOutsideHi` | as `\HDSingleHzeroOutside<Lo|Hi>` for key HDHost: the realization with the lowest (highest) H0 median among all ten, its median and 90% interval (realizations 109 and 103). `build_values.COVERAGE_OUTSIDE`, the audit's `_COVER_OUT` (J9) |
+
+A CHANGE OF THE COMBINATION OF NESTED RUNS (`run_posteriors.chain_marginal_product`, and `kde1` with weights): the kernel density of each
+realization is built from the run's weighted samples (every dead point with its posterior weight), no longer from 20,000 equal-weight
+resamples. Why: the first refresh on ten realizations failed the audit's J1 and J11 on `\HDHostHzeroComb` (chain 67.80 [67.27, 68.44],
+level 14%; the audit's own weighted product 67.73 [.., 68.38], level 3%; tolerance 0.047). Realization 109 has its H0 median 4.7 of its own
+standard deviations below the input; the product of the ten is read in its far upper tail, which a resample of 20,000 does not hold
+(three points above 67.8) and the nested run does (1274 of 5025 dead points above 67, weight 2e-3; density at 67.8 e^-7 of the maximum,
+where a Gaussian of the same width has e^-11). Weighted: 67.74 [67.25, 68.38], and 67.71 to 67.82 for kernels of 0.1 to 0.6 sd. What else
+moved, all in the last printed digit: `\SingleBothfAGNComb` (+0.028 for +0.027), `\HDSingleHzeroCL` (82 for 81), `\HDNoneHzeroCL` (1.6
+for 2.5), `\HDSingleTwiceHzeroCL` (8.7 for 9.3), and 28 macros that the text does not use. Audit 103 of 103 after the change.
