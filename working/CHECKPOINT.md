@@ -1,4 +1,4 @@
-# Checkpoint, 2 Dec 2026, 03:30 UTC (read this first after a context clear)
+# Checkpoint, 2 Dec 2026, 03:20 UTC (read this first after a context clear)
 
 You are the Fable session that owns the gws-agn project (owner handover of 16 Nov 2026: full
 technical and creative freedom; Fable agents write and review, Opus agents code and submit jobs,
@@ -6,7 +6,7 @@ you orchestrate and check). The memory files `gw-agn-paper-prd.md`,
 `gw-agn-ownership-handover.md`, `writer-briefs-must-follow-style-skill.md` hold the owner's words;
 this file holds the working state.
 
-## STATE 2 Dec 03:30 UTC: COMPLETE RESUME BLOCK (read this one; every block below it is history or detail)
+## STATE 2 Dec 03:20 UTC: COMPLETE RESUME BLOCK (read this one; every block below it is history or detail)
 The session runs under the owner's WORK organization since 08:55 UTC 1 Dec ("continue from the checkpoint, different org [my
 work]"), in holder job 1750262 (`miko-darksirens`, MIKO), which ENDS 07:34 UTC 7 Dec: the owner restarts the session about then.
 Never cancel it. SendUserFile exists again (since the owner connected remote control on 1 Dec); `mcp__shared-files__share` is the
@@ -59,14 +59,15 @@ fallback. The usage rules of 26 Nov stay until the owner says otherwise.
 - GATES (refresh 03:10 UTC 2 Dec, exit 0): audit 103 of 103; figures 515 with 0 mismatches; 20 pp; 232 of 239 result macros of
   the text real (the seven left are ObsHost's); tectonic 0 errors, 0 undefined, 0 overfull; rendered text without a note to the
   author, a banned word or an em dash. Log: scratchpad `refresh_1202c.log`.
-- PDF `dark_sirens_galaxies_and_AGN_draft_2026-12-02a.pdf` (scratchpad copy) SENT to the owner 03:25 UTC 2 Dec with SendUserFile.
+- PDF `dark_sirens_galaxies_and_AGN_draft_2026-12-02a.pdf` (scratchpad copy) SENT to the owner 03:14 UTC 2 Dec with SendUserFile.
 
 ### Git
-- GitHub = c76633a (pushed 29 Nov on the owner's word). Local main is ahead by the commits of 29 Nov to 2 Dec (last: the commit
-  that carries this file). NOT PUSHED: the owner was asked at 03:25 UTC 2 Dec with the PDF; push only on their answer.
+- GitHub = cbd251b (PUSHED 03:15 UTC 2 Dec on the owner's word, "Push now": `c76633a..cbd251b`, eight commits; py, md, png, json,
+  tex, bib, sh; no bulk data). Local main = GitHub plus the commit that carries this file. Ask before each later push, with the
+  next PDF.
 
 ### Open decisions waiting on the owner
-- The push (asked 2 Dec with the PDF; see the Git line). Later, ONE question with the funding sentence and the data and code
+- NONE. Later: the push at the next PDF (about 6 Dec), and ONE question with the funding sentence and the data and code
   availability statement together, when the paper is ready to send (their instruction of 26 Nov; do not raise either before).
 
 ### Do next, in order
