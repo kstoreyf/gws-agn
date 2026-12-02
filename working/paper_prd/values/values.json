@@ -42790,41 +42790,41 @@
   },
   "ObsLBMin": {
    "class": "ph",
-   "render": "\\ph{3.0}",
-   "value": 3.0,
+   "render": "\\ph{4.2}",
+   "value": 4.207305190357008,
    "units": "log10",
    "meaning": "smallest over the realizations of the log10 Bayes factor of the host-dependent populations against the single population on the same mergers of the same realization (observed-like spectrum; the terms of ObsHostLBComb)",
    "source": {
     "missing": "Stage 5: observed-like spectrum, host-dependent events, 5 realizations",
     "key": "ObsHost",
-    "placeholder_source": "the placeholder of realization A (3)",
+    "placeholder_source": "the realizations whose two summaries exist (100; the key waits for the others)",
     "json": "paper_prd/values/placeholder_results.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
    "extra": {
     "per_realization": {
-     "A": 3.0
+     "100": 4.207305190357008
     }
    }
   },
   "ObsLBMax": {
    "class": "ph",
-   "render": "\\ph{3.0}",
-   "value": 3.0,
+   "render": "\\ph{4.2}",
+   "value": 4.207305190357008,
    "units": "log10",
    "meaning": "largest over the realizations of the log10 Bayes factor of the host-dependent populations against the single population on the same mergers of the same realization (observed-like spectrum; the terms of ObsHostLBComb)",
    "source": {
     "missing": "Stage 5: observed-like spectrum, host-dependent events, 5 realizations",
     "key": "ObsHost",
-    "placeholder_source": "the placeholder of realization A (3)",
+    "placeholder_source": "the realizations whose two summaries exist (100; the key waits for the others)",
     "json": "paper_prd/values/placeholder_results.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
    "extra": {
     "per_realization": {
-     "A": 3.0
+     "100": 4.207305190357008
     }
    }
   },
@@ -47556,7 +47556,7 @@
    "units": "km/s/Mpc",
    "meaning": "mean over the realizations of the 90% half-width of H0, host-dependent populations inferred with H0 (eight parameters; key ObsHost), both catalogs, host-dependent mergers, input f_AGN = 0.3, observed-like spectrum; runs host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_{R}_unif_then_rslice (analyses/analysis_16_production_runs/runs), realizations [100, 101, 102, 103, 105]",
    "source": {
-    "missing": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_{R}_unif_then_rslice (missing realizations 100,101,102,103,105)",
+    "missing": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_{R}_unif_then_rslice (missing realizations 101,102,103,105)",
     "placeholder_source": "the paper's placeholder of key ObsHost: half the 90% width of H0 of realization A (placeholder_results.json keys.ObsHost)"
    },
    "claim": "classes",
@@ -47575,7 +47575,7 @@
    "units": "km/s/Mpc",
    "meaning": "smallest over the realizations of the 90% half-width of H0 of HWObsHost",
    "source": {
-    "missing": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_{R}_unif_then_rslice (missing realizations 100,101,102,103,105)",
+    "missing": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_{R}_unif_then_rslice (missing realizations 101,102,103,105)",
     "placeholder_source": "the paper's placeholder of key ObsHost: half the 90% width of H0 of realization A (placeholder_results.json keys.ObsHost)"
    },
    "claim": "classes",
@@ -47592,7 +47592,7 @@
    "units": "km/s/Mpc",
    "meaning": "largest over the realizations of the 90% half-width of H0 of HWObsHost",
    "source": {
-    "missing": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_{R}_unif_then_rslice (missing realizations 100,101,102,103,105)",
+    "missing": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_{R}_unif_then_rslice (missing realizations 101,102,103,105)",
     "placeholder_source": "the paper's placeholder of key ObsHost: half the 90% width of H0 of realization A (placeholder_results.json keys.ObsHost)"
    },
    "claim": "classes",
@@ -49021,7 +49021,7 @@
    "units": "",
    "meaning": "mergers needed with a single population inferred per merger with host-dependent populations inferred, for the same 90% half-width of H0, observed-like spectrum, the same mergers and realizations: (HWObsSingle / HWObsHost)^2 from the unrounded means",
    "source": {
-    "missing": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_{R}_unif_then_rslice (missing realizations 100,101,102,103,105)",
+    "missing": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_{R}_unif_then_rslice (missing realizations 101,102,103,105)",
     "placeholder_source": "(HWObsSingle / HWObsHost)^2 of the unrounded values (some red)"
    },
    "claim": "classes",
@@ -49041,7 +49041,7 @@
    "units": "",
    "meaning": "smallest over the realizations of the same ratio computed per realization, (HWObsSingle[r] / HWObsHost[r])^2 (the central CostObsSingleHost is the ratio of the means)",
    "source": {
-    "missing": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_{R}_unif_then_rslice (missing realizations 100,101,102,103,105)",
+    "missing": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_{R}_unif_then_rslice (missing realizations 101,102,103,105)",
     "placeholder_source": "the central value times CostUnknownThirtyMin / CostUnknownThirty = 0.8062 and CostUnknownThirtyMax / CostUnknownThirty = 1.5001 (relative spread over the realizations of the finished equal-population cost at the same f)"
    },
    "claim": "classes",
@@ -49058,7 +49058,7 @@
    "units": "",
    "meaning": "largest over the realizations of the same ratio computed per realization, (HWObsSingle[r] / HWObsHost[r])^2 (the central CostObsSingleHost is the ratio of the means)",
    "source": {
-    "missing": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_{R}_unif_then_rslice (missing realizations 100,101,102,103,105)",
+    "missing": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_{R}_unif_then_rslice (missing realizations 101,102,103,105)",
     "placeholder_source": "the central value times CostUnknownThirtyMin / CostUnknownThirty = 0.8062 and CostUnknownThirtyMax / CostUnknownThirty = 1.5001 (relative spread over the realizations of the finished equal-population cost at the same f)"
    },
    "claim": "classes",
@@ -61088,7 +61088,7 @@
    "units": "km/s/Mpc",
    "meaning": "mean over the 5 realizations of key ObsHost ([key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete) of the 90% half-width of H0 of one realization (half the width of summary.json posterior.H0.ci90), two significant figures (Table III); defined as HWObsHost, which prints exactly this (the same runs, realizations and computation)",
    "source": {
-    "missing": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_{R}_unif_then_rslice (missing realizations 100,101,102,103,105)",
+    "missing": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_{R}_unif_then_rslice (missing realizations 101,102,103,105)",
     "placeholder_source": "the paper's placeholder of key ObsHost: half the 90% width of H0 of realization A (placeholder_results.json keys.ObsHost)"
    },
    "claim": "revision,table3",
@@ -61115,7 +61115,7 @@
    "units": "km/s/Mpc",
    "meaning": "smallest over the 5 realizations of key ObsHost ([key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete) of the 90% half-width of H0 of one realization (half the width of summary.json posterior.H0.ci90), two significant figures (Table III); defined as HWObsHostMin, which prints exactly this (the same runs, realizations and computation)",
    "source": {
-    "missing": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_{R}_unif_then_rslice (missing realizations 100,101,102,103,105)",
+    "missing": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_{R}_unif_then_rslice (missing realizations 101,102,103,105)",
     "placeholder_source": "the paper's placeholder of key ObsHost: half the 90% width of H0 of realization A (placeholder_results.json keys.ObsHost)"
    },
    "claim": "revision,table3",
@@ -61140,7 +61140,7 @@
    "units": "km/s/Mpc",
    "meaning": "largest over the 5 realizations of key ObsHost ([key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete) of the 90% half-width of H0 of one realization (half the width of summary.json posterior.H0.ci90), two significant figures (Table III); defined as HWObsHostMax, which prints exactly this (the same runs, realizations and computation)",
    "source": {
-    "missing": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_{R}_unif_then_rslice (missing realizations 100,101,102,103,105)",
+    "missing": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_{R}_unif_then_rslice (missing realizations 101,102,103,105)",
     "placeholder_source": "the paper's placeholder of key ObsHost: half the 90% width of H0 of realization A (placeholder_results.json keys.ObsHost)"
    },
    "claim": "revision,table3",
@@ -62704,7 +62704,7 @@
    "units": "km/s/Mpc",
    "meaning": "mean over the realizations of the 90% half-width of H0 of one realization (half the width of summary.json posterior.H0.ci90), populations known (key ObsPops: the two populations at their inputs, both catalogs, observed-like spectrum), on the realizations of HWObsHost (100, 101, 102, 103, 105; the counterpart of HWObsSingle), two significant figures",
    "source": {
-    "missing": "HWObsHost is red (analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_{R}_unif_then_rslice (missing realizations 100,101,102,103,105))",
+    "missing": "HWObsHost is red (analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_{R}_unif_then_rslice (missing realizations 101,102,103,105))",
     "key": "ObsPops",
     "placeholder_source": "the summaries of key ObsPops on the realizations of HWObsHost (100, 101, 102, 103, 105)"
    },

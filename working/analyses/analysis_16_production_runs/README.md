@@ -326,6 +326,15 @@ paper's keys `ObsPops` and `ObsAssumed` read all fifteen by their run pattern (`
 `paper_prd/scripts/classes.py` keeps the experiment's macros on the experiment's five. Stage 5's nested runs stay on realizations
 100-105 (25 Nov: their single-population classes also on 106-110, below).
 
+**Realization 109's eight-parameter run at 32,000 samples (2 Dec; `make_runlist.py` `X_V8_MC`, `build_x_v8_mc`).** One stage-X check,
+`host_dependent_populations/both_catalogs/complete/host_dependent/realization_109_unif_then_rslice_s32000`: the stage-V8 run's arguments with
+`--nsamp 32000` and its own `--variant`, nothing else (checked by the builder). Why: at 8000 samples the run gives H0 = 63.7 +1.6 -1.2 for
+an input of 67.74, and with both populations at their inputs the same mergers move from 64.0 to 65.1 between 8000 and 32,000 samples.
+Estimate 71.8 GPU-h (212,130 calls measured on the V8 run; 0.5033 s per call measured there times 2.42, the ratio measured between the
+32,000- and 8000-sample grids of the same mergers). Lane rank 11: last on lane 1 (queued 10:21 UTC 2 Dec). The regenerated list differs
+from the one before by this run alone (287 to 288 runs; no existing run changed, order kept; the experiment list identical). No key of
+the paper reads it (stage X).
+
 **Realizations 106-110 of approved runs (25 Nov; `make_runlist.py` section "25 Nov: further realizations of approved runs").** Each
 entry is built by the code of its partners (the runs of 100-105 it extends, field `extends`), its arguments are checked by the builder
 against every partner's with the realization and the run name set aside (the driver's resolved configurations then differ in the

@@ -41,6 +41,10 @@ the five's, stage5_eight_parameter_cost; lane rank 10.5, after stage 5's eight-p
 nside 16), queued for the review's question on a third resolution (paper_prd/REVIEW_3.md). Without their own row they took stage X's rank
 2.85, ahead of everything; now after stage 3's rank 9, before rank 9.5. The row matches on --variant (LANE_RANKS key "variant") and
 comes before stage X's general row; the other nside-16 grids of the sequence (one catalog) keep rank 2.85.
+2 Dec (approved by the owner): stage V8's eight-parameter run of realization 109 again at 32000 samples per merger (X_V8_MC,
+build_x_v8_mc: the V8 entry's arguments with --variant unif_then_rslice_s32000 and --nsamp 32000, nothing else; run name
+.../host_dependent/realization_109_unif_then_rslice_s32000; stage X, read by no key of the paper; calls measured on the V8 run, seconds
+per call its measured value times the ratio measured between the 32000- and 8000-sample grids of the same mergers; lane rank 11, last).
 
 Cost model (the brief's numbers until the tests measure them; --timing merges measured spc_* keys):
   seconds per call at 8,000 samples: 0.39 with the population fixed, 0.44 with it free (both catalogs,
@@ -148,6 +152,10 @@ LANE_RANKS = [
                                                                        # nside 16, 32000 samples, six sets), for the review's question on a
                                                                        # third resolution: after stage 3's rank 9, before rank 9.5 (this row
                                                                        # before the next, which would match them too)
+    (11, "X", {"analysis": "host_dependent_populations", "variant": "unif_then_rslice_s32000"}),
+                                                                       # 2 Dec: the eight-parameter run of realization 109 at 32000
+                                                                       # samples (X_V8_MC), after everything else (this row before the
+                                                                       # next, which would match it too)
     (2.85, "X", {}),                                                  # checks of two settings, realization 100 (18 Nov); sky resolution on 101-105 (19 Nov)
     (2.9, 4, {"analysis": "host_dependent_populations", "realizations": (100,)}),   # V8's rslice reference
     (3, 4, {"realizations": R_FIRST}),                                 # all three classes
@@ -2001,6 +2009,70 @@ def build_experiment(realizations):
     return st, reused, awaiting, info
 
 
+# 2 Dec (approved by the owner: "Queue it, don't wait"): stage V8's eight-parameter run of realization 109 again at 32000 samples per
+# merger. Its H0 posterior at the production 8000 samples is 63.7 +1.6 -1.2 for an input of 67.74; with both populations at their
+# inputs the same mergers give 64.0 at 8000 samples and 65.1 at 32000 (stage X, realization_109_s32000_rd<i>): how much of the
+# eight-parameter result is owed to the Monte Carlo sums? A check: stage X, read by no key of the paper. Lane rank 11 (LANE_RANKS).
+X_V8_MC = {"realization": 109, "nsamp": 32000, "variant": "unif_then_rslice_s32000", "priority": 0.0,
+           "spc_ratio": ("two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_{R:03d}_s32000_rd0",
+                         "two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_{R:03d}")}
+
+
+def build_x_v8_mc(v8_runs):
+    """X_V8_MC: the stage-V8 entry of the realization (run name .../host_dependent/realization_NNN_unif_then_rslice, the partner) with
+    --variant unif_then_rslice_s32000 in place of its --variant and --nsamp 32000 appended, nothing else (checked here); one part; the
+    partner's events and injection files. Calls: the partner's own (its nested part's sessions; else its estimate). Seconds per call:
+    the partner's measured value times the ratio measured on the same mergers and injection set between the 32000-sample and the
+    8000-sample grid with both populations at their inputs (X_V8_MC["spc_ratio"]; the cost model's ratio when not on record)."""
+    import copy
+    R, ns, var = X_V8_MC["realization"], X_V8_MC["nsamp"], X_V8_MC["variant"]
+    ps = [e for e in v8_runs if arg_of(e, "--realization") == str(R) and arg_of(e, "--variant") == V8_UNIF_THEN_RSLICE and not e.get("hold")]
+    if len(ps) != 1:
+        sys.exit(f"[fatal] X_V8_MC: {len(ps)} stage-V8 entries of realization {R} with --variant {V8_UNIF_THEN_RSLICE}, not one")
+    p = ps[0]
+    if "--nsamp" in p["args"] or p["nsamp"] != 8000 or p["injection_pool"] or p["parts"] != ["nested_1"] or not p["name"].endswith("_" + V8_UNIF_THEN_RSLICE):
+        sys.exit(f"[fatal] X_V8_MC: {p['name']} is not a one-part run at 8000 samples with one injection set")
+    e = copy.deepcopy(p)
+    for k in ("lane_rank", "extends", "est_calls_source", "est_seconds_per_call_source"):
+        e.pop(k, None)
+    args = list(p["args"])
+    args[args.index("--variant") + 1] = var
+    extra = ["--nsamp", str(ns)]
+    e["args"] = args + extra
+    e["name"] = p["name"][:-len(V8_UNIF_THEN_RSLICE)] + var
+    e["nsamp"], e["stage"], e["priority"] = ns, "X", X_V8_MC["priority"]
+    back = list(e["args"][:len(p["args"])])
+    back[back.index("--variant") + 1] = V8_UNIF_THEN_RSLICE
+    if back != p["args"] or e["args"][len(p["args"]):] != extra or any(e[k] != p[k] for k in ("analysis", "injections_lane", "injection_pool", "mode", "free", "parts", "events_file", "injections_file", "data_exists")):
+        sys.exit(f"[fatal] {e['name']}: differs from {p['name']} by more than --variant and {' '.join(extra)}")
+    num, den = (s.format(R=R) for s in X_V8_MC["spc_ratio"])
+    a, b = run_seconds_per_call(num), run_seconds_per_call(den)
+    if a and b:
+        ratio, ratio_src = a / b, (f"x {a / b:.4f}, the ratio measured (their sessions) on the same mergers and injection set between the grids {num} "
+                                   f"({a:.4f} s) and {den} ({b:.4f} s)")
+    else:
+        base = COST["spc_free_hostdep"]
+        ratio, ratio_src = spc_mc(base, ns) / base, "x the cost model's ratio (spc_mc at spc_free_hostdep; the two grids are not on record)"
+    spc0, calls = run_seconds_per_call(p["name"], "nested_1"), run_calls(p["name"], "nested_1")
+    spc = (spc0 or p["est_seconds_per_call"]) * ratio
+    calls = int(calls or p["est_calls"])
+    e["est_calls"] = calls
+    e["est_seconds_per_call"] = round(spc, 4)
+    e["est_gpu_hours"] = round(calls * spc / 3600 + COST["overhead_hours_per_process"], 3)
+    e["est_gpu_hours_per_part"] = e["est_gpu_hours"]
+    e["est_calls_source"] = (f"measured on {p['name']} (its sessions, 8000 samples)" if run_calls(p["name"], "nested_1") else
+                             f"the estimate of {p['name']} (not finished)")
+    e["est_seconds_per_call_source"] = ((f"{spc0:.4f} measured on {p['name']} (its sessions, 8000 samples) " if spc0 else
+                                         f"{p['est_seconds_per_call']} estimated for {p['name']} ") + ratio_src)
+    e["check"] = {"what": (f"the Monte Carlo sums of realization {R}'s mergers in the eight-parameter analysis: the same run at {ns} samples per "
+                           "merger (its H0 posterior at 8000 samples lies 4.7 of its standard deviations below the input; with both "
+                           "populations at their inputs the median rises from 64.0 to 65.1 between 8000 and 32000 samples)"),
+                  "partner": p["name"], "differs_by": f"--variant {var} (for {V8_UNIF_THEN_RSLICE}) {' '.join(extra)}"}
+    e["extends"] = {"stage": "V8", "of_realizations": [R], "partner": p["name"], "nsamp": ns,
+                    "why": "approved by the owner on 2 Dec (queued last on the lanes; the paper does not wait for it); a check, read by no key of the paper"}
+    return [e]
+
+
 def stage_block(k, runs):
     tot = sum(r["est_gpu_hours"] for r in runs)
     return {"stage": k, "title": TITLES[k], "n_runs": len(runs), "n_tasks": sum(len(r["parts"]) for r in runs),
@@ -2101,6 +2173,7 @@ def main():
                                            "yet; rerun make_runlist.py when it does")
                 e["data_exists"] = False
     vs["X"] = build_checks()
+    vs["X"] += build_x_v8_mc(vs["V8"])                               # 2 Dec: realization 109's eight-parameter run at 32000 samples
     xs, reused, awaiting, info = build_experiment(rx)
     unranked = []
     for stages in (st, xs, vs):

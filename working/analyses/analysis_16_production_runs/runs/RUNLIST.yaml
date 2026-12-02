@@ -1,4 +1,4 @@
-generated_utc: '2026-11-26T11:02:11Z'
+generated_utc: '2026-12-02T10:21:28Z'
 driver: 'scripts/prod_driver.py (core e7c3007 venv); every run also gets the defaults: --nsamp 8000 --half-variance-correction on --max-var 20
   --zmax 1.10, nested --nlive 200 --dlogz 0.1, unif up to six parameters, rslice for eight'
 cost_model:
@@ -4623,10 +4623,10 @@ stages:
   title: observed-like mass spectrum, host-dependent events
   n_runs: 30
   n_tasks: 50
-  est_calls: 2816230
-  est_gpu_hours: 424.51
-  est_gpu_hours_existing_data: 424.51
-  est_gpu_hours_ready: 424.51
+  est_calls: 2753620
+  est_gpu_hours: 418.4
+  est_gpu_hours_existing_data: 418.4
+  est_gpu_hours_ready: 418.4
   n_runs_held: 0
   runs:
   - name: single_population/both_catalogs/complete/host_dependent_obslike/realization_100
@@ -5572,10 +5572,10 @@ stages:
     parts:
     - nested_1
     - nested_2
-    est_calls: 36000
-    est_seconds_per_call: 0.4669
-    est_gpu_hours: 4.714
-    est_gpu_hours_per_part: 2.357
+    est_calls: 31906
+    est_seconds_per_call: 0.4711
+    est_gpu_hours: 4.221
+    est_gpu_hours_per_part: 2.11
     priority: 0.0
     lane_rank: 8
     events_file: /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed106/events/events_marked_dmu0p10_dmuG5_obslike.h5
@@ -5584,9 +5584,10 @@ stages:
     redraw_mixture: support
     run_name_kept: '--run-name: the run was queued on the lanes by this name before the option existed (23 Nov, 23:30 UTC; no run directory of
       stage 5 existed), so the name carries no mix token'
-    est_calls_source: 'the partners'' estimate (none of stage 5''s runs of this class on 100-105 has finished): 18,000 calls per part (calls_by_ndim[6])'
-    est_seconds_per_call_source: 'the partners'' estimate: the record lane''s seconds per call of the class times the observed-like lane factor
-      (both catalogs)'
+    est_calls_source: mean calls per part measured on the partners' 10 finished parts (single_population/both_catalogs/complete/host_dependent_obslike/realization_100,
+      single_population/both_catalogs/complete/host_dependent_obslike/realization_101, single_population/both_catalogs/complete/host_dependent_obslike/realization_102,
+      single_population/both_catalogs/complete/host_dependent_obslike/realization_103, single_population/both_catalogs/complete/host_dependent_obslike/realization_105)
+    est_seconds_per_call_source: measured on the same parts (seconds in the likelihood over calls, pooled)
     extends:
       stage: 5
       partners:
@@ -5650,10 +5651,10 @@ stages:
     parts:
     - nested_1
     - nested_2
-    est_calls: 36000
-    est_seconds_per_call: 0.4669
-    est_gpu_hours: 4.714
-    est_gpu_hours_per_part: 2.357
+    est_calls: 31906
+    est_seconds_per_call: 0.4711
+    est_gpu_hours: 4.221
+    est_gpu_hours_per_part: 2.11
     priority: 0.0
     lane_rank: 8
     events_file: /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed107/events/events_marked_dmu0p10_dmuG5_obslike.h5
@@ -5662,9 +5663,10 @@ stages:
     redraw_mixture: support
     run_name_kept: '--run-name: the run was queued on the lanes by this name before the option existed (23 Nov, 23:30 UTC; no run directory of
       stage 5 existed), so the name carries no mix token'
-    est_calls_source: 'the partners'' estimate (none of stage 5''s runs of this class on 100-105 has finished): 18,000 calls per part (calls_by_ndim[6])'
-    est_seconds_per_call_source: 'the partners'' estimate: the record lane''s seconds per call of the class times the observed-like lane factor
-      (both catalogs)'
+    est_calls_source: mean calls per part measured on the partners' 10 finished parts (single_population/both_catalogs/complete/host_dependent_obslike/realization_100,
+      single_population/both_catalogs/complete/host_dependent_obslike/realization_101, single_population/both_catalogs/complete/host_dependent_obslike/realization_102,
+      single_population/both_catalogs/complete/host_dependent_obslike/realization_103, single_population/both_catalogs/complete/host_dependent_obslike/realization_105)
+    est_seconds_per_call_source: measured on the same parts (seconds in the likelihood over calls, pooled)
     extends:
       stage: 5
       partners:
@@ -5728,10 +5730,10 @@ stages:
     parts:
     - nested_1
     - nested_2
-    est_calls: 36000
-    est_seconds_per_call: 0.4669
-    est_gpu_hours: 4.714
-    est_gpu_hours_per_part: 2.357
+    est_calls: 31906
+    est_seconds_per_call: 0.4711
+    est_gpu_hours: 4.221
+    est_gpu_hours_per_part: 2.11
     priority: 0.0
     lane_rank: 8
     events_file: /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed108/events/events_marked_dmu0p10_dmuG5_obslike.h5
@@ -5740,9 +5742,10 @@ stages:
     redraw_mixture: support
     run_name_kept: '--run-name: the run was queued on the lanes by this name before the option existed (23 Nov, 23:30 UTC; no run directory of
       stage 5 existed), so the name carries no mix token'
-    est_calls_source: 'the partners'' estimate (none of stage 5''s runs of this class on 100-105 has finished): 18,000 calls per part (calls_by_ndim[6])'
-    est_seconds_per_call_source: 'the partners'' estimate: the record lane''s seconds per call of the class times the observed-like lane factor
-      (both catalogs)'
+    est_calls_source: mean calls per part measured on the partners' 10 finished parts (single_population/both_catalogs/complete/host_dependent_obslike/realization_100,
+      single_population/both_catalogs/complete/host_dependent_obslike/realization_101, single_population/both_catalogs/complete/host_dependent_obslike/realization_102,
+      single_population/both_catalogs/complete/host_dependent_obslike/realization_103, single_population/both_catalogs/complete/host_dependent_obslike/realization_105)
+    est_seconds_per_call_source: measured on the same parts (seconds in the likelihood over calls, pooled)
     extends:
       stage: 5
       partners:
@@ -5806,10 +5809,10 @@ stages:
     parts:
     - nested_1
     - nested_2
-    est_calls: 36000
-    est_seconds_per_call: 0.4669
-    est_gpu_hours: 4.714
-    est_gpu_hours_per_part: 2.357
+    est_calls: 31906
+    est_seconds_per_call: 0.4711
+    est_gpu_hours: 4.221
+    est_gpu_hours_per_part: 2.11
     priority: 0.0
     lane_rank: 8
     events_file: /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed109/events/events_marked_dmu0p10_dmuG5_obslike.h5
@@ -5818,9 +5821,10 @@ stages:
     redraw_mixture: support
     run_name_kept: '--run-name: the run was queued on the lanes by this name before the option existed (23 Nov, 23:30 UTC; no run directory of
       stage 5 existed), so the name carries no mix token'
-    est_calls_source: 'the partners'' estimate (none of stage 5''s runs of this class on 100-105 has finished): 18,000 calls per part (calls_by_ndim[6])'
-    est_seconds_per_call_source: 'the partners'' estimate: the record lane''s seconds per call of the class times the observed-like lane factor
-      (both catalogs)'
+    est_calls_source: mean calls per part measured on the partners' 10 finished parts (single_population/both_catalogs/complete/host_dependent_obslike/realization_100,
+      single_population/both_catalogs/complete/host_dependent_obslike/realization_101, single_population/both_catalogs/complete/host_dependent_obslike/realization_102,
+      single_population/both_catalogs/complete/host_dependent_obslike/realization_103, single_population/both_catalogs/complete/host_dependent_obslike/realization_105)
+    est_seconds_per_call_source: measured on the same parts (seconds in the likelihood over calls, pooled)
     extends:
       stage: 5
       partners:
@@ -5884,10 +5888,10 @@ stages:
     parts:
     - nested_1
     - nested_2
-    est_calls: 36000
-    est_seconds_per_call: 0.4669
-    est_gpu_hours: 4.714
-    est_gpu_hours_per_part: 2.357
+    est_calls: 31906
+    est_seconds_per_call: 0.4711
+    est_gpu_hours: 4.221
+    est_gpu_hours_per_part: 2.11
     priority: 0.0
     lane_rank: 8
     events_file: /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed110/events/events_marked_dmu0p10_dmuG5_obslike.h5
@@ -5896,9 +5900,10 @@ stages:
     redraw_mixture: support
     run_name_kept: '--run-name: the run was queued on the lanes by this name before the option existed (23 Nov, 23:30 UTC; no run directory of
       stage 5 existed), so the name carries no mix token'
-    est_calls_source: 'the partners'' estimate (none of stage 5''s runs of this class on 100-105 has finished): 18,000 calls per part (calls_by_ndim[6])'
-    est_seconds_per_call_source: 'the partners'' estimate: the record lane''s seconds per call of the class times the observed-like lane factor
-      (both catalogs)'
+    est_calls_source: mean calls per part measured on the partners' 10 finished parts (single_population/both_catalogs/complete/host_dependent_obslike/realization_100,
+      single_population/both_catalogs/complete/host_dependent_obslike/realization_101, single_population/both_catalogs/complete/host_dependent_obslike/realization_102,
+      single_population/both_catalogs/complete/host_dependent_obslike/realization_103, single_population/both_catalogs/complete/host_dependent_obslike/realization_105)
+    est_seconds_per_call_source: measured on the same parts (seconds in the likelihood over calls, pooled)
     extends:
       stage: 5
       partners:
@@ -5961,10 +5966,10 @@ stages:
     parts:
     - nested_1
     - nested_2
-    est_calls: 29000
-    est_seconds_per_call: 0.2913
-    est_gpu_hours: 2.392
-    est_gpu_hours_per_part: 1.196
+    est_calls: 20572
+    est_seconds_per_call: 0.2828
+    est_gpu_hours: 1.662
+    est_gpu_hours_per_part: 0.831
     priority: 0.0
     lane_rank: 8
     events_file: /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed106/events/events_marked_dmu0p10_dmuG5_obslike.h5
@@ -5973,9 +5978,10 @@ stages:
     redraw_mixture: support
     run_name_kept: '--run-name: the run was queued on the lanes by this name before the option existed (23 Nov, 23:30 UTC; no run directory of
       stage 5 existed), so the name carries no mix token'
-    est_calls_source: 'the partners'' estimate (none of stage 5''s runs of this class on 100-105 has finished): 14,500 calls per part (calls_by_ndim[5])'
-    est_seconds_per_call_source: 'the partners'' estimate: the record lane''s seconds per call of the class times the observed-like lane factor
-      (none catalogs)'
+    est_calls_source: mean calls per part measured on the partners' 10 finished parts (single_population/no_catalog/complete/host_dependent_obslike/realization_100,
+      single_population/no_catalog/complete/host_dependent_obslike/realization_101, single_population/no_catalog/complete/host_dependent_obslike/realization_102,
+      single_population/no_catalog/complete/host_dependent_obslike/realization_103, single_population/no_catalog/complete/host_dependent_obslike/realization_105)
+    est_seconds_per_call_source: measured on the same parts (seconds in the likelihood over calls, pooled)
     extends:
       stage: 5
       partners:
@@ -6036,10 +6042,10 @@ stages:
     parts:
     - nested_1
     - nested_2
-    est_calls: 29000
-    est_seconds_per_call: 0.2913
-    est_gpu_hours: 2.392
-    est_gpu_hours_per_part: 1.196
+    est_calls: 20572
+    est_seconds_per_call: 0.2828
+    est_gpu_hours: 1.662
+    est_gpu_hours_per_part: 0.831
     priority: 0.0
     lane_rank: 8
     events_file: /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed107/events/events_marked_dmu0p10_dmuG5_obslike.h5
@@ -6048,9 +6054,10 @@ stages:
     redraw_mixture: support
     run_name_kept: '--run-name: the run was queued on the lanes by this name before the option existed (23 Nov, 23:30 UTC; no run directory of
       stage 5 existed), so the name carries no mix token'
-    est_calls_source: 'the partners'' estimate (none of stage 5''s runs of this class on 100-105 has finished): 14,500 calls per part (calls_by_ndim[5])'
-    est_seconds_per_call_source: 'the partners'' estimate: the record lane''s seconds per call of the class times the observed-like lane factor
-      (none catalogs)'
+    est_calls_source: mean calls per part measured on the partners' 10 finished parts (single_population/no_catalog/complete/host_dependent_obslike/realization_100,
+      single_population/no_catalog/complete/host_dependent_obslike/realization_101, single_population/no_catalog/complete/host_dependent_obslike/realization_102,
+      single_population/no_catalog/complete/host_dependent_obslike/realization_103, single_population/no_catalog/complete/host_dependent_obslike/realization_105)
+    est_seconds_per_call_source: measured on the same parts (seconds in the likelihood over calls, pooled)
     extends:
       stage: 5
       partners:
@@ -6111,10 +6118,10 @@ stages:
     parts:
     - nested_1
     - nested_2
-    est_calls: 29000
-    est_seconds_per_call: 0.2913
-    est_gpu_hours: 2.392
-    est_gpu_hours_per_part: 1.196
+    est_calls: 20572
+    est_seconds_per_call: 0.2828
+    est_gpu_hours: 1.662
+    est_gpu_hours_per_part: 0.831
     priority: 0.0
     lane_rank: 8
     events_file: /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed108/events/events_marked_dmu0p10_dmuG5_obslike.h5
@@ -6123,9 +6130,10 @@ stages:
     redraw_mixture: support
     run_name_kept: '--run-name: the run was queued on the lanes by this name before the option existed (23 Nov, 23:30 UTC; no run directory of
       stage 5 existed), so the name carries no mix token'
-    est_calls_source: 'the partners'' estimate (none of stage 5''s runs of this class on 100-105 has finished): 14,500 calls per part (calls_by_ndim[5])'
-    est_seconds_per_call_source: 'the partners'' estimate: the record lane''s seconds per call of the class times the observed-like lane factor
-      (none catalogs)'
+    est_calls_source: mean calls per part measured on the partners' 10 finished parts (single_population/no_catalog/complete/host_dependent_obslike/realization_100,
+      single_population/no_catalog/complete/host_dependent_obslike/realization_101, single_population/no_catalog/complete/host_dependent_obslike/realization_102,
+      single_population/no_catalog/complete/host_dependent_obslike/realization_103, single_population/no_catalog/complete/host_dependent_obslike/realization_105)
+    est_seconds_per_call_source: measured on the same parts (seconds in the likelihood over calls, pooled)
     extends:
       stage: 5
       partners:
@@ -6186,10 +6194,10 @@ stages:
     parts:
     - nested_1
     - nested_2
-    est_calls: 29000
-    est_seconds_per_call: 0.2913
-    est_gpu_hours: 2.392
-    est_gpu_hours_per_part: 1.196
+    est_calls: 20572
+    est_seconds_per_call: 0.2828
+    est_gpu_hours: 1.662
+    est_gpu_hours_per_part: 0.831
     priority: 0.0
     lane_rank: 8
     events_file: /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed109/events/events_marked_dmu0p10_dmuG5_obslike.h5
@@ -6198,9 +6206,10 @@ stages:
     redraw_mixture: support
     run_name_kept: '--run-name: the run was queued on the lanes by this name before the option existed (23 Nov, 23:30 UTC; no run directory of
       stage 5 existed), so the name carries no mix token'
-    est_calls_source: 'the partners'' estimate (none of stage 5''s runs of this class on 100-105 has finished): 14,500 calls per part (calls_by_ndim[5])'
-    est_seconds_per_call_source: 'the partners'' estimate: the record lane''s seconds per call of the class times the observed-like lane factor
-      (none catalogs)'
+    est_calls_source: mean calls per part measured on the partners' 10 finished parts (single_population/no_catalog/complete/host_dependent_obslike/realization_100,
+      single_population/no_catalog/complete/host_dependent_obslike/realization_101, single_population/no_catalog/complete/host_dependent_obslike/realization_102,
+      single_population/no_catalog/complete/host_dependent_obslike/realization_103, single_population/no_catalog/complete/host_dependent_obslike/realization_105)
+    est_seconds_per_call_source: measured on the same parts (seconds in the likelihood over calls, pooled)
     extends:
       stage: 5
       partners:
@@ -6261,10 +6270,10 @@ stages:
     parts:
     - nested_1
     - nested_2
-    est_calls: 29000
-    est_seconds_per_call: 0.2913
-    est_gpu_hours: 2.392
-    est_gpu_hours_per_part: 1.196
+    est_calls: 20572
+    est_seconds_per_call: 0.2828
+    est_gpu_hours: 1.662
+    est_gpu_hours_per_part: 0.831
     priority: 0.0
     lane_rank: 8
     events_file: /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed110/events/events_marked_dmu0p10_dmuG5_obslike.h5
@@ -6273,9 +6282,10 @@ stages:
     redraw_mixture: support
     run_name_kept: '--run-name: the run was queued on the lanes by this name before the option existed (23 Nov, 23:30 UTC; no run directory of
       stage 5 existed), so the name carries no mix token'
-    est_calls_source: 'the partners'' estimate (none of stage 5''s runs of this class on 100-105 has finished): 14,500 calls per part (calls_by_ndim[5])'
-    est_seconds_per_call_source: 'the partners'' estimate: the record lane''s seconds per call of the class times the observed-like lane factor
-      (none catalogs)'
+    est_calls_source: mean calls per part measured on the partners' 10 finished parts (single_population/no_catalog/complete/host_dependent_obslike/realization_100,
+      single_population/no_catalog/complete/host_dependent_obslike/realization_101, single_population/no_catalog/complete/host_dependent_obslike/realization_102,
+      single_population/no_catalog/complete/host_dependent_obslike/realization_103, single_population/no_catalog/complete/host_dependent_obslike/realization_105)
+    est_seconds_per_call_source: measured on the same parts (seconds in the likelihood over calls, pooled)
     extends:
       stage: 5
       partners:
@@ -7475,12 +7485,12 @@ stages:
     at nside 64; the m < 18 grid with both number densities given in Mpc^-3 (physical units) at the values from the counts, the AGN density at
     that value and at twice it; and the two-tracer grid at nside 32 and at nside 64 with Analysis 14''s Monte Carlo settings (32000 samples per
     merger, six pooled injection sets)'
-  n_runs: 131
-  n_tasks: 131
-  est_calls: 101320
-  est_gpu_hours: 31.51
-  est_gpu_hours_existing_data: 31.51
-  est_gpu_hours_ready: 31.34
+  n_runs: 132
+  n_tasks: 132
+  est_calls: 313450
+  est_gpu_hours: 103.28
+  est_gpu_hours_existing_data: 103.28
+  est_gpu_hours_ready: 103.11
   n_runs_held: 5
   runs:
   - name: known_population/both_catalogs/complete/equal_populations/realization_100_nside64
@@ -15097,3 +15107,77 @@ stages:
       redraw_index: 1
       why: realization 109's H0 median moves by about one posterior standard deviation between redraws on CPU (tests/results/hd_scatter_t2redraw_r109.json),
         against 0.28 km/s/Mpc for an equal-population realization (Analysis 14)
+  - name: host_dependent_populations/both_catalogs/complete/host_dependent/realization_109_unif_then_rslice_s32000
+    analysis: host_dependent_populations
+    args:
+    - --mode
+    - nested
+    - --analysis
+    - host_dependent_populations
+    - --catalogs
+    - both
+    - --flux
+    - complete
+    - --events-kind
+    - host_dependent
+    - --realization
+    - '109'
+    - --injections-lane
+    - injections/injections_targeted_peak.h5
+    - --sample
+    - unif
+    - --auto-switch-sample
+    - rslice
+    - --auto-switch-cpi
+    - '60'
+    - --variant
+    - unif_then_rslice_s32000
+    - --nsamp
+    - '32000'
+    injections_lane: injections/injections_targeted_peak.h5
+    nsamp: 32000
+    injection_pool: []
+    stage: X
+    mode: nested
+    free:
+    - H0
+    - f_agn
+    - mu_G
+    - sigma_G
+    - mu_chi
+    - sigma_chi
+    - dmu_G
+    - dmu_chi
+    n_parameters: 8
+    parts:
+    - nested_1
+    est_calls: 212130
+    est_seconds_per_call: 1.2176
+    est_gpu_hours: 71.769
+    est_gpu_hours_per_part: 71.769
+    priority: 0.0
+    lane_rank: 11
+    events_file: /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed109/events/events_marked_dmu0p10_dmuG5_corepop.h5
+    injections_file: /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed109/injections/injections_targeted_peak.h5
+    data_exists: true
+    surveys:
+    - /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed109/surveys/survey_gal_complete_ns32.h5
+    - /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed109/surveys/survey_agn_complete_ns32.h5
+    est_calls_source: measured on host_dependent_populations/both_catalogs/complete/host_dependent/realization_109_unif_then_rslice (its sessions,
+      8000 samples)
+    est_seconds_per_call_source: 0.5033 measured on host_dependent_populations/both_catalogs/complete/host_dependent/realization_109_unif_then_rslice
+      (its sessions, 8000 samples) x 2.4191, the ratio measured (their sessions) on the same mergers and injection set between the grids two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_109_s32000_rd0
+      (1.1331 s) and two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_109 (0.4684 s)
+    check:
+      what: 'the Monte Carlo sums of realization 109''s mergers in the eight-parameter analysis: the same run at 32000 samples per merger (its
+        H0 posterior at 8000 samples lies 4.7 of its standard deviations below the input; with both populations at their inputs the median rises
+        from 64.0 to 65.1 between 8000 and 32000 samples)'
+      partner: host_dependent_populations/both_catalogs/complete/host_dependent/realization_109_unif_then_rslice
+      differs_by: --variant unif_then_rslice_s32000 (for unif_then_rslice) --nsamp 32000
+    extends:
+      stage: V8
+      of_realizations:
+      - 109
+      partner: host_dependent_populations/both_catalogs/complete/host_dependent/realization_109_unif_then_rslice
+      nsamp: 32000
+      why: approved by the owner on 2 Dec (queued last on the lanes; the paper does not wait for it); a check, read by no key of the paper

@@ -1,4 +1,4 @@
-# Checkpoint, 2 Dec 2026, 03:20 UTC (read this first after a context clear)
+# Checkpoint, 2 Dec 2026, 10:40 UTC (read this first after a context clear)
 
 You are the Fable session that owns the gws-agn project (owner handover of 16 Nov 2026: full
 technical and creative freedom; Fable agents write and review, Opus agents code and submit jobs,
@@ -6,24 +6,36 @@ you orchestrate and check). The memory files `gw-agn-paper-prd.md`,
 `gw-agn-ownership-handover.md`, `writer-briefs-must-follow-style-skill.md` hold the owner's words;
 this file holds the working state.
 
-## STATE 2 Dec 03:20 UTC: COMPLETE RESUME BLOCK (read this one; every block below it is history or detail)
+## STATE 2 Dec 10:40 UTC: COMPLETE RESUME BLOCK (read this one; every block below it is history or detail)
 The session runs under the owner's WORK organization since 08:55 UTC 1 Dec ("continue from the checkpoint, different org [my
 work]"), in holder job 1750262 (`miko-darksirens`, MIKO), which ENDS 07:34 UTC 7 Dec: the owner restarts the session about then.
 Never cancel it. SendUserFile exists again (since the owner connected remote control on 1 Dec); `mcp__shared-files__share` is the
 fallback. The usage rules of 26 Nov stay until the owner says otherwise.
 
 ### What is running, and where
-- ONLY the two GPU lanes of Analysis 16 on RITA-GPU, now in STAGE 5's EIGHT-PARAMETER RUNS (observed-like spectrum, host-dependent
-  mergers; 35.3 GPU-h each; 5 tasks to do on each lane, 0 failed at 03:00 UTC 2 Dec):
-  * LANE 1: job 1731536 RUNNING (successor 1816956 PENDING): realization 100 since 00:51 UTC 2 Dec, then 102, 105, 107, 109.
-  * LANE 2: job 1654849 RUNNING (limit about 03:50 UTC 3 Dec; successor 1791428 PENDING): 101 since 02:08 UTC 2 Dec, then 103,
-    106, 108, 110.
-  * EXPECTED: 100 and 101 about 13:00 UTC 3 Dec; the FIRST FIVE (100, 101, 102, 103, 105) about 11:00 UTC 6 Dec; all ten about
-    11:00 UTC 9 Dec.
+- ONLY the two GPU lanes of Analysis 16 on RITA-GPU, in STAGE 5's EIGHT-PARAMETER RUNS (observed-like spectrum, host-dependent
+  mergers; 5 tasks to do on each lane, 0 failed at 10:21 UTC 2 Dec):
+  * LANE 1: job 1731536 RUNNING (successor 1816956 PENDING). Realization 100 is DONE (00:51 to 07:28 UTC 2 Dec, 6.6 GPU-h: the
+    uniform sampler stayed cheaper than 60 calls per iteration to the end, no switch; H0 66.88 [65.09, 68.83]; looked at:
+    insertion test p = 0.25, bound volume above the contour volume, nothing at a prior edge). Now 102 (since 07:28 UTC), then
+    105, 107, 109, and LAST the new check run (below).
+  * LANE 2: job 1654849 RUNNING (limit about 03:50 UTC 3 Dec; successor 1791428 PENDING): 101 since 02:08 UTC 2 Dec (switched to
+    rslice at iteration 2216, 05:58 UTC: ends about 03:00 UTC 3 Dec), then 103, 106, 108, 110.
+  * HOW LONG A RUN TAKES is not known in advance: about 7 h when the uniform sampler lasts to the end, 25 to 35 h after a
+    switch to rslice. EXPECTED: the FIRST FIVE (100, 101, 102, 103, 105) between 4 and 6 Dec; all ten between 5 and 9 Dec.
+  * NEW, QUEUED 10:21 UTC 2 Dec ON THE OWNER'S WORD ("Queue it, don't wait"): the eight-parameter run of realization 109
+    (peak-dominated spectrum) AGAIN AT 32,000 SAMPLES per merger, stage X, read by no key of the paper:
+    `host_dependent_populations/both_catalogs/complete/host_dependent/realization_109_unif_then_rslice_s32000`, last on lane 1
+    (rank 11), estimate 71.8 GPU-h (three days; two or three lane jobs, it resumes from `state.save`). `make_runlist.py`
+    `X_V8_MC`, `build_x_v8_mc`; the regenerated list differs from the one before by this run alone (checked: 287 to 288 runs, no
+    existing run changed). WHEN IT IS IN: `tests/nested_diagnostics.py`, `tests/marginal_edge_check.py`, then its H0 against 63.7
+    +1.6 -1.2 at 8000 samples (and 64.0 to 65.1 with the populations known); ONE sentence in the Validation's third test, after
+    "its place belongs to the mergers drawn", with a macro from its summary; the paper does not wait for it.
   * Check, from `working/analyses/analysis_16_production_runs`:
     `PY=/hildafs/home/magana/tmp_ondemand_hildafs_phy230014p_symlink/magana/.conda/envs/jax/bin/python;
     $PY scripts/launch.py --lanes 2 status` (add `-v` for the runs). If a lane has tasks to do and NO job (running or pending):
-    `$PY scripts/launch.py --lanes 2 stage 5 V8 --dry-run`, read it, then without `--dry-run`. Never while a job of that lane exists.
+    `$PY scripts/launch.py --lanes 2 stage 5 X --match 'obslike/realization_.*_unif_then_rslice$|_unif_then_rslice_s32000$' --dry-run`,
+    read it, then without `--dry-run`. Never while a job of that lane exists.
 - THE RULE: hold or cancel the `agn-prod-l*` jobs only on the OWNER'S own word; never touch another session's jobs.
 - WATCHER ARMED 03:00 UTC 2 Dec: task `bz2pk9vdu` (the five summaries of ObsHost's first five, an error outcome, no lane job, or
   06:00 UTC 7 Dec). It dies with the session. To re-arm (Bash, `run_in_background`, timeout 518400000), from the analysis-16
@@ -66,6 +78,15 @@ fallback. The usage rules of 26 Nov stay until the owner says otherwise.
   tex, bib, sh; no bulk data). Local main = GitHub plus the commit that carries this file. Ask before each later push, with the
   next PDF.
 
+- CHECKED AFTER THE RUN-LIST CHANGE (refresh 10:40 UTC 2 Dec, exit 0): audit 103 of 103, figures 515 with 0 mismatches, 20 pp,
+  232 of 239 result macros real; ObsHost 1 of 5. No black number moved (two red placeholders took realization 100's value:
+  log10 B of the host-dependent analysis against the single population on the observed-like spectrum, 4.2).
+
+### The owner's answers of 2 Dec 10:20 UTC (multiple choice; they asked "Status update. Anything for me multiple choice.")
+- The eight-parameter run of realization 109 at 32,000 samples: "Queue it, don't wait" (queued, see above).
+- The review before the paper is called ready: "Full review": one fresh Fable agent reads the whole final paper against the style
+  skill and as a PRD referee, as REVIEW_3 did; I apply what it finds. (This replaces the "short independent check" of item 3.)
+
 ### Open decisions waiting on the owner
 - NONE. Later: the push at the next PDF (about 6 Dec), and ONE question with the funding sentence and the data and code
   availability statement together, when the paper is ready to send (their instruction of 26 Nov; do not raise either before).
@@ -80,8 +101,9 @@ fallback. The usage rules of 26 Nov stay until the owner says otherwise.
 2. STAGE 5, ALL TEN (about 11:00 UTC 9 Dec): ObsHost to ten (`notes/MACRO_REQUESTS.md` Sec. J, bullet `ObsHost`: the held key and
    its paired macros), refresh, re-read the same places; Fig. 8 on the common realizations as Fig. 7.
 3. THEN the layout pass (split of Fig. 3, deferred from REVIEW_3 S8; floats; line styles in the captions of Figs. 2, 6, 7, 8, 10),
-   a short independent Fable check of the sections that changed after REVIEW_3, the build gates, the reference list (DONE 1 Dec
-   but for a last look at the six preprints: `python scripts/check_references.py`), and the one question to the owner.
+   the FULL independent Fable review (owner, 2 Dec: REVIEW_4, the whole paper; brief on the lines of REVIEW_3's, the agent loads
+   `astro-paper-style` first and does not see earlier reviews), the build gates, the reference list (DONE 1 Dec but for a last
+   look at the six preprints: `python scripts/check_references.py`), and the one question to the owner.
 - OPEN, KNOWN, NOT BLOCKING: REVIEW_3's referee questions without new runs (5, 6, 8, 11, 16); a residual of 0.4 to 0.6 nat per
   realization in the no-catalog likelihood after the correction (about one sigma); the sigma_G dependence of the correction in the
   observed-like runs (up to 0.3 nat; H0 by +0.03); 13 `% EXPECTED` tags left.
