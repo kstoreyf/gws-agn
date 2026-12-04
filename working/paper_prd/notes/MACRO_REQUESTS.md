@@ -486,3 +486,19 @@ standard deviations below the input; the product of the ten is read in its far u
 where a Gaussian of the same width has e^-11). Weighted: 67.74 [67.25, 68.38], and 67.71 to 67.82 for kernels of 0.1 to 0.6 sd. What else
 moved, all in the last printed digit: `\SingleBothfAGNComb` (+0.028 for +0.027), `\HDSingleHzeroCL` (82 for 81), `\HDNoneHzeroCL` (1.6
 for 2.5), `\HDSingleTwiceHzeroCL` (8.7 for 9.3), and 28 macros that the text does not use. Audit 103 of 103 after the change.
+
+## P. The observed-like host-dependent analysis reads ten realizations (3 Dec 2026)
+
+Done 3 Dec, before its ten runs exist (six do: 100, 101, 102, 103, 105, 107): the edit of Sec. J, bullet `ObsHost`
+(`build_values.KEY_REALIZATIONS_HELD = {}`, `audit_values._OWN_KEY_REALIZATIONS_HELD = {}`, `production.py --write-map`). The key is
+partial and its macros are red until the ten summaries exist; `\NrealObs`, `\NrealObsFirst` are ten, `\NrealObsLater` five;
+`\ObsPopsFirstHzeroComb` is over ten (67.4 +- 0.5, input at 76%). Why now: the first five finished on 3 Dec, the others follow
+within about two days, and a text written on five would be rewritten at once (REVISION_DECISIONS item 16).
+CORRECTION of Sec. J: do NOT add `"ObsHost": 5` to `placeholder_results.PLACEHOLDER_N`. ObsHost's red combination is rebuilt for
+the key's present number of realizations (realization A's width over sqrt(10)); with the entry, audit H3 fails by sqrt(2).
+ALSO FIXED: audit H3 stopped with "max() arg is an empty sequence" when no red key is left (the state on the day every run exists);
+it now takes `max(rat, default=0.0)`.
+AT TEN: nothing to edit in the chain; the refresh turns the key real. Then read Sec. IV F's last paragraph (six `% EXPECTED`
+sentences, the one on the populations known among them), Fig. 8's caption, Table III's observed-like block, the abstract, the
+Conclusions' second input, Sec. IV G. If the text names the lowest and highest realization: add `"ObsHost"` to
+`build_values.COVERAGE` (with "Hzero") and `COVERAGE_OUTSIDE`, and to the audit's `_COVER` and `_COVER_OUT`.

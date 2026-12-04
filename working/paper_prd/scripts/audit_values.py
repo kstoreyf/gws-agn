@@ -718,7 +718,8 @@ def audit_keys(mac):
     n_ph = sorted(k for k, E in doc.items() if "N_placeholder" in E)
     bad_ph = [k for k in n_ph if doc[k].get("final") or doc[k]["N_placeholder"] >= doc[k]["N_comb"]]
     ph_txt = ", ".join("%s %d of %d" % (k, doc[k]["N_placeholder"], doc[k]["N_comb"]) for k in n_ph) or "none"
-    check(max(rat) < 0.05 and not bad_ph, f"H3 every invented combination is narrower than realization A by sqrt(N) to {100 * max(rat):.1f}% ({len(rat)} key-quantities; "
+    # 3 Dec: no invented combination is left once every key is a production result (max of an empty list stopped the audit)
+    check(max(rat, default=0.0) < 0.05 and not bad_ph, f"H3 every invented combination is narrower than realization A by sqrt(N) to {100 * max(rat, default=0.0):.1f}% ({len(rat)} key-quantities; "
           f"truncation at prior edges allowed for; N = N_comb, or N_placeholder for the red keys whose runs grew after their placeholder was made: "
           f"{ph_txt})" + (f"; BAD N_placeholder: {', '.join(bad_ph)}" if bad_ph else ""))
     audit_requests(mac, doc)
@@ -1564,7 +1565,7 @@ _SAME_MERGERS = (("HDAssumed", "HDPops"), ("HDAssumedTwice", "HDSingleTwice"), (
 # (25 Nov, later: the grids of 106-110 finished; HDPops and HDAssumed read all ten, MACRO_REQUESTS J)
 # 26 Nov: key ObsHost reads its five although RUNLIST.yaml's stage 5 carries its runs of 106-110 too (analysis_16 make_runlist.
 # STAGE5_EIGHT_LATER, queued, not run); applied by own code in I0 (NrealObs), J4 (the map's ObsHost, HWObsHost) and J6 (stage 5's realizations)
-_OWN_KEY_REALIZATIONS_HELD = {"ObsHost": (100, 101, 102, 103, 105)}
+_OWN_KEY_REALIZATIONS_HELD = {}  # 3 Dec: key ObsHost reads all ten of stage 5 (was {"ObsHost": (100, 101, 102, 103, 105)}); it is real when the ten summaries exist
 _HD_V8_LATER = ()  # 2 Dec: the runs of 106-110 exist and key HDHost reads them (was (106, 107, 108, 109, 110))
 
 

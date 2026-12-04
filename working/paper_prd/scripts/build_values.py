@@ -667,7 +667,11 @@ SAMPLER_FLAGS = ("--sample", "--auto-switch-sample", "--auto-switch-cpi", "--ini
 # names .../host_dependent_obslike/realization_1{06..10}_unif_then_rslice, queued, not run), which match key ObsHost's pattern: ObsHost
 # reads its five until they exist, and so do its paired macros (NrealObs, ObsLB..., HWObsHost, HWObsSingle, CostObsSingleHost; the
 # production stage's readers placeholder_results._runlist_realizations and classes.map_block apply this hold too). MACRO_REQUESTS J.
-KEY_REALIZATIONS_HELD = {"ObsHost": (100, 101, 102, 103, 105)}
+# 3 Dec: the first five of ObsHost finished on 3 Dec, three days early, and the other five follow within about two days. The key reads
+# all ten from now on and stays a red placeholder until the ten summaries exist: no text is written on five (on 2 Dec two inputs that lay
+# outside over five realizations of HDHost lay inside over ten; here the first five are a low draw in H0 and a high one in f_AGN with the
+# populations known too: 67.0 and 0.324, at the 91% and 93% levels, against 67.4 and 0.305 over the ten).
+KEY_REALIZATIONS_HELD = {}
 
 
 def held_realizations(key, reals):

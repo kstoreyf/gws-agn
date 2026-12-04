@@ -1,4 +1,4 @@
-# Checkpoint, 2 Dec 2026, 10:40 UTC (read this first after a context clear)
+# Checkpoint, 4 Dec 2026, 00:20 UTC (read this first after a context clear)
 
 You are the Fable session that owns the gws-agn project (owner handover of 16 Nov 2026: full
 technical and creative freedom; Fable agents write and review, Opus agents code and submit jobs,
@@ -6,42 +6,50 @@ you orchestrate and check). The memory files `gw-agn-paper-prd.md`,
 `gw-agn-ownership-handover.md`, `writer-briefs-must-follow-style-skill.md` hold the owner's words;
 this file holds the working state.
 
-## STATE 2 Dec 10:40 UTC: COMPLETE RESUME BLOCK (read this one; every block below it is history or detail)
+## STATE 4 Dec 00:20 UTC: COMPLETE RESUME BLOCK (read this one; every block below it is history or detail)
 The session runs under the owner's WORK organization since 08:55 UTC 1 Dec ("continue from the checkpoint, different org [my
 work]"), in holder job 1750262 (`miko-darksirens`, MIKO), which ENDS 07:34 UTC 7 Dec: the owner restarts the session about then.
 Never cancel it. SendUserFile exists again (since the owner connected remote control on 1 Dec); `mcp__shared-files__share` is the
 fallback. The usage rules of 26 Nov stay until the owner says otherwise.
 
-### What is running, and where
-- ONLY the two GPU lanes of Analysis 16 on RITA-GPU, in STAGE 5's EIGHT-PARAMETER RUNS (observed-like spectrum, host-dependent
-  mergers; 5 tasks to do on each lane, 0 failed at 10:21 UTC 2 Dec):
-  * LANE 1: job 1731536 RUNNING (successor 1816956 PENDING). Realization 100 is DONE (00:51 to 07:28 UTC 2 Dec, 6.6 GPU-h: the
-    uniform sampler stayed cheaper than 60 calls per iteration to the end, no switch; H0 66.88 [65.09, 68.83]; looked at:
-    insertion test p = 0.25, bound volume above the contour volume, nothing at a prior edge). Now 102 (since 07:28 UTC), then
-    105, 107, 109, and LAST the new check run (below).
-  * LANE 2: job 1654849 RUNNING (limit about 03:50 UTC 3 Dec; successor 1791428 PENDING): 101 since 02:08 UTC 2 Dec (switched to
-    rslice at iteration 2216, 05:58 UTC: ends about 03:00 UTC 3 Dec), then 103, 106, 108, 110.
-  * HOW LONG A RUN TAKES is not known in advance: about 7 h when the uniform sampler lasts to the end, 25 to 35 h after a
-    switch to rslice. EXPECTED: the FIRST FIVE (100, 101, 102, 103, 105) between 4 and 6 Dec; all ten between 5 and 9 Dec.
-  * NEW, QUEUED 10:21 UTC 2 Dec ON THE OWNER'S WORD ("Queue it, don't wait"): the eight-parameter run of realization 109
-    (peak-dominated spectrum) AGAIN AT 32,000 SAMPLES per merger, stage X, read by no key of the paper:
-    `host_dependent_populations/both_catalogs/complete/host_dependent/realization_109_unif_then_rslice_s32000`, last on lane 1
-    (rank 11), estimate 71.8 GPU-h (three days; two or three lane jobs, it resumes from `state.save`). `make_runlist.py`
-    `X_V8_MC`, `build_x_v8_mc`; the regenerated list differs from the one before by this run alone (checked: 287 to 288 runs, no
-    existing run changed). WHEN IT IS IN: `tests/nested_diagnostics.py`, `tests/marginal_edge_check.py`, then its H0 against 63.7
-    +1.6 -1.2 at 8000 samples (and 64.0 to 65.1 with the populations known); ONE sentence in the Validation's third test, after
-    "its place belongs to the mergers drawn", with a macro from its summary; the paper does not wait for it.
+### What is running, and where (00:00 UTC 4 Dec)
+- ONLY the two GPU lanes of Analysis 16 on RITA-GPU, none failed. STAGE 5's EIGHT-PARAMETER RUNS (observed-like spectrum,
+  host-dependent mergers): SIX OF TEN DONE (100, 101, 102, 103, 105 and 107); a run takes 6.4 to 7.1 GPU-h when the uniform sampler
+  lasts to the end (100, 102, 103, 107) and 22 to 25 after a switch to rslice (101, 105).
+  * LANE 1: job 1816956 RUNNING (successor 1848903 PENDING): realization 109 since 22:05 UTC 3 Dec; then LAST the check run
+    `host_dependent_populations/both_catalogs/complete/host_dependent/realization_109_unif_then_rslice_s32000` (the
+    peak-dominated eight-parameter run of 109 at 32,000 samples, 71.8 GPU-h estimated, three days; owner, 2 Dec: "Queue it, don't
+    wait"; stage X, read by no key).
+  * LANE 2: job 1791428 RUNNING (successor 1848776 PENDING): 106 since 23:32 UTC 3 Dec, then 108, 110.
+  * EXPECTED: all ten between about 21:00 UTC 4 Dec and 02:00 UTC 7 Dec (three runs in a row on lane 2); the check run about three
+    days after 109 ends on lane 1 (7 to 8 Dec).
   * Check, from `working/analyses/analysis_16_production_runs`:
     `PY=/hildafs/home/magana/tmp_ondemand_hildafs_phy230014p_symlink/magana/.conda/envs/jax/bin/python;
     $PY scripts/launch.py --lanes 2 status` (add `-v` for the runs). If a lane has tasks to do and NO job (running or pending):
     `$PY scripts/launch.py --lanes 2 stage 5 X --match 'obslike/realization_.*_unif_then_rslice$|_unif_then_rslice_s32000$' --dry-run`,
     read it, then without `--dry-run`. Never while a job of that lane exists.
 - THE RULE: hold or cancel the `agn-prod-l*` jobs only on the OWNER'S own word; never touch another session's jobs.
-- WATCHER ARMED 03:00 UTC 2 Dec: task `bz2pk9vdu` (the five summaries of ObsHost's first five, an error outcome, no lane job, or
-  06:00 UTC 7 Dec). It dies with the session. To re-arm (Bash, `run_in_background`, timeout 518400000), from the analysis-16
-  directory:
-  `B=host_dependent_populations/both_catalogs/complete/host_dependent_obslike; bash scripts/watch_summaries.sh "2026-12-07 06:00"
-  $B/realization_{100,101,102,103,105}_unif_then_rslice` (for all ten later: add 106 to 110, limit `2026-12-10 12:00`).
+- WATCHER ARMED 23:55 UTC 3 Dec: task `b1hf89all` (the summaries of the last four: 106, 108, 109, 110; an error outcome, no lane job,
+  or 06:00 UTC 7 Dec). It dies with the session. To re-arm (Bash, `run_in_background`, timeout 518400000), from the analysis-16
+  directory: `B=host_dependent_populations/both_catalogs/complete/host_dependent_obslike; bash scripts/watch_summaries.sh
+  "2026-12-07 06:00" $B/realization_{106,108,109,110}_unif_then_rslice`. For the check run later:
+  `bash scripts/watch_summaries.sh "2026-12-10 12:00" host_dependent_populations/both_catalogs/complete/host_dependent/realization_109_unif_then_rslice_s32000`.
+
+### 3 Dec: THE FIRST FIVE OBSERVED-LIKE RUNS ARE IN AND ARE NOT WRITTEN UP (decision: `paper_prd/REVISION_DECISIONS.md` item 16)
+- All six finished runs looked at (`tests/nested_diagnostics.py`, `tests/marginal_edge_check.py`): one H0 mode, nothing at a
+  prior edge, insertion tests pass (102: two of 23 blocks below p = 0.01, whole run p = 0.26).
+- OVER THE FIRST FIVE (the chain's numbers = mine): H0 67.1 +- 0.7 (input at 84%), f_AGN 0.335 +0.029 -0.027 (96%: OUTSIDE), mass
+  offset 3.9 +- 1.2 (89%), spin offset 0.100 +0.017 -0.018 (1.5%), log10 B 1.2 to 4.5 per realization (17 summed). The same five
+  with the populations KNOWN: H0 67.0 (91%), f_AGN 0.324 (93%); 106 to 110: 67.8 (9%), 0.286 (71%); the ten: 67.4 (76%), 0.305
+  (39%). So the first five are a low draw in H0 and a high one in f_AGN in every analysis; the single population over ten gives
+  H0 67.6 +- 0.6 (34%), f_AGN 0.311 +- 0.022 (61%). Realization 107 alone: H0 68.2, f_AGN 0.254, mass offset 1.95 [-1.26, 4.98].
+- DECISION (mine): NO TEXT ON FIVE. Key ObsHost reads TEN realizations since 3 Dec (`KEY_REALIZATIONS_HELD = {}`, the audit's copy,
+  `production.py --write-map`; `notes/MACRO_REQUESTS.md` Sec. P) and is a red placeholder until its ten summaries exist; then the
+  refresh turns it real with nothing to edit in the chain. One sentence of Sec. IV F reworded (the populations known on the same
+  ten; tagged `% EXPECTED`). The owner was told the five-realization numbers in the status of 4 Dec.
+- AUDIT FIXED: H3 stopped with an empty `max()` when no red key was left (it would have stopped the day every run exists).
+- GATES (refresh 00:15 UTC 4 Dec, exit 0): audit 103 of 103; figures 515 with 0 mismatches; 20 pp; 230 of 237 result macros of
+  the text real (the seven red ones are ObsHost's); tectonic 0 errors, 0 undefined, 0 overfull. No PDF sent (nothing new to read).
 
 ### Done 2 Dec: GROUP A IS IN THE PAPER (the host-dependent analysis on ten realizations)
 - Runs 109 and 110 finished 02:08 and 00:51 UTC 2 Dec; all five new runs looked at (`tests/nested_diagnostics.py`,
@@ -74,9 +82,9 @@ fallback. The usage rules of 26 Nov stay until the owner says otherwise.
 - PDF `dark_sirens_galaxies_and_AGN_draft_2026-12-02a.pdf` (scratchpad copy) SENT to the owner 03:14 UTC 2 Dec with SendUserFile.
 
 ### Git
-- GitHub = cbd251b (PUSHED 03:15 UTC 2 Dec on the owner's word, "Push now": `c76633a..cbd251b`, eight commits; py, md, png, json,
-  tex, bib, sh; no bulk data). Local main = GitHub plus the commit that carries this file. Ask before each later push, with the
-  next PDF.
+- GitHub = cbd251b (pushed 03:15 UTC 2 Dec on the owner's word, "Push now"). Local main is ahead by d3f7df5 (checkpoint), a6af681
+  (the check run of 109 in the run list) and the commit of 4 Dec that carries this file (ObsHost reads ten; the audit fix). NOT
+  PUSHED: ask with the next PDF (the ten observed-like runs).
 
 - CHECKED AFTER THE RUN-LIST CHANGE (refresh 10:40 UTC 2 Dec, exit 0): audit 103 of 103, figures 515 with 0 mismatches, 20 pp,
   232 of 239 result macros real; ObsHost 1 of 5. No black number moved (two red placeholders took realization 100's value:
@@ -92,14 +100,20 @@ fallback. The usage rules of 26 Nov stay until the owner says otherwise.
   availability statement together, when the paper is ready to send (their instruction of 26 Nov; do not raise either before).
 
 ### Do next, in order
-1. STAGE 5 EIGHT-PARAMETER, FIRST FIVE (about 11:00 UTC 6 Dec; the watcher fires): look at each run first
-   (`tests/nested_diagnostics.py <run>/nested_1`, `tests/marginal_edge_check.py <run>`), then the refresh (ObsHost turns real by
-   itself at five: `KEY_REALIZATIONS_HELD["ObsHost"]` already names 100, 101, 102, 103, 105); read Sec. IV F's last paragraph
-   (five `% EXPECTED` sentences, lines about 1278 to 1321 of `main.tex`), Fig. 8 [`fig7_observed_like`], Table III's observed-like
-   block, the abstract's observed-like sentence, the Conclusions' "second" input, Sec. IV G's `% EXPECTED`. BEFORE QUOTING the
-   combined posterior: leave-one-out and the lowest and highest realization, as on 2 Dec. Commit, PDF, push question.
-2. STAGE 5, ALL TEN (about 11:00 UTC 9 Dec): ObsHost to ten (`notes/MACRO_REQUESTS.md` Sec. J, bullet `ObsHost`: the held key and
-   its paired macros), refresh, re-read the same places; Fig. 8 on the common realizations as Fig. 7.
+1. STAGE 5 EIGHT-PARAMETER, ALL TEN (the watcher `b1hf89all` fires; between 4 and 7 Dec): look at each new run
+   (`tests/nested_diagnostics.py <run>/nested_1`, `tests/marginal_edge_check.py <run>`), then the refresh: ObsHost turns real by
+   itself (nothing to edit in the chain; `notes/MACRO_REQUESTS.md` Sec. P). BEFORE QUOTING the combined posteriors: my own
+   products with leave-one-out and two kernel widths, the lowest and highest realization, and the populations known on the same
+   ten (as on 2 and 3 Dec; the scripts are in this session's transcript: weighted `RP.kde1` products over `RP.nested_weights`).
+   THEN THE TEXT (load `astro-paper-style`): Sec. IV F's last paragraph (lines about 1276 to 1321 of `main.tex`: the
+   host-dependent H0 and f_AGN with their levels, against the single population 0.311 +- 0.022, the input 0.30 and the detected
+   0.336; the half-widths; the populations known on the same ten; the two offsets against the peak-dominated 5.2 +0.5 -0.6 and
+   0.108 +0.012 -0.013, both over ten; log10 B summed over ten against 48; the closing sentence), Fig. 8's caption
+   [`fig7_observed_like`; draw on common realizations as Fig. 7 if the three curves still combine 15, 10 and 10], Table III's
+   observed-like block, the abstract's observed-like sentence, the Conclusions' "second" input, Sec. IV G's `% EXPECTED`.
+   Commit, PDF `..._2026-12-0Xa.pdf` with SendUserFile, push question.
+2. THE CHECK RUN of realization 109 at 32,000 samples (7 to 8 Dec): diagnostics, its H0 against 63.7 +1.6 -1.2; one sentence in
+   the Validation's third test with a macro from its summary (a small builder and its audit check; no agent).
 3. THEN the layout pass (split of Fig. 3, deferred from REVIEW_3 S8; floats; line styles in the captions of Figs. 2, 6, 7, 8, 10),
    the FULL independent Fable review (owner, 2 Dec: REVIEW_4, the whole paper; brief on the lines of REVIEW_3's, the agent loads
    `astro-paper-style` first and does not see earlier reviews), the build gates, the reference list (DONE 1 Dec but for a last

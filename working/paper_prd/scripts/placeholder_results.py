@@ -489,7 +489,7 @@ def invented_comb(sA, N, x0, bias=0.0, rng=None, kind="normal"):
 # 25 Nov: the number of realizations a key's invented combination was made for, where the key's runs have grown since: ObsSingle and ObsNone
 # combine ten realizations since 25 Nov (analysis_16 make_runlist.STAGE5_LATER), their red placeholders were invented for five (23 Nov). The
 # header rule is applied with this N (field N_placeholder; audit H3 reads it), so the placeholders keep their values; N_comb is the run list's.
-PLACEHOLDER_N = {"ObsSingle": 5, "ObsNone": 5}
+PLACEHOLDER_N = {"ObsSingle": 5, "ObsNone": 5}   # 3 Dec: ObsHost reads ten while six exist; its red combination is rebuilt for ten (realization A over sqrt(10)), so it needs no entry here (with one, audit H3 fails by sqrt(2))
 
 
 def entry(events, analysis, catalogs, free, stage, key):

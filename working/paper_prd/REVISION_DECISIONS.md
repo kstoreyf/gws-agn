@@ -264,3 +264,17 @@ Keep the previous version as main_v1.tex and main_v1.pdf before overwriting.
     e. THE COMBINATION OF NESTED RUNS uses the weighted samples from now on (`notes/MACRO_REQUESTS.md` O): the audit caught that the
        resampled product depended on the kernel where realization 109 meets the others.
 
+16. THE OBSERVED-LIKE HOST-DEPENDENT ANALYSIS: FIVE REALIZATIONS ARE NOT WRITTEN UP (session owner, 3 Dec 2026).
+    The first five eight-parameter runs on the observed-like spectrum (100, 101, 102, 103, 105) finished on 3 Dec, three days
+    early (a run takes 6 to 25 GPU-h, not 35: the uniform sampler often lasts to the end). Combined over the five (my computation
+    and the chain's agree): H0 67.1 +- 0.7 (input at the 84% level), f_AGN 0.335 +0.029 -0.027 (96%, OUTSIDE the 90% interval), mass
+    offset 3.9 +- 1.2 (89%), spin offset 0.100 +0.017 -0.018 (1.5%), sigma_G 3.97 (89%), log10 B against the single population 1.2
+    to 4.5 per realization. Leave-one-out: H0 66.7 to 67.5; f_AGN 0.317 to 0.353; mass offset 3.2 to 4.3. With the populations
+    KNOWN the same five give H0 67.0 (91%) and f_AGN 0.324 (93%), while 106 to 110 give 67.8 (9%) and 0.286 (71%) and the ten
+    together 67.4 (76%) and 0.305 (39%): the first five are a low draw in H0 and a high one in f_AGN in every analysis.
+    DECISION: no sentence of the paper is written on the five. Key ObsHost reads ten realizations from 3 Dec and stays a red
+    placeholder until its ten runs exist (about two days); the sentence that said "the five realizations of the host-dependent
+    analysis lie low" is replaced by the populations-known result on the same ten. Reason: on 2 Dec two inputs that lay outside
+    over five realizations of the peak-dominated analysis lay inside over ten, and five sentences had to be rewritten; here the
+    cause of the offsets of the five is already known to be the draw. The owner is told the five-realization numbers directly.
+
