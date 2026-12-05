@@ -52,7 +52,7 @@ with host-dependent black hole masses and spins}
 \date{\today}
 
 \begin{abstract}
-%% About 295 words as pdftotext would split the rendered text (intervals, "=" and units as separate words), about 277 as a reader counts; count again on the built PDF.
+%% About 313 words as pdftotext splits the rendered text (intervals, "=" and units as separate words), about 295 as a reader counts (5 Dec, every number real); count again on the built PDF after a change.
 We study how the Hubble constant $H_0$ is measured from binary black hole
 mergers hosted by galaxies and by active galactic nuclei (AGN) when masses
 and spins depend on the host.
@@ -74,14 +74,16 @@ offset of $\HDHostDmuChiComb$, each input inside its 90\% interval.
 With a mass spectrum like the observed one (\ObsPeakFrac{} of mergers in the
 peak) the assumed population moves $H_0$ by $\ObsAssumedShiftHzero\,\kms$
 instead of \HDAssumedShiftHzero, against a 90\% half-width of \HWPopsThirty{}
-from one realization.
+from one realization, and a single population then returns the input $\fagn$.
+% "returns the input f_AGN": ObsSingle 0.311 +0.022 -0.021 over ten realizations, input at the 61% level
 With flux-limited catalogs the mergers measure the merger rate per AGN
 relative to that per galaxy, and $\fagn$ needs the number of AGN.
 With the population known, \NrealKnown{} combined realizations hold both
 inputs inside their 90\% intervals; sky pixels half as wide move $H_0$ by
 $\SkyResAllMeanShiftHzero\,\kms$.
 A dark siren measurement with two kinds of host must infer the population
-with $H_0$, and one population per kind to say how many mergers each hosts. % EXPECTED
+with $H_0$. To say how many mergers each kind hosts, it needs one population
+per kind when most mergers lie in the feature that differs.
 \end{abstract}
 
 \maketitle
@@ -178,7 +180,7 @@ constraint on $H_0$ and what is lost because the host class of a merger is
 not known (Sec.~\ref{sec:classes}). With flux-limited catalogs the mergers
 constrain the merger rate per host of one class relative to the other. With
 an inferred population the mass scale gives back part of its $H_0$
-information. % EXPECTED
+information.
 With populations that differ between the host classes, an analysis that
 assumes one population is biased in $H_0$, one that infers a single
 population is not, and the host-dependent analysis measures the difference.
@@ -1274,18 +1276,25 @@ With both catalogs the single-population analysis combined over
 the input at the \ObsSingleHzeroCL\% credible level; the 90\% half-width of
 the reference realization alone is $\ObsSingleHzeroHalfWid\,\kms$.
 The host-dependent analysis gives $H_0=\ObsHostHzeroComb\,\kms$ over
-\NrealObs{} realizations, with the input at the \ObsHostHzeroCL\% level, and
-$\fagn=\ObsHostfAGNComb$; the single population gives
-$\fagn=\ObsSinglefAGNComb$, to be compared with the input \MockfAGN{} and
-with the \ObsAssumedfDetMean{} of the detected mergers that AGN host. % EXPECTED
+\NrealObs{} realizations, with the input at the \ObsHostHzeroCL\% level;
+with the populations known the same \NrealObsFirst{} realizations give
+$\ObsPopsFirstHzeroComb\,\kms$, at the \ObsPopsFirstHzeroCL\% level.
+It returns $\fagn=\ObsHostfAGNComb$, with the input at the
+\ObsHostfAGNCL\% credible level, and the single population returns
+$\ObsSinglefAGNComb$, at the \ObsSinglefAGNCL\% level. With this spectrum
+a single population thus holds the input fraction, which it did not with the
+peak-dominated spectrum (Sec.~\ref{sec:hd}).
+% levels over ten realizations (5 Dec): ObsHost H0 65, f_AGN 21; ObsSingle f_AGN 61 and H0 34; the same ten with the populations known 67.4 +- 0.5 (76). HDSingle (peak-dominated): f_AGN 0.358, input at 99.91
 In one realization the 90\% half-width of the host-dependent analysis is
-$\HWObsHost\,\kms$ in the mean over the \NrealObs{} realizations, against
-\HWObsPops{} with the populations known [Fig.~\ref{fig:classes}(b)] and
-\HWObsSingle{} for the single population, on the same realizations. % EXPECTED
-With the populations known the same \NrealObsFirst{} realizations give
-$\ObsPopsFirstHzeroComb\,\kms$, with the input at the
-\ObsPopsFirstHzeroCL\% level. % EXPECTED
-% 3 Dec: \NrealObsFirst is ten, key ObsHost reading the ten realizations of stage 5 (populations known over them: 67.4 +- 0.5, input at 76%; over the other five, \ObsPopsLater..., 67.6 and 19%). Until 3 Dec this sentence said that the five realizations of the host-dependent analysis lie low (67.0, input at 91%, outside); over ten they do not. Re-read with ObsHost's ten.
+\HWObsHost{} [\HWObsHostMin, \HWObsHostMax]$\,\kms$ in the mean over the
+\NrealObs{} realizations, against \HWObsPops{} with the populations known
+[Fig.~\ref{fig:classes}(b)] and \HWObsSingle{} [\HWObsSingleMin,
+\HWObsSingleMax] for the single population, on the same realizations: the
+single population needs \CostObsSingleHost{} [\CostObsSingleHostMin,
+\CostObsSingleHostMax] times as many mergers for the same half-width, where
+it needed \CostSingleHost{} [\CostSingleHostMin, \CostSingleHostMax] with
+the peak-dominated spectrum.
+% \NrealObsFirst (ten) counts the realizations of keys ObsPops and ObsAssumed that carry the host-dependent analysis; it equals \NrealObs
 
 \begin{figure*}[t]
 \figslot{fig7_observed_like}{2.6in}
@@ -1297,27 +1306,29 @@ realizations, so that the widths of the three curves are not to be compared.
 With \ObsPeakFrac{} of the mergers in the peak, and \ObsHDDetPeakShare{} of
 the detected ones, the bias of the assumed population is smaller and the
 mass offset is less well measured, while the spin offset is measured as
-before. % EXPECTED
+before.
 }
 \label{fig:obs}
 \end{figure*}
 
-The two offsets fare differently [Fig.~\ref{fig:obs}(b)]. % EXPECTED
+The two offsets fare differently [Fig.~\ref{fig:obs}(b)].
 The mass offset
 rests on the mergers in the peak, and we find
 $\dmuG=\ObsHostDmuGComb\msun$ against $\HDHostDmuGComb\msun$ with the
 peak-dominated spectrum. Every merger carries a spin, and the spin offset is
 measured as before, $\dmuchi=\ObsHostDmuChiComb$ against
-$\HDHostDmuChiComb$. % EXPECTED
+$\HDHostDmuChiComb$. Both inputs lie inside the 90\% intervals, at the
+\ObsHostDmuGCL\% and \ObsHostDmuChiCL\% credible levels.
 The Bayes factor of the host-dependent analysis against the
-single-population analysis is $\lB=\ObsHostLBComb$ for the combined
-realizations, against \HDHostLBComb{} for the peak-dominated spectrum and
-the same priors on the two offsets; we read what remains of the preference
-as owed mostly to the spins. % EXPECTED
-An analysis of this kind therefore learns of a second host class from the
-positions and the spins first, and the bias of an assumed population is
-smaller when fewer mergers lie in the feature that the two classes do not
-share. % EXPECTED
+single-population analysis is $\lB=\ObsHostLBComb$ for the \NrealObs{}
+realizations combined, against \HDHostLBComb{} for the peak-dominated
+spectrum and the same priors on the two offsets; in single realizations it
+lies between \ObsLBMin{} and \ObsLBMax, against \HDLBMin{} to \HDLBMax.
+% the reading "owed mostly to the spins" of the draft is dropped (5 Dec): the mass offset is itself measured to 5.0 +0.8 -0.9 over the ten, and the realizations with the largest Bayes factors (108: 6.0, 109: 7.7) are those with the best-measured mass offsets; the smallest (110: 0.65) is the one whose spin offset is not detected (0.036 +- 0.045)
+A second host class is thus recognized by its spins as well as before and by
+its masses less well, and the bias of an assumed population is smaller for
+the same reason: fewer mergers lie in the feature that the two classes do
+not share.
 
 \subsection{Results under each set of assumptions}
 \label{sec:summary}
@@ -1333,7 +1344,8 @@ In every row that infers it, $\fagn$ holds its input inside its 90\%
 interval, except for an analysis with one population for both classes on
 mergers with host-dependent populations and the peak-dominated spectrum
 (Sec.~\ref{sec:hd}); when the number densities are inferred that interval is
-the one of the prior. % EXPECTED
+the one of the prior.
+% f_AGN levels of the rows (5 Dec): known 40; flux-limited 36, 38, 44, 74; single population (equal populations) 13; peak-dominated: assumed 99.8 and single 99.91 (the exception), host-dependent 76; observed-like: assumed 46, single 61, host-dependent 21
 No row uses the host class of a merger; what that costs is measured where
 the populations are known (Secs.~\ref{sec:classes} and \ref{sec:hd}).
 
@@ -1486,9 +1498,9 @@ analyses of the same mergers do not.
 
 BBH mergers hosted by two classes of object can be told apart as populations
 by where they are and by what they are. For $H_0$ it is enough that the
-population is inferred and not assumed. For the fraction of mergers that
-each class hosts, and for the differences between the classes, each class
-needs its own.
+population is inferred and not assumed. For the differences between the
+classes each class needs its own, and so does the fraction of mergers that
+each hosts when most mergers lie in the feature that differs.
 On simulated mergers,
 one likelihood with a galaxy catalog, an AGN catalog and a mass and spin
 distribution for each host class returns $H_0$, the fraction of mergers
@@ -1514,9 +1526,9 @@ spectrum: the bias of an assumed population and the precision of the mass
 offset both fall when fewer mergers sit in a feature that the two classes do
 not share ($\ObsAssumedShiftHzero$ against $\HDAssumedShiftHzero\,\kms$ for
 \ObsHDDetPeakShare{} against \MockHDDetPeakShare{} of the detected mergers,
-with the peak fitted to the third catalog \cite{KAGRA:2021duu}), and each
-further feature of the spectrum is a ruler that a second host class can
-displace. % EXPECTED
+with the peak fitted to the third catalog \cite{KAGRA:2021duu}), and a
+single population then returns the input fraction; each further feature of
+the spectrum is a ruler that a second host class can displace.
 The third is the redshift precision of the catalogs,
 $\sigma_z=\MockDz\,(1+z)$ here, where errors above about 0.01 limit $\fagn$
 \cite{Pouw:2026lar}. The fourth is the fraction itself: with the population
@@ -1543,7 +1555,7 @@ Two effects stay open: hosts that the catalogs miss and that
 cluster as the cataloged ones do, and distances biased by the environment of
 a supermassive black hole \cite{Li:2025eig}. The mergers will say how many
 more of them an AGN hosts than a galaxy does, and whether those are heavier
-and spin faster. % EXPECTED
+and spin faster.
 How many AGN there are is for the surveys to measure.
 
 %% Modeled on the acknowledgments of the first author's arXiv:2610.37617 (owner's instruction, 18 Nov 2026).

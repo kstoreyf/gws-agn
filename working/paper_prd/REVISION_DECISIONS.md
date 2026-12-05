@@ -278,3 +278,30 @@ Keep the previous version as main_v1.tex and main_v1.pdf before overwriting.
     over five realizations of the peak-dominated analysis lay inside over ten, and five sentences had to be rewritten; here the
     cause of the offsets of the five is already known to be the draw. The owner is told the five-realization numbers directly.
 
+17. THE OBSERVED-LIKE HOST-DEPENDENT ANALYSIS ON TEN REALIZATIONS (session owner, 5 Dec 2026; the ten runs finished 2 to 5 Dec).
+    a. RESULT, combined over ten (the chain's numbers; mine agree, also for kernels of 0.15 and 0.6 sd and for Gaussian products):
+       H0 67.4 +0.6 -0.5 (input at the 65% level), f_AGN 0.304 +0.023 -0.024 (21%), mass offset 5.0 +0.8 -0.9 (7%), spin offset 0.097
+       +0.012 -0.013 (26%); mu_G 1.4%, sigma_G 62%, sigma_chi 58%, mu_chi 90% (0.005 +- 0.006, the one level at the edge; not quoted
+       in the text). log10 B against the single population 38 summed (0.65 to 7.7 per realization; peak-dominated 48, 2.5 to 8.4).
+       Leave-one-out: H0 67.2 to 67.6, f_AGN 0.292 to 0.313, mass offset 4.6 to 5.4, spin offset 0.093 to 0.103: no realization
+       carries the result. Same ten: populations known 67.4 +- 0.5 (76%) and 0.305 (39%); single population 67.6 +- 0.6 (34%) and
+       0.311 +0.022 -0.021 (61%); population assumed 68.4 (94%) and 0.313 (67%). AGN fraction of the detected mergers 0.338.
+    b. THE CLOSING CLAIM CARRIES ITS CONDITION. With the observed-like spectrum a single population returns the input fraction
+       (61%), where with the peak-dominated spectrum it returned 0.358 (input at 99.9%). So "one population per kind to say how
+       many mergers each hosts" holds when most mergers lie in the feature that differs. DECISION: the abstract's last sentence,
+       the Conclusions' third sentence and its "second" input say so; the abstract's observed-like sentence adds "a single
+       population then returns the input f_AGN"; Sec. IV F states it with both levels.
+    c. A READING DROPPED. The draft read the Bayes factor that remains with this spectrum "as owed mostly to the spins". The mass
+       offset is itself measured to 5.0 +0.8 -0.9 over the ten, the two realizations with the largest Bayes factors (108, 109) have
+       the best-measured mass offsets, and the smallest (110: 0.65) is the realization whose spin offset is not detected (0.036
+       [-0.009, 0.082]). No test separates the two contributions. DECISION: the sentence gives the combined and the single-
+       realization Bayes factors of both spectra and no reading; the closing sentence says what is measured (the spin offset as
+       well as before, the mass offset less well).
+    d. NOT PRINTED: in realization 108 the posterior of the peak's width reaches the lower edge of its prior (sigma_G 1.9 [1.2,
+       3.0], density at 1 Msun 0.55 of the maximum). It correlates with the mass offset (-0.4) and not with H0 (-0.10) or f_AGN
+       (-0.13); without 108 the mass offset combines to 4.6 (input at 55%). The paper quotes no width of the peak for this analysis.
+    e. FIG. 8 keeps its three curves over fifteen, ten and ten realizations with the caption's sentence that their widths are not
+       to be compared (curves over common realizations would need a new set of macros; the single-population and host-dependent
+       curves are now over the same ten). Its marker legend moved to the top right (it ran into the cross at the origin).
+    f. THE AUDIT'S TOLERANCE OF A CREDIBLE LEVEL follows the tolerance of the quantiles (`notes/MACRO_REQUESTS.md` Sec. Q).
+

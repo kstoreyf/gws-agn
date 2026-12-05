@@ -502,3 +502,16 @@ AT TEN: nothing to edit in the chain; the refresh turns the key real. Then read 
 sentences, the one on the populations known among them), Fig. 8's caption, Table III's observed-like block, the abstract, the
 Conclusions' second input, Sec. IV G. If the text names the lowest and highest realization: add `"ObsHost"` to
 `build_values.COVERAGE` (with "Hzero") and `COVERAGE_OUTSIDE`, and to the audit's `_COVER` and `_COVER_OUT`.
+
+## Q. The observed-like host-dependent analysis on ten realizations; the audit's tolerance of a level (5 Dec 2026)
+
+Key `ObsHost` turned real by itself with its ten summaries (Sec. P). No new macro. The text now also uses `\ObsHostfAGNCL`,
+`\ObsSinglefAGNCL`, `\ObsHostDmuGCL`, `\ObsHostDmuChiCL`, `\ObsLBMin`, `\ObsLBMax`, `\HDLBMin`, `\HDLBMax`,
+`\HWObsHost<Min|Max>`, `\HWObsSingle<Min|Max>`, `\CostObsSingleHost<|Min|Max>`.
+AUDIT, J1 and J11: the tolerance of a credible level of the input was a fixed 0.04 for nested runs (0.01 for grids). The first
+refresh on ten failed on `\ObsHostDmuGCL` alone (0.074 against the audit's own 0.029) while the median and both ends of the same
+posterior agreed within their tolerance (5.05 against 5.03; tolerance 0.066): the input sits at the median, where the level,
+|2 F(x0) - 1|, changes by 2 p(x0) per unit shift. New rule (`audit_values._level_tol`, the rule J6 and the check at line 3231
+already used): the floor, or the quantiles' tolerance mapped through 2 p(x0) when that is larger. For an input in a tail the
+floor still decides.
+FIGURE: `make_figures.fig_host` places the legend of the markers of panel (b) at the top right.

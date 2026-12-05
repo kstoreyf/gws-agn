@@ -19014,7 +19014,7 @@
    "value": {
     "median": 39.22728204747112,
     "ci68": [
-     30.283032087411623,
+     30.28303208741162,
      50.205032663614894
     ],
     "ci90": [
@@ -36545,32 +36545,25 @@
    "extra": {}
   },
   "ObsHostHzero": {
-   "class": "ph",
-   "render": "\\ph{67.9^{+2.3}_{-2.3}}",
+   "class": "plain",
+   "render": "66.9^{+1.9}_{-1.8}",
    "value": {
-    "median": 67.9,
+    "median": 66.88278855152979,
     "ci68": [
-     66.50944434512357,
-     69.29055565487643
+     65.68753143877727,
+     68.06663861469961
     ],
     "ci90": [
-     65.59999383548342,
-     70.20000616451657
+     65.0851598896684,
+     68.828236731866
     ],
-    "ul90": 69.69200026429776,
-    "level_of_input": 0.091098492284446
+    "ul90": 68.42639258933718,
+    "level_of_input": 0.5327446472308492
    },
    "units": "km/s/Mpc",
-   "meaning": "H0, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, realization A (PAPER_SKELETON Sec. 7, revised 17 Nov evening) (median and 90% equal-tailed interval)",
+   "meaning": "H0, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, realization A (injection lane injections/injections_targeted_obslike.h5) (median and 90% equal-tailed interval)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
@@ -36580,132 +36573,90 @@
    }
   },
   "ObsHostHzeroMed": {
-   "class": "ph",
-   "render": "\\ph{67.9}",
-   "value": 67.9,
+   "class": "plain",
+   "render": "66.9",
+   "value": 66.88278855152979,
    "units": "km/s/Mpc",
-   "meaning": "median of H0, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, realization A (PAPER_SKELETON Sec. 7, revised 17 Nov evening)",
+   "meaning": "median of H0, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, realization A (injection lane injections/injections_targeted_obslike.h5)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
    "extra": {}
   },
   "ObsHostHzeroLo": {
-   "class": "ph",
-   "render": "\\ph{65.6}",
-   "value": 65.59999383548342,
+   "class": "plain",
+   "render": "65.1",
+   "value": 65.0851598896684,
    "units": "km/s/Mpc",
-   "meaning": "lower end of the 90% interval of H0, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, realization A (PAPER_SKELETON Sec. 7, revised 17 Nov evening)",
+   "meaning": "lower end of the 90% interval of H0, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, realization A (injection lane injections/injections_targeted_obslike.h5)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
    "extra": {}
   },
   "ObsHostHzeroHi": {
-   "class": "ph",
-   "render": "\\ph{70.2}",
-   "value": 70.20000616451657,
+   "class": "plain",
+   "render": "68.8",
+   "value": 68.828236731866,
    "units": "km/s/Mpc",
-   "meaning": "upper end of the 90% interval of H0, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, realization A (PAPER_SKELETON Sec. 7, revised 17 Nov evening)",
+   "meaning": "upper end of the 90% interval of H0, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, realization A (injection lane injections/injections_targeted_obslike.h5)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
    "extra": {}
   },
   "ObsHostHzeroWid": {
-   "class": "ph",
-   "render": "\\ph{4.6}",
-   "value": 4.600012329033149,
+   "class": "plain",
+   "render": "3.7",
+   "value": 3.7430768421975955,
    "units": "km/s/Mpc",
-   "meaning": "full width of the 90% interval of H0, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, realization A (PAPER_SKELETON Sec. 7, revised 17 Nov evening)",
+   "meaning": "full width of the 90% interval of H0, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, realization A (injection lane injections/injections_targeted_obslike.h5)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
    "extra": {}
   },
   "ObsHostHzeroHalfWid": {
-   "class": "ph",
-   "render": "\\ph{2.3}",
-   "value": 2.3000061645165744,
+   "class": "plain",
+   "render": "1.9",
+   "value": 1.8715384210987978,
    "units": "km/s/Mpc",
-   "meaning": "half of the full 90% width (ObsHostHzeroWid) of H0, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, realization A (PAPER_SKELETON Sec. 7, revised 17 Nov evening): the precision of one catalog of 1000 mergers, to quote beside a bias",
+   "meaning": "half of the full 90% width (ObsHostHzeroWid) of H0, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, realization A (injection lane injections/injections_targeted_obslike.h5): the precision of one catalog of 1000 mergers, to quote beside a bias",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
    "extra": {}
   },
   "ObsHostHzeroComb": {
-   "class": "ph",
-   "render": "\\ph{67.8^{+0.7}_{-0.7}}",
+   "class": "plain",
+   "render": "67.4^{+0.6}_{-0.5}",
    "value": {
-    "median": 67.756,
+    "median": 67.41150409519219,
     "ci68": [
-     67.316266513155,
-     68.195733486845
+     67.08471642649486,
+     67.76169397563963
     ],
     "ci90": [
-     67.02867223937344,
-     68.48332776062657
+     66.8835907995371,
+     67.99190070214885
     ],
-    "ul90": 68.32268175911078,
-    "level_of_input": 0.02886441786176519
+    "ul90": 67.86348240387333,
+    "level_of_input": 0.6493330168720803
    },
    "units": "km/s/Mpc",
-   "meaning": "H0, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, combined over 10 realizations (PAPER_SKELETON Sec. 7, revised 17 Nov evening) (median and 90% equal-tailed interval)",
+   "meaning": "H0, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, combined over 10 realizations (injection lane injections/injections_targeted_obslike.h5) (median and 90% equal-tailed interval)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
@@ -36715,132 +36666,90 @@
    }
   },
   "ObsHostHzeroCombMed": {
-   "class": "ph",
-   "render": "\\ph{67.8}",
-   "value": 67.756,
+   "class": "plain",
+   "render": "67.4",
+   "value": 67.41150409519219,
    "units": "km/s/Mpc",
-   "meaning": "median of H0, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, combined over 10 realizations (PAPER_SKELETON Sec. 7, revised 17 Nov evening)",
+   "meaning": "median of H0, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, combined over 10 realizations (injection lane injections/injections_targeted_obslike.h5)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
    "extra": {}
   },
   "ObsHostHzeroCombLo": {
-   "class": "ph",
-   "render": "\\ph{67.0}",
-   "value": 67.02867223937344,
+   "class": "plain",
+   "render": "66.9",
+   "value": 66.8835907995371,
    "units": "km/s/Mpc",
-   "meaning": "lower end of the 90% interval of H0, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, combined over 10 realizations (PAPER_SKELETON Sec. 7, revised 17 Nov evening)",
+   "meaning": "lower end of the 90% interval of H0, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, combined over 10 realizations (injection lane injections/injections_targeted_obslike.h5)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
    "extra": {}
   },
   "ObsHostHzeroCombHi": {
-   "class": "ph",
-   "render": "\\ph{68.5}",
-   "value": 68.48332776062657,
+   "class": "plain",
+   "render": "68.0",
+   "value": 67.99190070214885,
    "units": "km/s/Mpc",
-   "meaning": "upper end of the 90% interval of H0, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, combined over 10 realizations (PAPER_SKELETON Sec. 7, revised 17 Nov evening)",
+   "meaning": "upper end of the 90% interval of H0, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, combined over 10 realizations (injection lane injections/injections_targeted_obslike.h5)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
    "extra": {}
   },
   "ObsHostHzeroCombWid": {
-   "class": "ph",
-   "render": "\\ph{1.5}",
-   "value": 1.4546555212531302,
+   "class": "plain",
+   "render": "1.1",
+   "value": 1.1083099026117509,
    "units": "km/s/Mpc",
-   "meaning": "full width of the 90% interval of H0, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, combined over 10 realizations (PAPER_SKELETON Sec. 7, revised 17 Nov evening)",
+   "meaning": "full width of the 90% interval of H0, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, combined over 10 realizations (injection lane injections/injections_targeted_obslike.h5)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
    "extra": {}
   },
   "ObsHostHzeroCL": {
-   "class": "ph",
-   "render": "\\ph{2.9}",
-   "value": 0.02886441786176519,
+   "class": "plain",
+   "render": "65",
+   "value": 0.6493330168720803,
    "units": "%",
    "meaning": "two-sided credible level at which the input 67.74 lies in ObsHostHzeroComb (H0, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
    "extra": {}
   },
   "ObsHostfAGN": {
-   "class": "ph",
-   "render": "\\ph{0.30^{+0.08}_{-0.08}}",
+   "class": "plain",
+   "render": "0.36^{+0.06}_{-0.06}",
    "value": {
-    "median": 0.30000000003490906,
+    "median": 0.36056341403515324,
     "ci68": [
-     0.25163288453908195,
-     0.34836709236912583
+     0.31974484692566163,
+     0.40275411060061145
     ],
     "ci90": [
-     0.2199998965098446,
-     0.38000016369665984
+     0.2980194166137715,
+     0.4248071578064595
     ],
-    "ul90": 0.36233037731460227,
-    "level_of_input": 5.726834562125305e-10
+    "ul90": 0.41433831271959964,
+    "level_of_input": 0.8696894838123782
    },
    "units": "",
-   "meaning": "f_AGN (fraction of mergers hosted by AGN), [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, realization A (PAPER_SKELETON Sec. 7, revised 17 Nov evening) (median and 90% equal-tailed interval)",
+   "meaning": "f_AGN (fraction of mergers hosted by AGN), [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, realization A (injection lane injections/injections_targeted_obslike.h5) (median and 90% equal-tailed interval)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
@@ -36850,132 +36759,90 @@
    }
   },
   "ObsHostfAGNMed": {
-   "class": "ph",
-   "render": "\\ph{0.30}",
-   "value": 0.30000000003490906,
+   "class": "plain",
+   "render": "0.36",
+   "value": 0.36056341403515324,
    "units": "",
-   "meaning": "median of f_AGN (fraction of mergers hosted by AGN), [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, realization A (PAPER_SKELETON Sec. 7, revised 17 Nov evening)",
+   "meaning": "median of f_AGN (fraction of mergers hosted by AGN), [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, realization A (injection lane injections/injections_targeted_obslike.h5)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
    "extra": {}
   },
   "ObsHostfAGNLo": {
-   "class": "ph",
-   "render": "\\ph{0.22}",
-   "value": 0.2199998965098446,
+   "class": "plain",
+   "render": "0.30",
+   "value": 0.2980194166137715,
    "units": "",
-   "meaning": "lower end of the 90% interval of f_AGN (fraction of mergers hosted by AGN), [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, realization A (PAPER_SKELETON Sec. 7, revised 17 Nov evening)",
+   "meaning": "lower end of the 90% interval of f_AGN (fraction of mergers hosted by AGN), [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, realization A (injection lane injections/injections_targeted_obslike.h5)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
    "extra": {}
   },
   "ObsHostfAGNHi": {
-   "class": "ph",
-   "render": "\\ph{0.38}",
-   "value": 0.38000016369665984,
+   "class": "plain",
+   "render": "0.42",
+   "value": 0.4248071578064595,
    "units": "",
-   "meaning": "upper end of the 90% interval of f_AGN (fraction of mergers hosted by AGN), [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, realization A (PAPER_SKELETON Sec. 7, revised 17 Nov evening)",
+   "meaning": "upper end of the 90% interval of f_AGN (fraction of mergers hosted by AGN), [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, realization A (injection lane injections/injections_targeted_obslike.h5)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
    "extra": {}
   },
   "ObsHostfAGNWid": {
-   "class": "ph",
-   "render": "\\ph{0.16}",
-   "value": 0.16000026718681523,
+   "class": "plain",
+   "render": "0.13",
+   "value": 0.12678774119268799,
    "units": "",
-   "meaning": "full width of the 90% interval of f_AGN (fraction of mergers hosted by AGN), [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, realization A (PAPER_SKELETON Sec. 7, revised 17 Nov evening)",
+   "meaning": "full width of the 90% interval of f_AGN (fraction of mergers hosted by AGN), [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, realization A (injection lane injections/injections_targeted_obslike.h5)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
    "extra": {}
   },
   "ObsHostfAGNHalfWid": {
-   "class": "ph",
-   "render": "\\ph{0.08}",
-   "value": 0.08000013359340762,
+   "class": "plain",
+   "render": "0.06",
+   "value": 0.06339387059634399,
    "units": "",
-   "meaning": "half of the full 90% width (ObsHostfAGNWid) of f_AGN (fraction of mergers hosted by AGN), [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, realization A (PAPER_SKELETON Sec. 7, revised 17 Nov evening): the precision of one catalog of 1000 mergers, to quote beside a bias",
+   "meaning": "half of the full 90% width (ObsHostfAGNWid) of f_AGN (fraction of mergers hosted by AGN), [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, realization A (injection lane injections/injections_targeted_obslike.h5): the precision of one catalog of 1000 mergers, to quote beside a bias",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
    "extra": {}
   },
   "ObsHostfAGNComb": {
-   "class": "ph",
-   "render": "\\ph{0.300^{+0.025}_{-0.025}}",
+   "class": "plain",
+   "render": "0.304^{+0.023}_{-0.024}",
    "value": {
-    "median": 0.3000000000034908,
+    "median": 0.30396978262239127,
     "ci68": [
-     0.2847049376528691,
-     0.3152950623541123
+     0.2887935785290775,
+     0.3184256417267465
     ],
     "ci90": [
-     0.2747016686711706,
-     0.3252983313358103
+     0.2797145181916925,
+     0.32701918855627543
     ],
-    "ul90": 0.3197106499718303,
-    "level_of_input": 1.8109214128259055e-10
+    "ul90": 0.322311462406769,
+    "level_of_input": 0.20523805005032392
    },
    "units": "",
-   "meaning": "f_AGN (fraction of mergers hosted by AGN), [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, combined over 10 realizations (PAPER_SKELETON Sec. 7, revised 17 Nov evening) (median and 90% equal-tailed interval)",
+   "meaning": "f_AGN (fraction of mergers hosted by AGN), [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, combined over 10 realizations (injection lane injections/injections_targeted_obslike.h5) (median and 90% equal-tailed interval)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
@@ -36985,132 +36852,90 @@
    }
   },
   "ObsHostfAGNCombMed": {
-   "class": "ph",
-   "render": "\\ph{0.300}",
-   "value": 0.3000000000034908,
+   "class": "plain",
+   "render": "0.304",
+   "value": 0.30396978262239127,
    "units": "",
-   "meaning": "median of f_AGN (fraction of mergers hosted by AGN), [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, combined over 10 realizations (PAPER_SKELETON Sec. 7, revised 17 Nov evening)",
+   "meaning": "median of f_AGN (fraction of mergers hosted by AGN), [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, combined over 10 realizations (injection lane injections/injections_targeted_obslike.h5)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
    "extra": {}
   },
   "ObsHostfAGNCombLo": {
-   "class": "ph",
-   "render": "\\ph{0.275}",
-   "value": 0.2747016686711706,
+   "class": "plain",
+   "render": "0.280",
+   "value": 0.2797145181916925,
    "units": "",
-   "meaning": "lower end of the 90% interval of f_AGN (fraction of mergers hosted by AGN), [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, combined over 10 realizations (PAPER_SKELETON Sec. 7, revised 17 Nov evening)",
+   "meaning": "lower end of the 90% interval of f_AGN (fraction of mergers hosted by AGN), [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, combined over 10 realizations (injection lane injections/injections_targeted_obslike.h5)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
    "extra": {}
   },
   "ObsHostfAGNCombHi": {
-   "class": "ph",
-   "render": "\\ph{0.325}",
-   "value": 0.3252983313358103,
+   "class": "plain",
+   "render": "0.327",
+   "value": 0.32701918855627543,
    "units": "",
-   "meaning": "upper end of the 90% interval of f_AGN (fraction of mergers hosted by AGN), [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, combined over 10 realizations (PAPER_SKELETON Sec. 7, revised 17 Nov evening)",
+   "meaning": "upper end of the 90% interval of f_AGN (fraction of mergers hosted by AGN), [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, combined over 10 realizations (injection lane injections/injections_targeted_obslike.h5)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
    "extra": {}
   },
   "ObsHostfAGNCombWid": {
-   "class": "ph",
-   "render": "\\ph{0.051}",
-   "value": 0.05059666266463975,
+   "class": "plain",
+   "render": "0.047",
+   "value": 0.04730467036458291,
    "units": "",
-   "meaning": "full width of the 90% interval of f_AGN (fraction of mergers hosted by AGN), [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, combined over 10 realizations (PAPER_SKELETON Sec. 7, revised 17 Nov evening)",
+   "meaning": "full width of the 90% interval of f_AGN (fraction of mergers hosted by AGN), [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, combined over 10 realizations (injection lane injections/injections_targeted_obslike.h5)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
    "extra": {}
   },
   "ObsHostfAGNCL": {
-   "class": "ph",
-   "render": "\\ph{0.0}",
-   "value": 1.8109214128259055e-10,
+   "class": "plain",
+   "render": "21",
+   "value": 0.20523805005032392,
    "units": "%",
    "meaning": "two-sided credible level at which the input 0.3 lies in ObsHostfAGNComb (f_AGN (fraction of mergers hosted by AGN), [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
    "extra": {}
   },
   "ObsHostMuG": {
-   "class": "ph",
-   "render": "\\ph{34.0^{+1.2}_{-1.2}}",
+   "class": "plain",
+   "render": "32.8^{+1.0}_{-1.0}",
    "value": {
-    "median": 34.0,
+    "median": 32.79762295496208,
     "ci68": [
-     33.274492701803595,
-     34.7255072981964
+     32.15235838985703,
+     33.42673661863515
     ],
     "ci90": [
-     32.79999678373047,
-     35.20000321626952
+     31.778534287214658,
+     33.7890657575654
     ],
-    "ul90": 34.93495665963362,
-    "level_of_input": 8.881784197001252e-16
+    "ul90": 33.59975152891685,
+    "level_of_input": 0.9486096638696153
    },
    "units": "Msun",
-   "meaning": "mass-peak location, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, realization A (observed-like inputs (data/obslike): mass peak 34 Msun, width 3.6 Msun; the invented medians keep their offsets from the inputs of the earlier placeholder) (median and 90% equal-tailed interval)",
+   "meaning": "mass-peak location, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, realization A (injection lane injections/injections_targeted_obslike.h5) (median and 90% equal-tailed interval)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
@@ -37120,247 +36945,170 @@
    }
   },
   "ObsHostMuGMed": {
-   "class": "ph",
-   "render": "\\ph{34.0}",
-   "value": 34.0,
+   "class": "plain",
+   "render": "32.8",
+   "value": 32.79762295496208,
    "units": "Msun",
-   "meaning": "median of mass-peak location, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, realization A (observed-like inputs (data/obslike): mass peak 34 Msun, width 3.6 Msun; the invented medians keep their offsets from the inputs of the earlier placeholder)",
+   "meaning": "median of mass-peak location, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, realization A (injection lane injections/injections_targeted_obslike.h5)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
    "extra": {}
   },
   "ObsHostMuGLo": {
-   "class": "ph",
-   "render": "\\ph{32.8}",
-   "value": 32.79999678373047,
+   "class": "plain",
+   "render": "31.8",
+   "value": 31.778534287214658,
    "units": "Msun",
-   "meaning": "lower end of the 90% interval of mass-peak location, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, realization A (observed-like inputs (data/obslike): mass peak 34 Msun, width 3.6 Msun; the invented medians keep their offsets from the inputs of the earlier placeholder)",
+   "meaning": "lower end of the 90% interval of mass-peak location, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, realization A (injection lane injections/injections_targeted_obslike.h5)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
    "extra": {}
   },
   "ObsHostMuGHi": {
-   "class": "ph",
-   "render": "\\ph{35.2}",
-   "value": 35.20000321626952,
+   "class": "plain",
+   "render": "33.8",
+   "value": 33.7890657575654,
    "units": "Msun",
-   "meaning": "upper end of the 90% interval of mass-peak location, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, realization A (observed-like inputs (data/obslike): mass peak 34 Msun, width 3.6 Msun; the invented medians keep their offsets from the inputs of the earlier placeholder)",
+   "meaning": "upper end of the 90% interval of mass-peak location, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, realization A (injection lane injections/injections_targeted_obslike.h5)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
    "extra": {}
   },
   "ObsHostMuGWid": {
-   "class": "ph",
-   "render": "\\ph{2.4}",
-   "value": 2.400006432539051,
+   "class": "plain",
+   "render": "2.0",
+   "value": 2.0105314703507453,
    "units": "Msun",
-   "meaning": "full width of the 90% interval of mass-peak location, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, realization A (observed-like inputs (data/obslike): mass peak 34 Msun, width 3.6 Msun; the invented medians keep their offsets from the inputs of the earlier placeholder)",
+   "meaning": "full width of the 90% interval of mass-peak location, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, realization A (injection lane injections/injections_targeted_obslike.h5)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
    "extra": {}
   },
   "ObsHostMuGComb": {
-   "class": "ph",
-   "render": "\\ph{34.0^{+0.4}_{-0.4}}",
+   "class": "plain",
+   "render": "34.00^{+0.31}_{-0.29}",
    "value": {
-    "median": 34.0,
+    "median": 34.00292590760813,
     "ci68": [
-     33.77057383295043,
-     34.229426167049574
+     33.83043114750421,
+     34.179775689732125
     ],
     "ci90": [
-     33.62052464662961,
-     34.379475353370395
+     33.71097853098393,
+     34.31462641183404
     ],
-    "ul90": 34.295660048231724,
-    "level_of_input": 3.6637359812630166e-15
+    "ul90": 34.236474199392156,
+    "level_of_input": 0.013677124231573079
    },
    "units": "Msun",
-   "meaning": "mass-peak location, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, combined over 10 realizations (observed-like inputs (data/obslike): mass peak 34 Msun, width 3.6 Msun; the invented medians keep their offsets from the inputs of the earlier placeholder) (median and 90% equal-tailed interval)",
+   "meaning": "mass-peak location, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, combined over 10 realizations (injection lane injections/injections_targeted_obslike.h5) (median and 90% equal-tailed interval)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
    "extra": {
-    "decimals": 1,
+    "decimals": 2,
     "input": 34.0
    }
   },
   "ObsHostMuGCombMed": {
-   "class": "ph",
-   "render": "\\ph{34.0}",
-   "value": 34.0,
+   "class": "plain",
+   "render": "34.00",
+   "value": 34.00292590760813,
    "units": "Msun",
-   "meaning": "median of mass-peak location, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, combined over 10 realizations (observed-like inputs (data/obslike): mass peak 34 Msun, width 3.6 Msun; the invented medians keep their offsets from the inputs of the earlier placeholder)",
+   "meaning": "median of mass-peak location, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, combined over 10 realizations (injection lane injections/injections_targeted_obslike.h5)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
    "extra": {}
   },
   "ObsHostMuGCombLo": {
-   "class": "ph",
-   "render": "\\ph{33.6}",
-   "value": 33.62052464662961,
+   "class": "plain",
+   "render": "33.71",
+   "value": 33.71097853098393,
    "units": "Msun",
-   "meaning": "lower end of the 90% interval of mass-peak location, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, combined over 10 realizations (observed-like inputs (data/obslike): mass peak 34 Msun, width 3.6 Msun; the invented medians keep their offsets from the inputs of the earlier placeholder)",
+   "meaning": "lower end of the 90% interval of mass-peak location, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, combined over 10 realizations (injection lane injections/injections_targeted_obslike.h5)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
    "extra": {}
   },
   "ObsHostMuGCombHi": {
-   "class": "ph",
-   "render": "\\ph{34.4}",
-   "value": 34.379475353370395,
+   "class": "plain",
+   "render": "34.31",
+   "value": 34.31462641183404,
    "units": "Msun",
-   "meaning": "upper end of the 90% interval of mass-peak location, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, combined over 10 realizations (observed-like inputs (data/obslike): mass peak 34 Msun, width 3.6 Msun; the invented medians keep their offsets from the inputs of the earlier placeholder)",
+   "meaning": "upper end of the 90% interval of mass-peak location, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, combined over 10 realizations (injection lane injections/injections_targeted_obslike.h5)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
    "extra": {}
   },
   "ObsHostMuGCombWid": {
-   "class": "ph",
-   "render": "\\ph{0.8}",
-   "value": 0.7589507067407837,
+   "class": "plain",
+   "render": "0.60",
+   "value": 0.6036478808501116,
    "units": "Msun",
-   "meaning": "full width of the 90% interval of mass-peak location, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, combined over 10 realizations (observed-like inputs (data/obslike): mass peak 34 Msun, width 3.6 Msun; the invented medians keep their offsets from the inputs of the earlier placeholder)",
+   "meaning": "full width of the 90% interval of mass-peak location, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, combined over 10 realizations (injection lane injections/injections_targeted_obslike.h5)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
    "extra": {}
   },
   "ObsHostMuGCL": {
-   "class": "ph",
-   "render": "\\ph{0.0}",
-   "value": 3.6637359812630166e-15,
+   "class": "plain",
+   "render": "1.4",
+   "value": 0.013677124231573079,
    "units": "%",
    "meaning": "two-sided credible level at which the input 34 lies in ObsHostMuGComb (mass-peak location, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
    "extra": {}
   },
   "ObsHostSigmaG": {
-   "class": "ph",
-   "render": "\\ph{3.6^{+0.8}_{-0.8}}",
+   "class": "plain",
+   "render": "3.3^{+0.9}_{-1.1}",
    "value": {
-    "median": 3.6000000277272353,
+    "median": 3.282862524596448,
     "ci68": [
-     3.116329262470505,
-     4.083670996662449
+     2.5670027643534663,
+     3.916860294493384
     ],
     "ci90": [
-     2.7999986460479125,
-     4.4000015511501775
+     2.1678355128455116,
+     4.2154219154965995
     ],
-    "ul90": 4.223303798507141,
-    "level_of_input": 4.5486565514174515e-08
+    "ul90": 4.080162405614473,
+    "level_of_input": 0.36488121936352425
    },
    "units": "Msun",
-   "meaning": "mass-peak width, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, realization A (observed-like inputs (data/obslike): mass peak 34 Msun, width 3.6 Msun; the invented medians keep their offsets from the inputs of the earlier placeholder) (median and 90% equal-tailed interval)",
+   "meaning": "mass-peak width, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, realization A (injection lane injections/injections_targeted_obslike.h5) (median and 90% equal-tailed interval)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
@@ -37370,112 +37118,77 @@
    }
   },
   "ObsHostSigmaGMed": {
-   "class": "ph",
-   "render": "\\ph{3.6}",
-   "value": 3.6000000277272353,
+   "class": "plain",
+   "render": "3.3",
+   "value": 3.282862524596448,
    "units": "Msun",
-   "meaning": "median of mass-peak width, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, realization A (observed-like inputs (data/obslike): mass peak 34 Msun, width 3.6 Msun; the invented medians keep their offsets from the inputs of the earlier placeholder)",
+   "meaning": "median of mass-peak width, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, realization A (injection lane injections/injections_targeted_obslike.h5)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
    "extra": {}
   },
   "ObsHostSigmaGLo": {
-   "class": "ph",
-   "render": "\\ph{2.8}",
-   "value": 2.7999986460479125,
+   "class": "plain",
+   "render": "2.2",
+   "value": 2.1678355128455116,
    "units": "Msun",
-   "meaning": "lower end of the 90% interval of mass-peak width, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, realization A (observed-like inputs (data/obslike): mass peak 34 Msun, width 3.6 Msun; the invented medians keep their offsets from the inputs of the earlier placeholder)",
+   "meaning": "lower end of the 90% interval of mass-peak width, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, realization A (injection lane injections/injections_targeted_obslike.h5)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
    "extra": {}
   },
   "ObsHostSigmaGHi": {
-   "class": "ph",
-   "render": "\\ph{4.4}",
-   "value": 4.4000015511501775,
+   "class": "plain",
+   "render": "4.2",
+   "value": 4.2154219154965995,
    "units": "Msun",
-   "meaning": "upper end of the 90% interval of mass-peak width, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, realization A (observed-like inputs (data/obslike): mass peak 34 Msun, width 3.6 Msun; the invented medians keep their offsets from the inputs of the earlier placeholder)",
+   "meaning": "upper end of the 90% interval of mass-peak width, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, realization A (injection lane injections/injections_targeted_obslike.h5)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
    "extra": {}
   },
   "ObsHostSigmaGWid": {
-   "class": "ph",
-   "render": "\\ph{1.6}",
-   "value": 1.600002905102265,
+   "class": "plain",
+   "render": "2.0",
+   "value": 2.047586402651088,
    "units": "Msun",
-   "meaning": "full width of the 90% interval of mass-peak width, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, realization A (observed-like inputs (data/obslike): mass peak 34 Msun, width 3.6 Msun; the invented medians keep their offsets from the inputs of the earlier placeholder)",
+   "meaning": "full width of the 90% interval of mass-peak width, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, realization A (injection lane injections/injections_targeted_obslike.h5)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
    "extra": {}
   },
   "ObsHostSigmaGComb": {
-   "class": "ph",
-   "render": "\\ph{3.60^{+0.25}_{-0.25}}",
+   "class": "plain",
+   "render": "3.77^{+0.27}_{-0.32}",
    "value": {
-    "median": 3.6000000027727235,
+    "median": 3.767700734853792,
     "ci68": [
-     3.447049356970729,
-     3.7529506485747186
+     3.576058034839967,
+     3.934003243083139
     ],
     "ci90": [
-     3.3470166525718708,
-     3.852983352973576
+     3.4478649538281965,
+     4.034378242462165
     ],
-    "ul90": 3.79710653118855,
-    "level_of_input": 1.4384056057359373e-08
+    "ul90": 3.9786513128502854,
+    "level_of_input": 0.6174461200803918
    },
    "units": "Msun",
-   "meaning": "mass-peak width, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, combined over 10 realizations (observed-like inputs (data/obslike): mass peak 34 Msun, width 3.6 Msun; the invented medians keep their offsets from the inputs of the earlier placeholder) (median and 90% equal-tailed interval)",
+   "meaning": "mass-peak width, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, combined over 10 realizations (injection lane injections/injections_targeted_obslike.h5) (median and 90% equal-tailed interval)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
@@ -37485,132 +37198,90 @@
    }
   },
   "ObsHostSigmaGCombMed": {
-   "class": "ph",
-   "render": "\\ph{3.60}",
-   "value": 3.6000000027727235,
+   "class": "plain",
+   "render": "3.77",
+   "value": 3.767700734853792,
    "units": "Msun",
-   "meaning": "median of mass-peak width, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, combined over 10 realizations (observed-like inputs (data/obslike): mass peak 34 Msun, width 3.6 Msun; the invented medians keep their offsets from the inputs of the earlier placeholder)",
+   "meaning": "median of mass-peak width, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, combined over 10 realizations (injection lane injections/injections_targeted_obslike.h5)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
    "extra": {}
   },
   "ObsHostSigmaGCombLo": {
-   "class": "ph",
-   "render": "\\ph{3.35}",
-   "value": 3.3470166525718708,
+   "class": "plain",
+   "render": "3.45",
+   "value": 3.4478649538281965,
    "units": "Msun",
-   "meaning": "lower end of the 90% interval of mass-peak width, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, combined over 10 realizations (observed-like inputs (data/obslike): mass peak 34 Msun, width 3.6 Msun; the invented medians keep their offsets from the inputs of the earlier placeholder)",
+   "meaning": "lower end of the 90% interval of mass-peak width, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, combined over 10 realizations (injection lane injections/injections_targeted_obslike.h5)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
    "extra": {}
   },
   "ObsHostSigmaGCombHi": {
-   "class": "ph",
-   "render": "\\ph{3.85}",
-   "value": 3.852983352973576,
+   "class": "plain",
+   "render": "4.03",
+   "value": 4.034378242462165,
    "units": "Msun",
-   "meaning": "upper end of the 90% interval of mass-peak width, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, combined over 10 realizations (observed-like inputs (data/obslike): mass peak 34 Msun, width 3.6 Msun; the invented medians keep their offsets from the inputs of the earlier placeholder)",
+   "meaning": "upper end of the 90% interval of mass-peak width, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, combined over 10 realizations (injection lane injections/injections_targeted_obslike.h5)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
    "extra": {}
   },
   "ObsHostSigmaGCombWid": {
-   "class": "ph",
-   "render": "\\ph{0.51}",
-   "value": 0.5059667004017054,
+   "class": "plain",
+   "render": "0.59",
+   "value": 0.5865132886339688,
    "units": "Msun",
-   "meaning": "full width of the 90% interval of mass-peak width, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, combined over 10 realizations (observed-like inputs (data/obslike): mass peak 34 Msun, width 3.6 Msun; the invented medians keep their offsets from the inputs of the earlier placeholder)",
+   "meaning": "full width of the 90% interval of mass-peak width, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, combined over 10 realizations (injection lane injections/injections_targeted_obslike.h5)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
    "extra": {}
   },
   "ObsHostSigmaGCL": {
-   "class": "ph",
-   "render": "\\ph{0.0}",
-   "value": 1.4384056057359373e-08,
+   "class": "plain",
+   "render": "62",
+   "value": 0.6174461200803918,
    "units": "%",
    "meaning": "two-sided credible level at which the input 3.6 lies in ObsHostSigmaGComb (mass-peak width, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
    "extra": {}
   },
   "ObsHostMuChi": {
-   "class": "ph",
-   "render": "\\ph{0.000^{+0.014}_{-0.014}}",
+   "class": "plain",
+   "render": "0.004^{+0.016}_{-0.017}",
    "value": {
-    "median": -2.3649159887340065e-18,
+    "median": 0.003806251640853208,
     "ci68": [
-     -0.00846425181229136,
-     0.008464251812291367
+     -0.007440528048540565,
+     0.014298260859515433
     ],
     "ci90": [
-     -0.01400003752314448,
-     0.014000037523144533
+     -0.013315785002943422,
+     0.01983596546862865
     ],
-    "ul90": 0.010907827695725614,
-    "level_of_input": 2.220446049250313e-16
+    "ul90": 0.01742263223019693,
+    "level_of_input": 0.25618673041652285
    },
    "units": "",
-   "meaning": "spin mean (effective spin), [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, realization A (median and 90% equal-tailed interval)",
+   "meaning": "spin mean (effective spin), [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, realization A (injection lane injections/injections_targeted_obslike.h5) (median and 90% equal-tailed interval)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
@@ -37620,112 +37291,77 @@
    }
   },
   "ObsHostMuChiMed": {
-   "class": "ph",
-   "render": "\\ph{0.000}",
-   "value": -2.3649159887340065e-18,
+   "class": "plain",
+   "render": "0.004",
+   "value": 0.003806251640853208,
    "units": "",
-   "meaning": "median of spin mean (effective spin), [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, realization A",
+   "meaning": "median of spin mean (effective spin), [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, realization A (injection lane injections/injections_targeted_obslike.h5)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
    "extra": {}
   },
   "ObsHostMuChiLo": {
-   "class": "ph",
-   "render": "\\ph{-0.014}",
-   "value": -0.01400003752314448,
+   "class": "plain",
+   "render": "-0.013",
+   "value": -0.013315785002943422,
    "units": "",
-   "meaning": "lower end of the 90% interval of spin mean (effective spin), [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, realization A",
+   "meaning": "lower end of the 90% interval of spin mean (effective spin), [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, realization A (injection lane injections/injections_targeted_obslike.h5)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
    "extra": {}
   },
   "ObsHostMuChiHi": {
-   "class": "ph",
-   "render": "\\ph{0.014}",
-   "value": 0.014000037523144533,
+   "class": "plain",
+   "render": "0.020",
+   "value": 0.01983596546862865,
    "units": "",
-   "meaning": "upper end of the 90% interval of spin mean (effective spin), [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, realization A",
+   "meaning": "upper end of the 90% interval of spin mean (effective spin), [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, realization A (injection lane injections/injections_targeted_obslike.h5)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
    "extra": {}
   },
   "ObsHostMuChiWid": {
-   "class": "ph",
-   "render": "\\ph{0.028}",
-   "value": 0.028000075046289014,
+   "class": "plain",
+   "render": "0.033",
+   "value": 0.033151750471572074,
    "units": "",
-   "meaning": "full width of the 90% interval of spin mean (effective spin), [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, realization A",
+   "meaning": "full width of the 90% interval of spin mean (effective spin), [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, realization A (injection lane injections/injections_targeted_obslike.h5)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
    "extra": {}
   },
   "ObsHostMuChiComb": {
-   "class": "ph",
-   "render": "\\ph{0.000^{+0.004}_{-0.004}}",
+   "class": "plain",
+   "render": "0.006^{+0.006}_{-0.006}",
    "value": {
-    "median": 1.8725949710256864e-18,
+    "median": 0.005504923462744995,
     "ci68": [
-     -0.002676638615578324,
-     0.002676638615578332
+     0.0021274793720213753,
+     0.008915274817039619
     ],
     "ci90": [
-     -0.004427212455987848,
-     0.004427212455987872
+     -1.551682664447491e-05,
+     0.011090376823858786
     ],
-    "ul90": 0.0034493672293700586,
-    "level_of_input": 5.551115123125783e-16
+    "ul90": 0.009879699188458324,
+    "level_of_input": 0.8990395954201115
    },
    "units": "",
-   "meaning": "spin mean (effective spin), [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, combined over 10 realizations (median and 90% equal-tailed interval)",
+   "meaning": "spin mean (effective spin), [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, combined over 10 realizations (injection lane injections/injections_targeted_obslike.h5) (median and 90% equal-tailed interval)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
@@ -37735,132 +37371,90 @@
    }
   },
   "ObsHostMuChiCombMed": {
-   "class": "ph",
-   "render": "\\ph{0.000}",
-   "value": 1.8725949710256864e-18,
+   "class": "plain",
+   "render": "0.006",
+   "value": 0.005504923462744995,
    "units": "",
-   "meaning": "median of spin mean (effective spin), [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, combined over 10 realizations",
+   "meaning": "median of spin mean (effective spin), [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, combined over 10 realizations (injection lane injections/injections_targeted_obslike.h5)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
    "extra": {}
   },
   "ObsHostMuChiCombLo": {
-   "class": "ph",
-   "render": "\\ph{-0.004}",
-   "value": -0.004427212455987848,
+   "class": "plain",
+   "render": "0.000",
+   "value": -1.551682664447491e-05,
    "units": "",
-   "meaning": "lower end of the 90% interval of spin mean (effective spin), [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, combined over 10 realizations",
+   "meaning": "lower end of the 90% interval of spin mean (effective spin), [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, combined over 10 realizations (injection lane injections/injections_targeted_obslike.h5)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
    "extra": {}
   },
   "ObsHostMuChiCombHi": {
-   "class": "ph",
-   "render": "\\ph{0.004}",
-   "value": 0.004427212455987872,
+   "class": "plain",
+   "render": "0.011",
+   "value": 0.011090376823858786,
    "units": "",
-   "meaning": "upper end of the 90% interval of spin mean (effective spin), [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, combined over 10 realizations",
+   "meaning": "upper end of the 90% interval of spin mean (effective spin), [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, combined over 10 realizations (injection lane injections/injections_targeted_obslike.h5)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
    "extra": {}
   },
   "ObsHostMuChiCombWid": {
-   "class": "ph",
-   "render": "\\ph{0.009}",
-   "value": 0.00885442491197572,
+   "class": "plain",
+   "render": "0.011",
+   "value": 0.011105893650503261,
    "units": "",
-   "meaning": "full width of the 90% interval of spin mean (effective spin), [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, combined over 10 realizations",
+   "meaning": "full width of the 90% interval of spin mean (effective spin), [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, combined over 10 realizations (injection lane injections/injections_targeted_obslike.h5)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
    "extra": {}
   },
   "ObsHostMuChiCL": {
-   "class": "ph",
-   "render": "\\ph{0.0}",
-   "value": 5.551115123125783e-16,
+   "class": "plain",
+   "render": "90",
+   "value": 0.8990395954201115,
    "units": "%",
    "meaning": "two-sided credible level at which the input 0 lies in ObsHostMuChiComb (spin mean (effective spin), [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
    "extra": {}
   },
   "ObsHostSigmaChi": {
-   "class": "ph",
-   "render": "\\ph{0.100^{+0.012}_{-0.012}}",
+   "class": "plain",
+   "render": "0.102^{+0.012}_{-0.010}",
    "value": {
-    "median": 0.10000000000000003,
+    "median": 0.10152464338847438,
     "ci68": [
-     0.092744927018036,
-     0.10725507298196409
+     0.09473799525313158,
+     0.10888742413273575
     ],
     "ci90": [
-     0.08799996783730475,
-     0.1120000321626954
+     0.0910325816086469,
+     0.11353024436979371
     ],
-    "ul90": 0.1093495665963363,
-    "level_of_input": 2.3314683517128287e-15
+    "ul90": 0.11101476624090356,
+    "level_of_input": 0.1728786977598482
    },
    "units": "",
-   "meaning": "spin width, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, realization A (median and 90% equal-tailed interval)",
+   "meaning": "spin width, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, realization A (injection lane injections/injections_targeted_obslike.h5) (median and 90% equal-tailed interval)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
@@ -37870,112 +37464,77 @@
    }
   },
   "ObsHostSigmaChiMed": {
-   "class": "ph",
-   "render": "\\ph{0.100}",
-   "value": 0.10000000000000003,
+   "class": "plain",
+   "render": "0.102",
+   "value": 0.10152464338847438,
    "units": "",
-   "meaning": "median of spin width, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, realization A",
+   "meaning": "median of spin width, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, realization A (injection lane injections/injections_targeted_obslike.h5)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
    "extra": {}
   },
   "ObsHostSigmaChiLo": {
-   "class": "ph",
-   "render": "\\ph{0.088}",
-   "value": 0.08799996783730475,
+   "class": "plain",
+   "render": "0.091",
+   "value": 0.0910325816086469,
    "units": "",
-   "meaning": "lower end of the 90% interval of spin width, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, realization A",
+   "meaning": "lower end of the 90% interval of spin width, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, realization A (injection lane injections/injections_targeted_obslike.h5)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
    "extra": {}
   },
   "ObsHostSigmaChiHi": {
-   "class": "ph",
-   "render": "\\ph{0.112}",
-   "value": 0.1120000321626954,
+   "class": "plain",
+   "render": "0.114",
+   "value": 0.11353024436979371,
    "units": "",
-   "meaning": "upper end of the 90% interval of spin width, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, realization A",
+   "meaning": "upper end of the 90% interval of spin width, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, realization A (injection lane injections/injections_targeted_obslike.h5)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
    "extra": {}
   },
   "ObsHostSigmaChiWid": {
-   "class": "ph",
-   "render": "\\ph{0.024}",
-   "value": 0.024000064325390646,
+   "class": "plain",
+   "render": "0.022",
+   "value": 0.022497662761146814,
    "units": "",
-   "meaning": "full width of the 90% interval of spin width, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, realization A",
+   "meaning": "full width of the 90% interval of spin width, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, realization A (injection lane injections/injections_targeted_obslike.h5)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
    "extra": {}
   },
   "ObsHostSigmaChiComb": {
-   "class": "ph",
-   "render": "\\ph{0.100^{+0.004}_{-0.004}}",
+   "class": "plain",
+   "render": "0.098^{+0.004}_{-0.004}",
    "value": {
-    "median": 0.1,
+    "median": 0.09813489467847636,
     "ci68": [
-     0.0977057383295043,
-     0.10229426167049571
+     0.09560924255480004,
+     0.1004189436940658
     ],
     "ci90": [
-     0.09620524646629612,
-     0.10379475353370385
+     0.09388817762593837,
+     0.10189089307646823
     ],
-    "ul90": 0.10295660048231718,
-    "level_of_input": 6.661338147750939e-16
+    "ul90": 0.10106267528836418,
+    "level_of_input": 0.5810034542862992
    },
    "units": "",
-   "meaning": "spin width, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, combined over 10 realizations (median and 90% equal-tailed interval)",
+   "meaning": "spin width, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, combined over 10 realizations (injection lane injections/injections_targeted_obslike.h5) (median and 90% equal-tailed interval)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
@@ -37985,132 +37544,90 @@
    }
   },
   "ObsHostSigmaChiCombMed": {
-   "class": "ph",
-   "render": "\\ph{0.100}",
-   "value": 0.1,
+   "class": "plain",
+   "render": "0.098",
+   "value": 0.09813489467847636,
    "units": "",
-   "meaning": "median of spin width, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, combined over 10 realizations",
+   "meaning": "median of spin width, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, combined over 10 realizations (injection lane injections/injections_targeted_obslike.h5)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
    "extra": {}
   },
   "ObsHostSigmaChiCombLo": {
-   "class": "ph",
-   "render": "\\ph{0.096}",
-   "value": 0.09620524646629612,
+   "class": "plain",
+   "render": "0.094",
+   "value": 0.09388817762593837,
    "units": "",
-   "meaning": "lower end of the 90% interval of spin width, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, combined over 10 realizations",
+   "meaning": "lower end of the 90% interval of spin width, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, combined over 10 realizations (injection lane injections/injections_targeted_obslike.h5)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
    "extra": {}
   },
   "ObsHostSigmaChiCombHi": {
-   "class": "ph",
-   "render": "\\ph{0.104}",
-   "value": 0.10379475353370385,
+   "class": "plain",
+   "render": "0.102",
+   "value": 0.10189089307646823,
    "units": "",
-   "meaning": "upper end of the 90% interval of spin width, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, combined over 10 realizations",
+   "meaning": "upper end of the 90% interval of spin width, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, combined over 10 realizations (injection lane injections/injections_targeted_obslike.h5)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
    "extra": {}
   },
   "ObsHostSigmaChiCombWid": {
-   "class": "ph",
-   "render": "\\ph{0.008}",
-   "value": 0.0075895070674077275,
+   "class": "plain",
+   "render": "0.008",
+   "value": 0.008002715450529857,
    "units": "",
-   "meaning": "full width of the 90% interval of spin width, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, combined over 10 realizations",
+   "meaning": "full width of the 90% interval of spin width, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, combined over 10 realizations (injection lane injections/injections_targeted_obslike.h5)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
    "extra": {}
   },
   "ObsHostSigmaChiCL": {
-   "class": "ph",
-   "render": "\\ph{0.0}",
-   "value": 6.661338147750939e-16,
+   "class": "plain",
+   "render": "58",
+   "value": 0.5810034542862992,
    "units": "%",
    "meaning": "two-sided credible level at which the input 0.1 lies in ObsHostSigmaChiComb (spin width, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
    "extra": {}
   },
   "ObsHostDmuG": {
-   "class": "ph",
-   "render": "\\ph{4.5^{+3.4}_{-3.5}}",
+   "class": "plain",
+   "render": "5.9^{+1.6}_{-2.3}",
    "value": {
-    "median": 4.487006372199672,
+    "median": 5.87146949308688,
     "ci68": [
-     2.3771130874463253,
-     6.580560270418894
+     4.59177542930117,
+     6.9274608747415325
     ],
     "ci90": [
-     0.9949624514440389,
-     7.907840540678669
+     3.6069388312880113,
+     7.4816060434008165
     ],
-    "ul90": 7.174611749937862,
-    "level_of_input": 0.19158059088989887
+    "ul90": 7.207695323032615,
+    "level_of_input": 0.5074788680655443
    },
    "units": "Msun",
-   "meaning": "AGN offset of the mass peak, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, realization A (PAPER_SKELETON Sec. 7, revised 17 Nov evening) (median and 90% equal-tailed interval)",
+   "meaning": "AGN offset of the mass peak, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, realization A (injection lane injections/injections_targeted_obslike.h5) (median and 90% equal-tailed interval)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
@@ -38120,112 +37637,77 @@
    }
   },
   "ObsHostDmuGMed": {
-   "class": "ph",
-   "render": "\\ph{4.5}",
-   "value": 4.487006372199672,
+   "class": "plain",
+   "render": "5.9",
+   "value": 5.87146949308688,
    "units": "Msun",
-   "meaning": "median of AGN offset of the mass peak, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, realization A (PAPER_SKELETON Sec. 7, revised 17 Nov evening)",
+   "meaning": "median of AGN offset of the mass peak, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, realization A (injection lane injections/injections_targeted_obslike.h5)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
    "extra": {}
   },
   "ObsHostDmuGLo": {
-   "class": "ph",
-   "render": "\\ph{1.0}",
-   "value": 0.9949624514440389,
+   "class": "plain",
+   "render": "3.6",
+   "value": 3.6069388312880113,
    "units": "Msun",
-   "meaning": "lower end of the 90% interval of AGN offset of the mass peak, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, realization A (PAPER_SKELETON Sec. 7, revised 17 Nov evening)",
+   "meaning": "lower end of the 90% interval of AGN offset of the mass peak, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, realization A (injection lane injections/injections_targeted_obslike.h5)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
    "extra": {}
   },
   "ObsHostDmuGHi": {
-   "class": "ph",
-   "render": "\\ph{7.9}",
-   "value": 7.907840540678669,
+   "class": "plain",
+   "render": "7.5",
+   "value": 7.4816060434008165,
    "units": "Msun",
-   "meaning": "upper end of the 90% interval of AGN offset of the mass peak, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, realization A (PAPER_SKELETON Sec. 7, revised 17 Nov evening)",
+   "meaning": "upper end of the 90% interval of AGN offset of the mass peak, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, realization A (injection lane injections/injections_targeted_obslike.h5)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
    "extra": {}
   },
   "ObsHostDmuGWid": {
-   "class": "ph",
-   "render": "\\ph{6.9}",
-   "value": 6.91287808923463,
+   "class": "plain",
+   "render": "3.9",
+   "value": 3.874667212112805,
    "units": "Msun",
-   "meaning": "full width of the 90% interval of AGN offset of the mass peak, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, realization A (PAPER_SKELETON Sec. 7, revised 17 Nov evening)",
+   "meaning": "full width of the 90% interval of AGN offset of the mass peak, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, realization A (injection lane injections/injections_targeted_obslike.h5)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
    "extra": {}
   },
   "ObsHostDmuGComb": {
-   "class": "ph",
-   "render": "\\ph{4.9^{+1.1}_{-1.1}}",
+   "class": "plain",
+   "render": "5.0^{+0.8}_{-0.9}",
    "value": {
-    "median": 4.94870063762571,
+    "median": 5.049893014760146,
     "ci68": [
-     4.287871889145878,
-     5.609529085625198
+     4.523599248339607,
+     5.550062520371539
     ],
     "ci90": [
-     3.855675331339037,
-     6.041725368153335
+     4.181984275499253,
+     5.834317290343532
     ],
-    "ul90": 5.800307263364145,
-    "level_of_input": 0.06153444278471043
+    "ul90": 5.6784217173031575,
+    "level_of_input": 0.07365211683692319
    },
    "units": "Msun",
-   "meaning": "AGN offset of the mass peak, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, combined over 10 realizations (PAPER_SKELETON Sec. 7, revised 17 Nov evening) (median and 90% equal-tailed interval)",
+   "meaning": "AGN offset of the mass peak, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, combined over 10 realizations (injection lane injections/injections_targeted_obslike.h5) (median and 90% equal-tailed interval)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
@@ -38235,247 +37717,170 @@
    }
   },
   "ObsHostDmuGCombMed": {
-   "class": "ph",
-   "render": "\\ph{4.9}",
-   "value": 4.94870063762571,
+   "class": "plain",
+   "render": "5.0",
+   "value": 5.049893014760146,
    "units": "Msun",
-   "meaning": "median of AGN offset of the mass peak, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, combined over 10 realizations (PAPER_SKELETON Sec. 7, revised 17 Nov evening)",
+   "meaning": "median of AGN offset of the mass peak, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, combined over 10 realizations (injection lane injections/injections_targeted_obslike.h5)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
    "extra": {}
   },
   "ObsHostDmuGCombLo": {
-   "class": "ph",
-   "render": "\\ph{3.9}",
-   "value": 3.855675331339037,
+   "class": "plain",
+   "render": "4.2",
+   "value": 4.181984275499253,
    "units": "Msun",
-   "meaning": "lower end of the 90% interval of AGN offset of the mass peak, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, combined over 10 realizations (PAPER_SKELETON Sec. 7, revised 17 Nov evening)",
+   "meaning": "lower end of the 90% interval of AGN offset of the mass peak, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, combined over 10 realizations (injection lane injections/injections_targeted_obslike.h5)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
    "extra": {}
   },
   "ObsHostDmuGCombHi": {
-   "class": "ph",
-   "render": "\\ph{6.0}",
-   "value": 6.041725368153335,
+   "class": "plain",
+   "render": "5.8",
+   "value": 5.834317290343532,
    "units": "Msun",
-   "meaning": "upper end of the 90% interval of AGN offset of the mass peak, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, combined over 10 realizations (PAPER_SKELETON Sec. 7, revised 17 Nov evening)",
+   "meaning": "upper end of the 90% interval of AGN offset of the mass peak, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, combined over 10 realizations (injection lane injections/injections_targeted_obslike.h5)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
    "extra": {}
   },
   "ObsHostDmuGCombWid": {
-   "class": "ph",
-   "render": "\\ph{2.2}",
-   "value": 2.186050036814298,
+   "class": "plain",
+   "render": "1.7",
+   "value": 1.6523330148442792,
    "units": "Msun",
-   "meaning": "full width of the 90% interval of AGN offset of the mass peak, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, combined over 10 realizations (PAPER_SKELETON Sec. 7, revised 17 Nov evening)",
+   "meaning": "full width of the 90% interval of AGN offset of the mass peak, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, combined over 10 realizations (injection lane injections/injections_targeted_obslike.h5)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
    "extra": {}
   },
   "ObsHostDmuGCL": {
-   "class": "ph",
-   "render": "\\ph{6.2}",
-   "value": 0.06153444278471043,
+   "class": "plain",
+   "render": "7.4",
+   "value": 0.07365211683692319,
    "units": "%",
    "meaning": "two-sided credible level at which the input 5 lies in ObsHostDmuGComb (AGN offset of the mass peak, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
    "extra": {}
   },
   "ObsHostDmuChi": {
-   "class": "ph",
-   "render": "\\ph{0.10^{+0.04}_{-0.04}}",
+   "class": "plain",
+   "render": "0.083^{+0.035}_{-0.032}",
    "value": {
-    "median": 0.10000000001745452,
+    "median": 0.08333312392635944,
     "ci68": [
-     0.07581644226954097,
-     0.12418354618456288
+     0.06189076123808577,
+     0.10497547070510298
     ],
     "ci90": [
-     0.05999994825492232,
-     0.14000008184832985
+     0.051088404811405926,
+     0.11859011656338503
     ],
-    "ul90": 0.13116518865730106,
-    "level_of_input": 5.726829011010182e-10
+    "ul90": 0.11114789205950996,
+    "level_of_input": 0.5517151582619069
    },
    "units": "",
-   "meaning": "AGN offset of the spin mean, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, realization A (PAPER_SKELETON Sec. 7, revised 17 Nov evening) (median and 90% equal-tailed interval)",
+   "meaning": "AGN offset of the spin mean, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, realization A (injection lane injections/injections_targeted_obslike.h5) (median and 90% equal-tailed interval)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
    "extra": {
-    "decimals": 2,
+    "decimals": 3,
     "input": 0.1
    }
   },
   "ObsHostDmuChiMed": {
-   "class": "ph",
-   "render": "\\ph{0.10}",
-   "value": 0.10000000001745452,
+   "class": "plain",
+   "render": "0.083",
+   "value": 0.08333312392635944,
    "units": "",
-   "meaning": "median of AGN offset of the spin mean, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, realization A (PAPER_SKELETON Sec. 7, revised 17 Nov evening)",
+   "meaning": "median of AGN offset of the spin mean, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, realization A (injection lane injections/injections_targeted_obslike.h5)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
    "extra": {}
   },
   "ObsHostDmuChiLo": {
-   "class": "ph",
-   "render": "\\ph{0.06}",
-   "value": 0.05999994825492232,
+   "class": "plain",
+   "render": "0.051",
+   "value": 0.051088404811405926,
    "units": "",
-   "meaning": "lower end of the 90% interval of AGN offset of the spin mean, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, realization A (PAPER_SKELETON Sec. 7, revised 17 Nov evening)",
+   "meaning": "lower end of the 90% interval of AGN offset of the spin mean, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, realization A (injection lane injections/injections_targeted_obslike.h5)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
    "extra": {}
   },
   "ObsHostDmuChiHi": {
-   "class": "ph",
-   "render": "\\ph{0.14}",
-   "value": 0.14000008184832985,
+   "class": "plain",
+   "render": "0.119",
+   "value": 0.11859011656338503,
    "units": "",
-   "meaning": "upper end of the 90% interval of AGN offset of the spin mean, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, realization A (PAPER_SKELETON Sec. 7, revised 17 Nov evening)",
+   "meaning": "upper end of the 90% interval of AGN offset of the spin mean, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, realization A (injection lane injections/injections_targeted_obslike.h5)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
    "extra": {}
   },
   "ObsHostDmuChiWid": {
-   "class": "ph",
-   "render": "\\ph{0.08}",
-   "value": 0.08000013359340753,
+   "class": "plain",
+   "render": "0.068",
+   "value": 0.06750171175197911,
    "units": "",
-   "meaning": "full width of the 90% interval of AGN offset of the spin mean, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, realization A (PAPER_SKELETON Sec. 7, revised 17 Nov evening)",
+   "meaning": "full width of the 90% interval of AGN offset of the spin mean, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, realization A (injection lane injections/injections_targeted_obslike.h5)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
    "extra": {}
   },
   "ObsHostDmuChiComb": {
-   "class": "ph",
-   "render": "\\ph{0.100^{+0.013}_{-0.013}}",
+   "class": "plain",
+   "render": "0.097^{+0.012}_{-0.013}",
    "value": {
-    "median": 0.1000000000017454,
+    "median": 0.09745593031072235,
     "ci68": [
-     0.09235246882643455,
-     0.10764753117705617
+     0.08957941500242055,
+     0.10479374795172078
     ],
     "ci90": [
-     0.08735083433558531,
-     0.11264916566790516
+     0.08411402610449921,
+     0.10948480979181821
     ],
-    "ul90": 0.10985532498591513,
-    "level_of_input": 1.8109147514877577e-10
+    "ul90": 0.106857570884542,
+    "level_of_input": 0.26442226500225074
    },
    "units": "",
-   "meaning": "AGN offset of the spin mean, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, combined over 10 realizations (PAPER_SKELETON Sec. 7, revised 17 Nov evening) (median and 90% equal-tailed interval)",
+   "meaning": "AGN offset of the spin mean, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, combined over 10 realizations (injection lane injections/injections_targeted_obslike.h5) (median and 90% equal-tailed interval)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
@@ -38485,134 +37890,91 @@
    }
   },
   "ObsHostDmuChiCombMed": {
-   "class": "ph",
-   "render": "\\ph{0.100}",
-   "value": 0.1000000000017454,
+   "class": "plain",
+   "render": "0.097",
+   "value": 0.09745593031072235,
    "units": "",
-   "meaning": "median of AGN offset of the spin mean, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, combined over 10 realizations (PAPER_SKELETON Sec. 7, revised 17 Nov evening)",
+   "meaning": "median of AGN offset of the spin mean, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, combined over 10 realizations (injection lane injections/injections_targeted_obslike.h5)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
    "extra": {}
   },
   "ObsHostDmuChiCombLo": {
-   "class": "ph",
-   "render": "\\ph{0.087}",
-   "value": 0.08735083433558531,
+   "class": "plain",
+   "render": "0.084",
+   "value": 0.08411402610449921,
    "units": "",
-   "meaning": "lower end of the 90% interval of AGN offset of the spin mean, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, combined over 10 realizations (PAPER_SKELETON Sec. 7, revised 17 Nov evening)",
+   "meaning": "lower end of the 90% interval of AGN offset of the spin mean, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, combined over 10 realizations (injection lane injections/injections_targeted_obslike.h5)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
    "extra": {}
   },
   "ObsHostDmuChiCombHi": {
-   "class": "ph",
-   "render": "\\ph{0.113}",
-   "value": 0.11264916566790516,
+   "class": "plain",
+   "render": "0.109",
+   "value": 0.10948480979181821,
    "units": "",
-   "meaning": "upper end of the 90% interval of AGN offset of the spin mean, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, combined over 10 realizations (PAPER_SKELETON Sec. 7, revised 17 Nov evening)",
+   "meaning": "upper end of the 90% interval of AGN offset of the spin mean, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, combined over 10 realizations (injection lane injections/injections_targeted_obslike.h5)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
    "extra": {}
   },
   "ObsHostDmuChiCombWid": {
-   "class": "ph",
-   "render": "\\ph{0.025}",
-   "value": 0.025298331332319846,
+   "class": "plain",
+   "render": "0.025",
+   "value": 0.025370783687319,
    "units": "",
-   "meaning": "full width of the 90% interval of AGN offset of the spin mean, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, combined over 10 realizations (PAPER_SKELETON Sec. 7, revised 17 Nov evening)",
+   "meaning": "full width of the 90% interval of AGN offset of the spin mean, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, combined over 10 realizations (injection lane injections/injections_targeted_obslike.h5)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
    "extra": {}
   },
   "ObsHostDmuChiCL": {
-   "class": "ph",
-   "render": "\\ph{0.0}",
-   "value": 1.8109147514877577e-10,
+   "class": "plain",
+   "render": "26",
+   "value": 0.26442226500225074,
    "units": "%",
    "meaning": "two-sided credible level at which the input 0.1 lies in ObsHostDmuChiComb (AGN offset of the spin mean, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "A: invented; Comb: invented",
-    "placeholder_file": {
-     "A": null,
-     "Comb": null
-    },
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
    "extra": {}
   },
   "ObsHostLB": {
-   "class": "ph",
-   "render": "\\ph{3.0}",
-   "value": 3.0,
+   "class": "plain",
+   "render": "4.2",
+   "value": 4.207305190357008,
    "units": "log10",
    "meaning": "log10 Bayes factor, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, against the single-population analysis of the same events, same priors (Table I), realization A",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "invented",
-    "placeholder_file": null,
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
    "extra": {}
   },
   "ObsHostLBComb": {
-   "class": "ph",
-   "render": "\\ph{30}",
-   "value": 30.0,
+   "class": "plain",
+   "render": "38",
+   "value": 37.608564116646974,
    "units": "log10",
    "meaning": "log10 Bayes factor, [key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete, against the single-population analysis of the same events, same priors (Table I), combined over 10 realizations",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "invented",
-    "placeholder_file": null,
-    "json": "paper_prd/values/placeholder_results.json"
+    "file": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
    },
    "claim": "skeleton,keys",
    "containment": null,
@@ -42004,16 +41366,15 @@
    "extra": {}
   },
   "ObsLB": {
-   "class": "ph",
-   "render": "\\ph{3.0}",
-   "value": 3.0,
+   "class": "plain",
+   "render": "4.2",
+   "value": 4.207305190357008,
    "units": "log10",
    "meaning": "log10 Bayes factor of the host-dependent populations against the single population, same events and priors, realization A (= ObsHostLB; combined: ObsHostLBComb)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "derived from the placeholder entries",
-    "json": "paper_prd/values/placeholder_results.json"
+    "files": [
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
+    ]
    },
    "claim": "skeleton,keys",
    "containment": null,
@@ -42789,16 +42150,16 @@
    }
   },
   "ObsLBMin": {
-   "class": "ph",
-   "render": "\\ph{1.2}",
-   "value": 1.1862741687296106,
+   "class": "plain",
+   "render": "0.65",
+   "value": 0.6517127973539882,
    "units": "log10",
    "meaning": "smallest over the realizations of the log10 Bayes factor of the host-dependent populations against the single population on the same mergers of the same realization (observed-like spectrum; the terms of ObsHostLBComb)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "the realizations whose two summaries exist (100, 101, 102, 103, 105, 107; the key waits for the others)",
-    "json": "paper_prd/values/placeholder_results.json"
+    "files": [
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
+    ],
+    "computation": "(ln Z of ObsHost - ln Z of ObsSingle) / ln 10 per realization (summaries' ln_evidence); their smallest"
    },
    "claim": "skeleton,keys",
    "containment": null,
@@ -42809,21 +42170,25 @@
      "102": 3.0328027883429427,
      "103": 1.1862741687296106,
      "105": 4.522707482048654,
-     "107": 2.318549181064583
+     "106": 3.538412452619549,
+     "107": 2.318549181064583,
+     "108": 5.950968808596309,
+     "109": 7.661622262871773,
+     "110": 0.6517127973539882
     }
    }
   },
   "ObsLBMax": {
-   "class": "ph",
-   "render": "\\ph{4.5}",
-   "value": 4.538208984662558,
+   "class": "plain",
+   "render": "7.7",
+   "value": 7.661622262871773,
    "units": "log10",
    "meaning": "largest over the realizations of the log10 Bayes factor of the host-dependent populations against the single population on the same mergers of the same realization (observed-like spectrum; the terms of ObsHostLBComb)",
    "source": {
-    "missing": "Stage 5: observed-like spectrum, host-dependent events, 10 realizations",
-    "key": "ObsHost",
-    "placeholder_source": "the realizations whose two summaries exist (100, 101, 102, 103, 105, 107; the key waits for the others)",
-    "json": "paper_prd/values/placeholder_results.json"
+    "files": [
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json"
+    ],
+    "computation": "(ln Z of ObsHost - ln Z of ObsSingle) / ln 10 per realization (summaries' ln_evidence); their largest"
    },
    "claim": "skeleton,keys",
    "containment": null,
@@ -42834,7 +42199,11 @@
      "102": 3.0328027883429427,
      "103": 1.1862741687296106,
      "105": 4.522707482048654,
-     "107": 2.318549181064583
+     "106": 3.538412452619549,
+     "107": 2.318549181064583,
+     "108": 5.950968808596309,
+     "109": 7.661622262871773,
+     "110": 0.6517127973539882
     }
    }
   },
@@ -47575,33 +46944,66 @@
    }
   },
   "HWObsHost": {
-   "class": "ph",
-   "render": "\\ph{2.3}",
-   "value": 2.3000061645165744,
+   "class": "plain",
+   "render": "1.7",
+   "value": 1.669502412078917,
    "units": "km/s/Mpc",
    "meaning": "mean over the realizations of the 90% half-width of H0, host-dependent populations inferred with H0 (eight parameters; key ObsHost), both catalogs, host-dependent mergers, input f_AGN = 0.3, observed-like spectrum; runs host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_{R}_unif_then_rslice (analyses/analysis_16_production_runs/runs), realizations [100, 101, 102, 103, 105, 106, 107, 108, 109, 110]",
    "source": {
-    "missing": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_{R}_unif_then_rslice (missing realizations 106,108,109,110)",
-    "placeholder_source": "the paper's placeholder of key ObsHost: half the 90% width of H0 of realization A (placeholder_results.json keys.ObsHost)"
+    "files": [
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_101_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_102_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_103_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_105_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_106_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_107_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_108_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_109_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_110_unif_then_rslice/summary.json"
+    ],
+    "computation": "mean over 10 realizations of half the 90% width of H0 (summary.json posterior.H0)"
    },
    "claim": "classes",
    "containment": null,
    "extra": {
     "decimals": 1,
     "rounding": "two significant figures",
-    "per_realization": null,
+    "per_realization": {
+     "100": 1.8715384210987978,
+     "101": 1.4157394624413655,
+     "102": 1.9660975814493753,
+     "103": 1.4724104680188432,
+     "105": 1.5778597777857115,
+     "106": 1.4896309906578864,
+     "107": 1.782574651231151,
+     "108": 1.4920825733957415,
+     "109": 1.7986489411757134,
+     "110": 1.828441253534585
+    },
     "kind": "mean_hw"
    }
   },
   "HWObsHostMin": {
-   "class": "ph",
-   "render": "\\ph{2.1}",
-   "value": 2.070005548064917,
+   "class": "plain",
+   "render": "1.4",
+   "value": 1.4157394624413655,
    "units": "km/s/Mpc",
    "meaning": "smallest over the realizations of the 90% half-width of H0 of HWObsHost",
    "source": {
-    "missing": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_{R}_unif_then_rslice (missing realizations 106,108,109,110)",
-    "placeholder_source": "the paper's placeholder of key ObsHost: half the 90% width of H0 of realization A (placeholder_results.json keys.ObsHost)"
+    "files": [
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_101_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_102_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_103_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_105_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_106_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_107_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_108_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_109_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_110_unif_then_rslice/summary.json"
+    ],
+    "computation": "mean over 10 realizations of half the 90% width of H0 (summary.json posterior.H0)"
    },
    "claim": "classes",
    "containment": null,
@@ -47611,14 +47013,25 @@
    }
   },
   "HWObsHostMax": {
-   "class": "ph",
-   "render": "\\ph{2.5}",
-   "value": 2.530006780968232,
+   "class": "plain",
+   "render": "2.0",
+   "value": 1.9660975814493753,
    "units": "km/s/Mpc",
    "meaning": "largest over the realizations of the 90% half-width of H0 of HWObsHost",
    "source": {
-    "missing": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_{R}_unif_then_rslice (missing realizations 106,108,109,110)",
-    "placeholder_source": "the paper's placeholder of key ObsHost: half the 90% width of H0 of realization A (placeholder_results.json keys.ObsHost)"
+    "files": [
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_101_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_102_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_103_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_105_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_106_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_107_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_108_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_109_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_110_unif_then_rslice/summary.json"
+    ],
+    "computation": "mean over 10 realizations of half the 90% width of H0 (summary.json posterior.H0)"
    },
    "claim": "classes",
    "containment": null,
@@ -49060,57 +48473,142 @@
    }
   },
   "CostObsSingleHost": {
-   "class": "ph",
-   "render": "\\ph{0.6}",
-   "value": 0.6431206831740061,
+   "class": "plain",
+   "render": "1.2",
+   "value": 1.2206084589316644,
    "units": "",
    "meaning": "mergers needed with a single population inferred per merger with host-dependent populations inferred, for the same 90% half-width of H0, observed-like spectrum, the same mergers and realizations: (HWObsSingle / HWObsHost)^2 from the unrounded means",
    "source": {
-    "missing": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_{R}_unif_then_rslice (missing realizations 106,108,109,110)",
-    "placeholder_source": "(HWObsSingle / HWObsHost)^2 of the unrounded values (some red)"
+    "files": [
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_101_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_102_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_103_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_105_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_106_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_107_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_108_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_109_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_110_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent_obslike/realization_100/summary.json",
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent_obslike/realization_101/summary.json",
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent_obslike/realization_102/summary.json",
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent_obslike/realization_103/summary.json",
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent_obslike/realization_105/summary.json",
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent_obslike/realization_106/summary.json",
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent_obslike/realization_107/summary.json",
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent_obslike/realization_108/summary.json",
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent_obslike/realization_109/summary.json",
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent_obslike/realization_110/summary.json"
+    ],
+    "computation": "(HWObsSingle / HWObsHost)^2 of the unrounded values"
    },
    "claim": "classes",
    "containment": null,
    "extra": {
     "from": {
      "HWObsSingle": 1.8444854704887867,
-     "HWObsHost": 2.3000061645165744
+     "HWObsHost": 1.669502412078917
     },
     "decimals": 1
    }
   },
   "CostObsSingleHostMin": {
-   "class": "ph",
-   "render": "\\ph{0.5}",
-   "value": 0.5185109604555882,
+   "class": "plain",
+   "render": "0.9",
+   "value": 0.8788979331407931,
    "units": "",
    "meaning": "smallest over the realizations of the same ratio computed per realization, (HWObsSingle[r] / HWObsHost[r])^2 (the central CostObsSingleHost is the ratio of the means)",
    "source": {
-    "missing": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_{R}_unif_then_rslice (missing realizations 106,108,109,110)",
-    "placeholder_source": "the central value times CostUnknownThirtyMin / CostUnknownThirty = 0.8062 and CostUnknownThirtyMax / CostUnknownThirty = 1.5001 (relative spread over the realizations of the finished equal-population cost at the same f)"
+    "files": [
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_101_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_102_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_103_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_105_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_106_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_107_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_108_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_109_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_110_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent_obslike/realization_100/summary.json",
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent_obslike/realization_101/summary.json",
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent_obslike/realization_102/summary.json",
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent_obslike/realization_103/summary.json",
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent_obslike/realization_105/summary.json",
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent_obslike/realization_106/summary.json",
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent_obslike/realization_107/summary.json",
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent_obslike/realization_108/summary.json",
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent_obslike/realization_109/summary.json",
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent_obslike/realization_110/summary.json"
+    ],
+    "computation": "(HWObsSingle[r] / HWObsHost[r])^2 per realization r, smallest and largest"
    },
    "claim": "classes",
    "containment": null,
    "extra": {
     "decimals": 1,
-    "per_realization": null
+    "per_realization": {
+     "100": 0.8788979331407931,
+     "101": 1.5259595390264142,
+     "102": 1.1192997396408455,
+     "103": 1.2108965377800673,
+     "105": 1.3503652150762884,
+     "106": 1.2262280314322715,
+     "107": 1.1476659332833659,
+     "108": 1.7476760619738492,
+     "109": 1.031961258555274,
+     "110": 1.2553874716784836
+    }
    }
   },
   "CostObsSingleHostMax": {
-   "class": "ph",
-   "render": "\\ph{1.0}",
-   "value": 0.9647708706195911,
+   "class": "plain",
+   "render": "1.7",
+   "value": 1.7476760619738492,
    "units": "",
    "meaning": "largest over the realizations of the same ratio computed per realization, (HWObsSingle[r] / HWObsHost[r])^2 (the central CostObsSingleHost is the ratio of the means)",
    "source": {
-    "missing": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_{R}_unif_then_rslice (missing realizations 106,108,109,110)",
-    "placeholder_source": "the central value times CostUnknownThirtyMin / CostUnknownThirty = 0.8062 and CostUnknownThirtyMax / CostUnknownThirty = 1.5001 (relative spread over the realizations of the finished equal-population cost at the same f)"
+    "files": [
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_101_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_102_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_103_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_105_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_106_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_107_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_108_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_109_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_110_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent_obslike/realization_100/summary.json",
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent_obslike/realization_101/summary.json",
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent_obslike/realization_102/summary.json",
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent_obslike/realization_103/summary.json",
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent_obslike/realization_105/summary.json",
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent_obslike/realization_106/summary.json",
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent_obslike/realization_107/summary.json",
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent_obslike/realization_108/summary.json",
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent_obslike/realization_109/summary.json",
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent_obslike/realization_110/summary.json"
+    ],
+    "computation": "(HWObsSingle[r] / HWObsHost[r])^2 per realization r, smallest and largest"
    },
    "claim": "classes",
    "containment": null,
    "extra": {
     "decimals": 1,
-    "per_realization": null
+    "per_realization": {
+     "100": 0.8788979331407931,
+     "101": 1.5259595390264142,
+     "102": 1.1192997396408455,
+     "103": 1.2108965377800673,
+     "105": 1.3503652150762884,
+     "106": 1.2262280314322715,
+     "107": 1.1476659332833659,
+     "108": 1.7476760619738492,
+     "109": 1.031961258555274,
+     "110": 1.2553874716784836
+    }
    }
   },
   "ProbAGNEqual": {
@@ -61142,21 +60640,43 @@
    }
   },
   "ObsHostHzeroHalfWidMean": {
-   "class": "ph",
-   "render": "\\ph{2.3}",
-   "value": 2.3000061645165744,
+   "class": "plain",
+   "render": "1.7",
+   "value": 1.669502412078917,
    "units": "km/s/Mpc",
    "meaning": "mean over the 10 realizations of key ObsHost ([key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete) of the 90% half-width of H0 of one realization (half the width of summary.json posterior.H0.ci90), two significant figures (Table III); defined as HWObsHost, which prints exactly this (the same runs, realizations and computation)",
    "source": {
-    "missing": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_{R}_unif_then_rslice (missing realizations 106,108,109,110)",
-    "placeholder_source": "the paper's placeholder of key ObsHost: half the 90% width of H0 of realization A (placeholder_results.json keys.ObsHost)"
+    "files": [
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_101_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_102_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_103_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_105_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_106_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_107_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_108_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_109_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_110_unif_then_rslice/summary.json"
+    ],
+    "computation": "mean over 10 realizations of half the 90% width of H0 (summary.json posterior.H0)"
    },
    "claim": "revision,table3",
    "containment": null,
    "extra": {
     "decimals": 1,
     "rounding": "two significant figures",
-    "per_realization": null,
+    "per_realization": {
+     "100": 1.8715384210987978,
+     "101": 1.4157394624413655,
+     "102": 1.9660975814493753,
+     "103": 1.4724104680188432,
+     "105": 1.5778597777857115,
+     "106": 1.4896309906578864,
+     "107": 1.782574651231151,
+     "108": 1.4920825733957415,
+     "109": 1.7986489411757134,
+     "110": 1.828441253534585
+    },
     "kind": "mean_hw",
     "alias_of": "HWObsHost",
     "realizations": [
@@ -61174,14 +60694,25 @@
    }
   },
   "ObsHostHzeroHalfWidMin": {
-   "class": "ph",
-   "render": "\\ph{2.1}",
-   "value": 2.070005548064917,
+   "class": "plain",
+   "render": "1.4",
+   "value": 1.4157394624413655,
    "units": "km/s/Mpc",
    "meaning": "smallest over the 10 realizations of key ObsHost ([key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete) of the 90% half-width of H0 of one realization (half the width of summary.json posterior.H0.ci90), two significant figures (Table III); defined as HWObsHostMin, which prints exactly this (the same runs, realizations and computation)",
    "source": {
-    "missing": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_{R}_unif_then_rslice (missing realizations 106,108,109,110)",
-    "placeholder_source": "the paper's placeholder of key ObsHost: half the 90% width of H0 of realization A (placeholder_results.json keys.ObsHost)"
+    "files": [
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_101_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_102_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_103_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_105_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_106_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_107_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_108_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_109_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_110_unif_then_rslice/summary.json"
+    ],
+    "computation": "mean over 10 realizations of half the 90% width of H0 (summary.json posterior.H0)"
    },
    "claim": "revision,table3",
    "containment": null,
@@ -61204,14 +60735,25 @@
    }
   },
   "ObsHostHzeroHalfWidMax": {
-   "class": "ph",
-   "render": "\\ph{2.5}",
-   "value": 2.530006780968232,
+   "class": "plain",
+   "render": "2.0",
+   "value": 1.9660975814493753,
    "units": "km/s/Mpc",
    "meaning": "largest over the 10 realizations of key ObsHost ([key ObsHost] host-dependent populations, observed-like spectrum; host-dependent populations; both catalogs, complete) of the 90% half-width of H0 of one realization (half the width of summary.json posterior.H0.ci90), two significant figures (Table III); defined as HWObsHostMax, which prints exactly this (the same runs, realizations and computation)",
    "source": {
-    "missing": "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_{R}_unif_then_rslice (missing realizations 106,108,109,110)",
-    "placeholder_source": "the paper's placeholder of key ObsHost: half the 90% width of H0 of realization A (placeholder_results.json keys.ObsHost)"
+    "files": [
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_101_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_102_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_103_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_105_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_106_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_107_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_108_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_109_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_110_unif_then_rslice/summary.json"
+    ],
+    "computation": "mean over 10 realizations of half the 90% width of H0 (summary.json posterior.H0)"
    },
    "claim": "revision,table3",
    "containment": null,
@@ -62778,15 +62320,25 @@
    }
   },
   "HWObsPops": {
-   "class": "ph",
-   "render": "\\ph{1.6}",
+   "class": "plain",
+   "render": "1.6",
    "value": 1.617990379826113,
    "units": "km/s/Mpc",
    "meaning": "mean over the realizations of the 90% half-width of H0 of one realization (half the width of summary.json posterior.H0.ci90), populations known (key ObsPops: the two populations at their inputs, both catalogs, observed-like spectrum), on the realizations of HWObsHost (100, 101, 102, 103, 105, 106, 107, 108, 109, 110; the counterpart of HWObsSingle), two significant figures",
    "source": {
-    "missing": "HWObsHost is red (analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_{R}_unif_then_rslice (missing realizations 106,108,109,110))",
-    "key": "ObsPops",
-    "placeholder_source": "the summaries of key ObsPops on the realizations of HWObsHost (100, 101, 102, 103, 105, 106, 107, 108, 109, 110)"
+    "files": [
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/obslike_f0p30_s1/realization_100_mix/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/obslike_f0p30_s1/realization_101_mix/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/obslike_f0p30_s1/realization_102_mix/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/obslike_f0p30_s1/realization_103_mix/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/obslike_f0p30_s1/realization_105_mix/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/obslike_f0p30_s1/realization_106_mix/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/obslike_f0p30_s1/realization_107_mix/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/obslike_f0p30_s1/realization_108_mix/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/obslike_f0p30_s1/realization_109_mix/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/obslike_f0p30_s1/realization_110_mix/summary.json"
+    ],
+    "computation": "half the width of posterior.H0.ci90 of each summary; mean, smallest, largest"
    },
    "claim": "revision,hw",
    "containment": null,

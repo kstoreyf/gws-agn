@@ -1236,12 +1236,23 @@ def _quant(x, p, x0=None):
     xf = np.linspace(x[0], x[-1], 40001)
     pf = np.interp(xf, x, p)
     c = cumulative_trapezoid(pf, xf, initial=0.0)
-    c /= c[-1]
+    norm = float(c[-1])
+    c /= norm
     q = lambda u: float(np.interp(u, c, xf))
     out = {"median": q(0.5), "ci90": [q(0.05), q(0.95)], "ul90": q(0.90)}
     if x0 is not None:
         out["level"] = abs(2 * float(np.interp(x0, xf, c)) - 1)
+        out["density_at_input"] = float(np.interp(x0, xf, pf)) / norm      # 5 Dec: for the tolerance of the level (_level_tol)
     return out
+
+
+def _level_tol(floor, own, tol_x):
+    """5 Dec: tolerance of a credible level of the input, |2 F(x0) - 1|: the floor, or the tolerance of the quantiles (tol_x, in the
+    parameter's units) mapped through 2 p(x0) when that is larger. An input near the median sits where the level changes fastest with a
+    shift of the posterior, so two kernel products that agree to tol_x in the median and both ends can differ by 2 p(x0) tol_x in the level
+    (ObsHostDmuGCL, ten realizations: 0.074 against the own 0.029 with medians 5.05 and 5.03, half-width 0.83). Same rule as J6 and the
+    check of the common-realization levels."""
+    return max(floor, 2.0 * own.get("density_at_input", 0.0) * tol_x)
 
 
 def _nested_w(run, params):
@@ -2267,7 +2278,8 @@ def audit_production(mac, doc, owner):
                     cmp(f"{k}{q}{nm_}", val(f"{k}{q}{nm_}"), qv, tol_, f"A prior-induced 90% upper limit ({'h^3 Mpc^-3' if nm_.endswith('h') else 'Mpc^-3'}) vs own "
                                                                          f"4e6 prior draws (n_eff {po['n_eff']:.0f}; the build's {ne_p:.0f})")
             if x0 is not None and not lim_only and isinstance(val(f"{k}{q}CL"), (int, float)):
-                cmp(f"{k}{q}CL", val(f"{k}{q}CL"), own["level"], 0.01 if grid else 0.04, "credible level of the input in Comb")
+                cmp(f"{k}{q}CL", val(f"{k}{q}CL"), own["level"], _level_tol(0.01 if grid else 0.04, own, max(tolC, 5e-4 if q != "Hzero" else 0.005)),
+                    "credible level of the input in Comb (tolerance: the floor, or the quantiles' mapped through 2 p(input))")
         # rate per host
         if "RateRatio" in sp["quantities"]:
             Rin = val("MockRateRatio")
@@ -4026,7 +4038,7 @@ def audit_revision(mac, doc):
             tolC = max((0.01 if grid else 0.08) * hwC, 5e-4 if q != "Hzero" else 0.005)
             for nm_, a, b in (("median", vC["median"], own["median"]), ("lo", vC["ci90"][0], own["ci90"][0]), ("hi", vC["ci90"][1], own["ci90"][1])):
                 cmp(base + "Comb", a, b, tolC, f"{nm_} vs own {'summed splines' if grid else 'Scott-KDE product'}")
-            cmp(base + "CL", val(base + "CL"), own["level"], 0.01 if grid else 0.04, "credible level of the input")
+            cmp(base + "CL", val(base + "CL"), own["level"], _level_tol(0.01 if grid else 0.04, own, tolC), "credible level of the input")
             if mac[base + "Comb"]["render"] != _own_interval(vC):
                 bad.append(f"{base}Comb render {mac[base + 'Comb']['render']} vs {_own_interval(vC)}")
             lev = val(base + "CL")
