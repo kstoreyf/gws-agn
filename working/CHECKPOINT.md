@@ -1,4 +1,4 @@
-# Checkpoint, 5 Dec 2026, 18:40 UTC (read this first after a context clear)
+# Checkpoint, 6 Dec 2026, 00:40 UTC (read this first after a context clear)
 
 You are the Fable session that owns the gws-agn project (owner handover of 16 Nov 2026: full
 technical and creative freedom; Fable agents write and review, Opus agents code and submit jobs,
@@ -6,13 +6,25 @@ you orchestrate and check). The memory files `gw-agn-paper-prd.md`,
 `gw-agn-ownership-handover.md`, `writer-briefs-must-follow-style-skill.md` hold the owner's words;
 this file holds the working state.
 
-## STATE 5 Dec 18:40 UTC: COMPLETE RESUME BLOCK (read this one; every block below it is history or detail)
+## STATE 6 Dec 00:40 UTC: COMPLETE RESUME BLOCK (read this one; every block below it is history or detail)
+NEW INSTRUCTION OF THE OWNER, 6 Dec 00:15 UTC, their words: "Do the whole fit. Everything free. Tell me exactly what you are doing
+before submitting". MY READING: one analysis that samples EVERY parameter of the population with H0 and f_AGN: the eight sampled
+now (H0, f_agn, mu_G, sigma_G, mu_chi, sigma_chi, dmu_G, dmu_chi) plus the eight held at their inputs so far (v1 = weight of the
+power law, alpha, m_min, m_max, dm_min, dm_max, beta, gamma): sixteen parameters, on mergers with host-dependent populations and
+both complete catalogs (REVIEW_3's referee question 7 asks for exactly this). NOTHING IS SUBMITTED until the owner has seen the
+exact specification (parameters, priors, data, sampler, cost, queue position) and said go. State of the preparation: see the
+section "THE SIXTEEN-PARAMETER FIT" below. What the code already allows: `prod_driver.py --free <list>` and `--prior name=lo,hi`;
+`prod_model` passes any population parameter of `prod_common.POP_LABELS` that is free to core; only `prod_common.PRIORS` and
+`PARAM_ORDER` lack the eight names. Open before the plan can be exact: the support of the injection proposal and of the PE prior
+for each new parameter (priors must stay inside), the selection term's effective number over the prior box, a closure test at
+the inputs, the cost (my first estimate: 16-D with rslice, about 100 calls per iteration and 8000 iterations, 0.5 s per call:
+about 110 GPU-h per run; two runs, the reference realization of each spectrum, about five days of both GPUs).
 The session runs under the owner's WORK organization since 1 Dec, in holder job 1750262 (`miko-darksirens`, MIKO), which ENDS
 07:34 UTC 7 Dec: the owner restarts the session about then. Never cancel it. PDFs go to the owner with SendUserFile
 (`mcp__shared-files__share` is the fallback). The usage rules of 26 Nov stay, with the owner's two answers of 2 Dec (below).
 
 ### THE PAPER HAS EVERY RUN IN IT (5 Dec): 250 of 250 result macros of the text are real, no `% EXPECTED` tag is left
-- Draft `dark_sirens_galaxies_and_AGN_draft_2026-12-05a.pdf` (scratchpad copy) SENT to the owner 18:45 UTC 5 Dec with SendUserFile.
+- Draft `dark_sirens_galaxies_and_AGN_draft_2026-12-05a.pdf` (scratchpad copy) SENT to the owner 17:45 UTC 5 Dec with SendUserFile.
 - GATES (refresh 17:50 UTC 5 Dec, exit 0, then the figures and tectonic once more): audit 103 of 103; figures 515 with 0
   mismatches; 20 pp; tectonic 0 errors, 0 undefined, 0 overfull; rendered text without a note to the author, a banned word or an
   em dash; abstract 313 words as pdftotext counts (about 295 as a reader does).
@@ -71,9 +83,8 @@ The session runs under the owner's WORK organization since 1 Dec, in holder job 
 - PDF `dark_sirens_galaxies_and_AGN_draft_2026-12-02a.pdf` (scratchpad copy) SENT to the owner 03:14 UTC 2 Dec with SendUserFile.
 
 ### Git
-- GitHub = cbd251b (pushed 2 Dec). Local main is ahead by d3f7df5, a6af681 (the check run in the run list), b01712b (ObsHost reads
-  ten) and the commit of 5 Dec that carries this file (the ten observed-like runs in the paper). NOT PUSHED: the owner was asked at 18:45 UTC 5 Dec with the PDF; push only on their
-  answer.
+- GitHub = 48cf518 (PUSHED 00:18 UTC 6 Dec on the owner's word, "Push now": `cbd251b..48cf518`, four commits; md, py, json, png,
+  tex, yaml, txt; no bulk data). Local main = GitHub plus the commit that carries this file. Ask before each later push.
 
 ### The owner's standing answers of 2 Dec (multiple choice; do not re-ask)
 - The check run of realization 109 at 32,000 samples: "Queue it, don't wait" (running; the paper does not wait for it).
@@ -81,10 +92,11 @@ The session runs under the owner's WORK organization since 1 Dec, in holder job 
   skill and as a PRD referee, as REVIEW_3 did; I apply what it finds.
 
 ### Open decisions waiting on the owner
-- The push of this draft (asked 5 Dec with the PDF). Later, ONE question with the funding sentence and the data and code
+- THE GO FOR THE SIXTEEN-PARAMETER FIT, once its exact specification has been shown to them. Later, ONE question with the funding sentence and the data and code
   availability statement together, when the paper is ready to send (their instruction of 26 Nov; do not raise either before).
 
 ### Do next, in order
+0. THE SIXTEEN-PARAMETER FIT (owner, 6 Dec): prepare, show the exact plan, submit only on their go. It comes before items 1 and 2.
 1. THE LAYOUT AND CAPTION PASS (mine; possible now that no placeholder is left): line styles and colours named in the captions of
    Figs. 2, 6, 7, 8, 10 (they say "as labeled"); floats near their first citation; the split of Fig. 3 deferred from REVIEW_3 S8
    (one Opus agent for the figure script if it is split); section word counts and equation counts (the style skill's item 13);
