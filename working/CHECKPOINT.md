@@ -115,8 +115,9 @@ THE CONTEXT OF THE SESSION WAS 70% FULL AT 03:00 UTC 6 Dec: the owner was advise
 - PDF `dark_sirens_galaxies_and_AGN_draft_2026-12-02a.pdf` (scratchpad copy) SENT to the owner 03:14 UTC 2 Dec with SendUserFile.
 
 ### Git
-- GitHub = 48cf518 (PUSHED 00:18 UTC 6 Dec on the owner's word, "Push now": `cbd251b..48cf518`, four commits; md, py, json, png,
-  tex, yaml, txt; no bulk data). Local main = GitHub plus the commit that carries this file. Ask before each later push.
+- GitHub = 48cf518 (pushed 00:18 UTC 6 Dec). Local main is ahead by the commits of 6 Dec (the seventeen-parameter fit, REVIEW_4
+  and its Part A, checkpoints; last: the commit that carries this file). OWNER, 6 Dec 08:30 UTC (multiple choice): push "After
+  the second pass": do NOT push before Part B of REVIEW_4 is applied; then push without asking again for that one push, and say so.
 
 ### The owner's standing answers of 2 Dec (multiple choice; do not re-ask)
 - The check run of realization 109 at 32,000 samples: "Queue it, don't wait" (running; the paper does not wait for it).
