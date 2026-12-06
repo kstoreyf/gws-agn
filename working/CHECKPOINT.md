@@ -1,4 +1,4 @@
-# Checkpoint, 6 Dec 2026, 00:40 UTC (read this first after a context clear)
+# Checkpoint, 6 Dec 2026, 02:00 UTC (read this first after a context clear)
 
 You are the Fable session that owns the gws-agn project (owner handover of 16 Nov 2026: full
 technical and creative freedom; Fable agents write and review, Opus agents code and submit jobs,
@@ -22,6 +22,48 @@ about 110 GPU-h per run; two runs, the reference realization of each spectrum, a
 The session runs under the owner's WORK organization since 1 Dec, in holder job 1750262 (`miko-darksirens`, MIKO), which ENDS
 07:34 UTC 7 Dec: the owner restarts the session about then. Never cancel it. PDFs go to the owner with SendUserFile
 (`mcp__shared-files__share` is the fallback). The usage rules of 26 Nov stay, with the owner's two answers of 2 Dec (below).
+
+### THE SEVENTEEN-PARAMETER FIT (owner, 6 Dec): STATE OF THE PREPARATION AT 02:00 UTC 6 Dec. NOTHING IS SUBMITTED.
+- THE OWNER'S WORDS, in order: "Do the whole fit. Everything free. Tell me exactly what you are doing before submitting"; "Bro.
+  Simple table or something" (answer them in ONE small table, few words); "Everything free eveything sampled."; and, asked how far
+  (multiple choice): "17: add Omega_m". So: H0, Om0, f_AGN, the twelve population parameters (v1, alpha, m_min, m_max, dm_min,
+  dm_max, mu_G, sigma_G, beta, mu_chi, sigma_chi, gamma) and the two AGN offsets, ALL SAMPLED, on realization 100, once per mass
+  spectrum (two runs). NOT 28 (the AGN class with its own twelve was offered and not chosen).
+- WHAT IS READY, all in the scratchpad directory `allfree/` (NOT installed; if the scratchpad is gone, redo from this list):
+  * `allfree/scripts/` = a copy of `scripts/` with: `prod_common.py` (PRIORS and PARAM_ORDER: v1 [0, 1], alpha [1, 6], m_min
+    [2, 8] -> TO BE SET, dm_min [0.01, 10] -> TO BE SET, m_max [60, 120], dm_max [0.01, 20], beta [-2, 6], gamma [-3, 6], Om0
+    [0.2075, 0.4075] = core's supported range), `prod_model.py` (Om0 sampled when --free names it: Cosmology(Om0=(lo, hi)), label
+    "Om0" in core_labels_expected and core_values), `prod_driver.py` (truth_coords: every POP_NAMES and Om0), `prod_summary.py`
+    (truth likewise), `make_runlist.py` (X_ALL_FREE, build_x_all_free, LANE_RANKS row 12).
+  * CHECKED on CPU: with the modified scripts all 801 tasks of both run lists resolve identically to the installed scripts
+    (`tests/test_runlist_resolve.py` with A16_SCRIPTS); the candidate run list adds exactly two stage-X runs and changes nothing
+    else: `host_dependent_populations/both_catalogs/complete/host_dependent/realization_100_all_free` (97 GPU-h estimated) and
+    `.../host_dependent_obslike/realization_100_all_free` (98 GPU-h); arguments = the eight-parameter partner's without sampler
+    flags, mixture redraw and run name, plus `--free H0,Om0,f_agn,v1,alpha,m_min,m_max,dm_min,dm_max,mu_G,sigma_G,beta,mu_chi,
+    sigma_chi,gamma,dmu_G,dmu_chi --variant all_free`; the driver's default sampler (rslice from the start, 20 slices, 200 live
+    points, dlogz 0.1). Cost estimate: 6700 iterations x 105 calls x 0.50 s (iterations and slices extrapolated, not measured).
+  * PRE-FLIGHT (`tests/allfree_preflight.py`, tracked; CPU, 50 mergers, every injection): sixteen parameters (before Om0):
+    peak-dominated CLOSURE EXACT (16-parameter model at the inputs = 8-parameter model: 0.0 in ln L, log mu, n_eff, pe_var);
+    observed-like: log mu and n_eff identical, ln L differs by 0.106 because with a mass edge among the sampled parameters the
+    mixture redraw is off by design (`redraw_mixture.region`), so the samples are another draw. One-at-a-time scans: n_eff stays
+    5e4 to 1e6 over every proposed prior for the peak-dominated spectrum; for the observed-like one it collapses at the low-mass
+    edge (m_min = 3.5: 1e4; m_min = 2: 7e3; dm_min = 0.01: 7e2; the injections' population branch starts at 5 Msun, below it only
+    the 3% uniform branch), so the priors of m_min and dm_min must start higher (candidates: m_min [4, 8], dm_min [1, 10]).
+    Random points of the sixteen priors: N^2/n_eff > 20 (the variance limit) in 80% (peak-dominated) and 90% (observed-like) of
+    the prior volume, as in the eight-parameter runs (81% of their first live points sit on that floor).
+  * RUNNING at 02:00 UTC (task `bke6lgb39`): the pre-flight with seventeen parameters (Om0) for both spectra, finer nodes at the
+    low-mass edge, random points in the candidate box; logs `allfree_preflight17_{corepop,obslike}.log` in the scratchpad, results
+    `tests/results/allfree_preflight17_*.json`. Also an end-to-end `--dry-run` of the driver (task `bgby1k4b1`, sixteen
+    parameters; it built, passed its "diag vs bound" checks and started rslice with 19 slices).
+- STILL TO DO BEFORE THE GO: read the seventeen-parameter pre-flight; fix the priors of m_min and dm_min; show the owner ONE simple
+  table (parameters and priors, data, settings, cost, where, when, risks in three lines) and ask for the go (multiple choice).
+- ON THE GO: install the four scripts and make_runlist by atomic `mv` (the lane-1 job is inside the 109 check run and has its
+  modules loaded; `prod_summary.py` starts fresh after it and is unchanged for eight parameters); regenerate the run list and
+  compare with the candidate; `launch.py --lanes 2 stage X --match '_all_free$' --dry-run`, then without (one run per lane; lane 2
+  has no job, so the launcher submits one: that is the submission); check the first log lines; arm a watcher; commit.
+- KNOWN RISKS to tell the owner: (1) the cost is extrapolated; (2) observed-like: the truth has a hard upper edge at 87 Msun and
+  the edge is now sampled, the mixture redraw cannot be used, so ln L is noisy where m_max crosses the heaviest mergers; (3) Om0
+  is limited to core's table, 0.2075 to 0.4075, and will mostly return its prior; (4) one realization: no combined posterior.
 
 ### THE PAPER HAS EVERY RUN IN IT (5 Dec): 250 of 250 result macros of the text are real, no `% EXPECTED` tag is left
 - Draft `dark_sirens_galaxies_and_AGN_draft_2026-12-05a.pdf` (scratchpad copy) SENT to the owner 17:45 UTC 5 Dec with SendUserFile.
