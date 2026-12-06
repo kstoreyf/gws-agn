@@ -152,6 +152,8 @@ LANE_RANKS = [
                                                                        # nside 16, 32000 samples, six sets), for the review's question on a
                                                                        # third resolution: after stage 3's rank 9, before rank 9.5 (this row
                                                                        # before the next, which would match them too)
+    (12, "X", {"analysis": "host_dependent_populations", "variant": "all_free"}),
+                                                                       # 6 Dec: the seventeen-parameter fits (X_ALL_FREE), after everything
     (11, "X", {"analysis": "host_dependent_populations", "variant": "unif_then_rslice_s32000"}),
                                                                        # 2 Dec: the eight-parameter run of realization 109 at 32000
                                                                        # samples (X_V8_MC), after everything else (this row before the
@@ -2073,6 +2075,87 @@ def build_x_v8_mc(v8_runs):
     return [e]
 
 
+# 6 Dec (the owner: "Do the whole fit. Everything free." and, asked how far, "17: add Om0"): the host-dependent analysis with EVERY
+# parameter sampled: H0, Om0, f_AGN, the twelve population parameters and the two AGN offsets, on the reference realization of each mass
+# spectrum. Stage X: no key of the paper reads them (a result that enters the paper gets its key then). Lane rank 12 (LANE_RANKS).
+# Priors: prod_common.PRIORS (the eight of the paper's analysis unchanged; the nine new ones added there on 6 Dec, tested by
+# tests/allfree_preflight.py). Sampler: the driver's default above six parameters, rslice from the start (20 slices in 17 dimensions).
+X_ALL_FREE = {"realization": 100, "variant": "all_free", "priority": 0.0,
+              "free": ["H0", "Om0", "f_agn", "v1", "alpha", "m_min", "m_max", "dm_min", "dm_max", "mu_G", "sigma_G", "beta", "mu_chi",
+                       "sigma_chi", "gamma", "dmu_G", "dmu_chi"],
+              # cost: the eight-parameter runs took 4,700 to 5,100 iterations and, with rslice, 58.0 calls per iteration at 11 slices
+              # (3 + the number of parameters); nine more parameters add about 9 nats of information (1,800 iterations at 200 live
+              # points) and nine slices
+              "iterations": 6700, "calls_per_iteration_per_slice": 58.0 / 11.0, "slices": 20}
+# the sampler flags of a partner that the fit does not take (it runs the driver's default, rslice)
+_ALL_FREE_DROP = {"--sample": 1, "--auto-switch-sample": 1, "--auto-switch-cpi": 1, "--init-from": 1, "--switch-sample": 1, "--variant": 1,
+                  "--redraw-mixture": 1, "--run-name": 1}
+
+
+def build_x_all_free(stage4_runs, stage5_runs):
+    """X_ALL_FREE: for each mass spectrum the eight-parameter entry of the realization (the partner: stage 4's
+    .../host_dependent/realization_NNN, stage 5's .../host_dependent_obslike/realization_NNN_unif_then_rslice) with its sampler flags,
+    its --variant, --redraw-mixture and --run-name dropped and --free <the seventeen> --variant all_free appended; nothing else
+    (checked here). The mixture redraw is dropped because it is defined for mass edges held at their inputs (redraw_mixture.region:
+    with an edge among the sampled parameters the redraw is the production one). One part. Calls: X_ALL_FREE's estimate; seconds per
+    call: the partner's measured value (the likelihood is the same), else its estimate."""
+    import copy
+    R, var, free = X_ALL_FREE["realization"], X_ALL_FREE["variant"], X_ALL_FREE["free"]
+    unknown = [p for p in free if p not in P.PRIORS]
+    if unknown:
+        sys.exit(f"[fatal] X_ALL_FREE: prod_common.PRIORS has no {unknown}")
+    partners = [("peak-dominated", [e for e in stage4_runs if e["analysis"] == "host_dependent_populations"
+                                    and arg_of(e, "--realization") == str(R) and arg_of(e, "--events-suffix") is None]),
+                ("observed-like", [e for e in stage5_runs if e["analysis"] == "host_dependent_populations"
+                                   and arg_of(e, "--realization") == str(R)])]
+    calls = int(round(X_ALL_FREE["iterations"] * X_ALL_FREE["calls_per_iteration_per_slice"] * X_ALL_FREE["slices"]))
+    out = []
+    for what, ps in partners:
+        if len(ps) != 1:
+            sys.exit(f"[fatal] X_ALL_FREE ({what}): {len(ps)} eight-parameter entries of realization {R}, not one")
+        p = ps[0]
+        if p["nsamp"] != 8000 or p["injection_pool"] or len(p["free"]) != 8 or "--free" in p["args"] or "--nsamp" in p["args"]:
+            sys.exit(f"[fatal] X_ALL_FREE: {p['name']} is not an eight-parameter run at 8000 samples with one injection set")
+        kept, a, i = [], p["args"], 0
+        while i < len(a):
+            if a[i] in _ALL_FREE_DROP:
+                i += 1 + _ALL_FREE_DROP[a[i]]
+                continue
+            kept.append(a[i])
+            i += 1
+        extra = ["--free", ",".join(free), "--variant", var]
+        e = copy.deepcopy(p)
+        for k in ("lane_rank", "extends", "est_calls_source", "est_seconds_per_call_source", "hold", "check"):
+            e.pop(k, None)
+        e["args"] = kept + extra
+        base = p["name"].rsplit("/realization_", 1)[0]
+        e["name"] = f"{base}/realization_{R}_{var}"
+        e["stage"], e["priority"], e["free"], e["n_parameters"], e["parts"] = "X", X_ALL_FREE["priority"], list(free), len(free), ["nested_1"]
+        same = ("analysis", "injections_lane", "injection_pool", "mode", "nsamp", "events_file", "injections_file", "data_exists")
+        if any(e[k] != p[k] for k in same) or [x for x in kept if x not in a]:
+            sys.exit(f"[fatal] {e['name']}: differs from {p['name']} by more than the sampler flags, the variant and --free")
+        spc0 = run_seconds_per_call(p["name"], "nested_1")
+        spc = spc0 or p["est_seconds_per_call"]
+        e["est_calls"] = calls
+        e["est_seconds_per_call"] = round(spc, 4)
+        e["est_gpu_hours"] = round(calls * spc / 3600 + COST["overhead_hours_per_process"], 3)
+        e["est_gpu_hours_per_part"] = e["est_gpu_hours"]
+        e["est_calls_source"] = (f"{X_ALL_FREE['iterations']} iterations x {X_ALL_FREE['slices']} slices x "
+                                 f"{X_ALL_FREE['calls_per_iteration_per_slice']:.2f} calls per slice (the eight-parameter runs: 4,700 to 5,100 "
+                                 "iterations, 58.0 calls per iteration at 11 slices; nine more parameters, about 1,800 more iterations). An "
+                                 "estimate, not a measurement: no run in seventeen dimensions exists")
+        e["est_seconds_per_call_source"] = (f"{spc0:.4f} measured on {p['name']} (its sessions; the same likelihood)" if spc0 else
+                                            f"{p['est_seconds_per_call']} estimated for {p['name']}")
+        e["check"] = {"what": (f"every parameter sampled ({what} spectrum, realization {R}): H0, Om0, f_AGN, the twelve population "
+                               "parameters, the two AGN offsets; the paper's analysis holds Om0 and eight population parameters at their inputs"),
+                      "partner": p["name"], "differs_by": "the partner's sampler flags, --variant, --redraw-mixture and --run-name dropped; "
+                                                          + " ".join(extra)}
+        e["extends"] = {"of_realizations": [R], "partner": p["name"],
+                        "why": "the owner's instruction of 6 Dec (every parameter free; Om0 too); stage X, read by no key of the paper"}
+        out.append(e)
+    return out
+
+
 def stage_block(k, runs):
     tot = sum(r["est_gpu_hours"] for r in runs)
     return {"stage": k, "title": TITLES[k], "n_runs": len(runs), "n_tasks": sum(len(r["parts"]) for r in runs),
@@ -2174,6 +2257,7 @@ def main():
                 e["data_exists"] = False
     vs["X"] = build_checks()
     vs["X"] += build_x_v8_mc(vs["V8"])                               # 2 Dec: realization 109's eight-parameter run at 32000 samples
+    vs["X"] += build_x_all_free(st[4], st[5])                        # 6 Dec: the seventeen-parameter fits of realization 100
     xs, reused, awaiting, info = build_experiment(rx)
     unranked = []
     for stages in (st, xs, vs):

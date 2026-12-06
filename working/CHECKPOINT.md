@@ -1,4 +1,4 @@
-# Checkpoint, 6 Dec 2026, 02:00 UTC (read this first after a context clear)
+# Checkpoint, 6 Dec 2026, 03:30 UTC (read this first after a context clear)
 
 You are the Fable session that owns the gws-agn project (owner handover of 16 Nov 2026: full
 technical and creative freedom; Fable agents write and review, Opus agents code and submit jobs,
@@ -7,63 +7,45 @@ you orchestrate and check). The memory files `gw-agn-paper-prd.md`,
 this file holds the working state.
 
 ## STATE 6 Dec 00:40 UTC: COMPLETE RESUME BLOCK (read this one; every block below it is history or detail)
-NEW INSTRUCTION OF THE OWNER, 6 Dec 00:15 UTC, their words: "Do the whole fit. Everything free. Tell me exactly what you are doing
-before submitting". MY READING: one analysis that samples EVERY parameter of the population with H0 and f_AGN: the eight sampled
-now (H0, f_agn, mu_G, sigma_G, mu_chi, sigma_chi, dmu_G, dmu_chi) plus the eight held at their inputs so far (v1 = weight of the
-power law, alpha, m_min, m_max, dm_min, dm_max, beta, gamma): sixteen parameters, on mergers with host-dependent populations and
-both complete catalogs (REVIEW_3's referee question 7 asks for exactly this). NOTHING IS SUBMITTED until the owner has seen the
-exact specification (parameters, priors, data, sampler, cost, queue position) and said go. State of the preparation: see the
-section "THE SIXTEEN-PARAMETER FIT" below. What the code already allows: `prod_driver.py --free <list>` and `--prior name=lo,hi`;
-`prod_model` passes any population parameter of `prod_common.POP_LABELS` that is free to core; only `prod_common.PRIORS` and
-`PARAM_ORDER` lack the eight names. Open before the plan can be exact: the support of the injection proposal and of the PE prior
-for each new parameter (priors must stay inside), the selection term's effective number over the prior box, a closure test at
-the inputs, the cost (my first estimate: 16-D with rslice, about 100 calls per iteration and 8000 iterations, 0.5 s per call:
-about 110 GPU-h per run; two runs, the reference realization of each spectrum, about five days of both GPUs).
-The session runs under the owner's WORK organization since 1 Dec, in holder job 1750262 (`miko-darksirens`, MIKO), which ENDS
-07:34 UTC 7 Dec: the owner restarts the session about then. Never cancel it. PDFs go to the owner with SendUserFile
-(`mcp__shared-files__share` is the fallback). The usage rules of 26 Nov stay, with the owner's two answers of 2 Dec (below).
+THE CONTEXT OF THE SESSION WAS 70% FULL AT 03:00 UTC 6 Dec: the owner was advised to /clear and resume from this file.
 
-### THE SEVENTEEN-PARAMETER FIT (owner, 6 Dec): STATE OF THE PREPARATION AT 02:00 UTC 6 Dec. NOTHING IS SUBMITTED.
+### THE SEVENTEEN-PARAMETER FIT (owner, 6 Dec): SUBMITTED 03:05 UTC 6 Dec ON THE OWNER'S GO ("Go, both runs")
 - THE OWNER'S WORDS, in order: "Do the whole fit. Everything free. Tell me exactly what you are doing before submitting"; "Bro.
-  Simple table or something" (answer them in ONE small table, few words); "Everything free eveything sampled."; and, asked how far
-  (multiple choice): "17: add Omega_m". So: H0, Om0, f_AGN, the twelve population parameters (v1, alpha, m_min, m_max, dm_min,
-  dm_max, mu_G, sigma_G, beta, mu_chi, sigma_chi, gamma) and the two AGN offsets, ALL SAMPLED, on realization 100, once per mass
-  spectrum (two runs). NOT 28 (the AGN class with its own twelve was offered and not chosen).
-- WHAT IS READY, all in the scratchpad directory `allfree/` (NOT installed; if the scratchpad is gone, redo from this list):
-  * `allfree/scripts/` = a copy of `scripts/` with: `prod_common.py` (PRIORS and PARAM_ORDER: v1 [0, 1], alpha [1, 6], m_min
-    [2, 8] -> TO BE SET, dm_min [0.01, 10] -> TO BE SET, m_max [60, 120], dm_max [0.01, 20], beta [-2, 6], gamma [-3, 6], Om0
-    [0.2075, 0.4075] = core's supported range), `prod_model.py` (Om0 sampled when --free names it: Cosmology(Om0=(lo, hi)), label
-    "Om0" in core_labels_expected and core_values), `prod_driver.py` (truth_coords: every POP_NAMES and Om0), `prod_summary.py`
-    (truth likewise), `make_runlist.py` (X_ALL_FREE, build_x_all_free, LANE_RANKS row 12).
-  * CHECKED on CPU: with the modified scripts all 801 tasks of both run lists resolve identically to the installed scripts
-    (`tests/test_runlist_resolve.py` with A16_SCRIPTS); the candidate run list adds exactly two stage-X runs and changes nothing
-    else: `host_dependent_populations/both_catalogs/complete/host_dependent/realization_100_all_free` (97 GPU-h estimated) and
-    `.../host_dependent_obslike/realization_100_all_free` (98 GPU-h); arguments = the eight-parameter partner's without sampler
-    flags, mixture redraw and run name, plus `--free H0,Om0,f_agn,v1,alpha,m_min,m_max,dm_min,dm_max,mu_G,sigma_G,beta,mu_chi,
-    sigma_chi,gamma,dmu_G,dmu_chi --variant all_free`; the driver's default sampler (rslice from the start, 20 slices, 200 live
-    points, dlogz 0.1). Cost estimate: 6700 iterations x 105 calls x 0.50 s (iterations and slices extrapolated, not measured).
-  * PRE-FLIGHT (`tests/allfree_preflight.py`, tracked; CPU, 50 mergers, every injection): sixteen parameters (before Om0):
-    peak-dominated CLOSURE EXACT (16-parameter model at the inputs = 8-parameter model: 0.0 in ln L, log mu, n_eff, pe_var);
-    observed-like: log mu and n_eff identical, ln L differs by 0.106 because with a mass edge among the sampled parameters the
-    mixture redraw is off by design (`redraw_mixture.region`), so the samples are another draw. One-at-a-time scans: n_eff stays
-    5e4 to 1e6 over every proposed prior for the peak-dominated spectrum; for the observed-like one it collapses at the low-mass
-    edge (m_min = 3.5: 1e4; m_min = 2: 7e3; dm_min = 0.01: 7e2; the injections' population branch starts at 5 Msun, below it only
-    the 3% uniform branch), so the priors of m_min and dm_min must start higher (candidates: m_min [4, 8], dm_min [1, 10]).
-    Random points of the sixteen priors: N^2/n_eff > 20 (the variance limit) in 80% (peak-dominated) and 90% (observed-like) of
-    the prior volume, as in the eight-parameter runs (81% of their first live points sit on that floor).
-  * RUNNING at 02:00 UTC (task `bke6lgb39`): the pre-flight with seventeen parameters (Om0) for both spectra, finer nodes at the
-    low-mass edge, random points in the candidate box; logs `allfree_preflight17_{corepop,obslike}.log` in the scratchpad, results
-    `tests/results/allfree_preflight17_*.json`. Also an end-to-end `--dry-run` of the driver (task `bgby1k4b1`, sixteen
-    parameters; it built, passed its "diag vs bound" checks and started rslice with 19 slices).
-- STILL TO DO BEFORE THE GO: read the seventeen-parameter pre-flight; fix the priors of m_min and dm_min; show the owner ONE simple
-  table (parameters and priors, data, settings, cost, where, when, risks in three lines) and ask for the go (multiple choice).
-- ON THE GO: install the four scripts and make_runlist by atomic `mv` (the lane-1 job is inside the 109 check run and has its
-  modules loaded; `prod_summary.py` starts fresh after it and is unchanged for eight parameters); regenerate the run list and
-  compare with the candidate; `launch.py --lanes 2 stage X --match '_all_free$' --dry-run`, then without (one run per lane; lane 2
-  has no job, so the launcher submits one: that is the submission); check the first log lines; arm a watcher; commit.
-- KNOWN RISKS to tell the owner: (1) the cost is extrapolated; (2) observed-like: the truth has a hard upper edge at 87 Msun and
-  the edge is now sampled, the mixture redraw cannot be used, so ln L is noisy where m_max crosses the heaviest mergers; (3) Om0
-  is limited to core's table, 0.2075 to 0.4075, and will mostly return its prior; (4) one realization: no combined posterior.
+  Simple table or something" (ANSWER THEM IN ONE SMALL TABLE, FEW WORDS); "Everything free eveything sampled."; asked how far:
+  "17: add Omega_m" (the AGN class with its own twelve parameters was offered and NOT chosen); asked to submit: "Go, both runs".
+- WHAT RUNS: the host-dependent analysis with EVERY parameter sampled: H0, Om0, f_agn, v1, alpha, m_min, m_max, dm_min, dm_max, mu_G,
+  sigma_G, beta, mu_chi, sigma_chi, gamma, dmu_G, dmu_chi; realization 100; both complete catalogs; 8000 samples per merger,
+  variance limit 20, half-variance correction; dynesty static, 200 live points, dlogz 0.1, rslice from the start (20 slices).
+  Stage X (no key of the paper reads them), lane rank 12:
+  * `host_dependent_populations/both_catalogs/complete/host_dependent/realization_100_all_free` (peak-dominated): LANE 2, job
+    1849760 RUNNING since 03:05 UTC 6 Dec (successor 1849761 PENDING); built in 200 s, both validation points passed, sampler
+    started 03:15 UTC. Estimate 97 GPU-h: about 04:00 UTC 10 Dec.
+  * `.../host_dependent_obslike/realization_100_all_free` (observed-like): LANE 1, last, behind the 109 check run (which ends
+    about 22:00 UTC 6 Dec; jobs 1848903 RUNNING, 1849674 PENDING). Estimate 98 GPU-h: about 11 Dec.
+- PRIORS (uniform; `prod_common.PRIORS`): the paper's eight unchanged (H0 50-100, f_agn 0-1, mu_G 20-50, sigma_G 1-10, mu_chi
+  -0.2-0.3, sigma_chi 0.01-1, dmu_G -10-10, dmu_chi -0.05-0.30); new: Om0 0.2075-0.4075 (core's supported range), v1 0-1, alpha 1-6,
+  m_min 4-8, m_max 60-120, dm_min 1-10, dm_max 0.01-20, beta -2-6, gamma -3-6. m_min and dm_min start where the observed-like
+  injections run out (n_eff 4.8e4 at m_min = 4, 3.3e4 at dm_min = 1, others at their inputs; the limit N^2/n_eff = 20 is n_eff 5e4).
+- CODE INSTALLED 03:00 UTC 6 Dec (atomic mv; the files before are in the scratchpad `allfree/installed_before/` and in git):
+  `prod_common.py` (nine priors, PARAM_ORDER appended), `prod_model.py` (Om0 sampled when --free names it), `prod_driver.py`
+  and `prod_summary.py` (the truth of every population parameter and Om0), `make_runlist.py` (X_ALL_FREE, build_x_all_free).
+  CHECKED: all 801 tasks of both run lists resolve identically before and after; the run list differs by the two runs alone.
+- PRE-FLIGHT ON CPU (`tests/allfree_preflight.py`; results `tests/results/allfree_preflight*.json`; 50 mergers, every injection):
+  peak-dominated: the seventeen-parameter model at the inputs = the eight-parameter model EXACTLY; observed-like: log mu and n_eff
+  identical, ln L differs by 0.106 (with a mass edge sampled the mixture redraw is off by design, so the samples are another
+  draw). Om0 over its prior: n_eff unchanged, ln L moves by 0.2 (50 mergers): it will return its prior. Random points of the
+  seventeen priors: N^2/n_eff > 20 in 97% of the prior volume for both spectra (the eight-parameter runs: 81% of their first live
+  points on that floor), so the run starts on a long floor. A CPU dry run measured 103 calls per iteration with 19 slices.
+- WHEN A RUN IS IN (watcher `btw537a4c`: the two fits and the 109 check; limit 12:00 UTC 12 Dec; dies with the session; re-arm
+  with `bash scripts/watch_summaries.sh "2026-12-12 12:00" <the three run names>`): `tests/nested_diagnostics.py <run>/nested_1`,
+  `tests/marginal_edge_check.py <run>`; THEN THE CHECK THAT MATTERS HERE: the stored n_eff of the posterior samples
+  (`samples.npz` blob column n_eff): the posterior must sit where n_eff is far above 5e4, else the variance limit shaped it; and
+  pe_var along m_max for the observed-like run (hard edge at 87 Msun, now sampled, no mixture redraw). Compare H0, f_agn, the
+  offsets and their half-widths with the eight-parameter run of the same realization (peak-dominated 100: H0 67.5 +1.5 -1.4;
+  observed-like 100: 66.9 +1.9 -1.8). Results first, to the owner as ONE SMALL TABLE; whether and where it enters the paper is
+  THEIR decision (physics-first skill: inclusion is gated by the owner); it answers REVIEW_3's referee question 7.
+- KNOWN LIMITS told to the owner: the cost is extrapolated; Om0 is limited to core's table; one realization, so no combined
+  posterior; the observed-like run is the riskier one (the sampled hard edge).
 
 ### THE PAPER HAS EVERY RUN IN IT (5 Dec): 250 of 250 result macros of the text are real, no `% EXPECTED` tag is left
 - Draft `dark_sirens_galaxies_and_AGN_draft_2026-12-05a.pdf` (scratchpad copy) SENT to the owner 17:45 UTC 5 Dec with SendUserFile.
@@ -134,11 +116,11 @@ The session runs under the owner's WORK organization since 1 Dec, in holder job 
   skill and as a PRD referee, as REVIEW_3 did; I apply what it finds.
 
 ### Open decisions waiting on the owner
-- THE GO FOR THE SIXTEEN-PARAMETER FIT, once its exact specification has been shown to them. Later, ONE question with the funding sentence and the data and code
+- NONE now. Later, ONE question with the funding sentence and the data and code
   availability statement together, when the paper is ready to send (their instruction of 26 Nov; do not raise either before).
 
 ### Do next, in order
-0. THE SIXTEEN-PARAMETER FIT (owner, 6 Dec): prepare, show the exact plan, submit only on their go. It comes before items 1 and 2.
+0. THE SEVENTEEN-PARAMETER FITS are running (section above): when one is in, its checks and ONE SMALL TABLE to the owner.
 1. THE LAYOUT AND CAPTION PASS (mine; possible now that no placeholder is left): line styles and colours named in the captions of
    Figs. 2, 6, 7, 8, 10 (they say "as labeled"); floats near their first citation; the split of Fig. 3 deferred from REVIEW_3 S8
    (one Opus agent for the figure script if it is split); section word counts and equation counts (the style skill's item 13);

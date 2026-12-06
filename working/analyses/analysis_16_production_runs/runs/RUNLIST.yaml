@@ -1,4 +1,4 @@
-generated_utc: '2026-12-02T10:21:28Z'
+generated_utc: '2026-12-06T03:04:23Z'
 driver: 'scripts/prod_driver.py (core e7c3007 venv); every run also gets the defaults: --nsamp 8000 --half-variance-correction on --max-var 20
   --zmax 1.10, nested --nlive 200 --dlogz 0.1, unif up to six parameters, rslice for eight'
 cost_model:
@@ -7485,12 +7485,12 @@ stages:
     at nside 64; the m < 18 grid with both number densities given in Mpc^-3 (physical units) at the values from the counts, the AGN density at
     that value and at twice it; and the two-tracer grid at nside 32 and at nside 64 with Analysis 14''s Monte Carlo settings (32000 samples per
     merger, six pooled injection sets)'
-  n_runs: 132
-  n_tasks: 132
-  est_calls: 313450
-  est_gpu_hours: 103.28
-  est_gpu_hours_existing_data: 103.28
-  est_gpu_hours_ready: 103.11
+  n_runs: 134
+  n_tasks: 134
+  est_calls: 1726540
+  est_gpu_hours: 298.62
+  est_gpu_hours_existing_data: 298.62
+  est_gpu_hours_ready: 298.45
   n_runs_held: 5
   runs:
   - name: known_population/both_catalogs/complete/equal_populations/realization_100_nside64
@@ -15181,3 +15181,158 @@ stages:
       partner: host_dependent_populations/both_catalogs/complete/host_dependent/realization_109_unif_then_rslice
       nsamp: 32000
       why: approved by the owner on 2 Dec (queued last on the lanes; the paper does not wait for it); a check, read by no key of the paper
+  - name: host_dependent_populations/both_catalogs/complete/host_dependent/realization_100_all_free
+    analysis: host_dependent_populations
+    args:
+    - --mode
+    - nested
+    - --analysis
+    - host_dependent_populations
+    - --catalogs
+    - both
+    - --flux
+    - complete
+    - --events-kind
+    - host_dependent
+    - --realization
+    - '100'
+    - --injections-lane
+    - injections/injections_targeted_peak.h5
+    - --free
+    - H0,Om0,f_agn,v1,alpha,m_min,m_max,dm_min,dm_max,mu_G,sigma_G,beta,mu_chi,sigma_chi,gamma,dmu_G,dmu_chi
+    - --variant
+    - all_free
+    injections_lane: injections/injections_targeted_peak.h5
+    nsamp: 8000
+    injection_pool: []
+    stage: X
+    mode: nested
+    free:
+    - H0
+    - Om0
+    - f_agn
+    - v1
+    - alpha
+    - m_min
+    - m_max
+    - dm_min
+    - dm_max
+    - mu_G
+    - sigma_G
+    - beta
+    - mu_chi
+    - sigma_chi
+    - gamma
+    - dmu_G
+    - dmu_chi
+    n_parameters: 17
+    parts:
+    - nested_1
+    est_calls: 706545
+    est_seconds_per_call: 0.4941
+    est_gpu_hours: 97.0
+    est_gpu_hours_per_part: 97.0
+    priority: 0.0
+    lane_rank: 12
+    events_file: /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed100/events/events_marked_dmu0p10_dmuG5_corepop.h5
+    injections_file: /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed100/injections/injections_targeted_peak.h5
+    data_exists: true
+    est_calls_source: '6700 iterations x 20 slices x 5.27 calls per slice (the eight-parameter runs: 4,700 to 5,100 iterations, 58.0 calls per
+      iteration at 11 slices; nine more parameters, about 1,800 more iterations). An estimate, not a measurement: no run in seventeen dimensions
+      exists'
+    est_seconds_per_call_source: 0.4941 measured on host_dependent_populations/both_catalogs/complete/host_dependent/realization_100 (its sessions;
+      the same likelihood)
+    check:
+      what: 'every parameter sampled (peak-dominated spectrum, realization 100): H0, Om0, f_AGN, the twelve population parameters, the two AGN
+        offsets; the paper''s analysis holds Om0 and eight population parameters at their inputs'
+      partner: host_dependent_populations/both_catalogs/complete/host_dependent/realization_100
+      differs_by: the partner's sampler flags, --variant, --redraw-mixture and --run-name dropped; --free H0,Om0,f_agn,v1,alpha,m_min,m_max,dm_min,dm_max,mu_G,sigma_G,beta,mu_chi,sigma_chi,gamma,dmu_G,dmu_chi
+        --variant all_free
+    extends:
+      of_realizations:
+      - 100
+      partner: host_dependent_populations/both_catalogs/complete/host_dependent/realization_100
+      why: the owner's instruction of 6 Dec (every parameter free; Om0 too); stage X, read by no key of the paper
+  - name: host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_all_free
+    analysis: host_dependent_populations
+    args:
+    - --mode
+    - nested
+    - --analysis
+    - host_dependent_populations
+    - --catalogs
+    - both
+    - --flux
+    - complete
+    - --events-kind
+    - host_dependent
+    - --events-suffix
+    - _obslike
+    - --family-name
+    - obslike
+    - --population-family
+    - obslike
+    - --realization
+    - '100'
+    - --injections-lane
+    - injections/injections_targeted_obslike.h5
+    - --free
+    - H0,Om0,f_agn,v1,alpha,m_min,m_max,dm_min,dm_max,mu_G,sigma_G,beta,mu_chi,sigma_chi,gamma,dmu_G,dmu_chi
+    - --variant
+    - all_free
+    injections_lane: injections/injections_targeted_obslike.h5
+    nsamp: 8000
+    injection_pool: []
+    stage: X
+    mode: nested
+    free:
+    - H0
+    - Om0
+    - f_agn
+    - v1
+    - alpha
+    - m_min
+    - m_max
+    - dm_min
+    - dm_max
+    - mu_G
+    - sigma_G
+    - beta
+    - mu_chi
+    - sigma_chi
+    - gamma
+    - dmu_G
+    - dmu_chi
+    n_parameters: 17
+    parts:
+    - nested_1
+    est_calls: 706545
+    est_seconds_per_call: 0.5009
+    est_gpu_hours: 98.339
+    est_gpu_hours_per_part: 98.339
+    priority: 0.0
+    lane_rank: 12
+    events_file: /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed100/events/events_marked_dmu0p10_dmuG5_obslike.h5
+    injections_file: /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed100/injections/injections_targeted_obslike.h5
+    data_exists: true
+    sampler: 'unif, then rslice once a 2,000-call chunk needs more than 60 calls per iteration (V8_AUTO_ARGS; stage V8''s mixed sampler, compared
+      against rslice on realization 100: tests/results/compare_r100_eight_parameter.json)'
+    redraw_mixture: support
+    run_name_kept: '--run-name: the run was queued on the lanes by this name before the option existed (23 Nov, 23:30 UTC; no run directory of
+      stage 5 existed), so the name carries no mix token'
+    est_calls_source: '6700 iterations x 20 slices x 5.27 calls per slice (the eight-parameter runs: 4,700 to 5,100 iterations, 58.0 calls per
+      iteration at 11 slices; nine more parameters, about 1,800 more iterations). An estimate, not a measurement: no run in seventeen dimensions
+      exists'
+    est_seconds_per_call_source: 0.5009 measured on host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice
+      (its sessions; the same likelihood)
+    check:
+      what: 'every parameter sampled (observed-like spectrum, realization 100): H0, Om0, f_AGN, the twelve population parameters, the two AGN
+        offsets; the paper''s analysis holds Om0 and eight population parameters at their inputs'
+      partner: host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice
+      differs_by: the partner's sampler flags, --variant, --redraw-mixture and --run-name dropped; --free H0,Om0,f_agn,v1,alpha,m_min,m_max,dm_min,dm_max,mu_G,sigma_G,beta,mu_chi,sigma_chi,gamma,dmu_G,dmu_chi
+        --variant all_free
+    extends:
+      of_realizations:
+      - 100
+      partner: host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice
+      why: the owner's instruction of 6 Dec (every parameter free; Om0 too); stage X, read by no key of the paper

@@ -111,8 +111,10 @@ class Model:
         ds = self.ds or self.import_core()
         self.configure_settings()
         lo, hi = cfg["priors"]["H0"]
-        cos = ds.Cosmology(H0=(float(lo), float(hi)), Om0=P.OM0)
         free = set(cfg["free"])
+        # 6 Dec: Om0 sampled when --free names it (uniform prior, inside core's supported range); else fixed as before
+        om0 = tuple(float(x) for x in cfg["priors"]["Om0"]) if "Om0" in free else P.OM0
+        cos = ds.Cosmology(H0=(float(lo), float(hi)), Om0=om0)
         pv = cfg["population_values"]
         fixed_pop = {P.POP_LABELS[k]: float(v) for k, v in pv.items() if k not in free}
         pop = ds.Population("powerlaw+peak", fixed=fixed_pop)
@@ -318,6 +320,8 @@ class Model:
         for p in free:
             if p == "H0":
                 out.append("H0")
+            elif p == "Om0":
+                out.append("Om0")
             elif p == "f_agn":
                 out.append("fcat_2")
             elif p in P.POP_LABELS:
@@ -342,6 +346,8 @@ class Model:
         for p, x in coords.items():
             if p == "H0":
                 v["H0"] = x
+            elif p == "Om0":
+                v["Om0"] = x
             elif p == "f_agn":
                 v["fcat_2"] = x
             elif p in P.POP_LABELS:

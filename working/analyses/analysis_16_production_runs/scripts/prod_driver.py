@@ -455,7 +455,8 @@ def write_mixture_record(m, cfg, part_dir):
 def truth_coords(cfg):
     pv = cfg["population_values"]
     t = {"H0": 67.74, "f_agn": cfg["planted_f_agn"] if cfg["events_kind"] != "host_dependent" else 0.30}
-    t.update({k: pv[k] for k in P.POP_FREE})
+    t.update({k: pv[k] for k in P.POP_NAMES})       # 6 Dec: every population parameter (was POP_FREE; the return keeps cfg["free"])
+    t["Om0"] = P.OM0
     t.update(cfg["agn_offsets_truth"])
     for tr, pname in (("gal", "log10n_gal"), ("agn", "log10n_agn")):
         d = cfg["densities"].get(tr)

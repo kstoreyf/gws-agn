@@ -632,3 +632,14 @@ Extension of 17 Nov (afternoon), CPU:
   family's, and every sampled parameter's input is inside its prior. CPU dry runs of the three stage-5
   classes on realization 100 (`logs/dryrun/s5_*.log`, `tests/dryrun_runs/`): built and bound on the
   obslike lane (n_draw 1.08e9), finite ln L at the inputs, diagnostics = bound call.
+
+**The fit with every parameter sampled (6 Dec; `make_runlist.py` `X_ALL_FREE`, `tests/allfree_preflight.py`).** Two stage-X runs on
+realization 100, `.../host_dependent/realization_100_all_free` and `.../host_dependent_obslike/realization_100_all_free`: the
+host-dependent analysis with `--free H0,Om0,f_agn,v1,alpha,m_min,m_max,dm_min,dm_max,mu_G,sigma_G,beta,mu_chi,sigma_chi,gamma,dmu_G,dmu_chi`
+(seventeen parameters; the paper's analysis samples eight and holds Om0 and eight population parameters at their inputs). Priors in
+`prod_common.PRIORS` (Om0 over core's supported range 0.2075 to 0.4075; m_min from 4 and dm_min from 1, where the observed-like injection
+set still has 5e4 effective injections). The driver's default sampler (rslice, 20 slices). The mixture redraw of the observed-like
+family is not used: it is defined for mass edges held at their inputs. Estimates 97 and 98 GPU-h (6700 iterations x 105 calls x 0.50 s;
+iterations and slices extrapolated from the eight-parameter runs). Pre-flight on CPU: closure at the inputs against the eight-parameter
+model (exact for the peak-dominated spectrum), the selection term's effective number over each prior and over random prior points.
+Submitted 03:05 UTC 6 Dec on the owner's word.

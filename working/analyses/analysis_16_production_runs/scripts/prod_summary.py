@@ -37,8 +37,9 @@ def truth(cfg):
     if "f_agn" in cfg["free"]:
         t["f_agn"] = cfg["planted_f_agn"]
     pv = cfg["population_values"]
-    for k in P.POP_FREE:
+    for k in P.POP_NAMES:             # 6 Dec: every population parameter (was POP_FREE; the return keeps cfg["free"])
         t[k] = pv[k]
+    t["Om0"] = P.OM0
     t.update(cfg.get("agn_offsets_truth", {}))
     for tr, p in (("gal", "log10n_gal"), ("agn", "log10n_agn")):
         if p in cfg["free"]:

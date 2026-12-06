@@ -51,9 +51,21 @@ PRIORS = {
     "dmu_chi": (-0.05, 0.30),      # AGN offset of the spin mean
     "log10n_gal": (-4.0, -1.0),    # log10 galaxy number density [h^3 Mpc^-3]
     "log10n_agn": (-6.0, -4.0),    # log10 AGN number density [h^3 Mpc^-3]
+    # 6 Dec (the sixteen-parameter fit, "everything free"; tests/allfree_preflight.py): the population parameters that every
+    # other analysis holds at its inputs. No analysis samples them unless --free names them (free_parameters() is unchanged).
+    "v1": (0.0, 1.0),              # weight of the power law; the peak holds 1 - v1
+    "alpha": (1.0, 6.0),           # index of the power law
+    "m_min": (4.0, 8.0),           # lower mass limit [Msun]
+    "m_max": (60.0, 120.0),        # upper mass limit [Msun]
+    "dm_min": (1.0, 10.0),         # width of the taper at the lower limit [Msun]
+    "dm_max": (0.01, 20.0),        # width of the taper at the upper limit [Msun]
+    "beta": (-2.0, 6.0),           # index of the mass-ratio law
+    "gamma": (-3.0, 6.0),          # rate evolution, (1+z)^(gamma-1)
+    "Om0": (0.2075, 0.4075),       # matter density (flat LCDM): core's supported prior range, OM0 +- 0.1 (its distance table)
 }
 PARAM_ORDER = ["H0", "f_agn", "mu_G", "sigma_G", "mu_chi", "sigma_chi", "dmu_G", "dmu_chi",
-               "log10n_gal", "log10n_agn"]
+               "log10n_gal", "log10n_agn",
+               "v1", "alpha", "m_min", "m_max", "dm_min", "dm_max", "beta", "gamma", "Om0"]   # 6 Dec: appended (the order of the others is kept)
 
 # ----------------------------------------------------------------------------- population
 # powerlaw+peak (darksirens-core), shared beta/spin/gamma. ASCII name -> core label.
