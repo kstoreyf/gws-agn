@@ -22,14 +22,14 @@ THE CONTEXT OF THE SESSION WAS 70% FULL AT 03:00 UTC 6 Dec: the owner was advise
     started 03:15 UTC. Estimate 97 GPU-h: about 04:00 UTC 10 Dec.
   * `.../host_dependent_obslike/realization_100_all_free` (observed-like): LANE 1, last, behind the 109 check run (which ends
     about 22:00 UTC 6 Dec; jobs 1848903 RUNNING, 1849674 PENDING). Estimate 98 GPU-h: about 11 Dec.
-- COST IS 2.3 TIMES MY ESTIMATE (measured 05:40 UTC 6 Dec, TOLD TO THE OWNER 05:55 UTC): the seventeen-parameter call takes 1.15 s on
-  the GPU (eight parameters: 0.50 s), about 105 calls per iteration. The peak-dominated run was at iteration 135 of about 195 on
-  the starting floor (ln L* still -1e300) after 2.5 h; then about 6500 iterations x 105 calls x 1.15 s = 218 GPU-h: NINE DAYS per
-  run (about 15 Dec; the observed-like one about 16 Dec), not four. Finding the cause: CPU timing of eight sets of sampled
-  parameters (task `b5fvnq60z`, scratchpad `allfree/time_configs.{py,log,json}`): is it Om0 (a table instead of the analytic H0
-  rescale) or the freed population parameters (normalisations no longer constant)? THEN ASK THE OWNER (one small table, multiple
-  choice): let both run nine days; or drop what makes it slow; or stop the observed-like one. The jobs are NOT touched without
-  their word.
+- COST: 2.3 TIMES MY FIRST ESTIMATE, AND THE OWNER KEEPS IT (6 Dec 06:30 UTC, multiple choice: "Keep Omega_m, let it run"). The
+  seventeen-parameter call takes 1.15 s on the GPU (eight parameters: 0.50 s), about 105 calls per iteration: about 220 GPU-h per
+  run, NINE DAYS: peak-dominated about 15 Dec, observed-like about 16 Dec. THE CAUSE IS Om0 ALONE (CPU timing, 50 mergers:
+  8 parameters 26.5 s per call; the 16 without Om0 27.9 s; 8 + Om0 90.1 s; 17: 90.4 s: core interpolates its distance table for Om0
+  where H0 is an analytic rescale; scratchpad `allfree/time_configs.json`). Dropping Om0 (16 parameters, 97 GPU-h per run) was
+  offered and NOT chosen. The run list still says 97 and 98 GPU-h for the two runs (est_seconds_per_call from the eight-parameter
+  partner): correct it with the next change of the run list. At 06:00 UTC the peak-dominated run was at iteration 154 of about
+  195 on its starting floor.
 - PRIORS (uniform; `prod_common.PRIORS`): the paper's eight unchanged (H0 50-100, f_agn 0-1, mu_G 20-50, sigma_G 1-10, mu_chi
   -0.2-0.3, sigma_chi 0.01-1, dmu_G -10-10, dmu_chi -0.05-0.30); new: Om0 0.2075-0.4075 (core's supported range), v1 0-1, alpha 1-6,
   m_min 4-8, m_max 60-120, dm_min 1-10, dm_max 0.01-20, beta -2-6, gamma -3-6. m_min and dm_min start where the observed-like
