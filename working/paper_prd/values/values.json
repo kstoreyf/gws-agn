@@ -27587,11 +27587,11 @@
      44.814309766314615
     ],
     "ci90": [
-     30.199258995276036,
+     30.199258995276033,
      48.84737497261422
     ],
     "ul90": 46.5606172123211,
-    "level_of_input": 0.4851504541920133
+    "level_of_input": 0.4851504541920131
    },
    "units": "",
    "meaning": "merger rate per AGN over merger rate per galaxy, [key FreeTwentyOne] equal populations; number densities inferred; both catalogs, m < 21, combined over 3 realizations (R = [f/(1-f)] Z_gal/Z_AGN per sample, Z_k = N_k + n_k V_miss,k (h-scaled densities of the sample, missing volume to z = 1.10)) (median and 90% equal-tailed interval)",
@@ -27621,7 +27621,7 @@
   "FreeTwentyOneRateRatioCombLo": {
    "class": "plain",
    "render": "30",
-   "value": 30.199258995276036,
+   "value": 30.199258995276033,
    "units": "",
    "meaning": "lower end of the 90% interval of merger rate per AGN over merger rate per galaxy, [key FreeTwentyOne] equal populations; number densities inferred; both catalogs, m < 21, combined over 3 realizations (R = [f/(1-f)] Z_gal/Z_AGN per sample, Z_k = N_k + n_k V_miss,k (h-scaled densities of the sample, missing volume to z = 1.10))",
    "source": {
@@ -27647,7 +27647,7 @@
   "FreeTwentyOneRateRatioCombWid": {
    "class": "plain",
    "render": "19",
-   "value": 18.648115977338183,
+   "value": 18.648115977338186,
    "units": "",
    "meaning": "full width of the 90% interval of merger rate per AGN over merger rate per galaxy, [key FreeTwentyOne] equal populations; number densities inferred; both catalogs, m < 21, combined over 3 realizations (R = [f/(1-f)] Z_gal/Z_AGN per sample, Z_k = N_k + n_k V_miss,k (h-scaled densities of the sample, missing volume to z = 1.10))",
    "source": {
@@ -27660,7 +27660,7 @@
   "FreeTwentyOneRateRatioCL": {
    "class": "plain",
    "render": "49",
-   "value": 0.4851504541920133,
+   "value": 0.4851504541920131,
    "units": "%",
    "meaning": "two-sided credible level at which the input 42.7788 lies in FreeTwentyOneRateRatioComb (merger rate per AGN over merger rate per galaxy, [key FreeTwentyOne] equal populations; number densities inferred; both catalogs, m < 21)",
    "source": {
@@ -28392,8 +28392,8 @@
      46.0252819473382
     ],
     "ci90": [
-     23.396557651899943,
-     52.89555073036185
+     23.39655765189994,
+     52.89555073036184
     ],
     "ul90": 48.81947908234363,
     "level_of_input": 0.4953000000000001
@@ -28426,7 +28426,7 @@
   "FreeTwentyRateRatioLo": {
    "class": "plain",
    "render": "23",
-   "value": 23.396557651899943,
+   "value": 23.39655765189994,
    "units": "",
    "meaning": "lower end of the 90% interval of merger rate per AGN over merger rate per galaxy, [key FreeTwenty] equal populations; number densities inferred; both catalogs, m < 20, realization A (R = [f/(1-f)] Z_gal/Z_AGN per sample, Z_k = N_k + n_k V_miss,k (h-scaled densities of the sample, missing volume to z = 1.10))",
    "source": {
@@ -28439,7 +28439,7 @@
   "FreeTwentyRateRatioHi": {
    "class": "plain",
    "render": "53",
-   "value": 52.89555073036185,
+   "value": 52.89555073036184,
    "units": "",
    "meaning": "upper end of the 90% interval of merger rate per AGN over merger rate per galaxy, [key FreeTwenty] equal populations; number densities inferred; both catalogs, m < 20, realization A (R = [f/(1-f)] Z_gal/Z_AGN per sample, Z_k = N_k + n_k V_miss,k (h-scaled densities of the sample, missing volume to z = 1.10))",
    "source": {
@@ -28452,7 +28452,7 @@
   "FreeTwentyRateRatioWid": {
    "class": "plain",
    "render": "29",
-   "value": 29.498993078461904,
+   "value": 29.4989930784619,
    "units": "",
    "meaning": "full width of the 90% interval of merger rate per AGN over merger rate per galaxy, [key FreeTwenty] equal populations; number densities inferred; both catalogs, m < 20, realization A (R = [f/(1-f)] Z_gal/Z_AGN per sample, Z_k = N_k + n_k V_miss,k (h-scaled densities of the sample, missing volume to z = 1.10))",
    "source": {
@@ -28466,17 +28466,17 @@
    "class": "plain",
    "render": "39^{+10}_{-9}",
    "value": {
-    "median": 38.744486674826945,
+    "median": 38.74448667482695,
     "ci68": [
      33.13521903046602,
-     44.889184992480686
+     44.8891849924807
     ],
     "ci90": [
      29.703449577389932,
-     49.22998647773951
+     49.22998647773953
     ],
-    "ul90": 46.78970924295588,
-    "level_of_input": 0.49517074902572045
+    "ul90": 46.789709242955894,
+    "level_of_input": 0.49517074902571934
    },
    "units": "",
    "meaning": "merger rate per AGN over merger rate per galaxy, [key FreeTwenty] equal populations; number densities inferred; both catalogs, m < 20, combined over 3 realizations (R = [f/(1-f)] Z_gal/Z_AGN per sample, Z_k = N_k + n_k V_miss,k (h-scaled densities of the sample, missing volume to z = 1.10)) (median and 90% equal-tailed interval)",
@@ -28493,7 +28493,7 @@
   "FreeTwentyRateRatioCombMed": {
    "class": "plain",
    "render": "39",
-   "value": 38.744486674826945,
+   "value": 38.74448667482695,
    "units": "",
    "meaning": "median of merger rate per AGN over merger rate per galaxy, [key FreeTwenty] equal populations; number densities inferred; both catalogs, m < 20, combined over 3 realizations (R = [f/(1-f)] Z_gal/Z_AGN per sample, Z_k = N_k + n_k V_miss,k (h-scaled densities of the sample, missing volume to z = 1.10))",
    "source": {
@@ -28519,7 +28519,7 @@
   "FreeTwentyRateRatioCombHi": {
    "class": "plain",
    "render": "49",
-   "value": 49.22998647773951,
+   "value": 49.22998647773953,
    "units": "",
    "meaning": "upper end of the 90% interval of merger rate per AGN over merger rate per galaxy, [key FreeTwenty] equal populations; number densities inferred; both catalogs, m < 20, combined over 3 realizations (R = [f/(1-f)] Z_gal/Z_AGN per sample, Z_k = N_k + n_k V_miss,k (h-scaled densities of the sample, missing volume to z = 1.10))",
    "source": {
@@ -28532,7 +28532,7 @@
   "FreeTwentyRateRatioCombWid": {
    "class": "plain",
    "render": "20",
-   "value": 19.526536900349576,
+   "value": 19.526536900349598,
    "units": "",
    "meaning": "full width of the 90% interval of merger rate per AGN over merger rate per galaxy, [key FreeTwenty] equal populations; number densities inferred; both catalogs, m < 20, combined over 3 realizations (R = [f/(1-f)] Z_gal/Z_AGN per sample, Z_k = N_k + n_k V_miss,k (h-scaled densities of the sample, missing volume to z = 1.10))",
    "source": {
@@ -28545,7 +28545,7 @@
   "FreeTwentyRateRatioCL": {
    "class": "plain",
    "render": "50",
-   "value": 0.49517074902572045,
+   "value": 0.49517074902571934,
    "units": "%",
    "meaning": "two-sided credible level at which the input 42.7788 lies in FreeTwentyRateRatioComb (merger rate per AGN over merger rate per galaxy, [key FreeTwenty] equal populations; number densities inferred; both catalogs, m < 20)",
    "source": {
@@ -29273,8 +29273,8 @@
    "value": {
     "median": 36.61426633095006,
     "ci68": [
-     28.81512391388183,
-     46.361704556803105
+     28.815123913881823,
+     46.3617045568031
     ],
     "ci90": [
      24.247667453822032,
@@ -41764,6 +41764,594 @@
      "113": 0.6038231065272157,
      "114": 1.1662268408262122,
      "115": 0.9367396614576364
+    }
+   }
+  },
+  "HDSingleShiftHzero": {
+   "class": "plain",
+   "render": "0.4",
+   "value": 0.4209942072484978,
+   "units": "km/s/Mpc",
+   "meaning": "median over the realizations of the change of the H0 median when a single population is inferred, against the two populations at their inputs, on the same host-dependent mergers (key HDSingle minus key HDPops, peak-dominated spectrum, per realization), signed",
+   "source": {
+    "files": [
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent/realization_100/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_100/summary.json",
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent/realization_101/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_101/summary.json",
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent/realization_102/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_102/summary.json",
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent/realization_103/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_103/summary.json",
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent/realization_105/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_105/summary.json",
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent/realization_106/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_106/summary.json",
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent/realization_107/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_107/summary.json",
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent/realization_108/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_108/summary.json",
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent/realization_109/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_109/summary.json",
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent/realization_110/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_110/summary.json"
+    ],
+    "computation": "posterior.H0.median of each summary of key HDSingle minus that of the same realization of key HDPops; their median"
+   },
+   "claim": "skeleton,keys",
+   "containment": null,
+   "extra": {
+    "decimals": 1,
+    "per_realization": {
+     "100": 0.4522864447298076,
+     "101": -0.014738553084214345,
+     "102": 0.4125356690009454,
+     "103": 0.5147084848938732,
+     "105": -0.17449012532910047,
+     "106": -0.8310681974001994,
+     "107": 1.3865057377400092,
+     "108": 0.42945274549605017,
+     "109": 0.1610172193210957,
+     "110": 0.7980829051386706
+    }
+   }
+  },
+  "HDSingleShiftHzeroMin": {
+   "class": "plain",
+   "render": "\\ensuremath{-0.8}",
+   "value": -0.8310681974001994,
+   "units": "km/s/Mpc",
+   "meaning": "smallest over the realizations of the change of the H0 median when a single population is inferred, against the two populations at their inputs, on the same host-dependent mergers (key HDSingle minus key HDPops, peak-dominated spectrum, per realization), signed",
+   "source": {
+    "files": [
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent/realization_100/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_100/summary.json",
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent/realization_101/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_101/summary.json",
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent/realization_102/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_102/summary.json",
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent/realization_103/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_103/summary.json",
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent/realization_105/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_105/summary.json",
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent/realization_106/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_106/summary.json",
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent/realization_107/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_107/summary.json",
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent/realization_108/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_108/summary.json",
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent/realization_109/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_109/summary.json",
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent/realization_110/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_110/summary.json"
+    ],
+    "computation": "posterior.H0.median of each summary of key HDSingle minus that of the same realization of key HDPops; their smallest"
+   },
+   "claim": "skeleton,keys",
+   "containment": null,
+   "extra": {
+    "decimals": 1,
+    "per_realization": {
+     "100": 0.4522864447298076,
+     "101": -0.014738553084214345,
+     "102": 0.4125356690009454,
+     "103": 0.5147084848938732,
+     "105": -0.17449012532910047,
+     "106": -0.8310681974001994,
+     "107": 1.3865057377400092,
+     "108": 0.42945274549605017,
+     "109": 0.1610172193210957,
+     "110": 0.7980829051386706
+    }
+   }
+  },
+  "HDSingleShiftHzeroMax": {
+   "class": "plain",
+   "render": "1.4",
+   "value": 1.3865057377400092,
+   "units": "km/s/Mpc",
+   "meaning": "largest over the realizations of the change of the H0 median when a single population is inferred, against the two populations at their inputs, on the same host-dependent mergers (key HDSingle minus key HDPops, peak-dominated spectrum, per realization), signed",
+   "source": {
+    "files": [
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent/realization_100/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_100/summary.json",
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent/realization_101/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_101/summary.json",
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent/realization_102/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_102/summary.json",
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent/realization_103/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_103/summary.json",
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent/realization_105/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_105/summary.json",
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent/realization_106/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_106/summary.json",
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent/realization_107/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_107/summary.json",
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent/realization_108/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_108/summary.json",
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent/realization_109/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_109/summary.json",
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent/realization_110/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_110/summary.json"
+    ],
+    "computation": "posterior.H0.median of each summary of key HDSingle minus that of the same realization of key HDPops; their largest"
+   },
+   "claim": "skeleton,keys",
+   "containment": null,
+   "extra": {
+    "decimals": 1,
+    "per_realization": {
+     "100": 0.4522864447298076,
+     "101": -0.014738553084214345,
+     "102": 0.4125356690009454,
+     "103": 0.5147084848938732,
+     "105": -0.17449012532910047,
+     "106": -0.8310681974001994,
+     "107": 1.3865057377400092,
+     "108": 0.42945274549605017,
+     "109": 0.1610172193210957,
+     "110": 0.7980829051386706
+    }
+   }
+  },
+  "ObsSingleShiftHzero": {
+   "class": "plain",
+   "render": "0.1",
+   "value": 0.10770497818133151,
+   "units": "km/s/Mpc",
+   "meaning": "median over the realizations of the change of the H0 median when a single population is inferred, against the two populations at their inputs, on the same host-dependent mergers (key ObsSingle minus key ObsPops, observed-like spectrum, per realization), signed",
+   "source": {
+    "files": [
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent_obslike/realization_100/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/obslike_f0p30_s1/realization_100_mix/summary.json",
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent_obslike/realization_101/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/obslike_f0p30_s1/realization_101_mix/summary.json",
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent_obslike/realization_102/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/obslike_f0p30_s1/realization_102_mix/summary.json",
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent_obslike/realization_103/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/obslike_f0p30_s1/realization_103_mix/summary.json",
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent_obslike/realization_105/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/obslike_f0p30_s1/realization_105_mix/summary.json",
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent_obslike/realization_106/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/obslike_f0p30_s1/realization_106_mix/summary.json",
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent_obslike/realization_107/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/obslike_f0p30_s1/realization_107_mix/summary.json",
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent_obslike/realization_108/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/obslike_f0p30_s1/realization_108_mix/summary.json",
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent_obslike/realization_109/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/obslike_f0p30_s1/realization_109_mix/summary.json",
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent_obslike/realization_110/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/obslike_f0p30_s1/realization_110_mix/summary.json"
+    ],
+    "computation": "posterior.H0.median of each summary of key ObsSingle minus that of the same realization of key ObsPops; their median"
+   },
+   "claim": "skeleton,keys",
+   "containment": null,
+   "extra": {
+    "decimals": 1,
+    "per_realization": {
+     "100": 0.9187699484518674,
+     "101": 0.21893656942427242,
+     "102": -0.29777874801008863,
+     "103": 0.6642687326320527,
+     "105": -0.3452862099789513,
+     "106": -0.003526613061609396,
+     "107": 0.761037521609353,
+     "108": -0.45624228286941104,
+     "109": 0.3802459554260622,
+     "110": -0.02619597342703628
+    }
+   }
+  },
+  "ObsSingleShiftHzeroMin": {
+   "class": "plain",
+   "render": "\\ensuremath{-0.5}",
+   "value": -0.45624228286941104,
+   "units": "km/s/Mpc",
+   "meaning": "smallest over the realizations of the change of the H0 median when a single population is inferred, against the two populations at their inputs, on the same host-dependent mergers (key ObsSingle minus key ObsPops, observed-like spectrum, per realization), signed",
+   "source": {
+    "files": [
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent_obslike/realization_100/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/obslike_f0p30_s1/realization_100_mix/summary.json",
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent_obslike/realization_101/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/obslike_f0p30_s1/realization_101_mix/summary.json",
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent_obslike/realization_102/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/obslike_f0p30_s1/realization_102_mix/summary.json",
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent_obslike/realization_103/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/obslike_f0p30_s1/realization_103_mix/summary.json",
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent_obslike/realization_105/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/obslike_f0p30_s1/realization_105_mix/summary.json",
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent_obslike/realization_106/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/obslike_f0p30_s1/realization_106_mix/summary.json",
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent_obslike/realization_107/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/obslike_f0p30_s1/realization_107_mix/summary.json",
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent_obslike/realization_108/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/obslike_f0p30_s1/realization_108_mix/summary.json",
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent_obslike/realization_109/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/obslike_f0p30_s1/realization_109_mix/summary.json",
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent_obslike/realization_110/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/obslike_f0p30_s1/realization_110_mix/summary.json"
+    ],
+    "computation": "posterior.H0.median of each summary of key ObsSingle minus that of the same realization of key ObsPops; their smallest"
+   },
+   "claim": "skeleton,keys",
+   "containment": null,
+   "extra": {
+    "decimals": 1,
+    "per_realization": {
+     "100": 0.9187699484518674,
+     "101": 0.21893656942427242,
+     "102": -0.29777874801008863,
+     "103": 0.6642687326320527,
+     "105": -0.3452862099789513,
+     "106": -0.003526613061609396,
+     "107": 0.761037521609353,
+     "108": -0.45624228286941104,
+     "109": 0.3802459554260622,
+     "110": -0.02619597342703628
+    }
+   }
+  },
+  "ObsSingleShiftHzeroMax": {
+   "class": "plain",
+   "render": "0.9",
+   "value": 0.9187699484518674,
+   "units": "km/s/Mpc",
+   "meaning": "largest over the realizations of the change of the H0 median when a single population is inferred, against the two populations at their inputs, on the same host-dependent mergers (key ObsSingle minus key ObsPops, observed-like spectrum, per realization), signed",
+   "source": {
+    "files": [
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent_obslike/realization_100/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/obslike_f0p30_s1/realization_100_mix/summary.json",
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent_obslike/realization_101/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/obslike_f0p30_s1/realization_101_mix/summary.json",
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent_obslike/realization_102/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/obslike_f0p30_s1/realization_102_mix/summary.json",
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent_obslike/realization_103/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/obslike_f0p30_s1/realization_103_mix/summary.json",
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent_obslike/realization_105/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/obslike_f0p30_s1/realization_105_mix/summary.json",
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent_obslike/realization_106/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/obslike_f0p30_s1/realization_106_mix/summary.json",
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent_obslike/realization_107/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/obslike_f0p30_s1/realization_107_mix/summary.json",
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent_obslike/realization_108/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/obslike_f0p30_s1/realization_108_mix/summary.json",
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent_obslike/realization_109/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/obslike_f0p30_s1/realization_109_mix/summary.json",
+     "analyses/analysis_16_production_runs/runs/single_population/both_catalogs/complete/host_dependent_obslike/realization_110/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/obslike_f0p30_s1/realization_110_mix/summary.json"
+    ],
+    "computation": "posterior.H0.median of each summary of key ObsSingle minus that of the same realization of key ObsPops; their largest"
+   },
+   "claim": "skeleton,keys",
+   "containment": null,
+   "extra": {
+    "decimals": 1,
+    "per_realization": {
+     "100": 0.9187699484518674,
+     "101": 0.21893656942427242,
+     "102": -0.29777874801008863,
+     "103": 0.6642687326320527,
+     "105": -0.3452862099789513,
+     "106": -0.003526613061609396,
+     "107": 0.761037521609353,
+     "108": -0.45624228286941104,
+     "109": 0.3802459554260622,
+     "110": -0.02619597342703628
+    }
+   }
+  },
+  "HDHostShiftHzero": {
+   "class": "plain",
+   "render": "0.1",
+   "value": 0.09155303194873454,
+   "units": "km/s/Mpc",
+   "meaning": "median over the realizations of the change of the H0 median when a population is inferred for each host class, against the two populations at their inputs, on the same host-dependent mergers (key HDHost minus key HDPops, peak-dominated spectrum, per realization), signed",
+   "source": {
+    "files": [
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent/realization_100_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_100/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent/realization_101_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_101/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent/realization_102_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_102/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent/realization_103_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_103/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent/realization_105_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_105/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent/realization_106_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_106/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent/realization_107_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_107/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent/realization_108_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_108/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent/realization_109_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_109/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent/realization_110_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_110/summary.json"
+    ],
+    "computation": "posterior.H0.median of each summary of key HDHost minus that of the same realization of key HDPops; their median"
+   },
+   "claim": "skeleton,keys",
+   "containment": null,
+   "extra": {
+    "decimals": 1,
+    "per_realization": {
+     "100": 0.3394613916490101,
+     "101": 0.13224018802040405,
+     "102": 0.014819332454607093,
+     "103": 0.5529054623091554,
+     "105": -0.1935697641370382,
+     "106": -0.21112758118059105,
+     "107": 0.33019194021785836,
+     "108": 0.05086587587706504,
+     "109": -0.337221851390872,
+     "110": 0.3629169833350403
+    }
+   }
+  },
+  "HDHostShiftHzeroMin": {
+   "class": "plain",
+   "render": "\\ensuremath{-0.3}",
+   "value": -0.337221851390872,
+   "units": "km/s/Mpc",
+   "meaning": "smallest over the realizations of the change of the H0 median when a population is inferred for each host class, against the two populations at their inputs, on the same host-dependent mergers (key HDHost minus key HDPops, peak-dominated spectrum, per realization), signed",
+   "source": {
+    "files": [
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent/realization_100_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_100/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent/realization_101_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_101/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent/realization_102_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_102/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent/realization_103_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_103/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent/realization_105_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_105/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent/realization_106_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_106/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent/realization_107_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_107/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent/realization_108_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_108/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent/realization_109_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_109/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent/realization_110_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_110/summary.json"
+    ],
+    "computation": "posterior.H0.median of each summary of key HDHost minus that of the same realization of key HDPops; their smallest"
+   },
+   "claim": "skeleton,keys",
+   "containment": null,
+   "extra": {
+    "decimals": 1,
+    "per_realization": {
+     "100": 0.3394613916490101,
+     "101": 0.13224018802040405,
+     "102": 0.014819332454607093,
+     "103": 0.5529054623091554,
+     "105": -0.1935697641370382,
+     "106": -0.21112758118059105,
+     "107": 0.33019194021785836,
+     "108": 0.05086587587706504,
+     "109": -0.337221851390872,
+     "110": 0.3629169833350403
+    }
+   }
+  },
+  "HDHostShiftHzeroMax": {
+   "class": "plain",
+   "render": "0.6",
+   "value": 0.5529054623091554,
+   "units": "km/s/Mpc",
+   "meaning": "largest over the realizations of the change of the H0 median when a population is inferred for each host class, against the two populations at their inputs, on the same host-dependent mergers (key HDHost minus key HDPops, peak-dominated spectrum, per realization), signed",
+   "source": {
+    "files": [
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent/realization_100_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_100/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent/realization_101_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_101/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent/realization_102_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_102/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent/realization_103_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_103/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent/realization_105_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_105/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent/realization_106_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_106/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent/realization_107_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_107/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent/realization_108_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_108/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent/realization_109_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_109/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent/realization_110_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_110/summary.json"
+    ],
+    "computation": "posterior.H0.median of each summary of key HDHost minus that of the same realization of key HDPops; their largest"
+   },
+   "claim": "skeleton,keys",
+   "containment": null,
+   "extra": {
+    "decimals": 1,
+    "per_realization": {
+     "100": 0.3394613916490101,
+     "101": 0.13224018802040405,
+     "102": 0.014819332454607093,
+     "103": 0.5529054623091554,
+     "105": -0.1935697641370382,
+     "106": -0.21112758118059105,
+     "107": 0.33019194021785836,
+     "108": 0.05086587587706504,
+     "109": -0.337221851390872,
+     "110": 0.3629169833350403
+    }
+   }
+  },
+  "ObsHostShiftHzero": {
+   "class": "plain",
+   "render": "0.1",
+   "value": 0.052257247987519406,
+   "units": "km/s/Mpc",
+   "meaning": "median over the realizations of the change of the H0 median when a population is inferred for each host class, against the two populations at their inputs, on the same host-dependent mergers (key ObsHost minus key ObsPops, observed-like spectrum, per realization), signed",
+   "source": {
+    "files": [
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/obslike_f0p30_s1/realization_100_mix/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_101_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/obslike_f0p30_s1/realization_101_mix/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_102_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/obslike_f0p30_s1/realization_102_mix/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_103_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/obslike_f0p30_s1/realization_103_mix/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_105_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/obslike_f0p30_s1/realization_105_mix/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_106_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/obslike_f0p30_s1/realization_106_mix/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_107_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/obslike_f0p30_s1/realization_107_mix/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_108_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/obslike_f0p30_s1/realization_108_mix/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_109_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/obslike_f0p30_s1/realization_109_mix/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_110_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/obslike_f0p30_s1/realization_110_mix/summary.json"
+    ],
+    "computation": "posterior.H0.median of each summary of key ObsHost minus that of the same realization of key ObsPops; their median"
+   },
+   "claim": "skeleton,keys",
+   "containment": null,
+   "extra": {
+    "decimals": 1,
+    "per_realization": {
+     "100": 0.37295260916191353,
+     "101": -0.027058675838461,
+     "102": 0.7457736480520367,
+     "103": 0.30401203818698264,
+     "105": 0.015333183533442707,
+     "106": 0.0891813124415961,
+     "107": 0.004506645497954764,
+     "108": 0.1525210609537595,
+     "109": -0.24417501765543648,
+     "110": -0.10987629364301199
+    }
+   }
+  },
+  "ObsHostShiftHzeroMin": {
+   "class": "plain",
+   "render": "\\ensuremath{-0.2}",
+   "value": -0.24417501765543648,
+   "units": "km/s/Mpc",
+   "meaning": "smallest over the realizations of the change of the H0 median when a population is inferred for each host class, against the two populations at their inputs, on the same host-dependent mergers (key ObsHost minus key ObsPops, observed-like spectrum, per realization), signed",
+   "source": {
+    "files": [
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/obslike_f0p30_s1/realization_100_mix/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_101_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/obslike_f0p30_s1/realization_101_mix/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_102_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/obslike_f0p30_s1/realization_102_mix/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_103_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/obslike_f0p30_s1/realization_103_mix/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_105_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/obslike_f0p30_s1/realization_105_mix/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_106_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/obslike_f0p30_s1/realization_106_mix/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_107_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/obslike_f0p30_s1/realization_107_mix/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_108_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/obslike_f0p30_s1/realization_108_mix/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_109_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/obslike_f0p30_s1/realization_109_mix/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_110_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/obslike_f0p30_s1/realization_110_mix/summary.json"
+    ],
+    "computation": "posterior.H0.median of each summary of key ObsHost minus that of the same realization of key ObsPops; their smallest"
+   },
+   "claim": "skeleton,keys",
+   "containment": null,
+   "extra": {
+    "decimals": 1,
+    "per_realization": {
+     "100": 0.37295260916191353,
+     "101": -0.027058675838461,
+     "102": 0.7457736480520367,
+     "103": 0.30401203818698264,
+     "105": 0.015333183533442707,
+     "106": 0.0891813124415961,
+     "107": 0.004506645497954764,
+     "108": 0.1525210609537595,
+     "109": -0.24417501765543648,
+     "110": -0.10987629364301199
+    }
+   }
+  },
+  "ObsHostShiftHzeroMax": {
+   "class": "plain",
+   "render": "0.7",
+   "value": 0.7457736480520367,
+   "units": "km/s/Mpc",
+   "meaning": "largest over the realizations of the change of the H0 median when a population is inferred for each host class, against the two populations at their inputs, on the same host-dependent mergers (key ObsHost minus key ObsPops, observed-like spectrum, per realization), signed",
+   "source": {
+    "files": [
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/obslike_f0p30_s1/realization_100_mix/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_101_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/obslike_f0p30_s1/realization_101_mix/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_102_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/obslike_f0p30_s1/realization_102_mix/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_103_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/obslike_f0p30_s1/realization_103_mix/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_105_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/obslike_f0p30_s1/realization_105_mix/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_106_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/obslike_f0p30_s1/realization_106_mix/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_107_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/obslike_f0p30_s1/realization_107_mix/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_108_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/obslike_f0p30_s1/realization_108_mix/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_109_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/obslike_f0p30_s1/realization_109_mix/summary.json",
+     "analyses/analysis_16_production_runs/runs/host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_110_unif_then_rslice/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/obslike_f0p30_s1/realization_110_mix/summary.json"
+    ],
+    "computation": "posterior.H0.median of each summary of key ObsHost minus that of the same realization of key ObsPops; their largest"
+   },
+   "claim": "skeleton,keys",
+   "containment": null,
+   "extra": {
+    "decimals": 1,
+    "per_realization": {
+     "100": 0.37295260916191353,
+     "101": -0.027058675838461,
+     "102": 0.7457736480520367,
+     "103": 0.30401203818698264,
+     "105": 0.015333183533442707,
+     "106": 0.0891813124415961,
+     "107": 0.004506645497954764,
+     "108": 0.1525210609537595,
+     "109": -0.24417501765543648,
+     "110": -0.10987629364301199
     }
    }
   },

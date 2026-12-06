@@ -1,4 +1,4 @@
-# Checkpoint, 6 Dec 2026, 06:50 UTC (read this first after a context clear)
+# Checkpoint, 6 Dec 2026, 08:00 UTC (read this first after a context clear)
 
 You are the Fable session that owns the gws-agn project (owner handover of 16 Nov 2026: full
 technical and creative freedom; Fable agents write and review, Opus agents code and submit jobs,
@@ -127,17 +127,19 @@ THE CONTEXT OF THE SESSION WAS 70% FULL AT 03:00 UTC 6 Dec: the owner was advise
 - NONE now. Later, ONE question with the funding sentence and the data and code
   availability statement together, when the paper is ready to send (their instruction of 26 Nov; do not raise either before).
 
-### 6 Dec 06:50 UTC: THE CAPTION PASS IS DONE AND THE FULL REVIEW IS RUNNING
-- Captions of Figs. 2, 6, 7, 10 name their line styles (no "as labeled" left); tectonic 0 errors, 0 overfull, 20 pp (b46301a).
-- THE FULL INDEPENDENT REVIEW (owner approved 2 Dec): Fable agent `aeb392326038699ce`, launched 06:50 UTC 6 Dec; it writes
-  `paper_prd/REVIEW_4.md` and nothing else; it does not see the earlier reviews. DO NOT EDIT `main.tex` WHILE IT RUNS. When it
-  reports: read REVIEW_4.md, check its numbers on a sample, write my decisions as `REVISION_DECISIONS.md` item 18, apply them
-  (text by me; an Opus agent only for chain or figure code), refresh, PDF to the owner, push question. If the session was
-  restarted and the file is missing or incomplete: launch a fresh reviewer with the same brief (load `astro-paper-style` and
-  `physics-first-results`, read `notes/OWNER_STYLE_DETAILS.md`, no earlier reviews; eight sections: verdict, must fix, should
-  fix, consider, number checks, figures and tables, the referee's read, the skill's self-check).
-- STILL OPEN OF THE LAYOUT PASS: floats near their first citation; the split of Fig. 3 (REVIEW_3 S8); section word counts (the
-  reviewer measures them).
+### 6 Dec 08:00 UTC: REVIEW_4 IS IN AND ITS MUST-FIX ITEMS ARE APPLIED (PART A); PART B IS THE NEXT BIG STEP
+- `paper_prd/REVIEW_4.md` (independent Fable review, 444k tokens, 26 min): 12 must fix, 31 should fix, 12 smaller. MY DECISIONS:
+  `paper_prd/REVISION_DECISIONS.md` item 18 (Part A applied, Part B listed there in full: READ IT BEFORE PART B).
+- PART A (6 Dec): the twelve must-fix items in the text; new macros `\HDSingleShiftHzero[Min|Max]` (and HDHost, ObsSingle,
+  ObsHost; `build_values` pairs list, the audit's (d) loop and FURTHER table); captions of Figs. 2, 3, 4, 6, 7, 10 name the render's
+  line styles. GATES (refresh 08:15 UTC 6 Dec, exit 0, then tectonic): audit 103 of 103; figures 515
+  with 0 mismatches; 20 pp; 253 of 253 result macros real; 0 errors, 0 overfull; no banned word, em dash or note. The abstract is
+  334 words as pdftotext counts (too long: Part B, S4). Draft `dark_sirens_galaxies_and_AGN_draft_2026-12-06a.pdf` SENT 08:25 UTC
+  6 Dec; the owner was asked about the push (see Git).
+- PART B (after a /clear; about a day): the should-fix items of item 18b: a Fable WRITER agent for the prose and structure of
+  `main.tex` (brief: load `astro-paper-style` first, it governs; item 18b and REVIEW_4 Secs. 3 and 4 are its task list; it edits
+  only `main.tex`, appends macro requests to `notes/MACRO_REQUESTS.md`), then an Opus agent for macros, Table III and figures
+  (Fig. 3 split, the summary figure), then my check of both against REVIEW_4, refresh, PDF, push question. Not while a refresh runs.
 
 ### Do next, in order
 0. THE SEVENTEEN-PARAMETER FITS are running (section above): when one is in, its checks and ONE SMALL TABLE to the owner.

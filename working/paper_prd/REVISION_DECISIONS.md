@@ -305,3 +305,47 @@ Keep the previous version as main_v1.tex and main_v1.pdf before overwriting.
        curves are now over the same ten). Its marker legend moved to the top right (it ran into the cross at the origin).
     f. THE AUDIT'S TOLERANCE OF A CREDIBLE LEVEL follows the tolerance of the quantiles (`notes/MACRO_REQUESTS.md` Sec. Q).
 
+18. REVIEW_4 (independent Fable review of 6 Dec 2026, `REVIEW_4.md`: 12 must fix, 31 should fix, 12 smaller): DECISIONS (session
+    owner, 6 Dec). Verdict accepted: sound physics, not ready for a referee. Its numbers that I checked hold (the paired shifts of
+    M1 against my table of 2 Dec; the line styles of M4 and M5 against `figures/CAPTION_FACTS.md`; M3 and M8 against the code).
+    a. PART A, APPLIED 6 Dec (all twelve must-fix items, text by me):
+       M1 the single population is stated by its paired shift against the populations known (new macros `\HDSingleShiftHzero
+          [Min|Max]`: +0.4, -0.8 to +1.4, against 3.6 for the assumed population; also `\HDHostShiftHzero...`, `\ObsSingle...`,
+          `\ObsHost...`, not yet used); "shows no such bias" and "is not biased" are gone; the sentence on the lowest and highest
+          realization says what is true of each (the highest, 107, is the one with the largest shift); abstract likewise.
+       M2 the abstract's validation clause carries the 93% level at half the pixel size; the Validation's last sentence says that
+          the pixel dependence of shifts between analyses is not measured; "levels off" replaced.
+       M3, M8 the Method says how realizations are combined (grids: log-likelihoods added; sampled: marginals multiplied, wider
+          than the joint combination) and what a Bayes factor is (ratio of evidences; Savage-Dickey on a grid; for sampled
+          analyses the combined one is the product over realizations); Sec. IV F gives the range and the sum.
+       M4, M5 the captions of Fig. 3 and Fig. 4(b) name the line styles of the render.
+       M6 the abstract no longer sets 0.358 beside the detected 0.364 ("above the input"); the host-dependent fraction is given
+          with the populations-known companion (same median, 92% level); the abstract's last sentence states the two cases (0.90
+          and 0.092 of the mergers in the feature) and no rule beyond them.
+       M7 Sec. IV G and the caption of the summary figure name the same cases; the mass spectrum alone with the wrong redshift
+          distribution is named as a third case that is not a row.
+       M9 the Conclusions' sentence on H0 carries its condition (peak and spin parameters inferred, the rest of the spectrum
+          shared and at its input); the abstract speaks of "a feature of the mass spectrum".
+       M10 "the offsets are not paid for" replaced by the comparison the numbers show (against the single population).
+       M11 "unless stated otherwise" in Sec. III; "(of another realization)" for the all-AGN Monte Carlo test.
+       M12 "we argue" for the ruler sentence; three inputs, the redshift error moved to what was not varied.
+    b. PART B, TO DO (a second pass; a Fable writer for the prose, an Opus agent for figures and macros):
+       FROM THE MUST-FIX ITEMS: Table III's last column headed as a sum and its caption; the numerical uncertainty of one
+       nested-sampling Bayes factor (a macro); Appendix A's all-AGN sentence (line about 1661) "of another realization"; Fig. 4
+       caption: the circles are of an earlier draw of the mergers (or rerun the two points); the pixel width in degrees beside
+       the localization; M2's suggestion to measure assumed-minus-known at two pixel sizes on five realizations (GPU, small).
+       SHOULD FIX, ACCEPTED: S1 levels into Table III and out of the prose; S2 the pixel series to Appendix A; S3 the order of
+       Sec. IV E; S4 the abstract in six to eight sentences with fewer "With"; S5 floats; S6 Eqs. (4) and (6) inline or to the
+       appendix; S8 Fig. 3 split and its fractions spaced; S9 the summary figure with small markers and a cut axis; S10 to S13
+       captions and Table III's half-width at a prior edge; S14 to S19 names (the analysis "one population per host class";
+       "both populations known"; "host class" only; "hold" in one sense; "assigns"); S20 to S25 prose (the "With X, Y gives Z,
+       against W" frame, pseudo-clefts, scaffold words of the Conclusions, eleven phrases to make plain, mechanisms in the
+       we-read register, the innermost-shell shift given its due); S26 factors against printed half-widths; S28 the observed-like
+       values against the cited fit; S29 two citations and three issue numbers; S30 stripped sources for arXiv; S31 the list of
+       what was not tested (localization volume, inclination, more than two shifts). S27 (availability, funding, authors) is the
+       owner's and is asked once, when the paper is ready to send.
+       CONSIDER: C1 the combined rate per host; C2, C3, C5, C6, C7, C8 one clause each; C4 the observed-like levels in the
+       Validation; C9 the polygonal peak of Fig. 10(a); C10 the cluster name; C11 stale comments.
+       THE REFEREE'S QUESTIONS (REVIEW_4 Sec. 7): read them when the seventeen-parameter fits are in; that result answers the
+       first group (what the inferred population leaves fixed).
+

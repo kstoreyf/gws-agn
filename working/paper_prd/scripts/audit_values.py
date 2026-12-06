@@ -745,6 +745,7 @@ FURTHER = {"HDBiasHzero": ["HDSingle"], "ObsBiasHzero": ["ObsSingle"], "HDLB": [
            # 23 Nov (Sec. IV E on three steps): the shift of the assumed population against the two populations at their inputs needs both keys;
            # the per-realization Bayes factors are those of the host-dependent key (its reference runs are part of it)
            **{f"{pre}AssumedShiftHzero{s}": [f"{pre}Assumed", f"{pre}Pops"] for pre in ("HD", "Obs") for s in ("", "Min", "Max")},
+           **{f"{pre}{k}ShiftHzero{s}": [f"{pre}{k}", f"{pre}Pops"] for pre in ("HD", "Obs") for k in ("Single", "Host") for s in ("", "Min", "Max")},
            **{f"{pre}LB{s}": [f"{pre}Host"] for pre in ("HD", "Obs") for s in ("Min", "Max")}}
 
 
@@ -1663,7 +1664,8 @@ def audit_three_steps(mac, doc, specs, comb_cache):
             bad.append(f"{k}NoPeak render {mac[k + 'NoPeak']['render']}")
         out.append(f"{k}NoPeak {n_no} (argmax H0 by realization: {', '.join(f'{R}: {v:g}' for R, v in per.items())})")
     # (d) the shift of the H0 median of the assumed population against the two populations at their inputs, per realization (summaries)
-    for ka, kp in (("HDAssumed", "HDPops"), ("ObsAssumed", "ObsPops")):
+    for ka, kp in (("HDAssumed", "HDPops"), ("ObsAssumed", "ObsPops"), ("HDSingle", "HDPops"), ("ObsSingle", "ObsPops"),
+                   ("HDHost", "HDPops"), ("ObsHost", "ObsPops")):          # 6 Dec: the single-population and host-dependent pairs too
         if not {ka, kp} <= fin:
             continue
         rs = [R for R in specs[ka]["realizations"] if R in specs[kp]["realizations"]]

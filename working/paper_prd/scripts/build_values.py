@@ -2971,7 +2971,13 @@ def build_keys_three_steps(K, q, addf, srcf, fin):
         addk(f"{k}BiasHzero", [k], fnum(b, 1), b, "km/s/Mpc", f"median of {k}HzeroComb minus the input H0 ({what}, combined over "
              f"{K[k]['N_comb']} realizations)", computation=f"median of {k}HzeroComb minus {IN['H0']:g}")
     # (2) the shift of the H0 median: population assumed minus the two populations at their inputs, the same mergers, per realization
-    for ka, kp, spec in (("HDAssumed", "HDPops", "peak-dominated"), ("ObsAssumed", "ObsPops", "observed-like")):
+    # 6 Dec (REVIEW_4 M1): the same shift for the single-population and the host-dependent analyses (HDSingle, HDHost, ObsSingle, ObsHost)
+    _ASSUMED = "the galaxy class's population is assumed for both classes"
+    for ka, kp, spec, how in (("HDAssumed", "HDPops", "peak-dominated", _ASSUMED), ("ObsAssumed", "ObsPops", "observed-like", _ASSUMED),
+                              ("HDSingle", "HDPops", "peak-dominated", "a single population is inferred"),
+                              ("ObsSingle", "ObsPops", "observed-like", "a single population is inferred"),
+                              ("HDHost", "HDPops", "peak-dominated", "a population is inferred for each host class"),
+                              ("ObsHost", "ObsPops", "observed-like", "a population is inferred for each host class")):
         keys = [ka, kp]
         if fin(keys):
             reals = [r for r in K[ka]["realizations"] if r in K[kp]["realizations"]]
@@ -2983,7 +2989,7 @@ def build_keys_three_steps(K, q, addf, srcf, fin):
         else:
             per, files = {"A": q(ka, "Hzero", "A")["median"] - q(kp, "Hzero", "A")["median"]}, None
         vals = list(per.values())
-        what = (f"change of the H0 median when the galaxy class's population is assumed for both classes, against the two populations at "
+        what = (f"change of the H0 median when {how}, against the two populations at "
                 f"their inputs, on the same host-dependent mergers (key {ka} minus key {kp}, {spec} spectrum, per realization)")
         for suf, v, w in (("", float(np.median(vals)), "median"), ("Min", float(min(vals)), "smallest"), ("Max", float(max(vals)), "largest")):
             addk(f"{ka}ShiftHzero{suf}", keys, _signed(v, 1), v, "km/s/Mpc", f"{w} over the realizations of the {what}, signed", files=files,
