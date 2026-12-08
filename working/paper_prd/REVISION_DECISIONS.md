@@ -349,3 +349,42 @@ Keep the previous version as main_v1.tex and main_v1.pdf before overwriting.
        THE REFEREE'S QUESTIONS (REVIEW_4 Sec. 7): read them when the seventeen-parameter fits are in; that result answers the
        first group (what the inferred population leaves fixed).
 
+    c. PART B, APPLIED 8 Dec (a Fable writer for `main.tex`, two Opus agents for the figures and the macros, one Opus agent for
+       the queue of the pixel test; each checked by me before it was kept). What was decided where the review left a choice:
+       NAMES: the analysis that infers a population for each host class is "one population per host class" (text, tables,
+          legends); "host-dependent populations" names the mergers only; "both populations known"; "population known";
+          "population assumed"; "single population"; "host class" only. Subsection titles unchanged (Fig. 10 prints them).
+       S1, S12: Table III prints the credible level of the input in parentheses after each value; its last column is headed as
+          the sum of log10 B; the half-width of the population assumed is the median of the ten. Twenty levels stay in the prose,
+          where the level is the point. No rows were added for both populations known: its numbers stay in the text beside the
+          analyses they are compared with.
+       S2: the pixel series (twice, half, a quarter of the width; the variance of the sum) is in Appendix A; four sentences stay.
+       S3: Sec. IV E in the order assumed, single, one per class (H0); the fraction; offsets and Bayes factor; the cost.
+       S4: the abstract has eight sentences and about 275 words as a reader counts (303 as pdftotext splits them). Kept at that:
+          the journal is PRD, the form is the skill's, and each cut on offer removed a condition or an anchor.
+       S5: floats within a page of their first citation, but the validation figure, which lands on the last page of its section.
+       S6: the normalization and the slope identity are inline; the Method has four display equations, the appendices four.
+       S8, S9, S11, S13, C9: the figure of the constraint from each host class has two panels with evenly spaced fractions; the
+          probability of an AGN host is a figure of its own (`fig:hostprob`, Sec. IV E); the summary figure has small markers with
+          capped bars on axes of 64 to 73 and 0.2 to 0.5, cut intervals marked by arrows with their ends; the label of Fig. 1(b);
+          the combined posterior of the validation figure on a grid ten times finer. The VALUES stay on the stored grid (on the
+          finer one `\KnownBothHzeroCombHalfWid` would print 0.44 for 0.45, a difference of 0.008 km/s/Mpc).
+       S26: the sentences that give a factor between half-widths print the half-widths with three figures (`...Fine` macros).
+       S28: checked at the source: Table II's observed-like values are those of the published fit; the text stands.
+       S29: `Dickey:1971` and `LIGOScientific:2017vwq` cited; the JCAP entries carry their issue numbers.
+       S30: `scripts/make_arxiv_source.py` writes the source without comments and with only the macros the text uses.
+       S31, C1 to C8, C11, C12, the must-fix remainder: applied as the review asks. C7: the injections of the host-dependent sets
+          are 2.5e8 per realization for the peak-dominated spectrum and 1.1e9 for the observed-like one (two macros).
+       C10: the cluster of the acknowledgments is the one the runs used (Slurm cluster name vera).
+       M2'S MEASUREMENT: queued 8 Dec (twenty grids at half the pixel width, analysis 16 block (k)); the Validation's last sentence
+          states the shift between the population assumed and both populations known at both pixel sizes, its four numbers red
+          until the runs exist (expected about 9 Dec, 21:00 UTC), marked `% EXPECTED`.
+       THE CHECK RUN OF THE LOWEST REALIZATION at 32,000 samples per merger is in the Validation's third test (64.8 +1.8 -1.7
+          against 63.7 +1.6 -1.2; about 26% of its distance from the input read as owed to the posterior samples drawn).
+       CLAIMS THAT CHANGED IN SUBSTANCE (the writer's list, read by me): the Introduction and Sec. IV E say "most of the bias" for
+          the single population (a remnant that contradicted M1); the paired shift of one population per host class is stated
+          (+0.1, from -0.3 to 0.6); the asymmetric prior on the spin offset is worth 0.23 in log10 B; the Conclusions carry the
+          two cases of the fraction and the cost of the unknown host class as a number (1.5 to 3.4 times as many mergers).
+       NOT DONE: S27 (availability, funding, authors) is the owner's, asked once when the paper is ready to send.
+       GATES: build_values exit 0 (2611 macros, 37 new, none changed or removed against the commit before); audit 110 of 110
+          (seven new checks: J16 to J21, S15); figures 532 numbers with 0 mismatches; 21 pp; 0 errors, 0 undefined, 0 overfull.

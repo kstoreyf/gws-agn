@@ -892,6 +892,148 @@ def build_sequence(add, reg):
                 extra={"decimals": 2, "per_realization": per, "realizations": list(REALIZATIONS), "nside": N, "runs": E["runs"]})
 
 
+# 8 Dec (notes/MACRO_REQUESTS.md R1; REVIEW_4 M2; analysis_16 make_runlist block (k), X_PIX_HD): the pixel size of the shift between two
+# analyses of the same mergers. Key HDAssumed (the galaxy class's population assumed for both classes) and key HDPops (both populations at
+# their inputs) on the host-dependent set peak_f0p30_s1, on the realizations of both keys (values/production_map.json; ten): per
+# realization the H0 median of HDAssumed minus that of HDPops (the definition of build_values' HDAssumedShiftHzero) at nside 64 (stage X's
+# .../realization_NNN_nside64 of both analyses: the E1 run's arguments plus --nside 64 --variant nside64) and at nside 32 (the keys' own
+# E1 runs). Read from the run lists by name, as the sequence above; reference computation: analysis_16 tests/pixel_shift_hd.py.
+HDPIX_KEYS = (("HDAssumed", "two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_{R}"),
+              ("HDPops", "two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_{R}"))
+HDPIX_NSIDE, HDPIX_VARIANT = 64, "nside64"
+HDPIX_CHANGE_PH = 0.3        # red: the largest change the text expects (main.tex, the source comment "% EXPECTED: the shift changes by less than 0.3")
+HDPIX_SAME = ("events_file", "injections_file", "nsamp", "half_variance_correction", "max_var", "zmax", "core", "realization")
+
+
+@lru_cache(None)
+def evaluate_hd_pixel():
+    """{"real", "missing", "realizations", "per": {R: {"shift64", "shift32", "change"}}, "files", "runs"} of the shift between keys HDAssumed
+    and HDPops at nside 64 against nside 32 (module comment above). Real when, for every realization of both keys, the two nside-64 runs
+    sit in stage X of RUNLIST.yaml with the arguments of their E1 partner (RUNLIST_experiment.yaml) plus --nside 64 --variant nside64, and
+    the four summaries exist with a posterior block (the nside-64 config at survey_nside 64, the partners' settings otherwise equal)."""
+    import yaml
+    out = {"real": False, "missing": [], "realizations": [], "per": {}, "files": [], "runs": {}}
+    pm = json.loads(PMAP.read_text()).get("keys", {}) if PMAP.exists() else {}
+    if not all(k in pm for k, _p in HDPIX_KEYS):
+        out["missing"] = ["keys HDAssumed and HDPops in values/production_map.json"]
+        return out
+    reals = sorted(set.intersection(*(set(pm[k]["realizations"]) for k, _p in HDPIX_KEYS)))
+    out["realizations"] = reals
+    if not (RUNLIST.exists() and RUNLIST_EXP.exists()):
+        out["missing"] = [f"no {RUNLIST.name} or {RUNLIST_EXP.name}"]
+        return out
+    d = yaml.safe_load(RUNLIST.read_text())
+    idx = {r["name"]: (str(st["stage"]), r) for st in d["stages"] for r in st["runs"]}
+    dx = yaml.safe_load(RUNLIST_EXP.read_text())
+    idx_exp = {r["name"]: (str(st["stage"]), r) for st in dx["stages"] for r in st["runs"]}
+    for R in reals:
+        med, why, runs = {}, [], []
+        for key, pat in HDPIX_KEYS:
+            partner = pat.format(R=f"{R:03d}")
+            run = partner + f"_{HDPIX_VARIANT}"
+            if partner != pm[key]["run"].format(R=f"{R:03d}"):
+                why.append(f"{partner}: not key {key}'s run")
+                continue
+            if partner not in idx_exp:
+                why.append(f"no run {partner} in {RUNLIST_EXP.name}")
+                continue
+            if run not in idx:
+                why.append(f"no run {run} in {RUNLIST.name}")
+                continue
+            st, r = idx[run]
+            want = list(idx_exp[partner][1]["args"]) + ["--nside", str(HDPIX_NSIDE), "--variant", HDPIX_VARIANT]
+            if not (st.startswith("X") and list(r["args"]) == want):
+                why.append(f"{run}: stage {st}, arguments not those of {partner} plus --nside {HDPIX_NSIDE} --variant {HDPIX_VARIANT}")
+                continue
+            p_run, p_par = RUNS / run / "summary.json", RUNS / partner / "summary.json"
+            bad = [bv.rel(p) for p in (p_run, p_par) if not _post_ok(p, ("H0",))]
+            if bad:
+                why += bad
+                continue
+            s_run, s_par = json.loads(p_run.read_text()), json.loads(p_par.read_text())
+            for k in HDPIX_SAME:
+                assert s_run.get(k) == s_par.get(k), (run, k, s_run.get(k), s_par.get(k))
+            cfg = json.loads((RUNS / run / "config.json").read_text())
+            assert int(cfg.get("survey_nside") or 32) == HDPIX_NSIDE, (run, cfg.get("survey_nside"))
+            med[key] = {64: float(s_run["posterior"]["H0"]["median"]), 32: float(s_par["posterior"]["H0"]["median"])}
+            out["files"] += [bv.rel(p_run), bv.rel(p_par)]
+            runs += [run, partner]
+        if why:
+            out["missing"] += why
+            continue
+        a, p = med["HDAssumed"], med["HDPops"]
+        s64, s32 = a[64] - p[64], a[32] - p[32]
+        out["per"][R] = {"shift64": s64, "shift32": s32, "change": s64 - s32}
+        out["runs"][R] = runs
+    out["real"] = bool(reals) and not out["missing"]
+    return out
+
+
+def hd_pixel_status():
+    """(real, n of nside-64 summaries present, n wanted, missing) of the pixel size of the shift between HDAssumed and HDPops."""
+    E = evaluate_hd_pixel()
+    n_want = 2 * len(E["realizations"])
+    n_have = sum(1 for R in E["realizations"] for _k, pat in HDPIX_KEYS
+                 if (RUNS / (pat.format(R=f"{R:03d}") + f"_{HDPIX_VARIANT}") / "summary.json").exists())
+    return E["real"], n_have, n_want, E["missing"]
+
+
+def build_hd_pixel(add, reg):
+    """8 Dec: SkyResHDAssumedShiftHzero, ...Min, ...Max (the median, smallest and largest over the realizations of the H0 median of key
+    HDAssumed minus that of key HDPops, both with the sky pixels half as wide, nside 64; signed, one decimal, as HDAssumedShiftHzero) and
+    SkyResHDAssumedShiftChangeMax (the largest over the realizations of |shift at nside 64 - shift at nside 32|, one significant figure).
+    Black when every summary exists (evaluate_hd_pixel). Red while the runs wait: the three shifts at HDAssumedShiftHzero[Min|Max]'s values
+    (the values at nside 32: no change), the change 0.3 (HDPIX_CHANGE_PH, the bound the text expects)."""
+    import numpy as np
+    look = {r["name"]: r for r in reg}
+    E = evaluate_hd_pixel()
+    reals = E["realizations"]
+    over = f"over the {len(reals)} realizations of keys HDAssumed and HDPops ({', '.join(map(str, reals))})"
+    what = ("the H0 median when the galaxy class's population is assumed for both classes minus that with both populations at their inputs, on "
+            "the same host-dependent mergers (key HDAssumed minus key HDPops, peak-dominated spectrum, per realization; the definition of "
+            f"HDAssumedShiftHzero), with the sky pixels of both catalogs half as wide (nside {HDPIX_NSIDE}, stage X's .../realization_NNN_nside64 of "
+            "both analyses)")
+    names = {"": ("median", np.median), "Min": ("smallest", min), "Max": ("largest", max)}
+    if E["real"]:
+        per = E["per"]
+        sh64 = {R: x["shift64"] for R, x in per.items()}
+        ch = {R: x["change"] for R, x in per.items()}
+        base = look.get("HDAssumedShiftHzero")
+        if base is not None and base["class"] == "plain":
+            p32 = {int(R): float(x) for R, x in base["extra"]["per_realization"].items()}
+            assert sorted(p32) == sorted(per) and all(abs(p32[R] - per[R]["shift32"]) < 1e-9 for R in per), (p32, per)
+        src = {"files": E["files"], "computation": "posterior.H0.median of each nside-64 summary of HDAssumed minus that of HDPops, the same "
+                                                   "realization; and the same at nside 32 (the keys' E1 runs)"}
+        jmax = max(ch, key=lambda R: abs(ch[R]))
+        edge = max(per, key=lambda R: per[R]["shift32"])
+        ex = {"per_realization_shift_nside64": sh64, "per_realization_shift_nside32": {R: x["shift32"] for R, x in per.items()},
+              "per_realization_change": ch, "realizations": reals, "runs": E["runs"], "largest_change_realization": jmax,
+              "largest_shift_realization": edge, "change_of_largest_shift_realization": ch[edge],
+              "largest_change_of_the_others": max((abs(ch[R]) for R in per if R != edge), default=0.0)}
+        for suf, (w_, fn) in names.items():
+            x = float(fn(list(sh64.values())))
+            add(f"SkyResHDAssumedShiftHzero{suf}", "plain", bv._signed(x, 1), x, "km/s/Mpc", f"{w_} {over} of {what}, signed",
+                dict(src, computation=src["computation"] + f"; the {w_} at nside {HDPIX_NSIDE}"), "validation", extra=dict(ex, decimals=1))
+        x = float(abs(ch[jmax]))
+        add("SkyResHDAssumedShiftChangeMax", "plain", bv.fsig(x, 1), x, "km/s/Mpc", f"largest {over} of the absolute change of {what} against the "
+            f"same shift at the pixels used throughout (nside 32), per realization; one significant figure (realization {jmax}, change "
+            f"{ch[jmax]:+.3f})", dict(src, computation=src["computation"] + "; max over the realizations of |shift(nside 64) - shift(nside 32)|"),
+            "validation", extra=dict(ex, rounding="one significant figure"))
+        return
+    miss = "; ".join(E["missing"][:3]) + (f" ... ({len(E['missing'])} in all)" if len(E["missing"]) > 3 else "")
+    for suf, (w_, _fn) in names.items():
+        r0 = look.get(f"HDAssumedShiftHzero{suf}")
+        x = float(r0["value"]) if r0 is not None else 0.0
+        add(f"SkyResHDAssumedShiftHzero{suf}", "ph", f"\\ph{{{bv._signed(x, 1)}}}", x, "km/s/Mpc", f"{w_} {over} of {what}, signed",
+            {"missing": miss, "placeholder_source": f"HDAssumedShiftHzero{suf}'s value, the shift at the pixels used throughout (no change)"},
+            "validation", extra={"decimals": 1, "realizations": reals})
+    add("SkyResHDAssumedShiftChangeMax", "ph", f"\\ph{{{bv.fsig(HDPIX_CHANGE_PH, 1)}}}", HDPIX_CHANGE_PH, "km/s/Mpc",
+        f"largest {over} of the absolute change of {what} against the same shift at the pixels used throughout (nside 32), per realization; one "
+        "significant figure", {"missing": miss, "placeholder_source": f"invented: {HDPIX_CHANGE_PH:g}, the bound the text expects (main.tex: "
+                                                                      "% EXPECTED: the shift changes by less than 0.3)"},
+        "validation", extra={"rounding": "one significant figure", "realizations": reals})
+
+
 DEFINITIONS = """## The sky resolution of the catalog term (Sec. V; scripts/skyres.py)
 
 Grids of realization A, population known, both catalogs complete, identical (events, redraw, injections, settings) but
@@ -971,6 +1113,18 @@ is black when both its summaries exist.
   `\\SkyResMCMeanShiftHzero`'s value for all three; Quarter and Double, the Half values (no further change), else 0. Reference
   computation: analysis_16 `tests/skyres_sequence.py`
   (`tests/results/skyres_sequence.json`, block KnownBoth, `paired_to_nside32`).
+- **The pixel size of the shift between two analyses of the same mergers** (8 Dec; notes/MACRO_REQUESTS.md R1, REVIEW_4 M2). Keys
+  `HDAssumed` (the galaxy class's population assumed for both classes) and `HDPops` (both populations at their inputs) on the
+  host-dependent set `peak_f0p30_s1`, on the realizations of both keys (ten): per realization the H0 median of `HDAssumed` minus that of
+  `HDPops` (the definition of `\\HDAssumedShiftHzero`), with the sky pixels of both catalogs half as wide (stage X's
+  `two_tracers_<one|two>_population(s)/both_catalogs/complete/peak_f0p30_s1/realization_NNN_nside64`: the E1 run's arguments plus
+  `--nside 64 --variant nside64`, read from RUNLIST.yaml by name) and at the pixels used throughout (the keys' own E1 runs).
+  **`\\SkyResHDAssumedShiftHzero`**, **`...Min`**, **`...Max`**: the median, smallest and largest over the realizations of that shift at
+  nside 64, signed, one decimal (as `\\HDAssumedShiftHzero`). **`\\SkyResHDAssumedShiftChangeMax`**: the largest over the realizations of
+  |shift at nside 64 - shift at nside 32|, one significant figure (values.json records the realization and whether the realization with
+  the largest shift, whose posterior reaches the upper prior edge, changes by much more than the others). Black when all forty summaries
+  exist. Red while the twenty nside-64 runs wait: the three shifts at `\\HDAssumedShiftHzero[Min|Max]`'s values (no change), the change
+  0.3, the bound the text expects (its source comment `% EXPECTED`). Reference computation: analysis_16 `tests/pixel_shift_hd.py`.
 """
 
 

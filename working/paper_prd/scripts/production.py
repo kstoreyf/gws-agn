@@ -1012,6 +1012,10 @@ def skyres_status_lines():
         out.append(f"  sky resolution combined over the realizations, set {which} (SkyRes{skyres.SETS[which][0]}...): "
                    + (f"real ({len(E['realizations'])} realizations)" if E["real"] else
                       f"waiting: {'; '.join(E['missing'][:3])}{' ...' if len(E['missing']) > 3 else ''}"))
+    # 8 Dec: the pixel size of the shift between keys HDAssumed and HDPops (skyres.build_hd_pixel, SkyResHDAssumedShift...)
+    ok, n_have, n_want, miss = skyres.hd_pixel_status()
+    out.append(f"  sky resolution of the shift between HDAssumed and HDPops (stage X, nside 64; SkyResHDAssumedShift...): "
+               + ("real" if ok else f"waiting: {n_have} of {n_want} nside-64 summaries" + (f" ({miss[0]})" if miss and n_have == n_want else "")))
     import density
     E = density.phys_evaluate()
     out.append("  densities given in Mpc^-3 (stage X; 'density_response.units_physical'): " + ("real" if E["real"] else f"waiting: {'; '.join(E['missing'])}"))

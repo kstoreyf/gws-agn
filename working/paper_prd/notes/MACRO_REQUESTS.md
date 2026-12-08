@@ -573,3 +573,23 @@ above 90 ("with the input far outside its 90% interval"). "Does not move the med
 the two-figure half-widths that the `...Fine` macros replace in their sentences (`\HWHost`, `\HWHDSingle`, `\HWHDPops`, `\HWObsHost`,
 `\HWObsSingle`, `\HWObsPops`, `\HWKnownTen`, `\HWKnownThirty`, `\HWKnownFifty`, `\HWKnownAGNThirty`, `\HWKnownPopsThirty`; the figures
 still draw them), and the level macros of R3 that moved to source comments. Leave them defined.
+
+### R5. Implemented 8 Dec
+
+Every macro of R1 is defined by the chain (`scripts/build_values.py` `build_review4`, REV4_DEFINITIONS in `values/MACROS.md`; the pixel
+test in `scripts/skyres.py` `build_hd_pixel`) and checked by the audit (J12 for the median half-width, J16 to J20, S15; R3 in J21). The
+lines of the `% PART B TEMPORARY DEFAULTS` block can go. Values that differ from the red default at the printed precision:
+
+| macro | default | chain |
+|---|---|---|
+| `\CombKernelHzeroMedLo` | 67.71 | 67.72 (medians for kernels of 0.1, 0.2, ..., 0.6 sd: 67.80, 67.72, 67.75, 67.78, 67.80, 67.82; on a 0.01 step the smallest is 67.716 at 0.17 sd, so "between 67.72 and 67.82" holds for every width from 0.1 to 0.6) |
+
+Definitions changed or added:
+- `\MockHDNinjDrawn` is the peak-dominated sets' number only (2.5e8 per realization, `injections_targeted_peak.h5`). The observed-like
+  sets draw 1.08e9 per realization (`injections_targeted_obslike.h5`, every realization 100-110): new macro **`\ObsHDNinjDrawn`**, printed
+  1.1\times10^{9} in the format of `\MockNinjDrawn`. The sentence of Appendix A needs it.
+- `\CombKernelHzeroMed<Lo|Hi>`: the test's widths were not recorded; the chain uses 0.1 to 0.6 in steps of 0.1 (`run_posteriors.KDE_BW_TEST`).
+  The widths at which the extremes fall are 0.2 and 0.6, not the ends of the range (0.1 gives 67.80).
+- `\SkyResHDAssumedShift...`: red, printing the writer's defaults (the values at nside 32 and the expected bound 0.3), until all forty summaries
+  exist; values.json then records whether realization 101 (shift 20.2) changes by much more than the others.
+- J21 also checks `\SingleBothHzeroCL` and `\SingleBothfAGNCL` (Sec. V's first test names the single population on equal populations).

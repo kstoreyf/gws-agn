@@ -56,6 +56,11 @@ import prod_common as P  # noqa: E402  (PRIORS, half_variance_corrected, summari
 
 H0_IN = 67.74
 REFINE = 16          # lattice points per stored grid step (prod_summary.REFINE)
+# 8 Dec (notes/MACRO_REQUESTS.md R1, macros CombKernel...): the width of the Gaussian kernel of kde1, in standard deviations of a run's
+# (weighted) samples, named so that the paper's macro reads it (unchanged: 0.3 since the letter's make_figures.kde1); and the widths of the
+# stability test of chain_marginal_product (2 Dec: the combined H0 of key HDHost recomputed for each, MACRO_REQUESTS O)
+KDE_BW_SD = 0.3
+KDE_BW_TEST = (0.1, 0.2, 0.3, 0.4, 0.5, 0.6)
 
 
 @lru_cache(None)
@@ -401,16 +406,17 @@ def factor_summary(run_dir, factor):
 
 
 # ---------------------------------------------------------------- nested runs
-def kde1(x, lo, hi, n=2001, bw=None, w=None):
+def kde1(x, lo, hi, n=2001, bw=None, w=None, bw_sd=KDE_BW_SD):
     """Gaussian kernel density of chain samples on [lo, hi], reflected at both prior edges, normalised
     on [lo, hi]; bw defaults to 0.3 of the sample standard deviation (make_figures.kde1, the same code).
     w (2 Dec): weights of the samples; the default bandwidth is then 0.3 of the weighted standard deviation. Without w
-    the samples have equal weight and the result is what it was before 2 Dec, bit for bit."""
+    the samples have equal weight and the result is what it was before 2 Dec, bit for bit.
+    bw_sd (8 Dec): the factor of the default bandwidth, KDE_BW_SD = 0.3 (the stability test of chain_marginal_product varies it)."""
     x = np.asarray(x, float)
     g = np.linspace(lo, hi, n)
     p = np.zeros(n)
     if w is None:
-        h = bw if bw is not None else 0.3 * float(np.std(x))
+        h = bw if bw is not None else bw_sd * float(np.std(x))
         for c in np.array_split(x, max(1, len(x) // 400)):
             for r in (c, 2 * lo - c, 2 * hi - c):
                 p += np.exp(-0.5 * ((g[:, None] - r[None, :]) / h) ** 2).sum(axis=1)
@@ -419,7 +425,7 @@ def kde1(x, lo, hi, n=2001, bw=None, w=None):
         keep = w > 0
         x, w = x[keep], w[keep] / w[keep].sum()
         m = float(np.sum(w * x))
-        h = bw if bw is not None else 0.3 * float(np.sqrt(np.sum(w * (x - m) ** 2)))
+        h = bw if bw is not None else bw_sd * float(np.sqrt(np.sum(w * (x - m) ** 2)))
         for c in np.array_split(np.arange(len(x)), max(1, len(x) // 400)):
             for r in (x[c], 2 * lo - x[c], 2 * hi - x[c]):
                 p += (w[c][None, :] * np.exp(-0.5 * ((g[:, None] - r[None, :]) / h) ** 2)).sum(axis=1)
@@ -461,7 +467,7 @@ def chain_samples(run_dir, params, n_equal=20000, seed=0):
     return S[idx]
 
 
-def chain_marginal_product(run_dirs, param):
+def chain_marginal_product(run_dirs, param, bw_sd=KDE_BW_SD):
     """Combined posterior of `param` over realizations from nested runs: the product of each run's kernel
     density (reflected at the prior edges), uniform prior.
     2 Dec: each run's density is that of its WEIGHTED samples (nested_weights: every dead point with its posterior weight), no
@@ -470,13 +476,16 @@ def chain_marginal_product(run_dirs, param):
     lies far from the others. Case: key HDHost over ten realizations, whose realization 109 has its H0 median 4.7 of its own
     standard deviations below the input, where the others meet it: 1274 of its 5025 dead points lie above H0 = 67 (weight 2e-3) and
     its density at 67.8 is e^-7 of its maximum (a Gaussian of its width: e^-11). Resampled, the product gave 67.80 [67.27, 68.44];
-    weighted, 67.74 [67.25, 68.38], stable for kernels from 0.1 to 0.6 sd (medians 67.71 to 67.82); the audit's own product
-    (weighted, Scott's rule) gives 67.73. A marginal away from such a tail is unchanged to the printed digits."""
+    weighted, 67.74 [67.25, 68.38], stable for kernels from 0.1 to 0.6 sd (medians 67.71 to 67.82; recomputed 8 Dec on the widths
+    KDE_BW_TEST: 67.80, 67.72, 67.75, 67.78, 67.80, 67.82, and on a 0.01 step the smallest is 67.716 at 0.17 sd); the audit's own product
+    (weighted, Scott's rule) gives 67.73. A marginal away from such a tail is unchanged to the printed digits.
+    bw_sd (8 Dec): the kernel width in standard deviations of each run's weighted samples (KDE_BW_SD for every result of the paper; the
+    stability test, KDE_BW_TEST, varies it: build_values.build_review4, macros CombKernelHzeroMed<Lo|Hi>)."""
     lo, hi = P.PRIORS[param]
     logp = None
     for d in run_dirs:
         S, W = nested_weights(d, [param])
-        x, p, _ = kde1(S[:, 0], lo, hi, n=4001, w=W)
+        x, p, _ = kde1(S[:, 0], lo, hi, n=4001, w=W, bw_sd=bw_sd)
         lp = np.log(np.maximum(p, 1e-300))
         logp = lp if logp is None else logp + lp
     p = np.exp(logp - logp.max())

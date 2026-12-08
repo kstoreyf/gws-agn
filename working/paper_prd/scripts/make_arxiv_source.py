@@ -49,7 +49,7 @@ def strip_comments(text):
         elif line[:cut].strip() == "":
             continue
         else:
-            out.append(line[:cut].rstrip() + "%")
+            out.append(line[:cut] + "%")          # the text before the comment as it is: a space there is a space in print
     return "\n".join(out)
 
 

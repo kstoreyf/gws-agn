@@ -4112,6 +4112,266 @@ def build_revision_l1(specs, K, v, CLS, PRD_):
 
 
 # ============================================================================================= #
+# 8 Dec: the REVIEW_4 second pass (notes/MACRO_REQUESTS.md R; REVISION_DECISIONS.md item 18b). The 36 macros of R1 (and ObsHDNinjDrawn: the
+# observed-like sets draw more injections than the peak-dominated ones), each from its source or from the registry, in the state of what
+# it is built from. Claims 'review4,...' (no 'skeleton' or 'classes' claim: these are not one key's or the experiment's own macros; audit
+# J16-J21, J12 and S15 check them by own code).
+# ============================================================================================= #
+REV4_DEFINITIONS = """## Definitions of the macros added on 8 Dec (the REVIEW_4 second pass; notes/MACRO_REQUESTS.md R)
+
+- **`\\HDAssumedHzeroHalfWidMedian`**: the median over the realizations of key `HDAssumed` of the 90% half-width of H0 of one realization (the
+  per-realization values of `\\HDAssumedHzeroHalfWidMean`: half the width of `summary.json` `posterior.H0.ci90`), two significant figures;
+  the state of `\\HDAssumedHzeroHalfWidMean`. Table III prints it for that row (one realization reaches the upper prior edge).
+- **`\\LBSampledErr`**: the numerical uncertainty of log10 B of one realization of a sampled analysis, sqrt(e1^2 + e2^2)/ln 10 with e the
+  `ln_evidence.error` of the two summaries of a pair (the run of key `HDHost` or `ObsHost` and its Bayes factor's reference run, the
+  single-population analysis of the same mergers), averaged over the twenty pairs of the two keys; one significant figure. Black when both
+  keys are production results.
+- **`\\LBSymPriorShift`**: log10[2 `PriorDmuChiHi` / (`PriorDmuChiHi` - `PriorDmuChiLo`)], two decimals: the fall of log10 B of one
+  realization for a prior on the spin offset symmetric about zero with the same upper end (exact while the posterior of the spin offset
+  lies inside the present prior; values.json records the largest posterior mass within 0.025 of the lower end over the twenty runs).
+- **`\\MockPixelDeg`**: the square root of the area of one HEALPix pixel at `\\MockNside`, sqrt(41252.96 deg^2 / (12 nside^2)), two
+  significant figures.
+- **`\\MockHDNinjDrawn`**, **`\\ObsHDNinjDrawn`**: the injections drawn for each realization of the sets of mergers with host-dependent
+  populations, peak-dominated (`injections_targeted_peak.h5`) and observed-like (`injections_targeted_obslike.h5`) spectrum: `ndraw` of the
+  `_meta.json` beside the injection file of every run of the keys of each family (one value per family, asserted), in the format of
+  `\\MockNinjDrawn`.
+- **`\\NormNominalMlimGal`**, **`\\NormNominalMlimAGN`**: the nominal magnitude limits by which the grids normalized to z = 5 represent the
+  complete catalogs (Analysis 3; the selection fits `fit_<gal|agn>_complete_schechter.json`, `strata[0].m_lim`, that `\\NormFGalComplete` and
+  `\\NormFAGNComplete` are computed with). values.json `diagnostics.fig4_caption_identity` holds the check of the caption of Fig. 4: the
+  f_AGN median normalized to z = 1.10 (`\\NormfCompleteProd`, open circle) mapped by the identity of Eq. (rates), odds times
+  `NormFGalComplete/NormFAGNComplete`, against the median normalized to z = 5 (`\\NormfCompleteFive`, filled circle).
+- **`\\ObsHostMuChiCLFine`**: `\\ObsHostMuChiCL` (the same value) in percent with one decimal.
+- **`\\HDHostLowHzeroThirtyTwoK`**: H0 of realization 109 of key `HDHost` (the realization of `\\HDHostHzeroOutsideLo`) with 32000 posterior
+  samples per merger: `summary.json` `posterior.H0` of stage X's `host_dependent_populations/both_catalogs/complete/host_dependent/
+  realization_109_unif_then_rslice_s32000` (the arguments of the key's run plus `--nsamp 32000`, its variant renamed; read by name, as
+  scripts/skyres.py reads its stage-X runs), printed as `\\HDHostHzeroOutsideLo`. **`\\HDHostLowSampleSharePct`**: 100 (median at 32000 -
+  median at 8000) / (`\\MockHzero` - median at 8000), an integer. Black when both summaries exist and realization 109 is still the
+  key's lowest.
+- **`\\SkyResAllShiftPctCombHalfWid`**: 100 |`\\SkyResAllMeanShiftHzero`| / `\\KnownBothHzeroCombHalfWid` (both unrounded), an integer; black
+  when both are.
+- **`\\SkyResHDAssumedShiftHzero[Min|Max]`**, **`\\SkyResHDAssumedShiftChangeMax`**: see the sky-resolution definitions above
+  (scripts/skyres.py, "8 Dec").
+- **`\\CombKernelSd`**, **`\\CombKernelSdLo`**, **`\\CombKernelSdHi`**: the width of the Gaussian kernel of the combination of nested runs
+  (`run_posteriors.KDE_BW_SD`, in standard deviations of a run's weighted samples) and the ends of its stability test
+  (`run_posteriors.KDE_BW_TEST` = 0.1, 0.2, ..., 0.6). **`\\CombKernelWidenPct`**: 100 (sqrt(1 + `CombKernelSd`^2) - 1), an integer.
+  **`\\CombKernelHzeroMedLo`**, **`\\CombKernelHzeroMedHi`**: the smallest and largest median of the combined H0 of key `HDHost`
+  (`run_posteriors.chain_marginal_product` with each width of the test, `placeholder_results.summarize_xp`), two decimals; black when the
+  key is.
+- **`\\<Name>Fine`** for the fifteen half-widths `\\HWUnknown<Ten|Thirty|Fifty>`, `\\HWKnown<Ten|Thirty|Fifty>`, `\\HWKnownAGNThirty`,
+  `\\HWPopsThirty`, `\\HWKnownPopsThirty`, `\\HWHost`, `\\HWHDSingle`, `\\HWHDPops`, `\\HWObsHost`, `\\HWObsSingle`, `\\HWObsPops`: the value of
+  `\\<Name>` (same source, same realizations, same state) printed with three significant figures (`classes.f3sig`), so that a factor
+  printed beside two of them is reproduced by them to half a unit of its last digit (audit J20)."""
+FINE_NAMES = ("HWUnknownTen", "HWUnknownThirty", "HWUnknownFifty", "HWKnownTen", "HWKnownThirty", "HWKnownFifty", "HWKnownAGNThirty",
+              "HWPopsThirty", "HWKnownPopsThirty", "HWHost", "HWHDSingle", "HWHDPops", "HWObsHost", "HWObsSingle", "HWObsPops")
+HD_LOW_R = 109                                       # the check run at 32000 samples exists for this realization only (analysis_16 stage X)
+NINJ_FAMILIES = (("MockHDNinjDrawn", "peak-dominated", ("HDAssumed", "HDAssumedTwice", "HDPops", "HDSingle", "HDSingleTwice", "HDHost", "HDNone")),
+                 ("ObsHDNinjDrawn", "observed-like", ("ObsAssumed", "ObsPops", "ObsSingle", "ObsHost", "ObsNone")))
+
+
+def build_review4():
+    """8 Dec (REV4_DEFINITIONS, notes/MACRO_REQUESTS.md R1): runs last (it reads the registry)."""
+    import classes as CLS
+    import placeholder_results as phr
+    import production as PRD_
+    import run_posteriors as RP
+    import skyres as SK
+    specs = PRD_.load_map().get("keys", {})
+    K = json.loads((OUT / "values" / "placeholder_results.json").read_text())["keys"]
+    v = {r["name"]: r for r in REG}
+    red = lambda cls, t: t if cls == "plain" else f"\\ph{{{t}}}"
+    # ---- (a) Table III: the median half-width of the population assumed (peak-dominated)
+    r0 = v["HDAssumedHzeroHalfWidMean"]
+    per = r0["extra"].get("per_realization") or {}
+    x = float(np.median(list(per.values()))) if per else float(r0["value"])
+    t2, d2 = CLS.f2sig(x)
+    add("HDAssumedHzeroHalfWidMedian", r0["class"], red(r0["class"], t2), x, "km/s/Mpc", r0["meaning"].replace("mean over", "median over", 1)
+        + "; the median of the per-realization values of HDAssumedHzeroHalfWidMean (one realization reaches the upper prior edge)",
+        dict(r0["source"], computation=r0["source"].get("computation", "") + "; their median") if r0["class"] == "plain" else dict(r0["source"]),
+        "review4,table3", extra={"decimals": d2, "rounding": "two significant figures", "per_realization": per, "realizations": r0["extra"].get("realizations")})
+    # ---- (b) the numerical uncertainty of log10 B of one realization of a sampled analysis
+    per, files, black = {}, [], True
+    for kH in ("HDHost", "ObsHost"):
+        sp = specs[kH]
+        ref = sp["LB"]["reference_run"]
+        black = black and bool(K[kH].get("final"))
+        for r in sp["realizations"]:
+            pa, pb = PRD_.key_dir(sp, r) / "summary.json", PRD_.run_dir(ref, r) / "summary.json"
+            if not (pa.exists() and pb.exists()):
+                black = False
+                continue
+            ea, eb = (float(run_summary(p.parent)["ln_evidence"]["error"]) for p in (pa, pb))
+            per[f"{kH} {r}"] = math.sqrt(ea ** 2 + eb ** 2) / LN10
+            files += [rel(pa), rel(pb)]
+    x = float(np.mean(list(per.values()))) if per else 0.2
+    by = {kH: [y for k_, y in per.items() if k_.startswith(kH)] for kH in ("HDHost", "ObsHost")}
+    what = ("numerical uncertainty of log10 B of one realization of a sampled analysis: sqrt(e1^2 + e2^2)/ln 10, e the ln_evidence.error (dynesty) "
+            "of the two summaries of a pair (key HDHost or ObsHost and the reference run of its Bayes factor, the single-population analysis of the "
+            f"same mergers), the mean over the {len(per)} pairs of the two keys; one significant figure")
+    add("LBSampledErr", "plain" if black else "ph", red("plain" if black else "ph", fsig(x, 1)), x, "log10", what,
+        {"files": files, "computation": "sqrt(ln_evidence.error^2 of the run + that of its reference run) / ln 10 per pair; their mean"} if black else
+        {"missing": "summaries of keys HDHost, ObsHost or of their reference runs", "placeholder_source": "invented: 0.2" if not per else
+         f"the {len(per)} pairs whose summaries exist"}, "review4,bayes",
+        extra={"per_pair": per, **{f"{kH}_{w}": float(fn(y)) for kH, y in by.items() if y for w, fn in (("mean", np.mean), ("min", min), ("max", max))}})
+    # ---- (c) the fall of log10 B for a spin-offset prior symmetric about zero with the same upper end
+    lo, hi = float(v["PriorDmuChiLo"]["value"]), float(v["PriorDmuChiHi"]["value"])
+    x = math.log10(2.0 * hi / (hi - lo))
+    edge = {}
+    for kH in ("HDHost", "ObsHost"):
+        sp = specs[kH]
+        for r in sp["realizations"]:
+            try:
+                S, W = RP.nested_weights(PRD_.key_dir(sp, r), ["dmu_chi"])
+            except FileNotFoundError:
+                continue
+            edge[f"{kH} {r}"] = float(W[S[:, 0] < lo + 0.025].sum() / W.sum())
+    add("LBSymPriorShift", "plain", fnum(x, 2), x, "log10", f"log10[2 PriorDmuChiHi / (PriorDmuChiHi - PriorDmuChiLo)] = log10({2 * hi:g}/{hi - lo:g}): the "
+        "fall of log10 B of one realization for a prior on the spin offset symmetric about zero with the same upper end (exact while the posterior "
+        "of the spin offset lies inside the present prior), two decimals", {"files": [v["PriorDmuChiLo"]["source"]["file"]],
+                                                                            "computation": "arithmetic of PriorDmuChiLo and PriorDmuChiHi"},
+        "review4,bayes", extra={"prior": [lo, hi], "posterior_mass_within_0p025_of_the_lower_end_max": max(edge.values()) if edge else None,
+                                "posterior_mass_within_0p025_of_the_lower_end": edge})
+    # ---- (d) the width of one sky pixel
+    ns = int(v["MockNside"]["value"])
+    sky = 4.0 * math.pi * (180.0 / math.pi) ** 2
+    x = math.sqrt(sky / (12 * ns * ns))
+    add("MockPixelDeg", "plain", fsig(x, 2), x, "deg", f"square root of the area of one HEALPix pixel at nside {ns} (MockNside), sqrt({sky:.2f} deg^2 / "
+        f"(12 x {ns}^2)), two significant figures", {"file": v["MockNside"]["source"]["file"], "computation": "sqrt(4 pi (180/pi)^2 / (12 nside^2))"},
+        "mock", extra={"nside": ns})
+    # ---- (e) the injections drawn for each realization of the host-dependent sets (one value per family)
+    for nm, fam, keys in NINJ_FAMILIES:
+        nd, metas = {}, set()
+        for k in keys:
+            sp = specs[k]
+            for r in sp["realizations"]:
+                p = PRD_.key_dir(sp, r) / "summary.json"
+                if not p.exists():
+                    continue
+                inj = Path(json.loads(p.read_text())["injections_file"])
+                m = inj.with_name(inj.stem + "_meta.json")
+                nd[str(m)] = int(jload(m)["ndraw"])
+                metas.add(m)
+        vals = sorted(set(nd.values()))
+        assert len(vals) == 1, (nm, nd)
+        n = vals[0]
+        add(nm, "plain", fsci(n, 1), n, "signals", f"injections drawn for each realization of the sets of mergers with host-dependent populations, {fam} "
+            f"spectrum (the ndraw of every injection file the runs of keys {', '.join(keys)} read; {len(metas)} files, one value), in the format of MockNinjDrawn",
+            {"files": sorted(rel(m) for m in metas), "key": "ndraw"}, "mock,appendixA", extra={"files": len(metas), "inj_name": sorted({Path(m).name for m in metas})})
+    # ---- (f) the nominal magnitude limits of the complete catalogs normalized to z = 5 (Analysis 3), and the identity of Fig. 4's caption
+    for cls, word in (("gal", "Gal"), ("agn", "AGN")):
+        fp = FITDIR / f"fit_{cls}_complete_schechter.json"
+        m = load_fit(fp)["m_lim"]
+        add(f"NormNominalMlim{word}", "plain", fnum(m, 0), m, "mag", f"nominal magnitude limit by which the grids normalized to z = 5 represent the complete "
+            f"{'galaxy' if cls == 'gal' else 'AGN'} catalog (Analysis 3's selection fit, the one NormF{word}Complete is computed with)",
+            {"file": rel(fp), "key": "strata[0].m_lim"}, "design,C4")
+    fP, f5 = v["NormfCompleteProd"]["value"]["median"], v["NormfCompleteFive"]["value"]["median"]
+    FG, FA = float(v["NormFGalComplete"]["value"]), float(v["NormFAGNComplete"]["value"])
+    pred = float(expit(logit(fP) + math.log(FG / FA)))
+    hwf = 0.5 * (v["NormfCompleteFive"]["value"]["ci90"][1] - v["NormfCompleteFive"]["value"]["ci90"][0])
+    DIAG["fig4_caption_identity"] = {"open_circle_NormfCompleteProd_median": fP, "filled_circle_NormfCompleteFive_median": f5, "F_gal": FG, "F_AGN": FA,
+                                     "predicted_filled_from_open": pred, "measured_minus_predicted": f5 - pred, "half_width_90_filled": hwf,
+                                     "how": "expit(logit(f at z = 1.10) + ln(F_gal / F_AGN)): Eq. (rates) with Z_k = N_k / F_k at z = 5 and Z_k = N_k at z = 1.10"}
+    # ---- (g) the level of the spin mean for the observed-like spectrum, one decimal
+    r0 = v["ObsHostMuChiCL"]
+    add("ObsHostMuChiCLFine", r0["class"], red(r0["class"], fnum(100.0 * float(r0["value"]), 1)), r0["value"], "%",
+        r0["meaning"] + "; in percent with one decimal (ObsHostMuChiCL prints 90)", dict(r0["source"]), "review4,levels")
+    # ---- (h) realization 109 of key HDHost at 32000 posterior samples per merger (stage X), and the share of its distance owed to the samples
+    spH = specs["HDHost"]
+    run8 = PRD_.key_run(spH, HD_LOW_R)
+    run32 = run8 + "_s32000"
+    idx = runlist_index()
+    p8, p32 = PRD_.key_dir(spH, HD_LOW_R) / "summary.json", PRD_.RUNS / run32 / "summary.json"
+    why = []
+    if run32 not in idx or run8 not in idx:
+        why.append(f"{run32} or {run8} not in RUNLIST.yaml")
+    else:
+        (st32, a32), (_st8, a8) = idx[run32], idx[run8]
+        a8_ = list(a8)
+        i_ = a8_.index("--variant")
+        want = a8_[:i_ + 1] + [a8_[i_ + 1] + "_s32000"] + a8_[i_ + 2:] + ["--nsamp", "32000"]
+        if not (str(st32).startswith("X") and list(a32) == want):
+            why.append(f"{run32}: stage {st32}, arguments not those of {run8} plus --nsamp 32000")
+    why += [rel(p) for p in (p8, p32) if not p.exists()]
+    low = v.get("HDHostHzeroOutsideLo")
+    if low is None or int(low["extra"]["realization"]) != HD_LOW_R:
+        why.append(f"realization {HD_LOW_R} is no longer the lowest of key HDHost")
+    blackL = not why and v["HDHostHzeroOutsideLo"]["class"] == "plain"
+    if not why:
+        s8, s32 = run_summary(p8.parent), run_summary(p32.parent)
+        for k_ in ("events_file", "injections_file", "half_variance_correction", "max_var", "zmax", "core", "realization"):
+            assert s8.get(k_) == s32.get(k_), (run32, k_, s8.get(k_), s32.get(k_))
+        assert int(s32["nsamp"]) == 32000 and int(s8["nsamp"]) == 8000, (s8["nsamp"], s32["nsamp"])
+        b8, b32 = s8["posterior"]["H0"], s32["posterior"]["H0"]
+        srcL = {"files": [rel(p32), rel(p8)], "computation": "summary.json posterior.H0 of the 32000-sample run (stage X, read by name)"}
+    else:
+        b8 = {"median": 63.693, "ci90": [62.445, 65.299]}
+        b32 = {"median": 64.757, "ci90": [63.007, 66.529]}
+        srcL = {"missing": "; ".join(why), "placeholder_source": "the values of 8 Dec (MACRO_REQUESTS R1)"}
+    clsL = "plain" if blackL else "ph"
+    r_, d = fci(b32["median"], b32["ci90"][0], b32["ci90"][1])
+    add("HDHostLowHzeroThirtyTwoK", clsL, red(clsL, r_), {"median": b32["median"], "ci90": list(b32["ci90"])}, "km/s/Mpc",
+        f"H0 of realization {HD_LOW_R} of key HDHost (one population per host class, peak-dominated spectrum; the realization of HDHostHzeroOutsideLo) "
+        f"with 32000 posterior samples per merger ({run32}, stage X), median and 90% equal-tailed interval printed as HDHostHzeroOutsideLo",
+        srcL, "review4,validation", extra={"decimals": d, "realization": HD_LOW_R, "input": IN["H0"], "nsamp": 32000,
+                                            "nsamp_8000": {"median": b8["median"], "ci90": list(b8["ci90"])}})
+    x = 100.0 * (b32["median"] - b8["median"]) / (IN["H0"] - b8["median"])
+    add("HDHostLowSampleSharePct", clsL, red(clsL, fnum(x, 0)), x, "%", f"100 (H0 median at 32000 samples - at 8000) / (input H0 - median at 8000) of "
+        f"realization {HD_LOW_R} of key HDHost: the share of its distance from the input owed to the posterior samples drawn; an integer",
+        dict(srcL, computation="100 (median_32000 - median_8000) / (67.74 - median_8000), the summaries' posterior.H0.median") if blackL else srcL,
+        "review4,validation", extra={"median_8000": b8["median"], "median_32000": b32["median"], "input": IN["H0"],
+                                     "ci90_upper_ends_below_input": [b8["ci90"][1] < IN["H0"], b32["ci90"][1] < IN["H0"]]})
+    # ---- (i) the rise of the twenty at half the pixel size against the half-width of their combination
+    a_, b_ = v["SkyResAllMeanShiftHzero"], v["KnownBothHzeroCombHalfWid"]
+    x = 100.0 * abs(float(a_["value"])) / float(b_["value"])
+    clsS = "plain" if a_["class"] == b_["class"] == "plain" else "ph"
+    add("SkyResAllShiftPctCombHalfWid", clsS, red(clsS, fnum(x, 0)), x, "%", "the absolute mean shift of the H0 median at half the pixel size "
+        "(SkyResAllMeanShiftHzero, unrounded) as a percentage of the 90% half-width of H0 of the twenty realizations combined (KnownBothHzeroCombHalfWid, "
+        "unrounded); an integer; the counterpart of SkyResAllShiftPctHalfWid for the combined posterior",
+        {"computation": "100 |SkyResAllMeanShiftHzero| / KnownBothHzeroCombHalfWid", "files": sorted(set(a_["source"].get("files", []) + b_["source"].get("files", [])))[:60]}
+        if clsS == "plain" else {"missing": "SkyResAllMeanShiftHzero or KnownBothHzeroCombHalfWid is red", "placeholder_source": "their values"},
+        "review4,validation", extra={"decimals": 0, "mean_shift": float(a_["value"]), "comb_half_width": float(b_["value"])})
+    # ---- (j) the pixel size of the shift between the population assumed and both populations known (scripts/skyres.py)
+    SK.build_hd_pixel(add, REG)
+    # ---- (k) the kernel of the combination of nested runs and its stability test on key HDHost
+    srcK = {"file": rel(Path(RP.__file__)), "key": "KDE_BW_SD, KDE_BW_TEST", "computation": "read"}
+    for nm, x, w_ in (("CombKernelSd", RP.KDE_BW_SD, "the width of the Gaussian kernel of the combination of nested runs (run_posteriors.chain_marginal_product), "
+                                                     "in standard deviations of a run's weighted samples"),
+                      ("CombKernelSdLo", min(RP.KDE_BW_TEST), "the smallest kernel width of the stability test of that combination"),
+                      ("CombKernelSdHi", max(RP.KDE_BW_TEST), "the largest kernel width of the stability test of that combination")):
+        add(nm, "plain", fsig(x, 1), x, "", f"{w_} (design value)", srcK, "review4,appendixA")
+    x = 100.0 * (math.sqrt(1.0 + RP.KDE_BW_SD ** 2) - 1.0)
+    add("CombKernelWidenPct", "plain", fnum(x, 0), x, "%", "100 (sqrt(1 + CombKernelSd^2) - 1): the widening of one marginal by the kernel, an integer",
+        dict(srcK, computation="arithmetic of KDE_BW_SD"), "review4,appendixA")
+    E = K["HDHost"]
+    dirs = [PRD_.key_dir(spH, r) for r in spH["realizations"]]
+    blackK = bool(E.get("final")) and all((d_ / "summary.json").exists() for d_ in dirs)
+    comb = v["HDHostHzeroComb"]
+    if blackK:
+        meds = {}
+        for b in RP.KDE_BW_TEST:
+            xg, pg = RP.chain_marginal_product(dirs, "H0", bw_sd=b)
+            meds[b] = float(phr.summarize_xp(xg, pg, IN["H0"])["median"])
+        assert abs(meds[RP.KDE_BW_SD] - float(comb["value"]["median"])) < 1e-9, (meds, comb["value"]["median"])
+        srcC = {"files": [rel(d_ / "summary.json") for d_ in dirs], "computation": "run_posteriors.chain_marginal_product(bw_sd = each of KDE_BW_TEST); "
+                "placeholder_results.summarize_xp; the smallest and largest median"}
+    else:
+        meds = {RP.KDE_BW_SD: float(comb["value"]["median"])}
+        srcC = {"missing": "key HDHost is not a production result", "placeholder_source": "HDHostHzeroComb's median"}
+    clsK = "plain" if blackK else "ph"
+    for nm, fn, w_ in (("CombKernelHzeroMedLo", min, "smallest"), ("CombKernelHzeroMedHi", max, "largest")):
+        x = float(fn(meds.values()))
+        add(nm, clsK, red(clsK, fnum(x, 2)), x, "km/s/Mpc", f"{w_} median of the combined H0 posterior of key HDHost (one population per host class, "
+            f"peak-dominated spectrum, {len(dirs)} realizations) over the kernel widths {', '.join(f'{b:g}' for b in RP.KDE_BW_TEST)} standard deviations, "
+            "two decimals", srcC, "review4,appendixA", extra={"decimals": 2, "median_by_kernel_width": {f"{b:g}": m for b, m in meds.items()}})
+    # ---- (l) the half-widths printed with three significant figures
+    for nm in FINE_NAMES:
+        r0 = v[nm]
+        t3, d3 = CLS.f3sig(float(r0["value"]))
+        add(nm + "Fine", r0["class"], red(r0["class"], t3), r0["value"], r0["units"], f"{r0['meaning']}; printed with three significant figures (the value "
+            f"of {nm})", dict(r0["source"]), "review4,fine",
+            extra={"decimals": d3, "rounding": "three significant figures", "fine_of": nm, "per_realization": r0["extra"].get("per_realization")})
+
+
+# ============================================================================================= #
 # placeholders (red)
 # ============================================================================================= #
 
@@ -4264,6 +4524,7 @@ def compute():
     build_requests()
     build_revision()            # 26 Nov: after build_requests (it reads the registry)
     build_redshift_law()        # 29 Nov: after build_revision (it reads KnownNoneHzeroComb from the registry)
+    build_review4()             # 8 Dec: last (it reads the registry: HW..., Prior..., HDAssumedShiftHzero, SkyResAllMeanShiftHzero, ...)
     DIAG["grid_log"] = list(GRIDLOG)
     return REG, DIAG, TABLES, BAYES
 
@@ -4284,7 +4545,7 @@ def write_all():
          "Class: plain = design choice or mock input; teal = exploratory result (production replaces it); red = not yet computable (see placeholders.txt).",
          "Intervals are medians with 90% equal-tailed intervals unless stated. Full numbers, sources and containment records: values.json.", "",
          KEY_DEFINITIONS, "", CLASS_DEFINITIONS, "", density_definitions(), "", skyres_definitions(), "", REQ_DEFINITIONS, "", R2_DEFINITIONS, "",
-         REV_DEFINITIONS, "", NOCAT_DEFINITIONS, "",
+         REV_DEFINITIONS, "", NOCAT_DEFINITIONS, "", REV4_DEFINITIONS, "",
          "| macro | meaning | rendered | class | claim |", "|---|---|---|---|---|"]
     for r in reg:
         rr = r["render"].replace("|", "\\|")

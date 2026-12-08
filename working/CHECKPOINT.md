@@ -1,4 +1,4 @@
-# Checkpoint, 8 Dec 2026, 08:00 UTC (read this first after a context clear)
+# Checkpoint, 8 Dec 2026, 14:30 UTC (read this first after a context clear)
 
 You are the Fable session that owns the gws-agn project (owner handover of 16 Nov 2026: full
 technical and creative freedom; Fable agents write and review, Opus agents code and submit jobs,
@@ -6,63 +6,82 @@ you orchestrate and check). The memory files `gw-agn-paper-prd.md`,
 `gw-agn-ownership-handover.md`, `writer-briefs-must-follow-style-skill.md` hold the owner's words;
 this file holds the working state.
 
-## STATE 8 Dec 08:00 UTC: PART B OF REVIEW_4 IS IN PROGRESS (read this block first, then the block of 6 Dec below it, which still holds where this one is silent)
+## STATE 8 Dec 14:30 UTC: PART B OF REVIEW_4 IS APPLIED, DRAFT 2026-12-08a SENT, PUSHED (read this block first; the block of 6 Dec below holds where this one is silent, but its sections "Git", "PART B" and "Do next" are superseded)
 The session was restarted by the owner at 07:45 UTC 8 Dec ("continue from checkpoint") in the Jupyter job 1851142 on twig, which
 ENDS 07:42 UTC 10 Dec (`squeue` prints LOCAL time, UTC - 5). Watchers and agents die with it; the GPU lanes do not.
 - GPUS (owner, relayed by the darksirens session 8 Dec, a peer's relay): this project uses RITA-GPU only. "Leave henon alone."
-  The twig card of the Jupyter job and the two Jetstream A100s are the darksirens session's. Nothing of ours goes anywhere else.
-- THE SEVENTEEN-PARAMETER FITS run on (no error; 1.145 and 1.085 s per call): peak-dominated on lane 2 (job 1849761, successor
-  1851123) at iteration 2261, delta ln Z 52; observed-like on lane 1 (job 1849674, successor 1850953) at iteration 1600, delta ln Z
-  110 (07:45 UTC 8 Dec). Estimate unchanged: about 15 to 16 Dec. WATCHER `b51g8scsc` (limit 12:00 UTC 17 Dec; re-arm after a
-  restart: `bash scripts/watch_summaries.sh "2026-12-17 12:00" <B>/host_dependent/realization_100_all_free
+  The twig card of the Jupyter job and the two Jetstream A100s are the darksirens session's (memory `gpu-allocation-rita-only`).
+- USAGE: an Opus agent was stopped by the 5-hour limit at 09:50 UTC 8 Dec (reset 12:30 UTC; it was resumed with SendMessage and
+  finished). Four agents ran today (writer 626k tokens, figures 351k, macros 454k, pixel queue 243k). Nothing is running now.
+
+### The paper (`working/paper_prd`), state of the commit that carries this file = GitHub
+- PART B OF REVIEW_4 IS DONE: `REVISION_DECISIONS.md` item 18c lists every decision. In short: the analysis is named "one
+  population per host class" ("host-dependent populations" names the mergers only), "both populations known"; Table III prints the
+  credible level of the input beside each value; Sec. IV E reordered; the pixel series in Appendix A; the abstract in eight
+  sentences (about 275 words as a reader counts, 303 as pdftotext splits; kept, the journal is PRD); the figure of the host
+  classes has two panels with evenly spaced fractions; NEW figure `fig_hostprob` (`fig:hostprob`, Sec. IV E); the summary figure
+  with small markers on cut axes. FIGURE NUMBERS NOW: 1 mocks, 2 anchor, 3 classes, 4 flux, 5 densities, 6 population, 7
+  host-dependent, 8 hostprob, 9 observed-like, 10 summary, 11 validation.
+- GATES (refresh 14:18 UTC 8 Dec, exit 0; log in the scratchpad, `refresh_1208a.log`): audit 110 of 110 (seven new checks, J16
+  to J21 and S15); figures 532 numbers with 0 mismatches; 21 pp; 257 of 257 result macros real; tectonic 0 errors, 0 undefined,
+  0 overfull; rendered text without a note to the author, a banned word or an em dash; 2611 macros (37 new, none changed or
+  removed against the commit before, checked by me). THE REFRESH TOOK ABOUT 75 MIN on twig this day (13 min before): build_values
+  16 min, audit 50 min. `scripts/make_arxiv_source.py --out <empty dir>` prints IDENTICAL (501 macros shipped).
+- FOUR RED NUMBERS ARE LEFT, in the last sentence of the Validation (marked `% EXPECTED`): the shift of H0 between the population
+  assumed and both populations known at half the pixel width (`\SkyResHDAssumedShiftHzero[Min|Max]`, `...ChangeMax`). They turn
+  real by themselves at the next refresh after the twenty runs exist (the refresh's status line "sky resolution of the shift
+  between HDAssumed and HDPops ... waiting: 0 of 20").
+- Draft `dark_sirens_galaxies_and_AGN_draft_2026-12-08a.pdf` (scratchpad copy) SENT to the owner with SendUserFile, 14:35 UTC.
+- GIT: PUSHED 8 Dec about 14:35 UTC on the owner's word of 6 Dec ("After the second pass": one push without asking again). Each
+  LATER push is asked for again, with the next PDF.
+
+### What is running, and where
+- THE SEVENTEEN-PARAMETER FITS (owner, 6 Dec; details in the 6 Dec block): peak-dominated on lane 2 (job 1849761, successor
+  1851123), observed-like on lane 1 (job 1849674, successor 1850953); 1.145 and 1.085 s per call; the run list now carries 224.7
+  and 213.0 GPU-h. Estimate: about 15 to 16 Dec. WATCHER `b51g8scsc` (limit 12:00 UTC 17 Dec; re-arm after a restart, from the
+  analysis-16 directory: `bash scripts/watch_summaries.sh "2026-12-17 12:00" <B>/host_dependent/realization_100_all_free
   <B>/host_dependent_obslike/realization_100_all_free`, B = `host_dependent_populations/both_catalogs/complete`).
-- THE CHECK RUN OF REALIZATION 109 AT 32,000 SAMPLES IS IN (finished 20:45 UTC 6 Dec, 65.5 GPU-h) and is sound (one H0 mode, nothing
-  at a prior edge, insertion test p = 0.78, no block below 0.01, bound volume above the contour volume): H0 64.76 [63.01, 66.53]
-  against 63.69 [62.45, 65.30] at 8000 samples; the input lies above both intervals. f_AGN 0.320, mass offset 6.28, spin offset
-  0.080: unchanged within 0.01, 0.06, 0.002. So about a quarter of this realization's distance from the input (1.07 of 4.05) is
-  owed to the posterior samples drawn, the rest to the mergers. The writer puts one or two sentences in the Validation's third
-  test (macros requested in `notes/MACRO_REQUESTS.md` Sec. R).
-- PART B, THREE AGENTS STARTED 07:58 UTC 8 Dec (their reports come to the session; if the session died, look at the files):
-  * WRITER (Fable): `paper_prd/main.tex` only; the should-fix and smaller items of REVIEW_4 (prose, structure, names, Table III
-    with the levels, abstract, the new figure environment `fig:hostprob`); macro requests appended as Sec. R of
-    `notes/MACRO_REQUESTS.md`, with red `\providecommand` defaults in one block after `\input{values/fallback_macros}`.
-  * FIGURES (Opus): `scripts/make_figures.py`: legends renamed, `fig_classes` to two panels with evenly spaced fractions, the new
-    `fig_hostprob` (former panel (c)), `fig8_summary` with small markers and cut axes (H0 64 to 73, f_AGN 0.2 to 0.5), the label
-    of Fig. 1(b), the polygonal peak of Fig. 10(a), the sweep of `figures/`.
-  * PIXEL TEST (Opus): REVIEW_4 M2's measurement. Block (j) of `make_runlist.py`: the grids of the population assumed and of
-    both populations known on `peak_f0p30_s1`, ten realizations, at nside 64 (`.../realization_NNN_nside64`), 2 to 4 GPU-h, placed
-    in lane 1 BEFORE the long task, so lane 1's successor (about 19:06 UTC 9 Dec) runs them first; no new job; reader
-    `tests/pixel_shift_hd.py` -> `tests/results/pixel_shift_hd.json`. The run list's cost of the two long fits corrected.
-- STATE 08:50 UTC 8 Dec: THE WRITER, THE FIGURES AND THE PIXEL-TEST QUEUE ARE DONE AND COMMITTED (6b9736d analysis 16; 096ae5e
-  figures; 2dc3dcd the writer's main.tex as delivered). Checked by me: the lane order (twenty `_nside64` tasks at lines 310 to 333
-  of `runs/_lanes/lane1.txt`, the long task last; lane 2 untouched; no job changed); the three redrawn figures by eye; the
-  abstract, Sec. IV E, Table III, the Validation and the Conclusions read. WATCHER `bj0e1p3hr` for the twenty pixel summaries
-  (limit 06:00 UTC 10 Dec). The writer's report: abstract 8 sentences, about 275 words as a reader counts (KEPT: the journal is
-  PRD); main text 9517 words (9191 before); 21 pp; the validation figure lands two pages after its citation (look at the layout
-  step); Table III has no rows for both populations known (NOT added: the companions stay in the text).
-  THE MACRO AGENT (Opus) IS RUNNING since 08:45 UTC: the 36 macros of `notes/MACRO_REQUESTS.md` Sec. R in `build_values.py` with
-  audit checks, the pixel-test macros red until the runs exist, the statements of R3 in the audit; it runs build_values, audit,
-  make_figures one at a time, NOT the refresh, and does not touch `main.tex`.
-  WHEN IT REPORTS (me): remove the block `% PART B TEMPORARY DEFAULTS` from `main.tex`; fix the Appendix A sentence on the
-  injections if the observed-like sets draw another number (1.08e9 by the run configuration, against 2.5e8); read its findings on
-  the Fig. 4 caption's explanation; then the refresh, tectonic, the float of Fig. 11, `scripts/make_arxiv_source.py --out <dir>`
-  (must print IDENTICAL), commit, PDF to the owner, push.
-  A NUMBER LEFT AS IT IS: on a grid ten times finer the combined half-width `\KnownBothHzeroCombHalfWid` would print 0.44, not
-  0.45 (the stored grid has a spacing of 0.08); the values stay on the stored grid.
-- NAMES DECIDED (8 Dec; REVISION_DECISIONS item 18b): the analysis "one population per host class" (was "host-dependent
-  populations", kept for the MERGERS only); "both populations known"; "population known"; "population assumed"; "single
-  population"; "host class" only. Subsection titles unchanged (Fig. 9 prints them).
-- DONE BY ME 8 Dec: `refs.bib` (new `Dickey:1971`, `LIGOScientific:2017vwq`; JCAP entries with year as volume and month as
-  number); REVIEW_4 S28 checked at the source: Table II's observed-like values ARE the published fit's (alpha 3.5, peak 34, beta
-  1.1, m_min 5.0, delta_m 4.9, lambda 0.038): no change of text (`notes/CITATION_CHECKS.md`, entry of 8 Dec).
-- NEXT, IN ORDER: (1) read the three reports; check the captions against the new `figures/CAPTION_FACTS.md` blocks and the
-  writer's changed claims against values.json; (2) ONE Opus agent for the macros of Sec. R (build_values, audit, Table III's
-  levels, the 109 check, the pixel test as red-until-real, the Bayes factor's numerical uncertainty), then remove the writer's
-  temporary defaults; (3) refresh (exit 0, audit all PASS, figures 0 mismatches), tectonic 0 overfull, the skill's self-check;
-  (4) S30: stripped sources for arXiv (a small script; not before the text is final); (5) commit, PDF `..._2026-12-08a.pdf` to
-  the owner (SendUserFile exists in this session), THEN THE PUSH (owner, 6 Dec: "After the second pass": push once without
-  asking again, and say so); (6) about 21:00 UTC 9 Dec: the pixel test is in: `tests/pixel_shift_hd.py`, re-read the sentence
-  marked `% EXPECTED` at the end of the Validation, refresh; (7) the fits (15 to 16 Dec): their checks and ONE SMALL TABLE.
+- THE PIXEL TEST (REVIEW_4 M2; analysis 16 block (k) of `make_runlist.py`, commit 6b9736d): twenty grids
+  `two_tracers_{one_population,two_populations}/both_catalogs/complete/peak_f0p30_s1/realization_NNN_nside64` (NNN = 100 to 103,
+  105 to 110), at most 4 GPU-h, in `runs/_lanes/lane1.txt` lines 310 to 333, BEFORE the long task: lane 1's successor (starts
+  about 19:06 UTC 9 Dec) runs them first, then resumes the fit. No job was submitted or changed. WATCHER `bj0e1p3hr` (limit
+  06:00 UTC 10 Dec; re-arm: the same script with the twenty run names). Reader: `tests/pixel_shift_hd.py` (nside 32 now: median
+  +3.62, from +2.19 to +20.18; realization 101's assumed posterior is broad, 86.9 [71.5, 97.4]).
+
+### Results of 8 Dec
+- THE CHECK RUN OF REALIZATION 109 AT 32,000 SAMPLES (finished 20:45 UTC 6 Dec, 65.5 GPU-h) is sound (one H0 mode, nothing at a
+  prior edge, insertion test p = 0.78, no block below 0.01): H0 64.76 [63.01, 66.53] against 63.69 [62.45, 65.30] at 8000
+  samples; the input lies above both. In the Validation's third test: about 26% of its distance from the input is read as owed
+  to the posterior samples drawn.
+- REVIEW_4 S28: Table II's observed-like values ARE those of the published fit (PRX 13, 011048: alpha 3.5, peak 34, beta 1.1,
+  m_min 5.0, delta_m 4.9, lambda 0.038); the reviewer's 3.4 was the first preprint (`notes/CITATION_CHECKS.md`, 8 Dec).
+- The injections of the host-dependent sets: 2.5e8 per realization (peak-dominated), 1.08e9 (observed-like); Appendix A says both.
+- The kernel test of the combined posteriors, recomputed: medians 67.80, 67.72, 67.75, 67.78, 67.80, 67.82 for kernels of 0.1
+  to 0.6 sd (the paper prints 67.72 to 67.82).
+- A NUMBER LEFT AS IT IS: on a grid ten times finer `\KnownBothHzeroCombHalfWid` would print 0.44, not 0.45 (stored grid spacing
+  0.08); the values stay on the stored grid; Fig. 11(a) draws the finer grid.
+
+### Open decisions waiting on the owner
+- NONE that blocks. Later, ONE question with the funding sentence and the data and code availability statement together, when
+  the paper is ready to send (their instruction of 26 Nov; REVIEW_4 S27 also lists the incomplete author list).
+
+### Do next, in order
+1. ABOUT 21:00 UTC 9 Dec, THE PIXEL TEST IS IN (watcher `bj0e1p3hr`, or `ls` of the twenty summaries): `$PY tests/pixel_shift_hd.py`
+   in the analysis-16 directory (the change of the shift per realization; is 101, shift 20, apart from the others?); then the
+   refresh (75 min; background, exit 0); RE-READ the last sentence of the Validation with the real numbers and remove its
+   `% EXPECTED` comment; if the shift changes by more than the sentence says, reword it (the abstract's validation clause and
+   `REVISION_DECISIONS.md` item 18c too). Commit, PDF `..._2026-12-0Xa.pdf`, ask for the push.
+2. THE FITS (15 to 16 Dec): `tests/nested_diagnostics.py <run>/nested_1` (slow on twig: run it in the background),
+   `tests/marginal_edge_check.py <run>`, the stored n_eff of the posterior samples, pe_var along m_max for the observed-like
+   run; compare with the eight-parameter runs of realization 100 (peak-dominated H0 67.5 +1.5 -1.4; observed-like 66.9 +1.9
+   -1.8); ONE SMALL TABLE to the owner; whether it enters the paper is theirs. Then REVIEW_4 Sec. 7 (the referee's questions).
+3. BEFORE THE PAPER IS SENT: `python scripts/check_references.py` (the six preprints), `scripts/make_arxiv_source.py`, the one
+   question to the owner (funding, availability, authors).
+- OPEN, KNOWN, NOT BLOCKING: the validation figure lands on the last page of its section; REVIEW_3's referee questions without
+  new runs (5, 6, 8, 11, 16); a residual of 0.4 to 0.6 nat per realization in the no-catalog likelihood after the correction;
+  Table III has no rows for both populations known (decided: its numbers stay in the text).
+- NAMES DECIDED (8 Dec): "one population per host class", "both populations known", "population known", "population assumed",
+  "single population", "host class" only. Subsection titles unchanged (Fig. 10 prints them).
 
 ## STATE 6 Dec 00:40 UTC: COMPLETE RESUME BLOCK (read this one; every block below it is history or detail)
 THE CONTEXT OF THE SESSION WAS 70% FULL AT 03:00 UTC 6 Dec: the owner was advised to /clear and resume from this file.

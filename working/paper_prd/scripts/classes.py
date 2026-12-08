@@ -707,6 +707,16 @@ def f2sig(x):
     return bv.fnum(r, d), d
 
 
+def f3sig(x):
+    """x to three significant figures (8 Dec, notes/MACRO_REQUESTS.md R1, the ...Fine macros: 1.0996 -> 1.10, 3.4921 -> 3.49, 9.996 -> 10.0)
+    -> (text, decimals)."""
+    if x == 0 or not np.isfinite(x):
+        return bv.fnum(x, 3), 3
+    r = round(float(x), 2 - math.floor(math.log10(abs(x))))
+    d = max(0, 2 - math.floor(math.log10(abs(r))))
+    return bv.fnum(r, d), d
+
+
 def build(add, fnum, fci, fpct, num_word):
     """Register every macro (build_values.add). Half-widths print two significant figures (f2sig); every derived macro
     (cost, share) is computed from the unrounded half-widths."""

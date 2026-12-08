@@ -11,45 +11,6 @@
 
 \input{values/results_macros}
 \input{values/fallback_macros}
-% PART B TEMPORARY DEFAULTS (remove when the chain defines them)
-% Requested in notes/MACRO_REQUESTS.md Sec. R (8 Dec 2026); each prints red until values/results_macros.tex defines it.
-\providecommand{\HDAssumedHzeroHalfWidMedian}{{\color{red}2.3}}
-\providecommand{\LBSampledErr}{{\color{red}0.2}}
-\providecommand{\LBSymPriorShift}{{\color{red}0.23}}
-\providecommand{\MockPixelDeg}{{\color{red}1.8}}
-\providecommand{\MockHDNinjDrawn}{{\color{red}2.5\times10^{8}}}
-\providecommand{\NormNominalMlimGal}{{\color{red}24}}
-\providecommand{\NormNominalMlimAGN}{{\color{red}25}}
-\providecommand{\ObsHostMuChiCLFine}{{\color{red}89.9}}
-\providecommand{\HWUnknownTenFine}{{\color{red}3.49}}
-\providecommand{\HWUnknownThirtyFine}{{\color{red}2.01}}
-\providecommand{\HWUnknownFiftyFine}{{\color{red}1.36}}
-\providecommand{\HWKnownTenFine}{{\color{red}1.89}}
-\providecommand{\HWKnownThirtyFine}{{\color{red}1.34}}
-\providecommand{\HWKnownFiftyFine}{{\color{red}1.10}}
-\providecommand{\HWKnownAGNThirtyFine}{{\color{red}1.41}}
-\providecommand{\HWPopsThirtyFine}{{\color{red}1.64}}
-\providecommand{\HWKnownPopsThirtyFine}{{\color{red}1.30}}
-\providecommand{\HWHostFine}{{\color{red}1.65}}
-\providecommand{\HWHDSingleFine}{{\color{red}1.85}}
-\providecommand{\HWHDPopsFine}{{\color{red}1.63}}
-\providecommand{\HWObsHostFine}{{\color{red}1.67}}
-\providecommand{\HWObsSingleFine}{{\color{red}1.84}}
-\providecommand{\HWObsPopsFine}{{\color{red}1.62}}
-\providecommand{\HDHostLowHzeroThirtyTwoK}{{\color{red}64.8^{+1.8}_{-1.7}}}
-\providecommand{\HDHostLowSampleSharePct}{{\color{red}26}}
-\providecommand{\SkyResAllShiftPctCombHalfWid}{{\color{red}69}}
-\providecommand{\SkyResHDAssumedShiftHzero}{{\color{red}3.6}}
-\providecommand{\SkyResHDAssumedShiftHzeroMin}{{\color{red}2.2}}
-\providecommand{\SkyResHDAssumedShiftHzeroMax}{{\color{red}20.2}}
-\providecommand{\SkyResHDAssumedShiftChangeMax}{{\color{red}0.3}}
-\providecommand{\CombKernelSd}{{\color{red}0.3}}
-\providecommand{\CombKernelSdLo}{{\color{red}0.1}}
-\providecommand{\CombKernelSdHi}{{\color{red}0.6}}
-\providecommand{\CombKernelWidenPct}{{\color{red}4}}
-\providecommand{\CombKernelHzeroMedLo}{{\color{red}67.71}}
-\providecommand{\CombKernelHzeroMedHi}{{\color{red}67.82}}
-
 \newcommand{\msun}{\,M_\odot}
 \newcommand{\kms}{{\rm km\,s^{-1}\,Mpc^{-1}}}
 \newcommand{\Lcal}{\mathcal{L}}
@@ -1820,7 +1781,8 @@ realization $\MockNinjDrawn$ injections are drawn and $\MockNinjFound$ are
 detected, part of them concentrated on the cataloged AGN so that the sparse
 AGN part of the selection term is sampled at every $H_0$ of the prior; the
 sets of mergers with host-dependent populations have injections of their
-own, $\MockHDNinjDrawn$ drawn for each realization. A
+own, $\MockHDNinjDrawn$ drawn for each realization of the peak-dominated
+spectrum and $\ObsHDNinjDrawn$ of the observed-like one. A
 point of parameter space is admitted only if $N_{\rm eff}>\NeffFactor N$.
 
 \textit{Accuracy.} The variance of $\ln\hat\Lcal$ is the sum of the
