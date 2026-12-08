@@ -158,3 +158,17 @@ underscore in the DOI of `Vitale:2020aaz` is escaped. Nothing else differs.
   `Pouw:2026lar`) carry no journal reference and no DOI in the arXiv API on this date, and none in INSPIRE: they stay preprints.
   Ask again when the paper is sent. The checker was tested on a deliberately wrong entry (volume, page, year and title of
   `Planck:2015fie` changed: four differences reported). `refs.bib` holds 38 entries that the text does not cite; BibTeX leaves them out.
+- 2026-12-08: REVIEW_4 S28 AND S29 (sources fetched by `curl`; requests carry nothing but the identifier).
+  - `KAGRA:2021duu`, published version (Phys. Rev. X 13, 011048; PDF of arXiv:2111.03634, text extracted with `pdftotext`), Sec. VI A:
+    "a power-law slope for the primary mass, alpha = 3.5 +0.6 -0.56 ..., supplemented by a Gaussian peak at 34 +2.6 -4.0 Msun"; "the mass
+    ratio distribution is modeled as a power law q^beta_q with beta_q = 1.1 +1.7 -1.3"; "a minimum BH mass of m_min = 5.0 +0.86 -1.7 Msun
+    ... and a broader turn-on of delta_m = 4.9 +3.4 -3.2 Msun"; mixing fraction "lambda = 0.038 +0.058 ...". These are the values of
+    Table II (3.5, 34, 1.1, 5.0, 4.9) and of `\ObsLambdaPeak`. The reviewer's recollection of an index of 3.4 is the first preprint's.
+    The width of the peak (3.6) and the maximum mass (87) are not quoted in the text of the published version; they are that fit's
+    medians as taken on 17 Nov (first preprint: 3.56 and 86.85, from memory, not re-read). The sentence of Sec. III C stands.
+  - New entries: `Dickey:1971` (the Savage-Dickey ratio; Crossref, DOI 10.1214/aoms/1177693507: J. M. Dickey, "The Weighted Likelihood
+    Ratio, Linear Hypotheses on Normal Location Parameters", Ann. Math. Stat. 42, issue 1, 204-223, 1971) and `LIGOScientific:2017vwq`
+    (GW170817; INSPIRE record: Phys. Rev. Lett. 119, 161101, issue 16, 2017; arXiv:1710.05832).
+  - JCAP entries (`Gray:2023wgj`, `Finke:2021aom`, `Dalang:2023ehp`, `Leyde:2025rzk`): the year is now the volume and the month the
+    issue number (2023 (12) 023; 2021 (08) 026; 2024 (02) 024; 2026 (01) 013), as the DOIs have them; the reference style then prints
+    "JCAP 2023 (12), 023" and BibTeX no longer warns of a missing number (tested in a scratch build).
