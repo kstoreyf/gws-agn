@@ -60,6 +60,9 @@ LS = {"solid": "-",
       "long-and-short-dashed": (0, (10, 2, 3.5, 2))}
 ANALYSIS = {
     # key            name in the text (legends and labels)              colour     line style
+    # 8 Dec (REVIEW_4 S14, S15): the analysis that infers one population per host class with H0 is "one population per host class"
+    # (until 8 Dec "host-dependent populations", which now names only the mergers), the two populations at their inputs "both
+    # populations known" (until 8 Dec "populations known")
     "known_both":   ("population known, both catalogs",                  BOTH,      "solid"),
     "known_gal":    ("population known, galaxy catalog alone",           GAL,       "dashed"),
     "known_agn":    ("population known, AGN catalog alone",              AGN,       "dash-dotted"),
@@ -67,8 +70,8 @@ ANALYSIS = {
     "single_both":  ("single population, both catalogs",                 "#CC79A7", "long-dashed"),
     "single_none":  ("single population, no catalog",                    "#7F7F7F", "dash-dot-dotted"),
     "assumed":      ("population assumed, both catalogs",                "#56B4E9", "short-dashed"),
-    "host":         ("host-dependent populations, both catalogs",        "#E69F00", "long-dash-dotted"),
-    "pops":         ("populations known, both catalogs",                 "#8C510A", "dash-dash-dotted"),
+    "host":         ("one population per host class, both catalogs",     "#E69F00", "long-dash-dotted"),
+    "pops":         ("both populations known, both catalogs",            "#8C510A", "dash-dash-dotted"),
     "hosts_known":  ("host class known",                                 "#000000", "long-and-short-dashed"),
 }
 COLOR_WORD = {BOTH: "bluish green", GAL: "blue", AGN: "vermilion", "#4D4D4D": "dark gray", "#CC79A7": "reddish purple", "#7F7F7F": "mid gray",
