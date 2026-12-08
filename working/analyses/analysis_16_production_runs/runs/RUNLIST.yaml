@@ -1,4 +1,4 @@
-generated_utc: '2026-12-06T03:04:23Z'
+generated_utc: '2026-12-08T08:06:37Z'
 driver: 'scripts/prod_driver.py (core e7c3007 venv); every run also gets the defaults: --nsamp 8000 --half-variance-correction on --max-var 20
   --zmax 1.10, nested --nlive 200 --dlogz 0.1, unif up to six parameters, rslice for eight'
 cost_model:
@@ -7485,12 +7485,12 @@ stages:
     at nside 64; the m < 18 grid with both number densities given in Mpc^-3 (physical units) at the values from the counts, the AGN density at
     that value and at twice it; and the two-tracer grid at nside 32 and at nside 64 with Analysis 14''s Monte Carlo settings (32000 samples per
     merger, six pooled injection sets)'
-  n_runs: 134
-  n_tasks: 134
-  est_calls: 1726540
-  est_gpu_hours: 298.62
-  est_gpu_hours_existing_data: 298.62
-  est_gpu_hours_ready: 298.45
+  n_runs: 154
+  n_tasks: 154
+  est_calls: 1753785
+  est_gpu_hours: 544.96
+  est_gpu_hours_existing_data: 544.96
+  est_gpu_hours_ready: 544.79
   n_runs_held: 5
   runs:
   - name: known_population/both_catalogs/complete/equal_populations/realization_100_nside64
@@ -7594,8 +7594,8 @@ stages:
         gal: -3.010584
         agn: -5.008901
       log10n_h3Mpc-3_from_counts:
-        gal: -2.5031196507226836
-        agn: -4.501436519499835
+        gal: -2.503119650722689
+        agn: -4.501436519499827
       converted_at_H0: 67.74
   - name: known_population/both_catalogs/flux_limit_18_densities_given_agn_density_double/equal_populations/realization_100_units_physical
     analysis: known_population
@@ -7653,8 +7653,8 @@ stages:
         gal: -3.010584
         agn: -5.008901
       log10n_h3Mpc-3_from_counts:
-        gal: -2.5031196507226836
-        agn: -4.501436519499835
+        gal: -2.503119650722689
+        agn: -4.501436519499827
       converted_at_H0: 67.74
   - name: known_population/both_catalogs/complete/equal_populations/realization_100_s32000_inj6
     analysis: known_population
@@ -15229,9 +15229,9 @@ stages:
     parts:
     - nested_1
     est_calls: 706545
-    est_seconds_per_call: 0.4941
-    est_gpu_hours: 97.0
-    est_gpu_hours_per_part: 97.0
+    est_seconds_per_call: 1.145
+    est_gpu_hours: 224.743
+    est_gpu_hours_per_part: 224.743
     priority: 0.0
     lane_rank: 12
     events_file: /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed100/events/events_marked_dmu0p10_dmuG5_corepop.h5
@@ -15240,8 +15240,8 @@ stages:
     est_calls_source: '6700 iterations x 20 slices x 5.27 calls per slice (the eight-parameter runs: 4,700 to 5,100 iterations, 58.0 calls per
       iteration at 11 slices; nine more parameters, about 1,800 more iterations). An estimate, not a measurement: no run in seventeen dimensions
       exists'
-    est_seconds_per_call_source: 0.4941 measured on host_dependent_populations/both_catalogs/complete/host_dependent/realization_100 (its sessions;
-      the same likelihood)
+    est_seconds_per_call_source: '1.145 measured on this run itself while it runs (the lane job''s 2,000-call chunks, logs/agn-prod-l2_1849761.out;
+      8 Dec); the eight-parameter partner''s 0.4941 does not apply: with Om0 free a call costs about twice as much'
     check:
       what: 'every parameter sampled (peak-dominated spectrum, realization 100): H0, Om0, f_AGN, the twelve population parameters, the two AGN
         offsets; the paper''s analysis holds Om0 and eight population parameters at their inputs'
@@ -15307,9 +15307,9 @@ stages:
     parts:
     - nested_1
     est_calls: 706545
-    est_seconds_per_call: 0.5009
-    est_gpu_hours: 98.339
-    est_gpu_hours_per_part: 98.339
+    est_seconds_per_call: 1.085
+    est_gpu_hours: 212.967
+    est_gpu_hours_per_part: 212.967
     priority: 0.0
     lane_rank: 12
     events_file: /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed100/events/events_marked_dmu0p10_dmuG5_obslike.h5
@@ -15323,8 +15323,8 @@ stages:
     est_calls_source: '6700 iterations x 20 slices x 5.27 calls per slice (the eight-parameter runs: 4,700 to 5,100 iterations, 58.0 calls per
       iteration at 11 slices; nine more parameters, about 1,800 more iterations). An estimate, not a measurement: no run in seventeen dimensions
       exists'
-    est_seconds_per_call_source: 0.5009 measured on host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice
-      (its sessions; the same likelihood)
+    est_seconds_per_call_source: '1.085 measured on this run itself while it runs (the lane job''s 2,000-call chunks, logs/agn-prod-l1_1849674.out;
+      8 Dec); the eight-parameter partner''s 0.5009 does not apply: with Om0 free a call costs about twice as much'
     check:
       what: 'every parameter sampled (observed-like spectrum, realization 100): H0, Om0, f_AGN, the twelve population parameters, the two AGN
         offsets; the paper''s analysis holds Om0 and eight population parameters at their inputs'
@@ -15336,3 +15336,1510 @@ stages:
       - 100
       partner: host_dependent_populations/both_catalogs/complete/host_dependent_obslike/realization_100_unif_then_rslice
       why: the owner's instruction of 6 Dec (every parameter free; Om0 too); stage X, read by no key of the paper
+  - name: two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_100_nside64
+    analysis: two_tracers_one_population
+    set:
+      family: peak
+      f: 0.3
+      s: 1
+      label: peak_f0p30_s1
+      suffix: _marked_dmu0p10_dmuG5_corepop
+      population_family: corepop
+    args:
+    - --mode
+    - grid
+    - --analysis
+    - two_tracers_one_population
+    - --catalogs
+    - both
+    - --flux
+    - complete
+    - --events-kind
+    - host_dependent
+    - --events-suffix
+    - _corepop
+    - --population-family
+    - corepop
+    - --set-label
+    - peak_f0p30_s1
+    - --realization
+    - '100'
+    - --injections-lane
+    - injections/injections_targeted_peak.h5
+    - --membership
+    - --nside
+    - '64'
+    - --variant
+    - nside64
+    injections_lane: injections/injections_targeted_peak.h5
+    nsamp: 8000
+    injection_pool: []
+    stage: X
+    mode: grid
+    free:
+    - H0
+    - f_agn
+    n_parameters: 2
+    parts:
+    - grid
+    est_calls: 1147
+    est_seconds_per_call: 0.4379
+    est_gpu_hours: 0.162
+    est_gpu_hours_per_part: 0.162
+    priority: 0.0
+    lane_rank: 2.85
+    events_file: /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed100/events/events_marked_dmu0p10_dmuG5_corepop.h5
+    injections_file: /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed100/injections/injections_targeted_peak.h5
+    data_exists: true
+    est_seconds_per_call_source: '0.4379 measured on two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_100 (its sessions,
+      nside 32): an upper bound'
+    est_calls_source: measured on two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_100 (its sessions)
+    surveys:
+    - /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed100/surveys_ns64/survey_gal_complete_ns64.h5
+    - /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed100/surveys_ns64/survey_agn_complete_ns64.h5
+    check:
+      what: the pixel size of the H0 shift between the population assumed (two_tracers_one_population) and both populations known (two_tracers_two_populations)
+        on the same host-dependent mergers, at nside 64 against 32
+      partner: two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_100
+      differs_by: --nside 64 --variant nside64
+    extends:
+      set: peak_f0p30_s1
+      analysis: two_tracers_one_population
+      of_realizations:
+      - 100
+      partner: two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_100
+      nside: 64
+      why: 'a referee''s question (8 Dec): does the H0 shift between the population assumed and both populations known depend on the pixel size?
+        (tests/pixel_shift_hd.py)'
+  - name: two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_100_nside64
+    analysis: two_tracers_two_populations
+    set:
+      family: peak
+      f: 0.3
+      s: 1
+      label: peak_f0p30_s1
+      suffix: _marked_dmu0p10_dmuG5_corepop
+      population_family: corepop
+    args:
+    - --mode
+    - grid
+    - --analysis
+    - two_tracers_two_populations
+    - --catalogs
+    - both
+    - --flux
+    - complete
+    - --events-kind
+    - host_dependent
+    - --events-suffix
+    - _corepop
+    - --population-family
+    - corepop
+    - --set-label
+    - peak_f0p30_s1
+    - --realization
+    - '100'
+    - --injections-lane
+    - injections/injections_targeted_peak.h5
+    - --membership
+    - --nside
+    - '64'
+    - --variant
+    - nside64
+    injections_lane: injections/injections_targeted_peak.h5
+    nsamp: 8000
+    injection_pool: []
+    stage: X
+    mode: grid
+    free:
+    - H0
+    - f_agn
+    n_parameters: 2
+    parts:
+    - grid
+    est_calls: 1147
+    est_seconds_per_call: 0.4813
+    est_gpu_hours: 0.176
+    est_gpu_hours_per_part: 0.176
+    priority: 0.0
+    lane_rank: 2.85
+    events_file: /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed100/events/events_marked_dmu0p10_dmuG5_corepop.h5
+    injections_file: /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed100/injections/injections_targeted_peak.h5
+    data_exists: true
+    est_seconds_per_call_source: '0.4813 measured on two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_100 (its sessions,
+      nside 32): an upper bound'
+    est_calls_source: measured on two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_100 (its sessions)
+    surveys:
+    - /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed100/surveys_ns64/survey_gal_complete_ns64.h5
+    - /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed100/surveys_ns64/survey_agn_complete_ns64.h5
+    check:
+      what: the pixel size of the H0 shift between the population assumed (two_tracers_one_population) and both populations known (two_tracers_two_populations)
+        on the same host-dependent mergers, at nside 64 against 32
+      partner: two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_100
+      differs_by: --nside 64 --variant nside64
+    extends:
+      set: peak_f0p30_s1
+      analysis: two_tracers_two_populations
+      of_realizations:
+      - 100
+      partner: two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_100
+      nside: 64
+      why: 'a referee''s question (8 Dec): does the H0 shift between the population assumed and both populations known depend on the pixel size?
+        (tests/pixel_shift_hd.py)'
+  - name: two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_101_nside64
+    analysis: two_tracers_one_population
+    set:
+      family: peak
+      f: 0.3
+      s: 1
+      label: peak_f0p30_s1
+      suffix: _marked_dmu0p10_dmuG5_corepop
+      population_family: corepop
+    args:
+    - --mode
+    - grid
+    - --analysis
+    - two_tracers_one_population
+    - --catalogs
+    - both
+    - --flux
+    - complete
+    - --events-kind
+    - host_dependent
+    - --events-suffix
+    - _corepop
+    - --population-family
+    - corepop
+    - --set-label
+    - peak_f0p30_s1
+    - --realization
+    - '101'
+    - --injections-lane
+    - injections/injections_targeted_peak.h5
+    - --nside
+    - '64'
+    - --variant
+    - nside64
+    injections_lane: injections/injections_targeted_peak.h5
+    nsamp: 8000
+    injection_pool: []
+    stage: X
+    mode: grid
+    free:
+    - H0
+    - f_agn
+    n_parameters: 2
+    parts:
+    - grid
+    est_calls: 1147
+    est_seconds_per_call: 0.4468
+    est_gpu_hours: 0.165
+    est_gpu_hours_per_part: 0.165
+    priority: 0.0
+    lane_rank: 2.85
+    events_file: /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed101/events/events_marked_dmu0p10_dmuG5_corepop.h5
+    injections_file: /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed101/injections/injections_targeted_peak.h5
+    data_exists: true
+    est_seconds_per_call_source: '0.4468 measured on two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_101 (its sessions,
+      nside 32): an upper bound'
+    est_calls_source: measured on two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_101 (its sessions)
+    surveys:
+    - /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed101/surveys_ns64/survey_gal_complete_ns64.h5
+    - /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed101/surveys_ns64/survey_agn_complete_ns64.h5
+    check:
+      what: the pixel size of the H0 shift between the population assumed (two_tracers_one_population) and both populations known (two_tracers_two_populations)
+        on the same host-dependent mergers, at nside 64 against 32
+      partner: two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_101
+      differs_by: --nside 64 --variant nside64
+    extends:
+      set: peak_f0p30_s1
+      analysis: two_tracers_one_population
+      of_realizations:
+      - 101
+      partner: two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_101
+      nside: 64
+      why: 'a referee''s question (8 Dec): does the H0 shift between the population assumed and both populations known depend on the pixel size?
+        (tests/pixel_shift_hd.py)'
+  - name: two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_101_nside64
+    analysis: two_tracers_two_populations
+    set:
+      family: peak
+      f: 0.3
+      s: 1
+      label: peak_f0p30_s1
+      suffix: _marked_dmu0p10_dmuG5_corepop
+      population_family: corepop
+    args:
+    - --mode
+    - grid
+    - --analysis
+    - two_tracers_two_populations
+    - --catalogs
+    - both
+    - --flux
+    - complete
+    - --events-kind
+    - host_dependent
+    - --events-suffix
+    - _corepop
+    - --population-family
+    - corepop
+    - --set-label
+    - peak_f0p30_s1
+    - --realization
+    - '101'
+    - --injections-lane
+    - injections/injections_targeted_peak.h5
+    - --nside
+    - '64'
+    - --variant
+    - nside64
+    injections_lane: injections/injections_targeted_peak.h5
+    nsamp: 8000
+    injection_pool: []
+    stage: X
+    mode: grid
+    free:
+    - H0
+    - f_agn
+    n_parameters: 2
+    parts:
+    - grid
+    est_calls: 1147
+    est_seconds_per_call: 0.4755
+    est_gpu_hours: 0.174
+    est_gpu_hours_per_part: 0.174
+    priority: 0.0
+    lane_rank: 2.85
+    events_file: /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed101/events/events_marked_dmu0p10_dmuG5_corepop.h5
+    injections_file: /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed101/injections/injections_targeted_peak.h5
+    data_exists: true
+    est_seconds_per_call_source: '0.4755 measured on two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_101 (its sessions,
+      nside 32): an upper bound'
+    est_calls_source: measured on two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_101 (its sessions)
+    surveys:
+    - /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed101/surveys_ns64/survey_gal_complete_ns64.h5
+    - /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed101/surveys_ns64/survey_agn_complete_ns64.h5
+    check:
+      what: the pixel size of the H0 shift between the population assumed (two_tracers_one_population) and both populations known (two_tracers_two_populations)
+        on the same host-dependent mergers, at nside 64 against 32
+      partner: two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_101
+      differs_by: --nside 64 --variant nside64
+    extends:
+      set: peak_f0p30_s1
+      analysis: two_tracers_two_populations
+      of_realizations:
+      - 101
+      partner: two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_101
+      nside: 64
+      why: 'a referee''s question (8 Dec): does the H0 shift between the population assumed and both populations known depend on the pixel size?
+        (tests/pixel_shift_hd.py)'
+  - name: two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_102_nside64
+    analysis: two_tracers_one_population
+    set:
+      family: peak
+      f: 0.3
+      s: 1
+      label: peak_f0p30_s1
+      suffix: _marked_dmu0p10_dmuG5_corepop
+      population_family: corepop
+    args:
+    - --mode
+    - grid
+    - --analysis
+    - two_tracers_one_population
+    - --catalogs
+    - both
+    - --flux
+    - complete
+    - --events-kind
+    - host_dependent
+    - --events-suffix
+    - _corepop
+    - --population-family
+    - corepop
+    - --set-label
+    - peak_f0p30_s1
+    - --realization
+    - '102'
+    - --injections-lane
+    - injections/injections_targeted_peak.h5
+    - --nside
+    - '64'
+    - --variant
+    - nside64
+    injections_lane: injections/injections_targeted_peak.h5
+    nsamp: 8000
+    injection_pool: []
+    stage: X
+    mode: grid
+    free:
+    - H0
+    - f_agn
+    n_parameters: 2
+    parts:
+    - grid
+    est_calls: 1147
+    est_seconds_per_call: 0.4416
+    est_gpu_hours: 0.163
+    est_gpu_hours_per_part: 0.163
+    priority: 0.0
+    lane_rank: 2.85
+    events_file: /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed102/events/events_marked_dmu0p10_dmuG5_corepop.h5
+    injections_file: /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed102/injections/injections_targeted_peak.h5
+    data_exists: true
+    est_seconds_per_call_source: '0.4416 measured on two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_102 (its sessions,
+      nside 32): an upper bound'
+    est_calls_source: measured on two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_102 (its sessions)
+    surveys:
+    - /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed102/surveys_ns64/survey_gal_complete_ns64.h5
+    - /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed102/surveys_ns64/survey_agn_complete_ns64.h5
+    check:
+      what: the pixel size of the H0 shift between the population assumed (two_tracers_one_population) and both populations known (two_tracers_two_populations)
+        on the same host-dependent mergers, at nside 64 against 32
+      partner: two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_102
+      differs_by: --nside 64 --variant nside64
+    extends:
+      set: peak_f0p30_s1
+      analysis: two_tracers_one_population
+      of_realizations:
+      - 102
+      partner: two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_102
+      nside: 64
+      why: 'a referee''s question (8 Dec): does the H0 shift between the population assumed and both populations known depend on the pixel size?
+        (tests/pixel_shift_hd.py)'
+  - name: two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_102_nside64
+    analysis: two_tracers_two_populations
+    set:
+      family: peak
+      f: 0.3
+      s: 1
+      label: peak_f0p30_s1
+      suffix: _marked_dmu0p10_dmuG5_corepop
+      population_family: corepop
+    args:
+    - --mode
+    - grid
+    - --analysis
+    - two_tracers_two_populations
+    - --catalogs
+    - both
+    - --flux
+    - complete
+    - --events-kind
+    - host_dependent
+    - --events-suffix
+    - _corepop
+    - --population-family
+    - corepop
+    - --set-label
+    - peak_f0p30_s1
+    - --realization
+    - '102'
+    - --injections-lane
+    - injections/injections_targeted_peak.h5
+    - --nside
+    - '64'
+    - --variant
+    - nside64
+    injections_lane: injections/injections_targeted_peak.h5
+    nsamp: 8000
+    injection_pool: []
+    stage: X
+    mode: grid
+    free:
+    - H0
+    - f_agn
+    n_parameters: 2
+    parts:
+    - grid
+    est_calls: 1147
+    est_seconds_per_call: 0.4824
+    est_gpu_hours: 0.176
+    est_gpu_hours_per_part: 0.176
+    priority: 0.0
+    lane_rank: 2.85
+    events_file: /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed102/events/events_marked_dmu0p10_dmuG5_corepop.h5
+    injections_file: /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed102/injections/injections_targeted_peak.h5
+    data_exists: true
+    est_seconds_per_call_source: '0.4824 measured on two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_102 (its sessions,
+      nside 32): an upper bound'
+    est_calls_source: measured on two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_102 (its sessions)
+    surveys:
+    - /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed102/surveys_ns64/survey_gal_complete_ns64.h5
+    - /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed102/surveys_ns64/survey_agn_complete_ns64.h5
+    check:
+      what: the pixel size of the H0 shift between the population assumed (two_tracers_one_population) and both populations known (two_tracers_two_populations)
+        on the same host-dependent mergers, at nside 64 against 32
+      partner: two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_102
+      differs_by: --nside 64 --variant nside64
+    extends:
+      set: peak_f0p30_s1
+      analysis: two_tracers_two_populations
+      of_realizations:
+      - 102
+      partner: two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_102
+      nside: 64
+      why: 'a referee''s question (8 Dec): does the H0 shift between the population assumed and both populations known depend on the pixel size?
+        (tests/pixel_shift_hd.py)'
+  - name: two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_103_nside64
+    analysis: two_tracers_one_population
+    set:
+      family: peak
+      f: 0.3
+      s: 1
+      label: peak_f0p30_s1
+      suffix: _marked_dmu0p10_dmuG5_corepop
+      population_family: corepop
+    args:
+    - --mode
+    - grid
+    - --analysis
+    - two_tracers_one_population
+    - --catalogs
+    - both
+    - --flux
+    - complete
+    - --events-kind
+    - host_dependent
+    - --events-suffix
+    - _corepop
+    - --population-family
+    - corepop
+    - --set-label
+    - peak_f0p30_s1
+    - --realization
+    - '103'
+    - --injections-lane
+    - injections/injections_targeted_peak.h5
+    - --nside
+    - '64'
+    - --variant
+    - nside64
+    injections_lane: injections/injections_targeted_peak.h5
+    nsamp: 8000
+    injection_pool: []
+    stage: X
+    mode: grid
+    free:
+    - H0
+    - f_agn
+    n_parameters: 2
+    parts:
+    - grid
+    est_calls: 2008
+    est_seconds_per_call: 0.4498
+    est_gpu_hours: 0.274
+    est_gpu_hours_per_part: 0.274
+    priority: 0.0
+    lane_rank: 2.85
+    events_file: /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed103/events/events_marked_dmu0p10_dmuG5_corepop.h5
+    injections_file: /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed103/injections/injections_targeted_peak.h5
+    data_exists: true
+    est_seconds_per_call_source: '0.4498 measured on two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_103 (its sessions,
+      nside 32): an upper bound'
+    est_calls_source: measured on two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_103 (its sessions; its fine grid
+      was widened)
+    surveys:
+    - /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed103/surveys_ns64/survey_gal_complete_ns64.h5
+    - /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed103/surveys_ns64/survey_agn_complete_ns64.h5
+    check:
+      what: the pixel size of the H0 shift between the population assumed (two_tracers_one_population) and both populations known (two_tracers_two_populations)
+        on the same host-dependent mergers, at nside 64 against 32
+      partner: two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_103
+      differs_by: --nside 64 --variant nside64
+    extends:
+      set: peak_f0p30_s1
+      analysis: two_tracers_one_population
+      of_realizations:
+      - 103
+      partner: two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_103
+      nside: 64
+      why: 'a referee''s question (8 Dec): does the H0 shift between the population assumed and both populations known depend on the pixel size?
+        (tests/pixel_shift_hd.py)'
+  - name: two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_103_nside64
+    analysis: two_tracers_two_populations
+    set:
+      family: peak
+      f: 0.3
+      s: 1
+      label: peak_f0p30_s1
+      suffix: _marked_dmu0p10_dmuG5_corepop
+      population_family: corepop
+    args:
+    - --mode
+    - grid
+    - --analysis
+    - two_tracers_two_populations
+    - --catalogs
+    - both
+    - --flux
+    - complete
+    - --events-kind
+    - host_dependent
+    - --events-suffix
+    - _corepop
+    - --population-family
+    - corepop
+    - --set-label
+    - peak_f0p30_s1
+    - --realization
+    - '103'
+    - --injections-lane
+    - injections/injections_targeted_peak.h5
+    - --nside
+    - '64'
+    - --variant
+    - nside64
+    injections_lane: injections/injections_targeted_peak.h5
+    nsamp: 8000
+    injection_pool: []
+    stage: X
+    mode: grid
+    free:
+    - H0
+    - f_agn
+    n_parameters: 2
+    parts:
+    - grid
+    est_calls: 1147
+    est_seconds_per_call: 0.4789
+    est_gpu_hours: 0.175
+    est_gpu_hours_per_part: 0.175
+    priority: 0.0
+    lane_rank: 2.85
+    events_file: /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed103/events/events_marked_dmu0p10_dmuG5_corepop.h5
+    injections_file: /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed103/injections/injections_targeted_peak.h5
+    data_exists: true
+    est_seconds_per_call_source: '0.4789 measured on two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_103 (its sessions,
+      nside 32): an upper bound'
+    est_calls_source: measured on two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_103 (its sessions)
+    surveys:
+    - /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed103/surveys_ns64/survey_gal_complete_ns64.h5
+    - /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed103/surveys_ns64/survey_agn_complete_ns64.h5
+    check:
+      what: the pixel size of the H0 shift between the population assumed (two_tracers_one_population) and both populations known (two_tracers_two_populations)
+        on the same host-dependent mergers, at nside 64 against 32
+      partner: two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_103
+      differs_by: --nside 64 --variant nside64
+    extends:
+      set: peak_f0p30_s1
+      analysis: two_tracers_two_populations
+      of_realizations:
+      - 103
+      partner: two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_103
+      nside: 64
+      why: 'a referee''s question (8 Dec): does the H0 shift between the population assumed and both populations known depend on the pixel size?
+        (tests/pixel_shift_hd.py)'
+  - name: two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_105_nside64
+    analysis: two_tracers_one_population
+    set:
+      family: peak
+      f: 0.3
+      s: 1
+      label: peak_f0p30_s1
+      suffix: _marked_dmu0p10_dmuG5_corepop
+      population_family: corepop
+    args:
+    - --mode
+    - grid
+    - --analysis
+    - two_tracers_one_population
+    - --catalogs
+    - both
+    - --flux
+    - complete
+    - --events-kind
+    - host_dependent
+    - --events-suffix
+    - _corepop
+    - --population-family
+    - corepop
+    - --set-label
+    - peak_f0p30_s1
+    - --realization
+    - '105'
+    - --injections-lane
+    - injections/injections_targeted_peak.h5
+    - --nside
+    - '64'
+    - --variant
+    - nside64
+    injections_lane: injections/injections_targeted_peak.h5
+    nsamp: 8000
+    injection_pool: []
+    stage: X
+    mode: grid
+    free:
+    - H0
+    - f_agn
+    n_parameters: 2
+    parts:
+    - grid
+    est_calls: 1147
+    est_seconds_per_call: 0.4298
+    est_gpu_hours: 0.16
+    est_gpu_hours_per_part: 0.16
+    priority: 0.0
+    lane_rank: 2.85
+    events_file: /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed105/events/events_marked_dmu0p10_dmuG5_corepop.h5
+    injections_file: /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed105/injections/injections_targeted_peak.h5
+    data_exists: true
+    est_seconds_per_call_source: '0.4298 measured on two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_105 (its sessions,
+      nside 32): an upper bound'
+    est_calls_source: measured on two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_105 (its sessions)
+    surveys:
+    - /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed105/surveys_ns64/survey_gal_complete_ns64.h5
+    - /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed105/surveys_ns64/survey_agn_complete_ns64.h5
+    check:
+      what: the pixel size of the H0 shift between the population assumed (two_tracers_one_population) and both populations known (two_tracers_two_populations)
+        on the same host-dependent mergers, at nside 64 against 32
+      partner: two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_105
+      differs_by: --nside 64 --variant nside64
+    extends:
+      set: peak_f0p30_s1
+      analysis: two_tracers_one_population
+      of_realizations:
+      - 105
+      partner: two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_105
+      nside: 64
+      why: 'a referee''s question (8 Dec): does the H0 shift between the population assumed and both populations known depend on the pixel size?
+        (tests/pixel_shift_hd.py)'
+  - name: two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_105_nside64
+    analysis: two_tracers_two_populations
+    set:
+      family: peak
+      f: 0.3
+      s: 1
+      label: peak_f0p30_s1
+      suffix: _marked_dmu0p10_dmuG5_corepop
+      population_family: corepop
+    args:
+    - --mode
+    - grid
+    - --analysis
+    - two_tracers_two_populations
+    - --catalogs
+    - both
+    - --flux
+    - complete
+    - --events-kind
+    - host_dependent
+    - --events-suffix
+    - _corepop
+    - --population-family
+    - corepop
+    - --set-label
+    - peak_f0p30_s1
+    - --realization
+    - '105'
+    - --injections-lane
+    - injections/injections_targeted_peak.h5
+    - --nside
+    - '64'
+    - --variant
+    - nside64
+    injections_lane: injections/injections_targeted_peak.h5
+    nsamp: 8000
+    injection_pool: []
+    stage: X
+    mode: grid
+    free:
+    - H0
+    - f_agn
+    n_parameters: 2
+    parts:
+    - grid
+    est_calls: 1147
+    est_seconds_per_call: 0.4708
+    est_gpu_hours: 0.173
+    est_gpu_hours_per_part: 0.173
+    priority: 0.0
+    lane_rank: 2.85
+    events_file: /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed105/events/events_marked_dmu0p10_dmuG5_corepop.h5
+    injections_file: /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed105/injections/injections_targeted_peak.h5
+    data_exists: true
+    est_seconds_per_call_source: '0.4708 measured on two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_105 (its sessions,
+      nside 32): an upper bound'
+    est_calls_source: measured on two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_105 (its sessions)
+    surveys:
+    - /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed105/surveys_ns64/survey_gal_complete_ns64.h5
+    - /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed105/surveys_ns64/survey_agn_complete_ns64.h5
+    check:
+      what: the pixel size of the H0 shift between the population assumed (two_tracers_one_population) and both populations known (two_tracers_two_populations)
+        on the same host-dependent mergers, at nside 64 against 32
+      partner: two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_105
+      differs_by: --nside 64 --variant nside64
+    extends:
+      set: peak_f0p30_s1
+      analysis: two_tracers_two_populations
+      of_realizations:
+      - 105
+      partner: two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_105
+      nside: 64
+      why: 'a referee''s question (8 Dec): does the H0 shift between the population assumed and both populations known depend on the pixel size?
+        (tests/pixel_shift_hd.py)'
+  - name: two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_106_nside64
+    analysis: two_tracers_one_population
+    set:
+      family: peak
+      f: 0.3
+      s: 1
+      label: peak_f0p30_s1
+      suffix: _marked_dmu0p10_dmuG5_corepop
+      population_family: corepop
+    args:
+    - --mode
+    - grid
+    - --analysis
+    - two_tracers_one_population
+    - --catalogs
+    - both
+    - --flux
+    - complete
+    - --events-kind
+    - host_dependent
+    - --events-suffix
+    - _corepop
+    - --population-family
+    - corepop
+    - --set-label
+    - peak_f0p30_s1
+    - --realization
+    - '106'
+    - --injections-lane
+    - injections/injections_targeted_peak.h5
+    - --nside
+    - '64'
+    - --variant
+    - nside64
+    injections_lane: injections/injections_targeted_peak.h5
+    nsamp: 8000
+    injection_pool: []
+    lane_record: 'data/experiment_sets.json lists this set''s injections for realizations 100, 101, 102, 103, 105 only; realization 106''s events
+      file and lane are those of stage 4''s single_population/both_catalogs/complete/host_dependent/realization_106 (checked here), on disk: yes'
+    stage: X
+    mode: grid
+    free:
+    - H0
+    - f_agn
+    n_parameters: 2
+    parts:
+    - grid
+    est_calls: 1147
+    est_seconds_per_call: 0.454
+    est_gpu_hours: 0.167
+    est_gpu_hours_per_part: 0.167
+    priority: 0.0
+    lane_rank: 2.85
+    events_file: /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed106/events/events_marked_dmu0p10_dmuG5_corepop.h5
+    injections_file: /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed106/injections/injections_targeted_peak.h5
+    data_exists: true
+    est_seconds_per_call_source: '0.4540 measured on two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_106 (its sessions,
+      nside 32): an upper bound'
+    est_calls_source: measured on two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_106 (its sessions)
+    surveys:
+    - /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed106/surveys_ns64/survey_gal_complete_ns64.h5
+    - /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed106/surveys_ns64/survey_agn_complete_ns64.h5
+    check:
+      what: the pixel size of the H0 shift between the population assumed (two_tracers_one_population) and both populations known (two_tracers_two_populations)
+        on the same host-dependent mergers, at nside 64 against 32
+      partner: two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_106
+      differs_by: --nside 64 --variant nside64
+    extends:
+      set: peak_f0p30_s1
+      analysis: two_tracers_one_population
+      of_realizations:
+      - 106
+      partner: two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_106
+      nside: 64
+      why: 'a referee''s question (8 Dec): does the H0 shift between the population assumed and both populations known depend on the pixel size?
+        (tests/pixel_shift_hd.py)'
+  - name: two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_106_nside64
+    analysis: two_tracers_two_populations
+    set:
+      family: peak
+      f: 0.3
+      s: 1
+      label: peak_f0p30_s1
+      suffix: _marked_dmu0p10_dmuG5_corepop
+      population_family: corepop
+    args:
+    - --mode
+    - grid
+    - --analysis
+    - two_tracers_two_populations
+    - --catalogs
+    - both
+    - --flux
+    - complete
+    - --events-kind
+    - host_dependent
+    - --events-suffix
+    - _corepop
+    - --population-family
+    - corepop
+    - --set-label
+    - peak_f0p30_s1
+    - --realization
+    - '106'
+    - --injections-lane
+    - injections/injections_targeted_peak.h5
+    - --nside
+    - '64'
+    - --variant
+    - nside64
+    injections_lane: injections/injections_targeted_peak.h5
+    nsamp: 8000
+    injection_pool: []
+    lane_record: 'data/experiment_sets.json lists this set''s injections for realizations 100, 101, 102, 103, 105 only; realization 106''s events
+      file and lane are those of stage 4''s single_population/both_catalogs/complete/host_dependent/realization_106 (checked here), on disk: yes'
+    stage: X
+    mode: grid
+    free:
+    - H0
+    - f_agn
+    n_parameters: 2
+    parts:
+    - grid
+    est_calls: 1147
+    est_seconds_per_call: 0.5037
+    est_gpu_hours: 0.183
+    est_gpu_hours_per_part: 0.183
+    priority: 0.0
+    lane_rank: 2.85
+    events_file: /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed106/events/events_marked_dmu0p10_dmuG5_corepop.h5
+    injections_file: /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed106/injections/injections_targeted_peak.h5
+    data_exists: true
+    est_seconds_per_call_source: '0.5037 measured on two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_106 (its sessions,
+      nside 32): an upper bound'
+    est_calls_source: measured on two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_106 (its sessions)
+    surveys:
+    - /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed106/surveys_ns64/survey_gal_complete_ns64.h5
+    - /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed106/surveys_ns64/survey_agn_complete_ns64.h5
+    check:
+      what: the pixel size of the H0 shift between the population assumed (two_tracers_one_population) and both populations known (two_tracers_two_populations)
+        on the same host-dependent mergers, at nside 64 against 32
+      partner: two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_106
+      differs_by: --nside 64 --variant nside64
+    extends:
+      set: peak_f0p30_s1
+      analysis: two_tracers_two_populations
+      of_realizations:
+      - 106
+      partner: two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_106
+      nside: 64
+      why: 'a referee''s question (8 Dec): does the H0 shift between the population assumed and both populations known depend on the pixel size?
+        (tests/pixel_shift_hd.py)'
+  - name: two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_107_nside64
+    analysis: two_tracers_one_population
+    set:
+      family: peak
+      f: 0.3
+      s: 1
+      label: peak_f0p30_s1
+      suffix: _marked_dmu0p10_dmuG5_corepop
+      population_family: corepop
+    args:
+    - --mode
+    - grid
+    - --analysis
+    - two_tracers_one_population
+    - --catalogs
+    - both
+    - --flux
+    - complete
+    - --events-kind
+    - host_dependent
+    - --events-suffix
+    - _corepop
+    - --population-family
+    - corepop
+    - --set-label
+    - peak_f0p30_s1
+    - --realization
+    - '107'
+    - --injections-lane
+    - injections/injections_targeted_peak.h5
+    - --nside
+    - '64'
+    - --variant
+    - nside64
+    injections_lane: injections/injections_targeted_peak.h5
+    nsamp: 8000
+    injection_pool: []
+    lane_record: 'data/experiment_sets.json lists this set''s injections for realizations 100, 101, 102, 103, 105 only; realization 107''s events
+      file and lane are those of stage 4''s single_population/both_catalogs/complete/host_dependent/realization_107 (checked here), on disk: yes'
+    stage: X
+    mode: grid
+    free:
+    - H0
+    - f_agn
+    n_parameters: 2
+    parts:
+    - grid
+    est_calls: 1147
+    est_seconds_per_call: 0.4592
+    est_gpu_hours: 0.169
+    est_gpu_hours_per_part: 0.169
+    priority: 0.0
+    lane_rank: 2.85
+    events_file: /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed107/events/events_marked_dmu0p10_dmuG5_corepop.h5
+    injections_file: /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed107/injections/injections_targeted_peak.h5
+    data_exists: true
+    est_seconds_per_call_source: '0.4592 measured on two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_107 (its sessions,
+      nside 32): an upper bound'
+    est_calls_source: measured on two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_107 (its sessions)
+    surveys:
+    - /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed107/surveys_ns64/survey_gal_complete_ns64.h5
+    - /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed107/surveys_ns64/survey_agn_complete_ns64.h5
+    check:
+      what: the pixel size of the H0 shift between the population assumed (two_tracers_one_population) and both populations known (two_tracers_two_populations)
+        on the same host-dependent mergers, at nside 64 against 32
+      partner: two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_107
+      differs_by: --nside 64 --variant nside64
+    extends:
+      set: peak_f0p30_s1
+      analysis: two_tracers_one_population
+      of_realizations:
+      - 107
+      partner: two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_107
+      nside: 64
+      why: 'a referee''s question (8 Dec): does the H0 shift between the population assumed and both populations known depend on the pixel size?
+        (tests/pixel_shift_hd.py)'
+  - name: two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_107_nside64
+    analysis: two_tracers_two_populations
+    set:
+      family: peak
+      f: 0.3
+      s: 1
+      label: peak_f0p30_s1
+      suffix: _marked_dmu0p10_dmuG5_corepop
+      population_family: corepop
+    args:
+    - --mode
+    - grid
+    - --analysis
+    - two_tracers_two_populations
+    - --catalogs
+    - both
+    - --flux
+    - complete
+    - --events-kind
+    - host_dependent
+    - --events-suffix
+    - _corepop
+    - --population-family
+    - corepop
+    - --set-label
+    - peak_f0p30_s1
+    - --realization
+    - '107'
+    - --injections-lane
+    - injections/injections_targeted_peak.h5
+    - --nside
+    - '64'
+    - --variant
+    - nside64
+    injections_lane: injections/injections_targeted_peak.h5
+    nsamp: 8000
+    injection_pool: []
+    lane_record: 'data/experiment_sets.json lists this set''s injections for realizations 100, 101, 102, 103, 105 only; realization 107''s events
+      file and lane are those of stage 4''s single_population/both_catalogs/complete/host_dependent/realization_107 (checked here), on disk: yes'
+    stage: X
+    mode: grid
+    free:
+    - H0
+    - f_agn
+    n_parameters: 2
+    parts:
+    - grid
+    est_calls: 1147
+    est_seconds_per_call: 0.4804
+    est_gpu_hours: 0.176
+    est_gpu_hours_per_part: 0.176
+    priority: 0.0
+    lane_rank: 2.85
+    events_file: /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed107/events/events_marked_dmu0p10_dmuG5_corepop.h5
+    injections_file: /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed107/injections/injections_targeted_peak.h5
+    data_exists: true
+    est_seconds_per_call_source: '0.4804 measured on two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_107 (its sessions,
+      nside 32): an upper bound'
+    est_calls_source: measured on two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_107 (its sessions)
+    surveys:
+    - /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed107/surveys_ns64/survey_gal_complete_ns64.h5
+    - /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed107/surveys_ns64/survey_agn_complete_ns64.h5
+    check:
+      what: the pixel size of the H0 shift between the population assumed (two_tracers_one_population) and both populations known (two_tracers_two_populations)
+        on the same host-dependent mergers, at nside 64 against 32
+      partner: two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_107
+      differs_by: --nside 64 --variant nside64
+    extends:
+      set: peak_f0p30_s1
+      analysis: two_tracers_two_populations
+      of_realizations:
+      - 107
+      partner: two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_107
+      nside: 64
+      why: 'a referee''s question (8 Dec): does the H0 shift between the population assumed and both populations known depend on the pixel size?
+        (tests/pixel_shift_hd.py)'
+  - name: two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_108_nside64
+    analysis: two_tracers_one_population
+    set:
+      family: peak
+      f: 0.3
+      s: 1
+      label: peak_f0p30_s1
+      suffix: _marked_dmu0p10_dmuG5_corepop
+      population_family: corepop
+    args:
+    - --mode
+    - grid
+    - --analysis
+    - two_tracers_one_population
+    - --catalogs
+    - both
+    - --flux
+    - complete
+    - --events-kind
+    - host_dependent
+    - --events-suffix
+    - _corepop
+    - --population-family
+    - corepop
+    - --set-label
+    - peak_f0p30_s1
+    - --realization
+    - '108'
+    - --injections-lane
+    - injections/injections_targeted_peak.h5
+    - --nside
+    - '64'
+    - --variant
+    - nside64
+    injections_lane: injections/injections_targeted_peak.h5
+    nsamp: 8000
+    injection_pool: []
+    lane_record: 'data/experiment_sets.json lists this set''s injections for realizations 100, 101, 102, 103, 105 only; realization 108''s events
+      file and lane are those of stage 4''s single_population/both_catalogs/complete/host_dependent/realization_108 (checked here), on disk: yes'
+    stage: X
+    mode: grid
+    free:
+    - H0
+    - f_agn
+    n_parameters: 2
+    parts:
+    - grid
+    est_calls: 1147
+    est_seconds_per_call: 0.4503
+    est_gpu_hours: 0.166
+    est_gpu_hours_per_part: 0.166
+    priority: 0.0
+    lane_rank: 2.85
+    events_file: /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed108/events/events_marked_dmu0p10_dmuG5_corepop.h5
+    injections_file: /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed108/injections/injections_targeted_peak.h5
+    data_exists: true
+    est_seconds_per_call_source: '0.4503 measured on two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_108 (its sessions,
+      nside 32): an upper bound'
+    est_calls_source: measured on two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_108 (its sessions)
+    surveys:
+    - /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed108/surveys_ns64/survey_gal_complete_ns64.h5
+    - /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed108/surveys_ns64/survey_agn_complete_ns64.h5
+    check:
+      what: the pixel size of the H0 shift between the population assumed (two_tracers_one_population) and both populations known (two_tracers_two_populations)
+        on the same host-dependent mergers, at nside 64 against 32
+      partner: two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_108
+      differs_by: --nside 64 --variant nside64
+    extends:
+      set: peak_f0p30_s1
+      analysis: two_tracers_one_population
+      of_realizations:
+      - 108
+      partner: two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_108
+      nside: 64
+      why: 'a referee''s question (8 Dec): does the H0 shift between the population assumed and both populations known depend on the pixel size?
+        (tests/pixel_shift_hd.py)'
+  - name: two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_108_nside64
+    analysis: two_tracers_two_populations
+    set:
+      family: peak
+      f: 0.3
+      s: 1
+      label: peak_f0p30_s1
+      suffix: _marked_dmu0p10_dmuG5_corepop
+      population_family: corepop
+    args:
+    - --mode
+    - grid
+    - --analysis
+    - two_tracers_two_populations
+    - --catalogs
+    - both
+    - --flux
+    - complete
+    - --events-kind
+    - host_dependent
+    - --events-suffix
+    - _corepop
+    - --population-family
+    - corepop
+    - --set-label
+    - peak_f0p30_s1
+    - --realization
+    - '108'
+    - --injections-lane
+    - injections/injections_targeted_peak.h5
+    - --nside
+    - '64'
+    - --variant
+    - nside64
+    injections_lane: injections/injections_targeted_peak.h5
+    nsamp: 8000
+    injection_pool: []
+    lane_record: 'data/experiment_sets.json lists this set''s injections for realizations 100, 101, 102, 103, 105 only; realization 108''s events
+      file and lane are those of stage 4''s single_population/both_catalogs/complete/host_dependent/realization_108 (checked here), on disk: yes'
+    stage: X
+    mode: grid
+    free:
+    - H0
+    - f_agn
+    n_parameters: 2
+    parts:
+    - grid
+    est_calls: 2008
+    est_seconds_per_call: 0.5051
+    est_gpu_hours: 0.304
+    est_gpu_hours_per_part: 0.304
+    priority: 0.0
+    lane_rank: 2.85
+    events_file: /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed108/events/events_marked_dmu0p10_dmuG5_corepop.h5
+    injections_file: /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed108/injections/injections_targeted_peak.h5
+    data_exists: true
+    est_seconds_per_call_source: '0.5051 measured on two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_108 (its sessions,
+      nside 32): an upper bound'
+    est_calls_source: measured on two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_108 (its sessions; its fine grid
+      was widened)
+    surveys:
+    - /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed108/surveys_ns64/survey_gal_complete_ns64.h5
+    - /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed108/surveys_ns64/survey_agn_complete_ns64.h5
+    check:
+      what: the pixel size of the H0 shift between the population assumed (two_tracers_one_population) and both populations known (two_tracers_two_populations)
+        on the same host-dependent mergers, at nside 64 against 32
+      partner: two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_108
+      differs_by: --nside 64 --variant nside64
+    extends:
+      set: peak_f0p30_s1
+      analysis: two_tracers_two_populations
+      of_realizations:
+      - 108
+      partner: two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_108
+      nside: 64
+      why: 'a referee''s question (8 Dec): does the H0 shift between the population assumed and both populations known depend on the pixel size?
+        (tests/pixel_shift_hd.py)'
+  - name: two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_109_nside64
+    analysis: two_tracers_one_population
+    set:
+      family: peak
+      f: 0.3
+      s: 1
+      label: peak_f0p30_s1
+      suffix: _marked_dmu0p10_dmuG5_corepop
+      population_family: corepop
+    args:
+    - --mode
+    - grid
+    - --analysis
+    - two_tracers_one_population
+    - --catalogs
+    - both
+    - --flux
+    - complete
+    - --events-kind
+    - host_dependent
+    - --events-suffix
+    - _corepop
+    - --population-family
+    - corepop
+    - --set-label
+    - peak_f0p30_s1
+    - --realization
+    - '109'
+    - --injections-lane
+    - injections/injections_targeted_peak.h5
+    - --nside
+    - '64'
+    - --variant
+    - nside64
+    injections_lane: injections/injections_targeted_peak.h5
+    nsamp: 8000
+    injection_pool: []
+    lane_record: 'data/experiment_sets.json lists this set''s injections for realizations 100, 101, 102, 103, 105 only; realization 109''s events
+      file and lane are those of stage 4''s single_population/both_catalogs/complete/host_dependent/realization_109 (checked here), on disk: yes'
+    stage: X
+    mode: grid
+    free:
+    - H0
+    - f_agn
+    n_parameters: 2
+    parts:
+    - grid
+    est_calls: 1147
+    est_seconds_per_call: 0.442
+    est_gpu_hours: 0.163
+    est_gpu_hours_per_part: 0.163
+    priority: 0.0
+    lane_rank: 2.85
+    events_file: /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed109/events/events_marked_dmu0p10_dmuG5_corepop.h5
+    injections_file: /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed109/injections/injections_targeted_peak.h5
+    data_exists: true
+    est_seconds_per_call_source: '0.4420 measured on two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_109 (its sessions,
+      nside 32): an upper bound'
+    est_calls_source: measured on two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_109 (its sessions)
+    surveys:
+    - /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed109/surveys_ns64/survey_gal_complete_ns64.h5
+    - /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed109/surveys_ns64/survey_agn_complete_ns64.h5
+    check:
+      what: the pixel size of the H0 shift between the population assumed (two_tracers_one_population) and both populations known (two_tracers_two_populations)
+        on the same host-dependent mergers, at nside 64 against 32
+      partner: two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_109
+      differs_by: --nside 64 --variant nside64
+    extends:
+      set: peak_f0p30_s1
+      analysis: two_tracers_one_population
+      of_realizations:
+      - 109
+      partner: two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_109
+      nside: 64
+      why: 'a referee''s question (8 Dec): does the H0 shift between the population assumed and both populations known depend on the pixel size?
+        (tests/pixel_shift_hd.py)'
+  - name: two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_109_nside64
+    analysis: two_tracers_two_populations
+    set:
+      family: peak
+      f: 0.3
+      s: 1
+      label: peak_f0p30_s1
+      suffix: _marked_dmu0p10_dmuG5_corepop
+      population_family: corepop
+    args:
+    - --mode
+    - grid
+    - --analysis
+    - two_tracers_two_populations
+    - --catalogs
+    - both
+    - --flux
+    - complete
+    - --events-kind
+    - host_dependent
+    - --events-suffix
+    - _corepop
+    - --population-family
+    - corepop
+    - --set-label
+    - peak_f0p30_s1
+    - --realization
+    - '109'
+    - --injections-lane
+    - injections/injections_targeted_peak.h5
+    - --nside
+    - '64'
+    - --variant
+    - nside64
+    injections_lane: injections/injections_targeted_peak.h5
+    nsamp: 8000
+    injection_pool: []
+    lane_record: 'data/experiment_sets.json lists this set''s injections for realizations 100, 101, 102, 103, 105 only; realization 109''s events
+      file and lane are those of stage 4''s single_population/both_catalogs/complete/host_dependent/realization_109 (checked here), on disk: yes'
+    stage: X
+    mode: grid
+    free:
+    - H0
+    - f_agn
+    n_parameters: 2
+    parts:
+    - grid
+    est_calls: 2008
+    est_seconds_per_call: 0.4684
+    est_gpu_hours: 0.284
+    est_gpu_hours_per_part: 0.284
+    priority: 0.0
+    lane_rank: 2.85
+    events_file: /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed109/events/events_marked_dmu0p10_dmuG5_corepop.h5
+    injections_file: /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed109/injections/injections_targeted_peak.h5
+    data_exists: true
+    est_seconds_per_call_source: '0.4684 measured on two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_109 (its sessions,
+      nside 32): an upper bound'
+    est_calls_source: measured on two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_109 (its sessions; its fine grid
+      was widened)
+    surveys:
+    - /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed109/surveys_ns64/survey_gal_complete_ns64.h5
+    - /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed109/surveys_ns64/survey_agn_complete_ns64.h5
+    check:
+      what: the pixel size of the H0 shift between the population assumed (two_tracers_one_population) and both populations known (two_tracers_two_populations)
+        on the same host-dependent mergers, at nside 64 against 32
+      partner: two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_109
+      differs_by: --nside 64 --variant nside64
+    extends:
+      set: peak_f0p30_s1
+      analysis: two_tracers_two_populations
+      of_realizations:
+      - 109
+      partner: two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_109
+      nside: 64
+      why: 'a referee''s question (8 Dec): does the H0 shift between the population assumed and both populations known depend on the pixel size?
+        (tests/pixel_shift_hd.py)'
+  - name: two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_110_nside64
+    analysis: two_tracers_one_population
+    set:
+      family: peak
+      f: 0.3
+      s: 1
+      label: peak_f0p30_s1
+      suffix: _marked_dmu0p10_dmuG5_corepop
+      population_family: corepop
+    args:
+    - --mode
+    - grid
+    - --analysis
+    - two_tracers_one_population
+    - --catalogs
+    - both
+    - --flux
+    - complete
+    - --events-kind
+    - host_dependent
+    - --events-suffix
+    - _corepop
+    - --population-family
+    - corepop
+    - --set-label
+    - peak_f0p30_s1
+    - --realization
+    - '110'
+    - --injections-lane
+    - injections/injections_targeted_peak.h5
+    - --nside
+    - '64'
+    - --variant
+    - nside64
+    injections_lane: injections/injections_targeted_peak.h5
+    nsamp: 8000
+    injection_pool: []
+    lane_record: 'data/experiment_sets.json lists this set''s injections for realizations 100, 101, 102, 103, 105 only; realization 110''s events
+      file and lane are those of stage 4''s single_population/both_catalogs/complete/host_dependent/realization_110 (checked here), on disk: yes'
+    stage: X
+    mode: grid
+    free:
+    - H0
+    - f_agn
+    n_parameters: 2
+    parts:
+    - grid
+    est_calls: 2008
+    est_seconds_per_call: 0.4382
+    est_gpu_hours: 0.267
+    est_gpu_hours_per_part: 0.267
+    priority: 0.0
+    lane_rank: 2.85
+    events_file: /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed110/events/events_marked_dmu0p10_dmuG5_corepop.h5
+    injections_file: /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed110/injections/injections_targeted_peak.h5
+    data_exists: true
+    est_seconds_per_call_source: '0.4382 measured on two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_110 (its sessions,
+      nside 32): an upper bound'
+    est_calls_source: measured on two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_110 (its sessions; its fine grid
+      was widened)
+    surveys:
+    - /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed110/surveys_ns64/survey_gal_complete_ns64.h5
+    - /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed110/surveys_ns64/survey_agn_complete_ns64.h5
+    check:
+      what: the pixel size of the H0 shift between the population assumed (two_tracers_one_population) and both populations known (two_tracers_two_populations)
+        on the same host-dependent mergers, at nside 64 against 32
+      partner: two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_110
+      differs_by: --nside 64 --variant nside64
+    extends:
+      set: peak_f0p30_s1
+      analysis: two_tracers_one_population
+      of_realizations:
+      - 110
+      partner: two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_110
+      nside: 64
+      why: 'a referee''s question (8 Dec): does the H0 shift between the population assumed and both populations known depend on the pixel size?
+        (tests/pixel_shift_hd.py)'
+  - name: two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_110_nside64
+    analysis: two_tracers_two_populations
+    set:
+      family: peak
+      f: 0.3
+      s: 1
+      label: peak_f0p30_s1
+      suffix: _marked_dmu0p10_dmuG5_corepop
+      population_family: corepop
+    args:
+    - --mode
+    - grid
+    - --analysis
+    - two_tracers_two_populations
+    - --catalogs
+    - both
+    - --flux
+    - complete
+    - --events-kind
+    - host_dependent
+    - --events-suffix
+    - _corepop
+    - --population-family
+    - corepop
+    - --set-label
+    - peak_f0p30_s1
+    - --realization
+    - '110'
+    - --injections-lane
+    - injections/injections_targeted_peak.h5
+    - --nside
+    - '64'
+    - --variant
+    - nside64
+    injections_lane: injections/injections_targeted_peak.h5
+    nsamp: 8000
+    injection_pool: []
+    lane_record: 'data/experiment_sets.json lists this set''s injections for realizations 100, 101, 102, 103, 105 only; realization 110''s events
+      file and lane are those of stage 4''s single_population/both_catalogs/complete/host_dependent/realization_110 (checked here), on disk: yes'
+    stage: X
+    mode: grid
+    free:
+    - H0
+    - f_agn
+    n_parameters: 2
+    parts:
+    - grid
+    est_calls: 2008
+    est_seconds_per_call: 0.4864
+    est_gpu_hours: 0.294
+    est_gpu_hours_per_part: 0.294
+    priority: 0.0
+    lane_rank: 2.85
+    events_file: /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed110/events/events_marked_dmu0p10_dmuG5_corepop.h5
+    injections_file: /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed110/injections/injections_targeted_peak.h5
+    data_exists: true
+    est_seconds_per_call_source: '0.4864 measured on two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_110 (its sessions,
+      nside 32): an upper bound'
+    est_calls_source: measured on two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_110 (its sessions; its fine grid
+      was widened)
+    surveys:
+    - /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed110/surveys_ns64/survey_gal_complete_ns64.h5
+    - /hildafs/projects/phy230014p/magana/gws-agn/working/data/seed110/surveys_ns64/survey_agn_complete_ns64.h5
+    check:
+      what: the pixel size of the H0 shift between the population assumed (two_tracers_one_population) and both populations known (two_tracers_two_populations)
+        on the same host-dependent mergers, at nside 64 against 32
+      partner: two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_110
+      differs_by: --nside 64 --variant nside64
+    extends:
+      set: peak_f0p30_s1
+      analysis: two_tracers_two_populations
+      of_realizations:
+      - 110
+      partner: two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_110
+      nside: 64
+      why: 'a referee''s question (8 Dec): does the H0 shift between the population assumed and both populations known depend on the pixel size?
+        (tests/pixel_shift_hd.py)'

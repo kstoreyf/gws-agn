@@ -508,6 +508,20 @@ CPU resolve test of the twelve alone: `tests/results/runlist_resolve_hd_redraw.j
 A) and `\MCHDLow...` (realization 109) macros read them (`paper_prd/scripts/build_values.build_hd_redraw`; red until all of a realization's
 grids exist). Queue (both lanes): `$PY scripts/launch.py --lanes 2 stage X --spread --match
 '^two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_1(00|09)_(rd[1-4]|s32000_rd[01])$'`.
+*8 Dec (`make_runlist.py` block (k), `X_PIX_HD`, `build_x_pix_hd`; (j) is the redraw block above):* a referee asks whether the H0 shift
+between two analyses of the same mergers depends on the pixel size. The set `peak_f0p30_s1`'s two stage-E1 grids, `two_tracers_one_population`
+(the population assumed, key HDAssumed) and `two_tracers_two_populations` (both populations known, key HDPops), again at nside 64 on the ten
+realizations 100-103, 105-110: run names `.../peak_f0p30_s1/realization_NNN_nside64`, the E1 entry's arguments (realization 100's
+`--membership` included) plus `--nside 64 --variant nside64`, nothing else (checked by the builder; the driver's resolved configurations differ
+from the partner's in `run_name`, `variant`, `survey_nside`, `surveys` alone, all twenty, CPU). Appended after `X_ALL_FREE` (every other entry
+unchanged); rank 2.85 (stage X's row), priority 0: ahead of the rank-12 seventeen-parameter fits. Cost: the partner's measured calls (1147, or
+2008 where its fine grid was widened) and seconds per call at nside 32 (an upper bound), 4.0 GPU-h for the twenty. Survey files: those of (d)
+and (f), all passing their checks. Queued on lane 1 only (8 Dec), ahead of the observed-like seventeen-parameter fit, which the lane's next job
+resumes after them: `$PY scripts/launch.py --lanes 2 stage X --only-lane 1 --match
+'^two_tracers_(one_population|two_populations)/both_catalogs/complete/peak_f0p30_s1/realization_1(0[0-35-9]|10)_nside64$'`. Table:
+`tests/pixel_shift_hd.py` → `tests/results/pixel_shift_hd.json` (per realization the H0 medians and 90% intervals of both analyses at both
+nsides, the shift assumed minus pops at each nside and its change; over the realizations n, mean, median, sd, smallest, largest). At nside 32
+the shift is +3.62 median (the paper's 3.6), +5.24 mean, from +2.19 (105) to +20.18 (101). No key of the paper reads the nside-64 grids.
 
 **The mixture redraw (23 Nov, 23:30 UTC; stage E2M, stage 5).** *Option:* `--redraw-mixture support` (`scripts/redraw_mixture.py`, its
 docstring): a merger whose posterior reaches beyond the observed-like power law's sharp upper mass edge gets half of its samples from its
@@ -640,6 +654,8 @@ host-dependent analysis with `--free H0,Om0,f_agn,v1,alpha,m_min,m_max,dm_min,dm
 `prod_common.PRIORS` (Om0 over core's supported range 0.2075 to 0.4075; m_min from 4 and dm_min from 1, where the observed-like injection
 set still has 5e4 effective injections). The driver's default sampler (rslice, 20 slices). The mixture redraw of the observed-like
 family is not used: it is defined for mass edges held at their inputs. Estimates 97 and 98 GPU-h (6700 iterations x 105 calls x 0.50 s;
-iterations and slices extrapolated from the eight-parameter runs). Pre-flight on CPU: closure at the inputs against the eight-parameter
+iterations and slices extrapolated from the eight-parameter runs); *8 Dec:* with the seconds per call measured on the runs themselves,
+1.145 (peak-dominated, lane 2) and 1.085 (observed-like, lane 1), against the eight-parameter partner's 0.50, 224.7 and 213.0 GPU-h
+(`X_ALL_FREE["spc_measured"]`; the measured 108-109 calls per iteration agree with the estimate's 105; the iterations are still an estimate). Pre-flight on CPU: closure at the inputs against the eight-parameter
 model (exact for the peak-dominated spectrum), the selection term's effective number over each prior and over random prior points.
 Submitted 03:05 UTC 6 Dec on the owner's word.

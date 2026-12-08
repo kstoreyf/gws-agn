@@ -45,6 +45,11 @@ comes before stage X's general row; the other nside-16 grids of the sequence (on
 build_x_v8_mc: the V8 entry's arguments with --variant unif_then_rslice_s32000 and --nsamp 32000, nothing else; run name
 .../host_dependent/realization_109_unif_then_rslice_s32000; stage X, read by no key of the paper; calls measured on the V8 run, seconds
 per call its measured value times the ratio measured between the 32000- and 8000-sample grids of the same mergers; lane rank 11, last).
+8 Dec: (X_ALL_FREE) the seconds per call of the two seventeen-parameter fits are those measured on the runs themselves (1.145 peak-dominated,
+1.085 observed-like; X_ALL_FREE["spc_measured"]), not the eight-parameter partner's. (k) (X_PIX_HD, build_x_pix_hd) the set peak_f0p30_s1's
+two_tracers_one_population and two_tracers_two_populations grids (stage E1, the partners) again at nside 64 on realizations 100-103, 105-110:
+the partner's arguments plus --nside 64 --variant nside64, nothing else (checked); run names .../peak_f0p30_s1/realization_NNN_nside64; stage X,
+lane rank 2.85 (ahead of the rank-12 fits); cost the partner's measured calls and seconds per call (an upper bound); appended after X_ALL_FREE.
 
 Cost model (the brief's numbers until the tests measure them; --timing merges measured spc_* keys):
   seconds per call at 8,000 samples: 0.39 with the population fixed, 0.44 with it free (both catalogs,
@@ -159,6 +164,7 @@ LANE_RANKS = [
                                                                        # samples (X_V8_MC), after everything else (this row before the
                                                                        # next, which would match it too)
     (2.85, "X", {}),                                                  # checks of two settings, realization 100 (18 Nov); sky resolution on 101-105 (19 Nov)
+                                                                       # 8 Dec: also (k)'s twenty nside-64 grids (X_PIX_HD): ahead of rank 12
     (2.9, 4, {"analysis": "host_dependent_populations", "realizations": (100,)}),   # V8's rslice reference
     (3, 4, {"realizations": R_FIRST}),                                 # all three classes
     (4, "E3", {}),
@@ -2086,7 +2092,14 @@ X_ALL_FREE = {"realization": 100, "variant": "all_free", "priority": 0.0,
               # cost: the eight-parameter runs took 4,700 to 5,100 iterations and, with rslice, 58.0 calls per iteration at 11 slices
               # (3 + the number of parameters); nine more parameters add about 9 nats of information (1,800 iterations at 200 live
               # points) and nine slices
-              "iterations": 6700, "calls_per_iteration_per_slice": 58.0 / 11.0, "slices": 20}
+              "iterations": 6700, "calls_per_iteration_per_slice": 58.0 / 11.0, "slices": 20,
+              # 8 Dec: seconds per call MEASURED on the two runs themselves (seventeen parameters, Om0 free), in place of the eight-parameter
+              # partner's 0.50 (the call with Om0 free costs about twice as much): the lane jobs' 2,000-call chunks report 1.139-1.145 s per
+              # call (peak-dominated, lane 2, logs/agn-prod-l2_1849761.out, iterations 2091-2261) and 1.084-1.085 (observed-like, lane 1,
+              # logs/agn-prod-l1_1849674.out, iterations 1146-1600); their nested_1/sessions.json agree (likelihood seconds over calls per
+              # session: 1.148, 1.145; 1.085, 1.085)
+              "spc_measured": {"peak-dominated": (1.145, "logs/agn-prod-l2_1849761.out"),
+                               "observed-like": (1.085, "logs/agn-prod-l1_1849674.out")}}
 # the sampler flags of a partner that the fit does not take (it runs the driver's default, rslice)
 _ALL_FREE_DROP = {"--sample": 1, "--auto-switch-sample": 1, "--auto-switch-cpi": 1, "--init-from": 1, "--switch-sample": 1, "--variant": 1,
                   "--redraw-mixture": 1, "--run-name": 1}
@@ -2135,7 +2148,8 @@ def build_x_all_free(stage4_runs, stage5_runs):
         if any(e[k] != p[k] for k in same) or [x for x in kept if x not in a]:
             sys.exit(f"[fatal] {e['name']}: differs from {p['name']} by more than the sampler flags, the variant and --free")
         spc0 = run_seconds_per_call(p["name"], "nested_1")
-        spc = spc0 or p["est_seconds_per_call"]
+        own = (X_ALL_FREE.get("spc_measured") or {}).get(what)          # 8 Dec: measured on the seventeen-parameter run itself
+        spc = own[0] if own else (spc0 or p["est_seconds_per_call"])
         e["est_calls"] = calls
         e["est_seconds_per_call"] = round(spc, 4)
         e["est_gpu_hours"] = round(calls * spc / 3600 + COST["overhead_hours_per_process"], 3)
@@ -2144,8 +2158,14 @@ def build_x_all_free(stage4_runs, stage5_runs):
                                  f"{X_ALL_FREE['calls_per_iteration_per_slice']:.2f} calls per slice (the eight-parameter runs: 4,700 to 5,100 "
                                  "iterations, 58.0 calls per iteration at 11 slices; nine more parameters, about 1,800 more iterations). An "
                                  "estimate, not a measurement: no run in seventeen dimensions exists")
-        e["est_seconds_per_call_source"] = (f"{spc0:.4f} measured on {p['name']} (its sessions; the same likelihood)" if spc0 else
-                                            f"{p['est_seconds_per_call']} estimated for {p['name']}")
+        if own:
+            e["est_seconds_per_call_source"] = (f"{own[0]} measured on this run itself while it runs (the lane job's 2,000-call chunks, "
+                                                f"{own[1]}; 8 Dec); the eight-parameter partner's "
+                                                + (f"{spc0:.4f}" if spc0 else f"{p['est_seconds_per_call']}")
+                                                + " does not apply: with Om0 free a call costs about twice as much")
+        else:
+            e["est_seconds_per_call_source"] = (f"{spc0:.4f} measured on {p['name']} (its sessions; the same likelihood)" if spc0 else
+                                                f"{p['est_seconds_per_call']} estimated for {p['name']}")
         e["check"] = {"what": (f"every parameter sampled ({what} spectrum, realization {R}): H0, Om0, f_AGN, the twelve population "
                                "parameters, the two AGN offsets; the paper's analysis holds Om0 and eight population parameters at their inputs"),
                       "partner": p["name"], "differs_by": "the partner's sampler flags, --variant, --redraw-mixture and --run-name dropped; "
@@ -2153,6 +2173,76 @@ def build_x_all_free(stage4_runs, stage5_runs):
         e["extends"] = {"of_realizations": [R], "partner": p["name"],
                         "why": "the owner's instruction of 6 Dec (every parameter free; Om0 too); stage X, read by no key of the paper"}
         out.append(e)
+    return out
+
+
+# (k) 8 Dec: the pixel size of the host-dependent shift (block (k): the letter (j) is the 25 Nov redraw block, X_HD_REDRAW). A referee asks
+# whether the shift of H0 between two analyses of the same mergers depends on the pixel size. The set peak_f0p30_s1 (host-dependent
+# populations, the events of stage 4): the population assumed (two_tracers_one_population, key HDAssumed) against both populations known
+# (two_tracers_two_populations, key HDPops), whose nside-32 grids are stage E1's (realizations 100-105 from build_experiment's PLANNED_SETS,
+# 106-110 from EXPERIMENT_EXTRA: the partners), again at nside 64 on the same ten realizations: the partner's arguments (its events, injection
+# set, redraw key, Monte Carlo settings, grid passes; realization 100's --membership) plus --nside 64 --variant nside64 and nothing else
+# (checked here), run names .../peak_f0p30_s1/realization_NNN_nside64. Survey files data/seedNNN/surveys_ns64/ (made for (d), (f); every
+# one with a passing .check.json). Stage X, priority 0, lane rank 2.85 (stage X's general LANE_RANKS row): ahead of the rank-12 X_ALL_FREE
+# runs, so a lane takes these grids before it resumes the seventeen-parameter fit. Cost: the partner's measured calls and seconds per call
+# (its sessions, nside 32: an upper bound, as (g); the nside-64 grids of (a), (c), (d) took 0.45-0.50 of the nside-32 time), else its estimate.
+# Appended after X_ALL_FREE, so every existing entry keeps its place. Table: tests/pixel_shift_hd.py. No key of the paper reads them.
+X_PIX_HD = {"set": ("peak", 0.3, 1), "analyses": ("two_tracers_one_population", "two_tracers_two_populations"),
+            "realizations": R_FIRST + R_LATER, "nside": 64, "priority": 0.0}
+
+
+def build_x_pix_hd():
+    """(k) X_PIX_HD: per realization, per analysis, the stage-E1 entry of the set (as build_experiment and build_experiment_extra make it,
+    the partner) with --nside N --variant nside<N> appended, nothing else (checked); cost the partner's measured calls and seconds per call
+    (an upper bound at the finer pixels); held while a survey file is missing."""
+    fam, f, s = X_PIX_HD["set"]
+    nside = X_PIX_HD["nside"]
+    var = f"nside{nside}"
+    extra = ["--nside", str(nside), "--variant", var]
+    label = P.set_name(fam, f, s)
+    e1 = {e["name"]: e for e in build_experiment(list(EXPERIMENT_REALIZATIONS))[0]["E1"]}
+    out = []
+    for R in X_PIX_HD["realizations"]:
+        for a in X_PIX_HD["analyses"]:
+            pname = P.run_name(a, P.EXPERIMENT_CATALOGS[a], "complete", "", R, set_label=label)
+            partner = e1.get(pname)
+            if partner is None or partner["stage"] != "E1" or not partner.get("args") or partner.get("hold"):
+                sys.exit(f"[fatal] (k) no stage-E1 entry {pname} with arguments")
+            pa = partner["args"]
+            if (partner["nsamp"] != 8000 or partner["injection_pool"] or partner["mode"] != "grid"
+                    or any(x in pa for x in ("--nside", "--variant", "--run-name", "--nsamp", "--redraw-index", "--redraw-key"))):
+                sys.exit(f"[fatal] (k) {pname}: not a production-settings grid at nside {P.SURVEY_NSIDE} (8000 samples, one injection set, "
+                         "redraw 0, no variant)")
+            e = {"name": P.run_name(a, P.EXPERIMENT_CATALOGS[a], "complete", "", R, set_label=label, variant=var), "analysis": a,
+                 "set": dict(partner["set"]), "args": list(pa) + extra, "injections_lane": partner["injections_lane"],
+                 "nsamp": partner["nsamp"], "injection_pool": []}
+            if "lane_record" in partner:
+                e["lane_record"] = partner["lane_record"]
+            if (e["args"][:len(pa)] != pa or e["args"][len(pa):] != extra or _x_strip_nside(e["args"]) != _x_strip_nside(pa)
+                    or arg_of(e, "--nside") != str(nside) or e["name"] != f"{pname}_{var}"):
+                sys.exit(f"[fatal] {e['name']}: arguments differ from {pname}'s by more than {' '.join(extra)}")
+            spc0, calls = run_seconds_per_call(pname), run_calls(pname)
+            spc = spc0 or partner["est_seconds_per_call"]
+            e = finish(e, "X", "grid", partner["free"], spc, partner["events_file"], partner["injections_file"],
+                       priority=X_PIX_HD["priority"])
+            if calls:     # the partner's measured calls (finish() takes the cost model's 1147 grid cells)
+                e["est_calls"] = int(calls)
+                e["est_gpu_hours"] = round(calls * spc / 3600 + COST["overhead_hours_per_process"], 3)
+                e["est_gpu_hours_per_part"] = e["est_gpu_hours"]
+            e["est_seconds_per_call_source"] = (f"{spc0:.4f} measured on {pname} (its sessions, nside {P.SURVEY_NSIDE}): an upper bound"
+                                                if spc0 else f"the partner's estimate {partner['est_seconds_per_call']} (partner not on record)")
+            e["est_calls_source"] = (f"measured on {pname} (its sessions{'; its fine grid was widened' if calls != COST['grid_2d_cells'] else ''})"
+                                     if calls else "cost model (partner not on record)")
+            surveys = [P.survey_path(R, t, "complete", nside=nside) for t in P.CATALOG_SETS["both"]]
+            e["data_exists"] = bool(e["data_exists"] and all(p.exists() for p in surveys))
+            e["surveys"] = [str(p) for p in surveys]
+            e["check"] = {"what": ("the pixel size of the H0 shift between the population assumed (two_tracers_one_population) and both "
+                                   "populations known (two_tracers_two_populations) on the same host-dependent mergers, at nside "
+                                   f"{nside} against {P.SURVEY_NSIDE}"), "partner": pname, "differs_by": " ".join(extra)}
+            e["extends"] = {"set": label, "analysis": a, "of_realizations": [R], "partner": pname, "nside": nside,
+                            "why": ("a referee's question (8 Dec): does the H0 shift between the population assumed and both populations "
+                                    "known depend on the pixel size? (tests/pixel_shift_hd.py)")}
+            out.append(_x_hold_if_missing(e, surveys, nside))
     return out
 
 
@@ -2258,6 +2348,7 @@ def main():
     vs["X"] = build_checks()
     vs["X"] += build_x_v8_mc(vs["V8"])                               # 2 Dec: realization 109's eight-parameter run at 32000 samples
     vs["X"] += build_x_all_free(st[4], st[5])                        # 6 Dec: the seventeen-parameter fits of realization 100
+    vs["X"] += build_x_pix_hd()                                      # (k) 8 Dec: peak_f0p30_s1's two two-tracer grids at nside 64
     xs, reused, awaiting, info = build_experiment(rx)
     unranked = []
     for stages in (st, xs, vs):
