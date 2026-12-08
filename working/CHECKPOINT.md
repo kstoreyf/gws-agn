@@ -33,14 +33,14 @@ ENDS 07:42 UTC 10 Dec (`squeue` prints LOCAL time, UTC - 5). Watchers and agents
     both populations known on `peak_f0p30_s1`, ten realizations, at nside 64 (`.../realization_NNN_nside64`), 2 to 4 GPU-h, placed
     in lane 1 BEFORE the long task, so lane 1's successor (about 19:06 UTC 9 Dec) runs them first; no new job; reader
     `tests/pixel_shift_hd.py` -> `tests/results/pixel_shift_hd.json`. The run list's cost of the two long fits corrected.
-- STATE 09:40 UTC 8 Dec: THE WRITER, THE FIGURES AND THE PIXEL-TEST QUEUE ARE DONE AND COMMITTED (6b9736d analysis 16; 096ae5e
+- STATE 08:50 UTC 8 Dec: THE WRITER, THE FIGURES AND THE PIXEL-TEST QUEUE ARE DONE AND COMMITTED (6b9736d analysis 16; 096ae5e
   figures; 2dc3dcd the writer's main.tex as delivered). Checked by me: the lane order (twenty `_nside64` tasks at lines 310 to 333
   of `runs/_lanes/lane1.txt`, the long task last; lane 2 untouched; no job changed); the three redrawn figures by eye; the
   abstract, Sec. IV E, Table III, the Validation and the Conclusions read. WATCHER `bj0e1p3hr` for the twenty pixel summaries
   (limit 06:00 UTC 10 Dec). The writer's report: abstract 8 sentences, about 275 words as a reader counts (KEPT: the journal is
   PRD); main text 9517 words (9191 before); 21 pp; the validation figure lands two pages after its citation (look at the layout
   step); Table III has no rows for both populations known (NOT added: the companions stay in the text).
-  THE MACRO AGENT (Opus) IS RUNNING since 09:35 UTC: the 36 macros of `notes/MACRO_REQUESTS.md` Sec. R in `build_values.py` with
+  THE MACRO AGENT (Opus) IS RUNNING since 08:45 UTC: the 36 macros of `notes/MACRO_REQUESTS.md` Sec. R in `build_values.py` with
   audit checks, the pixel-test macros red until the runs exist, the statements of R3 in the audit; it runs build_values, audit,
   make_figures one at a time, NOT the refresh, and does not touch `main.tex`.
   WHEN IT REPORTS (me): remove the block `% PART B TEMPORARY DEFAULTS` from `main.tex`; fix the Appendix A sentence on the
