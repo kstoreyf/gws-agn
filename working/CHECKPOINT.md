@@ -83,10 +83,10 @@ ENDS 07:42 UTC 10 Dec (`squeue` prints LOCAL time, UTC - 5). Watchers and agents
   The pixel sentence is then mine to check when its numbers are in.
 - At 08:05 UTC 9 Dec: observed-like fit at iteration 2598, delta ln Z 60; peak-dominated at 3193, delta ln Z 23.
 
-### 9 Dec 09:40 UTC: the short check (REVIEW_5) is in and applied; an interim look at the fits was given to the owner
+### 9 Dec 08:40 UTC: the short check (REVIEW_5) is in and applied; an interim look at the fits was given to the owner
 - REVIEW_5 (`paper_prd/REVIEW_5.md`; 221k tokens): 4 must fix, 16 should fix, 18 smaller; every number in scope agrees with its
   macro. DECISIONS: `paper_prd/REVISION_DECISIONS.md` item 19. APPLIED in `main.tex` (33 text edits, macros that exist; scratch
-  script `apply_review5.py`); scratch build 0 errors, 0 overfull, 21 pp. REFRESH `bvpmqj3sp` started 09:35 UTC 9 Dec (75 min; log
+  script `apply_review5.py`); scratch build 0 errors, 0 overfull, 21 pp. REFRESH `bvpmqj3sp` started 08:37 UTC 9 Dec (75 min; log
   `refresh_1209a.log` in the scratchpad). WHEN IT ENDS WITH EXIT 0: commit `main.tex`, `REVIEW_5.md`, `REVISION_DECISIONS.md`
   and the values; copy the PDF as `dark_sirens_galaxies_and_AGN_draft_2026-12-09a.pdf`; send it to the owner BEFORE the meeting
   (20:15 UTC); NO push (the pre-approval covers the pixel-test update only; that update, tonight, carries these commits too).
