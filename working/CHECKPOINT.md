@@ -83,6 +83,27 @@ ENDS 07:42 UTC 10 Dec (`squeue` prints LOCAL time, UTC - 5). Watchers and agents
   The pixel sentence is then mine to check when its numbers are in.
 - At 08:05 UTC 9 Dec: observed-like fit at iteration 2598, delta ln Z 60; peak-dominated at 3193, delta ln Z 23.
 
+### 9 Dec 09:40 UTC: the short check (REVIEW_5) is in and applied; an interim look at the fits was given to the owner
+- REVIEW_5 (`paper_prd/REVIEW_5.md`; 221k tokens): 4 must fix, 16 should fix, 18 smaller; every number in scope agrees with its
+  macro. DECISIONS: `paper_prd/REVISION_DECISIONS.md` item 19. APPLIED in `main.tex` (33 text edits, macros that exist; scratch
+  script `apply_review5.py`); scratch build 0 errors, 0 overfull, 21 pp. REFRESH `bvpmqj3sp` started 09:35 UTC 9 Dec (75 min; log
+  `refresh_1209a.log` in the scratchpad). WHEN IT ENDS WITH EXIT 0: commit `main.tex`, `REVIEW_5.md`, `REVISION_DECISIONS.md`
+  and the values; copy the PDF as `dark_sirens_galaxies_and_AGN_draft_2026-12-09a.pdf`; send it to the owner BEFORE the meeting
+  (20:15 UTC); NO push (the pre-approval covers the pixel-test update only; that update, tonight, carries these commits too).
+- NOT APPLIED, AND TOLD TO THE OWNER: REVIEW_5 S1 asks for coverage counts of single realizations (seven of ten with both
+  populations known, seven of ten single population, eight of ten one population per host class). The owner's rule for this
+  paper is no coverage counts; it is theirs to change. A referee will ask.
+- LEFT FOR THE NUMBERS CHAIN (item 19c; one Opus agent, best together with the pixel-test update): rows for both populations
+  known in Table III and the summary figure; the label "input f_AGN" in `fig_hostprob`; the mean and standard error of the
+  single population's paired shifts; the combined half-width at half the pixel size.
+- THE FITS, INTERIM LOOK (08:35 UTC 9 Dec; read-only copies of `state.save`, scratch `peek17/peek.py` with
+  `tests/nested_diagnostics.load_run`, core venv python on CPU, takes 6 min): NO POSTERIOR YET. Peak-dominated: 3206 dead
+  points, delta ln Z 23, best live point 6 nats below ln L at the inputs (-2883.7); live points (5 to 95%) H0 63.1 to 71.5,
+  f_AGN 0.14 to 0.47, mass offset 0.6 to 7.1, spin offset 0.07 to 0.23; all 17 inputs inside. Observed-like: 2613 dead points,
+  delta ln Z 58, best live point 25 nats below ln L at the inputs (-3005.4); H0 60.7 to 73.2, f_AGN 0.16 to 0.55, mass offset
+  -7.4 to 9.3; 16 of 17 inputs inside (dm_max has its input, 0.01, at the lower prior edge). Rates: 40 iterations per hour; the
+  worst live ln L rises by 0.038 (peak-dominated) and 0.080 (observed-like) per iteration. My rough extrapolation: 12 to 15 Dec.
+
 ### Open decisions waiting on the owner
 - NONE now.
 
