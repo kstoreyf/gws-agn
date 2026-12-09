@@ -61,16 +61,29 @@ ENDS 07:42 UTC 10 Dec (`squeue` prints LOCAL time, UTC - 5). Watchers and agents
 - A NUMBER LEFT AS IT IS: on a grid ten times finer `\KnownBothHzeroCombHalfWid` would print 0.44, not 0.45 (stored grid spacing
   0.08); the values stay on the stored grid; Fig. 11(a) draws the finer grid.
 
+### The owner's answers of 8 Dec, about 14:40 UTC (multiple choice, asked because they said "Anything for me multiple choice"; do not re-ask)
+- THE NEXT PUSH: "Push when gates pass": ONE push of the pixel-test update (step 1 below), only if the refresh exits 0 with the
+  audit all PASS and the figures at 0 mismatches; say when it is done. Later pushes are asked for again.
+- THE FINAL READ: "Short check": one fresh Fable agent reads ONLY the parts rewritten in Part B (abstract, Sec. IV E, Validation,
+  Conclusions, Table III, the captions of the three redrawn figures and of `fig:hostprob`) against the style skill and the
+  numbers, AFTER the pixel-test numbers are in; about 150 to 200k tokens. Not the whole paper.
+- THE FITS: "Wait for the fits": the paper is called ready to send only after the owner has seen the results table of the two
+  seventeen-parameter fits (about 16 Dec) and decided whether they enter. The ONE question about funding, the data and code
+  availability statement and the author list comes then, not before.
+
 ### Open decisions waiting on the owner
-- NONE that blocks. Later, ONE question with the funding sentence and the data and code availability statement together, when
-  the paper is ready to send (their instruction of 26 Nov; REVIEW_4 S27 also lists the incomplete author list).
+- NONE now.
 
 ### Do next, in order
 1. ABOUT 21:00 UTC 9 Dec, THE PIXEL TEST IS IN (watcher `bj0e1p3hr`, or `ls` of the twenty summaries): `$PY tests/pixel_shift_hd.py`
    in the analysis-16 directory (the change of the shift per realization; is 101, shift 20, apart from the others?); then the
    refresh (75 min; background, exit 0); RE-READ the last sentence of the Validation with the real numbers and remove its
    `% EXPECTED` comment; if the shift changes by more than the sentence says, reword it (the abstract's validation clause and
-   `REVISION_DECISIONS.md` item 18c too). Commit, PDF `..._2026-12-0Xa.pdf`, ask for the push.
+   `REVISION_DECISIONS.md` item 18c too). Commit, PDF `..._2026-12-0Xa.pdf` to the owner, and PUSH (approved 8 Dec for this one
+   update, if the gates pass). THEN THE SHORT CHECK (owner, 8 Dec): one fresh Fable agent on the rewritten parts only (brief: it
+   loads `astro-paper-style` first; it reads the abstract, Sec. IV E, the Validation, the Conclusions, Table III and the
+   captions of Figs. 3, 8, 10 in `main.tex` and the built PDF, checks claims against `values/values.json`, does not see the
+   earlier reviews; output `paper_prd/REVIEW_5.md`, at most 200k tokens). I apply what it finds.
 2. THE FITS (15 to 16 Dec): `tests/nested_diagnostics.py <run>/nested_1` (slow on twig: run it in the background),
    `tests/marginal_edge_check.py <run>`, the stored n_eff of the posterior samples, pe_var along m_max for the observed-like
    run; compare with the eight-parameter runs of realization 100 (peak-dominated H0 67.5 +1.5 -1.4; observed-like 66.9 +1.9
