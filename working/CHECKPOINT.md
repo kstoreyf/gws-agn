@@ -71,6 +71,18 @@ ENDS 07:42 UTC 10 Dec (`squeue` prints LOCAL time, UTC - 5). Watchers and agents
   seventeen-parameter fits (about 16 Dec) and decided whether they enter. The ONE question about funding, the data and code
   availability statement and the author list comes then, not before.
 
+### 9 Dec 08:25 UTC: the owner meets Kate Storey-Fisher about 20:15 UTC 9 Dec ("Status, push everything you have")
+- PUSHED 08:18 UTC 9 Dec on that word: GitHub = 061744a (everything committed up to then). Later pushes: the pixel-test update
+  is pre-approved (above); anything else is asked for.
+- THE PIXEL TEST STAYS WHERE IT IS: asked whether to cancel lane 1's job 1849674 after a checkpoint so that the grids run before
+  the meeting, the owner chose "Leave the lanes alone". The four numbers are red in the draft discussed at the meeting; the
+  grids start about 19:06 UTC 9 Dec, results about 21:00 to 23:00 UTC. Do not touch the lane jobs.
+- THE SHORT CHECK WAS STARTED EARLY (08:20 UTC 9 Dec, my decision because of the meeting; the owner's approval of 8 Dec covers
+  one such check): a fresh Fable agent on the rewritten parts, output `paper_prd/REVIEW_5.md`. When it reports: apply its
+  must-fix items, refresh (75 min), PDF `..._2026-12-09a.pdf` to the owner BEFORE the meeting (no push: not approved for this).
+  The pixel sentence is then mine to check when its numbers are in.
+- At 08:05 UTC 9 Dec: observed-like fit at iteration 2598, delta ln Z 60; peak-dominated at 3193, delta ln Z 23.
+
 ### Open decisions waiting on the owner
 - NONE now.
 
