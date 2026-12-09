@@ -1,4 +1,4 @@
-# Checkpoint, 9 Dec 2026, 21:10 UTC (read this first after a context clear)
+# Checkpoint, 9 Dec 2026, 20:57 UTC (read this first after a context clear)
 
 You are the Fable session that owns the gws-agn project (owner handover of 16 Nov 2026: full
 technical and creative freedom; Fable agents write and review, Opus agents code and submit jobs,
@@ -107,7 +107,7 @@ ENDS 07:42 UTC 10 Dec (`squeue` prints LOCAL time, UTC - 5). Watchers and agents
   -7.4 to 9.3; 16 of 17 inputs inside (dm_max has its input, 0.01, at the lower prior edge). Rates: 40 iterations per hour; the
   worst live ln L rises by 0.038 (peak-dominated) and 0.080 (observed-like) per iteration. My rough extrapolation: 12 to 15 Dec.
 
-### 9 Dec 21:10 UTC: THE PIXEL TEST IS IN AND IT IS NOT WHAT I EXPECTED
+### 9 Dec 20:57 UTC: THE PIXEL TEST IS IN AND IT IS NOT WHAT I EXPECTED
 - The twenty grids ran 18:55 to 20:44 UTC 9 Dec on lane 1's successor 1850953 (2.6 GPU-h); the observed-like fit resumed at
   20:44 UTC from iteration 2983 (delta ln Z 43.6); its next successor is 1851504. No task failed.
 - RESULT (`tests/pixel_shift_hd.py`, `tests/results/pixel_shift_hd.json`): the shift of the H0 median, population assumed minus
@@ -123,7 +123,7 @@ ENDS 07:42 UTC 10 Dec (`squeue` prints LOCAL time, UTC - 5). Watchers and agents
 - THE TEXT (9 Dec, mine): the Validation's last sentence states both medians and ranges, that the shift is positive in every
   realization at both sizes, and that the noisier sums prevent saying how much of the difference is real (no `% EXPECTED` left);
   Sec. IV E gives the 2.8 beside the 3.6; the abstract's validation sentence ends "and the shift of the population assumed is
-  2.8". `\SkyResHDAssumedShiftChangeMax` is no longer used. REFRESH `blf4hwk10` started 21:00 UTC 9 Dec (75 min; log
+  2.8". `\SkyResHDAssumedShiftChangeMax` is no longer used. REFRESH `blf4hwk10` started 20:55 UTC 9 Dec (75 min; log
   `refresh_1209b.log`). WHEN IT ENDS WITH EXIT 0: check that the four macros are black (2.8, 1.1, 3.9); tectonic 0 overfull;
   commit; PDF `..._2026-12-09b.pdf` to the owner; PUSH (pre-approved 8 Dec for this update; say that the result changed a
   number of the abstract); `scripts/make_arxiv_source.py` once.
