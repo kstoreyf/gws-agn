@@ -1,4 +1,4 @@
-# Checkpoint, 8 Dec 2026, 14:30 UTC (read this first after a context clear)
+# Checkpoint, 9 Dec 2026, 21:10 UTC (read this first after a context clear)
 
 You are the Fable session that owns the gws-agn project (owner handover of 16 Nov 2026: full
 technical and creative freedom; Fable agents write and review, Opus agents code and submit jobs,
@@ -107,8 +107,33 @@ ENDS 07:42 UTC 10 Dec (`squeue` prints LOCAL time, UTC - 5). Watchers and agents
   -7.4 to 9.3; 16 of 17 inputs inside (dm_max has its input, 0.01, at the lower prior edge). Rates: 40 iterations per hour; the
   worst live ln L rises by 0.038 (peak-dominated) and 0.080 (observed-like) per iteration. My rough extrapolation: 12 to 15 Dec.
 
+### 9 Dec 21:10 UTC: THE PIXEL TEST IS IN AND IT IS NOT WHAT I EXPECTED
+- The twenty grids ran 18:55 to 20:44 UTC 9 Dec on lane 1's successor 1850953 (2.6 GPU-h); the observed-like fit resumed at
+  20:44 UTC from iteration 2983 (delta ln Z 43.6); its next successor is 1851504. No task failed.
+- RESULT (`tests/pixel_shift_hd.py`, `tests/results/pixel_shift_hd.json`): the shift of the H0 median, population assumed minus
+  both populations known, per realization (100 to 103, 105 to 110): nside 32: 3.72, 20.18, 2.65, 3.19, 2.19, 3.85, 6.14, 3.52,
+  4.73, 2.22 (median 3.62); nside 64: 3.92, 3.31, 2.69, 1.12, 1.88, 3.70, 2.38, 1.28, 3.64, 2.98 (median 2.83, from 1.12 to
+  3.92). Positive in all ten at both. Changes: +0.20, -16.87, +0.03, -2.07, -0.31, -0.14, -3.76, -2.24, -1.10, +0.76 (without
+  101: mean -0.96, sd 1.5). The medians with both populations known move by up to 1.7 between the pixel sizes (sd 0.94).
+- THE FINER GRIDS ARE NOISY: the variance of ln L from the posterior samples at the peak is 6.5 to 7.0 at nside 64 against 2.9
+  to 3.5 at nside 32 (8000 samples per merger); the mean half-width with both populations known falls from 1.63 to 1.35 (103:
+  1.86 to 0.98; 109: 1.56 to 0.96), the signature of noisy sums, not of information. The input is inside the 90% interval in 7
+  of 10 at both sizes. MY READING: most of the single changes are Monte Carlo noise of the finer grids; whether the median
+  shift really falls from 3.6 to 2.8 is NOT settled by this test.
+- THE TEXT (9 Dec, mine): the Validation's last sentence states both medians and ranges, that the shift is positive in every
+  realization at both sizes, and that the noisier sums prevent saying how much of the difference is real (no `% EXPECTED` left);
+  Sec. IV E gives the 2.8 beside the 3.6; the abstract's validation sentence ends "and the shift of the population assumed is
+  2.8". `\SkyResHDAssumedShiftChangeMax` is no longer used. REFRESH `blf4hwk10` started 21:00 UTC 9 Dec (75 min; log
+  `refresh_1209b.log`). WHEN IT ENDS WITH EXIT 0: check that the four macros are black (2.8, 1.1, 3.9); tectonic 0 overfull;
+  commit; PDF `..._2026-12-09b.pdf` to the owner; PUSH (pre-approved 8 Dec for this update; say that the result changed a
+  number of the abstract); `scripts/make_arxiv_source.py` once.
+- PROPOSAL FOR THE OWNER (not asked yet; they were in their meeting): the same test with the variance reduced, as the paper did
+  for the population known (32,000 samples per merger; pooled injection sets if the host-dependent sets have them): the two
+  analyses at both pixel sizes on five realizations, 20 grids, about 10 GPU-h, in a lane before a long task (it delays that fit
+  by about 10 h) or after the fits (12 to 15 Dec). Without it the paper can only say that the bias is positive at both sizes.
+
 ### Open decisions waiting on the owner
-- NONE now.
+- The variance-reduced pixel test of the shift (proposal above): run it, when, or leave the sentence as it is.
 
 ### Do next, in order
 1. ABOUT 21:00 UTC 9 Dec, THE PIXEL TEST IS IN (watcher `bj0e1p3hr`, or `ls` of the twenty summaries): `$PY tests/pixel_shift_hd.py`
