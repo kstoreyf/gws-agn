@@ -51,7 +51,7 @@ with host-dependent black hole masses and spins}
 \date{\today}
 
 \begin{abstract}
-%% Eight sentences (REVIEW_4 S4). Conditions carried from part A, to keep when this is edited: the paired shift of the single population (M1), the 93% level at half the pixel size (M2), "above the input" (M6), the two cases of the fraction, 0.90 and 0.092 of the mergers in the peak (M6), and "a feature of the mass spectrum" (M9).
+%% Eight sentences (REVIEW_4 S4). Conditions carried from part A, to keep when this is edited: the paired shift of the single population (M1), the 93% level at half the pixel size (M2), "above the input" (M6), the two cases of the fraction, 0.90 and 0.092 of the mergers in the peak (M6), the shift of the population assumed at half the pixel size (9 Dec), and "a feature of the mass spectrum" (M9).
 We study how the Hubble constant $H_0$ is measured from binary black hole
 mergers hosted by galaxies and by active galactic nuclei (AGN) when masses
 and spins depend on the host.
@@ -70,7 +70,10 @@ One population per host class gives $H_0=\HDHostHzeroComb\,\kms$, a mass offset 
 For an observed-like mass spectrum (\ObsPeakFrac{} of the mergers in the
 peak) $H_0$ shifts by $\ObsAssumedShiftHzero\,\kms$ with the population assumed, against a 90\% half-width of \HWObsPopsThirty{} from one realization, and a single population has the input fraction inside its 90\% interval.
 % the last clause: ObsSingle f_AGN 0.311 +0.022 -0.021 over ten realizations, input at the 61% level
-For the population known, on mergers with equal populations, \NrealKnown{} combined realizations have both inputs inside their 90\% intervals; sky pixels half as wide raise $H_0$ by $\SkyResAllMeanShiftHzero\,\kms$ and put its input outside, at the \SkyResAllHzeroCL\% credible level.
+For the population known, on mergers with equal populations, \NrealKnown{} combined realizations have both inputs inside their 90\% intervals; with sky pixels half as wide $H_0$ rises by
+$\SkyResAllMeanShiftHzero\,\kms$, its input lies outside, at the
+\SkyResAllHzeroCL\% credible level, and the shift of the population assumed
+is \SkyResHDAssumedShiftHzero.
 When the host classes differ in the location of a feature of the mass
 spectrum, a dark siren measurement must infer that feature with $H_0$; with
 flux-limited catalogs the mergers measure the merger rate per AGN relative
@@ -1154,7 +1157,8 @@ $\HDAssumedShiftHzero\,\kms$ between the two analyses (the median of the
 \MockNev{} mergers with both populations known
 [Fig.~\ref{fig:classes}(a)]; the largest shift belongs to a realization
 whose posterior favors few mergers in AGN and extends to the upper edge of
-the prior on $H_0$.
+the prior on $H_0$. With sky pixels half as wide the median shift is
+\SkyResHDAssumedShiftHzero{} (Sec.~\ref{sec:validation}).
 We read the bias as the mass-scale error of a
 spectral siren measurement \cite{Mastrogiovanni:2021wsd,Pierra:2023deu}
 acting on one host class: the AGN-hosted mergers arrive heavier than the
@@ -1562,15 +1566,21 @@ mergers are hosted by AGN the median moves by
 $\SkyResHalfMeanShiftHzero\,\kms$ on
 average over \NrealClasses{} realizations, and when all of them are,
 analyzed with the AGN catalog alone, by
-$+\SkyResAGNMeanShiftHzero\,\kms$. The credible levels of $H_0$ quoted for combined posteriors are uncertain by a shift of this size, whose sign depends on the set of mergers. For the shift between two analyses
-of the same mergers we compare the two pixel sizes directly: between the
-population assumed and both populations known, the median of the
-\NrealHDAssumed{} shifts of the $H_0$ median is $\HDAssumedShiftHzero\,\kms$,
-from \HDAssumedShiftHzeroMin{} to \HDAssumedShiftHzeroMax, with our pixels
-and \SkyResHDAssumedShiftHzero, from \SkyResHDAssumedShiftHzeroMin{} to
-\SkyResHDAssumedShiftHzeroMax, with pixels half as wide, and no single shift
-changes by more than \SkyResHDAssumedShiftChangeMax.
-% EXPECTED: the shift changes by less than 0.3
+$+\SkyResAGNMeanShiftHzero\,\kms$. The credible levels of $H_0$ quoted for combined posteriors are uncertain by a shift of this size, whose sign depends on the set of mergers. For the shift between two analyses of the same mergers we compare the two
+pixel sizes directly. Between the population assumed and both populations
+known, the median of the \NrealHDAssumed{} shifts of the $H_0$ median is
+$\HDAssumedShiftHzero\,\kms$, from \HDAssumedShiftHzeroMin{} to
+\HDAssumedShiftHzeroMax, with our pixels, and \SkyResHDAssumedShiftHzero,
+from \SkyResHDAssumedShiftHzeroMin{} to \SkyResHDAssumedShiftHzeroMax, with
+pixels half as wide. The shift is positive in every realization at both
+pixel sizes, and the largest one with our pixels, that of the posterior
+which extends to the edge of the prior (Sec.~\ref{sec:hd}), does not recur
+with the finer ones. In several realizations the shift changes by more than
+the two medians differ, with Monte Carlo sums that are noisier for the finer
+pixels (Appendix~\ref{app:like}); we cannot say how much of the difference
+between the medians is owed to them, and the size of the bias of an assumed
+population carries that uncertainty.
+% 9 Dec, the twenty grids at half the pixel width: shifts at our pixels 3.72, 20.18, 2.65, 3.19, 2.19, 3.85, 6.14, 3.52, 4.73, 2.22; at half the width 3.92, 3.31, 2.69, 1.12, 1.88, 3.70, 2.38, 1.28, 3.64, 2.98 (analysis 16, tests/pixel_shift_hd.py)
 
 %% ==========================================================================
 \section{Conclusions}

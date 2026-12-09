@@ -127,7 +127,11 @@ ENDS 07:42 UTC 10 Dec (`squeue` prints LOCAL time, UTC - 5). Watchers and agents
   `refresh_1209b.log`). WHEN IT ENDS WITH EXIT 0: check that the four macros are black (2.8, 1.1, 3.9); tectonic 0 overfull;
   commit; PDF `..._2026-12-09b.pdf` to the owner; PUSH (pre-approved 8 Dec for this update; say that the result changed a
   number of the abstract); `scripts/make_arxiv_source.py` once.
-- PROPOSAL FOR THE OWNER (not asked yet; they were in their meeting): the same test with the variance reduced, as the paper did
+- DONE 22:10 UTC 9 Dec: refresh exit 0 (audit 110 of 110; figures 532 with 0 mismatches; 21 pp; 0 errors, 0 undefined, 0
+  overfull; NO RED NUMBER IS LEFT: 257 of 257 result macros real); `make_arxiv_source.py` IDENTICAL; draft
+  `dark_sirens_galaxies_and_AGN_draft_2026-12-09b.pdf` SENT to the owner; PUSHED on the owner's pre-approval of 8 Dec (GitHub =
+  the commit that carries this file). That pre-approval is USED: every later push is asked for again.
+- PROPOSAL PUT TO THE OWNER in my message of 21:00 UTC 9 Dec (no answer yet): the same test with the variance reduced, as the paper did
   for the population known (32,000 samples per merger; pooled injection sets if the host-dependent sets have them): the two
   analyses at both pixel sizes on five realizations, 20 grids, about 10 GPU-h, in a lane before a long task (it delays that fit
   by about 10 h) or after the fits (12 to 15 Dec). Without it the paper can only say that the bias is positive at both sizes.

@@ -63731,19 +63731,95 @@
    }
   },
   "SkyResHDAssumedShiftHzero": {
-   "class": "ph",
-   "render": "\\ph{3.6}",
-   "value": 3.621928900484292,
+   "class": "plain",
+   "render": "2.8",
+   "value": 2.8332391963731,
    "units": "km/s/Mpc",
    "meaning": "median over the 10 realizations of keys HDAssumed and HDPops (100, 101, 102, 103, 105, 106, 107, 108, 109, 110) of the H0 median when the galaxy class's population is assumed for both classes minus that with both populations at their inputs, on the same host-dependent mergers (key HDAssumed minus key HDPops, peak-dominated spectrum, per realization; the definition of HDAssumedShiftHzero), with the sky pixels of both catalogs half as wide (nside 64, stage X's .../realization_NNN_nside64 of both analyses), signed",
    "source": {
-    "missing": "analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_100_nside64/summary.json; analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_100_nside64/summary.json; analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_101_nside64/summary.json ... (20 in all)",
-    "placeholder_source": "HDAssumedShiftHzero's value, the shift at the pixels used throughout (no change)"
+    "files": [
+     "analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_100_nside64/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_100/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_100_nside64/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_100/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_101_nside64/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_101/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_101_nside64/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_101/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_102_nside64/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_102/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_102_nside64/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_102/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_103_nside64/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_103/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_103_nside64/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_103/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_105_nside64/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_105/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_105_nside64/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_105/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_106_nside64/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_106/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_106_nside64/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_106/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_107_nside64/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_107/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_107_nside64/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_107/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_108_nside64/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_108/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_108_nside64/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_108/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_109_nside64/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_109/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_109_nside64/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_109/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_110_nside64/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_110/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_110_nside64/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_110/summary.json"
+    ],
+    "computation": "posterior.H0.median of each nside-64 summary of HDAssumed minus that of HDPops, the same realization; and the same at nside 32 (the keys' E1 runs); the median at nside 64"
    },
    "claim": "validation",
    "containment": null,
    "extra": {
-    "decimals": 1,
+    "per_realization_shift_nside64": {
+     "100": 3.919098767972713,
+     "101": 3.312377430716168,
+     "102": 2.6865132263399687,
+     "103": 1.1239328122337326,
+     "105": 1.882197481178423,
+     "106": 3.701485281038316,
+     "107": 2.380886282360507,
+     "108": 1.2805952989511695,
+     "109": 3.6360467260956852,
+     "110": 2.979965166406231
+    },
+    "per_realization_shift_nside32": {
+     "100": 3.720587804791947,
+     "101": 20.18413668906264,
+     "102": 2.652695323644352,
+     "103": 3.19493564248981,
+     "105": 2.188255340154896,
+     "106": 3.8458811935433346,
+     "107": 6.144201209852966,
+     "108": 3.523269996176637,
+     "109": 4.734648457374988,
+     "110": 2.219814612858798
+    },
+    "per_realization_change": {
+     "100": 0.198510963180766,
+     "101": -16.871759258346472,
+     "102": 0.03381790269561691,
+     "103": -2.0710028302560772,
+     "105": -0.3060578589764731,
+     "106": -0.1443959125050185,
+     "107": -3.763314927492459,
+     "108": -2.2426746972254676,
+     "109": -1.0986017312793024,
+     "110": 0.7601505535474331
+    },
     "realizations": [
      100,
      101,
@@ -63755,23 +63831,166 @@
      108,
      109,
      110
-    ]
+    ],
+    "runs": {
+     "100": [
+      "two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_100_nside64",
+      "two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_100",
+      "two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_100_nside64",
+      "two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_100"
+     ],
+     "101": [
+      "two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_101_nside64",
+      "two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_101",
+      "two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_101_nside64",
+      "two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_101"
+     ],
+     "102": [
+      "two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_102_nside64",
+      "two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_102",
+      "two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_102_nside64",
+      "two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_102"
+     ],
+     "103": [
+      "two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_103_nside64",
+      "two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_103",
+      "two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_103_nside64",
+      "two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_103"
+     ],
+     "105": [
+      "two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_105_nside64",
+      "two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_105",
+      "two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_105_nside64",
+      "two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_105"
+     ],
+     "106": [
+      "two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_106_nside64",
+      "two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_106",
+      "two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_106_nside64",
+      "two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_106"
+     ],
+     "107": [
+      "two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_107_nside64",
+      "two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_107",
+      "two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_107_nside64",
+      "two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_107"
+     ],
+     "108": [
+      "two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_108_nside64",
+      "two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_108",
+      "two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_108_nside64",
+      "two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_108"
+     ],
+     "109": [
+      "two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_109_nside64",
+      "two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_109",
+      "two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_109_nside64",
+      "two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_109"
+     ],
+     "110": [
+      "two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_110_nside64",
+      "two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_110",
+      "two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_110_nside64",
+      "two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_110"
+     ]
+    },
+    "largest_change_realization": 101,
+    "largest_shift_realization": 101,
+    "change_of_largest_shift_realization": -16.871759258346472,
+    "largest_change_of_the_others": 3.763314927492459,
+    "decimals": 1
    }
   },
   "SkyResHDAssumedShiftHzeroMin": {
-   "class": "ph",
-   "render": "\\ph{2.2}",
-   "value": 2.188255340154896,
+   "class": "plain",
+   "render": "1.1",
+   "value": 1.1239328122337326,
    "units": "km/s/Mpc",
    "meaning": "smallest over the 10 realizations of keys HDAssumed and HDPops (100, 101, 102, 103, 105, 106, 107, 108, 109, 110) of the H0 median when the galaxy class's population is assumed for both classes minus that with both populations at their inputs, on the same host-dependent mergers (key HDAssumed minus key HDPops, peak-dominated spectrum, per realization; the definition of HDAssumedShiftHzero), with the sky pixels of both catalogs half as wide (nside 64, stage X's .../realization_NNN_nside64 of both analyses), signed",
    "source": {
-    "missing": "analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_100_nside64/summary.json; analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_100_nside64/summary.json; analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_101_nside64/summary.json ... (20 in all)",
-    "placeholder_source": "HDAssumedShiftHzeroMin's value, the shift at the pixels used throughout (no change)"
+    "files": [
+     "analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_100_nside64/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_100/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_100_nside64/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_100/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_101_nside64/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_101/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_101_nside64/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_101/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_102_nside64/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_102/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_102_nside64/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_102/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_103_nside64/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_103/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_103_nside64/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_103/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_105_nside64/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_105/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_105_nside64/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_105/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_106_nside64/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_106/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_106_nside64/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_106/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_107_nside64/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_107/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_107_nside64/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_107/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_108_nside64/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_108/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_108_nside64/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_108/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_109_nside64/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_109/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_109_nside64/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_109/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_110_nside64/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_110/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_110_nside64/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_110/summary.json"
+    ],
+    "computation": "posterior.H0.median of each nside-64 summary of HDAssumed minus that of HDPops, the same realization; and the same at nside 32 (the keys' E1 runs); the smallest at nside 64"
    },
    "claim": "validation",
    "containment": null,
    "extra": {
-    "decimals": 1,
+    "per_realization_shift_nside64": {
+     "100": 3.919098767972713,
+     "101": 3.312377430716168,
+     "102": 2.6865132263399687,
+     "103": 1.1239328122337326,
+     "105": 1.882197481178423,
+     "106": 3.701485281038316,
+     "107": 2.380886282360507,
+     "108": 1.2805952989511695,
+     "109": 3.6360467260956852,
+     "110": 2.979965166406231
+    },
+    "per_realization_shift_nside32": {
+     "100": 3.720587804791947,
+     "101": 20.18413668906264,
+     "102": 2.652695323644352,
+     "103": 3.19493564248981,
+     "105": 2.188255340154896,
+     "106": 3.8458811935433346,
+     "107": 6.144201209852966,
+     "108": 3.523269996176637,
+     "109": 4.734648457374988,
+     "110": 2.219814612858798
+    },
+    "per_realization_change": {
+     "100": 0.198510963180766,
+     "101": -16.871759258346472,
+     "102": 0.03381790269561691,
+     "103": -2.0710028302560772,
+     "105": -0.3060578589764731,
+     "106": -0.1443959125050185,
+     "107": -3.763314927492459,
+     "108": -2.2426746972254676,
+     "109": -1.0986017312793024,
+     "110": 0.7601505535474331
+    },
     "realizations": [
      100,
      101,
@@ -63783,23 +64002,166 @@
      108,
      109,
      110
-    ]
+    ],
+    "runs": {
+     "100": [
+      "two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_100_nside64",
+      "two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_100",
+      "two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_100_nside64",
+      "two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_100"
+     ],
+     "101": [
+      "two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_101_nside64",
+      "two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_101",
+      "two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_101_nside64",
+      "two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_101"
+     ],
+     "102": [
+      "two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_102_nside64",
+      "two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_102",
+      "two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_102_nside64",
+      "two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_102"
+     ],
+     "103": [
+      "two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_103_nside64",
+      "two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_103",
+      "two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_103_nside64",
+      "two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_103"
+     ],
+     "105": [
+      "two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_105_nside64",
+      "two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_105",
+      "two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_105_nside64",
+      "two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_105"
+     ],
+     "106": [
+      "two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_106_nside64",
+      "two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_106",
+      "two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_106_nside64",
+      "two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_106"
+     ],
+     "107": [
+      "two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_107_nside64",
+      "two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_107",
+      "two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_107_nside64",
+      "two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_107"
+     ],
+     "108": [
+      "two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_108_nside64",
+      "two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_108",
+      "two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_108_nside64",
+      "two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_108"
+     ],
+     "109": [
+      "two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_109_nside64",
+      "two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_109",
+      "two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_109_nside64",
+      "two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_109"
+     ],
+     "110": [
+      "two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_110_nside64",
+      "two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_110",
+      "two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_110_nside64",
+      "two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_110"
+     ]
+    },
+    "largest_change_realization": 101,
+    "largest_shift_realization": 101,
+    "change_of_largest_shift_realization": -16.871759258346472,
+    "largest_change_of_the_others": 3.763314927492459,
+    "decimals": 1
    }
   },
   "SkyResHDAssumedShiftHzeroMax": {
-   "class": "ph",
-   "render": "\\ph{20.2}",
-   "value": 20.18413668906264,
+   "class": "plain",
+   "render": "3.9",
+   "value": 3.919098767972713,
    "units": "km/s/Mpc",
    "meaning": "largest over the 10 realizations of keys HDAssumed and HDPops (100, 101, 102, 103, 105, 106, 107, 108, 109, 110) of the H0 median when the galaxy class's population is assumed for both classes minus that with both populations at their inputs, on the same host-dependent mergers (key HDAssumed minus key HDPops, peak-dominated spectrum, per realization; the definition of HDAssumedShiftHzero), with the sky pixels of both catalogs half as wide (nside 64, stage X's .../realization_NNN_nside64 of both analyses), signed",
    "source": {
-    "missing": "analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_100_nside64/summary.json; analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_100_nside64/summary.json; analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_101_nside64/summary.json ... (20 in all)",
-    "placeholder_source": "HDAssumedShiftHzeroMax's value, the shift at the pixels used throughout (no change)"
+    "files": [
+     "analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_100_nside64/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_100/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_100_nside64/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_100/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_101_nside64/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_101/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_101_nside64/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_101/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_102_nside64/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_102/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_102_nside64/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_102/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_103_nside64/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_103/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_103_nside64/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_103/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_105_nside64/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_105/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_105_nside64/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_105/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_106_nside64/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_106/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_106_nside64/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_106/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_107_nside64/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_107/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_107_nside64/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_107/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_108_nside64/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_108/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_108_nside64/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_108/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_109_nside64/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_109/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_109_nside64/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_109/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_110_nside64/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_110/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_110_nside64/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_110/summary.json"
+    ],
+    "computation": "posterior.H0.median of each nside-64 summary of HDAssumed minus that of HDPops, the same realization; and the same at nside 32 (the keys' E1 runs); the largest at nside 64"
    },
    "claim": "validation",
    "containment": null,
    "extra": {
-    "decimals": 1,
+    "per_realization_shift_nside64": {
+     "100": 3.919098767972713,
+     "101": 3.312377430716168,
+     "102": 2.6865132263399687,
+     "103": 1.1239328122337326,
+     "105": 1.882197481178423,
+     "106": 3.701485281038316,
+     "107": 2.380886282360507,
+     "108": 1.2805952989511695,
+     "109": 3.6360467260956852,
+     "110": 2.979965166406231
+    },
+    "per_realization_shift_nside32": {
+     "100": 3.720587804791947,
+     "101": 20.18413668906264,
+     "102": 2.652695323644352,
+     "103": 3.19493564248981,
+     "105": 2.188255340154896,
+     "106": 3.8458811935433346,
+     "107": 6.144201209852966,
+     "108": 3.523269996176637,
+     "109": 4.734648457374988,
+     "110": 2.219814612858798
+    },
+    "per_realization_change": {
+     "100": 0.198510963180766,
+     "101": -16.871759258346472,
+     "102": 0.03381790269561691,
+     "103": -2.0710028302560772,
+     "105": -0.3060578589764731,
+     "106": -0.1443959125050185,
+     "107": -3.763314927492459,
+     "108": -2.2426746972254676,
+     "109": -1.0986017312793024,
+     "110": 0.7601505535474331
+    },
     "realizations": [
      100,
      101,
@@ -63811,23 +64173,166 @@
      108,
      109,
      110
-    ]
+    ],
+    "runs": {
+     "100": [
+      "two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_100_nside64",
+      "two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_100",
+      "two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_100_nside64",
+      "two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_100"
+     ],
+     "101": [
+      "two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_101_nside64",
+      "two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_101",
+      "two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_101_nside64",
+      "two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_101"
+     ],
+     "102": [
+      "two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_102_nside64",
+      "two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_102",
+      "two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_102_nside64",
+      "two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_102"
+     ],
+     "103": [
+      "two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_103_nside64",
+      "two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_103",
+      "two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_103_nside64",
+      "two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_103"
+     ],
+     "105": [
+      "two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_105_nside64",
+      "two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_105",
+      "two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_105_nside64",
+      "two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_105"
+     ],
+     "106": [
+      "two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_106_nside64",
+      "two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_106",
+      "two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_106_nside64",
+      "two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_106"
+     ],
+     "107": [
+      "two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_107_nside64",
+      "two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_107",
+      "two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_107_nside64",
+      "two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_107"
+     ],
+     "108": [
+      "two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_108_nside64",
+      "two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_108",
+      "two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_108_nside64",
+      "two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_108"
+     ],
+     "109": [
+      "two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_109_nside64",
+      "two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_109",
+      "two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_109_nside64",
+      "two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_109"
+     ],
+     "110": [
+      "two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_110_nside64",
+      "two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_110",
+      "two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_110_nside64",
+      "two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_110"
+     ]
+    },
+    "largest_change_realization": 101,
+    "largest_shift_realization": 101,
+    "change_of_largest_shift_realization": -16.871759258346472,
+    "largest_change_of_the_others": 3.763314927492459,
+    "decimals": 1
    }
   },
   "SkyResHDAssumedShiftChangeMax": {
-   "class": "ph",
-   "render": "\\ph{0.3}",
-   "value": 0.3,
+   "class": "plain",
+   "render": "20",
+   "value": 16.871759258346472,
    "units": "km/s/Mpc",
-   "meaning": "largest over the 10 realizations of keys HDAssumed and HDPops (100, 101, 102, 103, 105, 106, 107, 108, 109, 110) of the absolute change of the H0 median when the galaxy class's population is assumed for both classes minus that with both populations at their inputs, on the same host-dependent mergers (key HDAssumed minus key HDPops, peak-dominated spectrum, per realization; the definition of HDAssumedShiftHzero), with the sky pixels of both catalogs half as wide (nside 64, stage X's .../realization_NNN_nside64 of both analyses) against the same shift at the pixels used throughout (nside 32), per realization; one significant figure",
+   "meaning": "largest over the 10 realizations of keys HDAssumed and HDPops (100, 101, 102, 103, 105, 106, 107, 108, 109, 110) of the absolute change of the H0 median when the galaxy class's population is assumed for both classes minus that with both populations at their inputs, on the same host-dependent mergers (key HDAssumed minus key HDPops, peak-dominated spectrum, per realization; the definition of HDAssumedShiftHzero), with the sky pixels of both catalogs half as wide (nside 64, stage X's .../realization_NNN_nside64 of both analyses) against the same shift at the pixels used throughout (nside 32), per realization; one significant figure (realization 101, change -16.872)",
    "source": {
-    "missing": "analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_100_nside64/summary.json; analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_100_nside64/summary.json; analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_101_nside64/summary.json ... (20 in all)",
-    "placeholder_source": "invented: 0.3, the bound the text expects (main.tex: % EXPECTED: the shift changes by less than 0.3)"
+    "files": [
+     "analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_100_nside64/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_100/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_100_nside64/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_100/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_101_nside64/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_101/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_101_nside64/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_101/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_102_nside64/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_102/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_102_nside64/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_102/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_103_nside64/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_103/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_103_nside64/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_103/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_105_nside64/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_105/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_105_nside64/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_105/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_106_nside64/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_106/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_106_nside64/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_106/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_107_nside64/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_107/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_107_nside64/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_107/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_108_nside64/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_108/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_108_nside64/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_108/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_109_nside64/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_109/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_109_nside64/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_109/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_110_nside64/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_110/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_110_nside64/summary.json",
+     "analyses/analysis_16_production_runs/runs/two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_110/summary.json"
+    ],
+    "computation": "posterior.H0.median of each nside-64 summary of HDAssumed minus that of HDPops, the same realization; and the same at nside 32 (the keys' E1 runs); max over the realizations of |shift(nside 64) - shift(nside 32)|"
    },
    "claim": "validation",
    "containment": null,
    "extra": {
-    "rounding": "one significant figure",
+    "per_realization_shift_nside64": {
+     "100": 3.919098767972713,
+     "101": 3.312377430716168,
+     "102": 2.6865132263399687,
+     "103": 1.1239328122337326,
+     "105": 1.882197481178423,
+     "106": 3.701485281038316,
+     "107": 2.380886282360507,
+     "108": 1.2805952989511695,
+     "109": 3.6360467260956852,
+     "110": 2.979965166406231
+    },
+    "per_realization_shift_nside32": {
+     "100": 3.720587804791947,
+     "101": 20.18413668906264,
+     "102": 2.652695323644352,
+     "103": 3.19493564248981,
+     "105": 2.188255340154896,
+     "106": 3.8458811935433346,
+     "107": 6.144201209852966,
+     "108": 3.523269996176637,
+     "109": 4.734648457374988,
+     "110": 2.219814612858798
+    },
+    "per_realization_change": {
+     "100": 0.198510963180766,
+     "101": -16.871759258346472,
+     "102": 0.03381790269561691,
+     "103": -2.0710028302560772,
+     "105": -0.3060578589764731,
+     "106": -0.1443959125050185,
+     "107": -3.763314927492459,
+     "108": -2.2426746972254676,
+     "109": -1.0986017312793024,
+     "110": 0.7601505535474331
+    },
     "realizations": [
      100,
      101,
@@ -63839,7 +64344,74 @@
      108,
      109,
      110
-    ]
+    ],
+    "runs": {
+     "100": [
+      "two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_100_nside64",
+      "two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_100",
+      "two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_100_nside64",
+      "two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_100"
+     ],
+     "101": [
+      "two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_101_nside64",
+      "two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_101",
+      "two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_101_nside64",
+      "two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_101"
+     ],
+     "102": [
+      "two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_102_nside64",
+      "two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_102",
+      "two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_102_nside64",
+      "two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_102"
+     ],
+     "103": [
+      "two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_103_nside64",
+      "two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_103",
+      "two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_103_nside64",
+      "two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_103"
+     ],
+     "105": [
+      "two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_105_nside64",
+      "two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_105",
+      "two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_105_nside64",
+      "two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_105"
+     ],
+     "106": [
+      "two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_106_nside64",
+      "two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_106",
+      "two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_106_nside64",
+      "two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_106"
+     ],
+     "107": [
+      "two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_107_nside64",
+      "two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_107",
+      "two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_107_nside64",
+      "two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_107"
+     ],
+     "108": [
+      "two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_108_nside64",
+      "two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_108",
+      "two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_108_nside64",
+      "two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_108"
+     ],
+     "109": [
+      "two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_109_nside64",
+      "two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_109",
+      "two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_109_nside64",
+      "two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_109"
+     ],
+     "110": [
+      "two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_110_nside64",
+      "two_tracers_one_population/both_catalogs/complete/peak_f0p30_s1/realization_110",
+      "two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_110_nside64",
+      "two_tracers_two_populations/both_catalogs/complete/peak_f0p30_s1/realization_110"
+     ]
+    },
+    "largest_change_realization": 101,
+    "largest_shift_realization": 101,
+    "change_of_largest_shift_realization": -16.871759258346472,
+    "largest_change_of_the_others": 3.763314927492459,
+    "rounding": "one significant figure"
    }
   },
   "CombKernelSd": {
