@@ -90,6 +90,9 @@ ENDS 07:42 UTC 10 Dec (`squeue` prints LOCAL time, UTC - 5). Watchers and agents
   `refresh_1209a.log` in the scratchpad). WHEN IT ENDS WITH EXIT 0: commit `main.tex`, `REVIEW_5.md`, `REVISION_DECISIONS.md`
   and the values; copy the PDF as `dark_sirens_galaxies_and_AGN_draft_2026-12-09a.pdf`; send it to the owner BEFORE the meeting
   (20:15 UTC); NO push (the pre-approval covers the pixel-test update only; that update, tonight, carries these commits too).
+- GATES of the 9 Dec text (refresh 09:51 UTC, exit 0): audit 110 of 110; figures 532 with 0 mismatches; 21 pp; 0 errors, 0
+  undefined, 0 overfull; no banned word, note or em dash. Draft `dark_sirens_galaxies_and_AGN_draft_2026-12-09a.pdf` SENT to the
+  owner 09:55 UTC 9 Dec. NOT pushed (GitHub = 061744a).
 - NOT APPLIED, AND TOLD TO THE OWNER: REVIEW_5 S1 asks for coverage counts of single realizations (seven of ten with both
   populations known, seven of ten single population, eight of ten one population per host class). The owner's rule for this
   paper is no coverage counts; it is theirs to change. A referee will ask.

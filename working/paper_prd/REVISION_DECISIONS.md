@@ -388,3 +388,41 @@ Keep the previous version as main_v1.tex and main_v1.pdf before overwriting.
        NOT DONE: S27 (availability, funding, authors) is the owner's, asked once when the paper is ready to send.
        GATES: build_values exit 0 (2611 macros, 37 new, none changed or removed against the commit before); audit 110 of 110
           (seven new checks: J16 to J21, S15); figures 532 numbers with 0 mismatches; 21 pp; 0 errors, 0 undefined, 0 overfull.
+
+19. REVIEW_5 (a short independent check of the parts rewritten in Part B, 9 Dec 2026, `REVIEW_5.md`: 4 must fix, 16 should fix, 18
+    smaller; approved by the owner on 8 Dec as "Short check", run a day early because the owner meets the second author on 9 Dec).
+    Its verdict: every printed number in scope agrees with its macro and the captions are true of their renders. DECISIONS (9 Dec):
+    a. APPLIED 9 Dec, in the text, with macros that exist (33 edits):
+       M1 the abstract's parenthesis ("1000 detected mergers, from a spectrum with 0.90 of its mergers in the mass peak": 0.97 of
+          the DETECTED mergers lie in the peak). M2 Sec. IV F's opening sentence limited to the observed-like spectrum. M3 the
+          pixel sentence of the Validation (our pixels are 1.8 degrees wide; the localization widths are one-sigma). M4 Appendix A
+          says that the narrowing by 10% is of one realization on average and that the combined interval does not narrow.
+       S2 the third test claims what it measures (the median moves by a fraction of the half-width) and says that the interval of
+          the lowest realization is wider with more samples, which one realization cannot call typical. S3 the Validation names the
+          control that fails: with both populations known the input fraction lies at the 92% level for the peak-dominated spectrum.
+       S4 "one population for both host classes" is gone (it read as the opposite of "one population per host class"). S5 the
+          no-catalog interval of the reference realization lies above the input, and the combined one contains it. S6 the reading
+          of the fraction as the detected fraction is said not to hold for the observed-like spectrum, with its numbers, and "we
+          have no account of the difference"; the excess common to one population per host class and both populations known is a
+          reading. S7, S8 the abstract: units, "outside, at the 93% credible level", "on mergers with equal populations". S9 the
+          Conclusions and the caption of Table III carry the pixel term. S10 the cost of the unknown host class with its
+          conditions (1.5 at one half, 3.4 at one in ten, equal populations; 2.3 to 1.6 at three in ten with host-dependent
+          populations). S11 the fifth observing run in the we-expect register. S14, S15 and the smaller items 1 to 3, 5, 6, 8 to
+          12, 14 to 18.
+    b. NOT APPLIED, with the reason:
+       S1 (count the single realizations whose interval contains the input: seven of ten with both populations known, seven of
+          ten for the single population, eight of ten for one population per host class, thirteen of fifteen observed-like): the
+          owner's rule for this paper is Bayesian statements only, no coverage counts (`notes/OWNER_STYLE_DETAILS.md`); the macros
+          `...Inside` exist and stay unused. FLAGGED TO THE OWNER on 9 Dec as the point a referee will raise; theirs to change.
+       Smaller 7 ("(of another realization)" stays: REVIEW_4 M11 asked for it) and 13 (the arrow labels of the summary figure
+          print the ends of the intervals; accepted).
+    c. TO DO IN THE NUMBERS CHAIN (after 9 Dec; one Opus agent, or with the pixel-test update): S12 two rows for both
+       populations known in Table III and in the summary figure (needs the mean half-width over the fifteen observed-like
+       realizations, and the caption's list of inputs outside then gains the fraction of the peak-dominated row); S13 the dashed
+       line of `fig_hostprob` labeled "input f_AGN"; S16 the mean and standard error of the ten paired shifts of the single
+       population (0.31 +- 0.19 by the reviewer's arithmetic) as a macro and one clause; M4's combined half-width at half the pixel
+       size (0.47 against 0.45) as a macro in Appendix A.
+    d. THE REFEREE'S THREE QUESTIONS (REVIEW_5, last section): (1) how much of the single population's recovery of H0 is owed to
+       what is held at its input: the seventeen-parameter fits answer it (about 12 to 16 Dec); (2) what f_AGN measures when both
+       classes get one population: open, stated as open in Sec. IV E; (3) whether single-realization intervals and the pixel size
+       are converged: disclosed with sizes for the median, not for the widths or the cause.
